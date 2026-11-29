@@ -9,7 +9,7 @@ Open this whenever you are picking up, finishing or adding work. Claim
 items before starting (Tier 2+), tick and date them on landing, and add
 anything you discover.
 
-Last full audit: 16 Aug 2026. Last addition: 25 Nov 2026 (Applied Computing — W01 browser build, proof).
+Last full audit: 16 Aug 2026. Last addition: 29 Nov 2026 (Applied Computing — all eight workbooks run in a browser).
 
 Effort key: **S** = under one session · **M** = one to three sessions ·
 **L** = several sessions, worth splitting.
@@ -1211,7 +1211,50 @@ marimo workbooks and the assessed language are the same), SQL against a
 relational database for Unit 1 AOS 1. Unit 1 = Semester 1, Unit 2 =
 Semester 2.
 
-### Landed — W01 runs in a browser (25 Nov 2026) — PROOF, not yet shipped
+### Landed — The Unit 1 workbooks run in a browser (29 Nov 2026)
+
+All eight at `year11-applied-computing/unit-1/workbooks-web/w01.html` …
+`w08.html`, built with `tools/build-workbooks-web.py`, sharing one
+`assets/marimo/` runtime. Students open them from the workbooks page with
+nothing installed; `--mode edit`, so they type into cells and the check
+panels work. Kodie confirmed the school network reaches the two hosts the
+runtime needs, which is what the 25 Nov proof was waiting on.
+
+Converted with `tools/`-adjacent `convert_workbooks.py` (staff-side, not in
+the repo): bootstrap cell, `from checks import <bank>`, and one shared
+six-file dataset list. One list for all eight rather than per-notebook ones —
+every bank imports both databases at module level anyway, the CSVs are small,
+and a per-notebook list silently rots when the dataset is regenerated.
+
+- **`public/` must be MERGED, not replaced.** Each notebook gets its own
+  wheel — its bank module differs, so the version hash does — and each page
+  names the wheel it was built with. The first build replaced the folder per
+  notebook, leaving W08's wheel and a 404 for the other seven. Caught by
+  checking each page's expected hash against the files on disk, not by
+  loading a page.
+- **The data base URL accepts either shape.** `mo.notebook_location()` is
+  documented as the base you join `"public"` to, but nothing in the export
+  proves whether it is the folder or the page URL, and this container cannot
+  run Pyodide to find out. The bootstrap strips a trailing `.html` segment
+  before appending `../data/`, so both resolve. The failure message names the
+  URL it tried.
+- **W03 is honest about what it cannot do.** Its three exercises check a
+  database the student built in DB Browser on their own machine; the browser
+  cannot see it. In WASM those panels say so and point at the download
+  instead of reporting a missing file. A `mo.ui.file` upload would make them
+  work in the page — worth doing if students ask.
+- **`add-sitenav.js` / `add-favicon.js` now skip `workbooks-web/` too**
+  (`/\/workbooks(-web)?\//`). Both wanted to inject into the exports, which
+  the next re-export would silently undo. `check-links.js` deliberately still
+  checks them without `--all`: they are clean, and that is worth keeping true.
+- Verified: all eight execute headless against the real dataset, all 41
+  checks import through the package and resolve their fixtures, and each
+  page loads **235 local assets with nothing missing**. Not verified here,
+  as before: anything after Pyodide boots.
+- Repo grew by 27 MB, once, for all eight — see the repo-weight item below,
+  which this answers for new exports but not for the Algorithmics ones.
+
+### Landed — W01 runs in a browser (25 Nov 2026) — the proof, since shipped
 
 The Applied Computing workbooks can be WASM exports like
 `year12-algorithmics/unit-4/workbooks`, with students typing into cells. W01
@@ -2084,13 +2127,17 @@ starting a new one.
       / `deck10.html`. Do each deck when next touched, not as one push.
       *(counted 2026-10-30, repo sweep; year11-methods excluded — it has
       its own Tier 2 item)*
-- [ ] **Repo weight.** `year12-algorithmics/unit-4/workbooks` is 27 MB —
-      the largest thing in the repo by a wide margin — because each
-      marimo export ships its own copy of the favicon set and an
-      `assets/` folder. Investigate whether the exports can share the
-      site's assets, or whether the workbooks belong as downloads rather
-      than committed pages. Weigh against CLAUDE.md's warning that
-      re-exporting overwrites edits. **M**
+- [ ] **Repo weight — half answered.** `year12-algorithmics/unit-4/workbooks`
+      is 27 MB because each marimo export ships its own favicon set and
+      `assets/` folder. `tools/build-workbooks-web.py` (29 Nov 2026) solves
+      this for new exports: it moves the runtime to one `assets/marimo/` and
+      rewrites each page to point at it, so the eight Applied Computing
+      workbooks cost 27 MB once. **The Algorithmics export has not been
+      migrated** — it was built on an older marimo, so its asset hashes
+      differ and it cannot share the folder as-is. Re-exporting it on the
+      current marimo through the same script would drop ~26 MB, but it was
+      built `--mode run` (read-only) and would come back `--mode edit`
+      unless the script is told otherwise — check that is wanted first. **M**
 - [ ] **Site search.** 68 decks and growing. The nav drawer maps the site
       but doesn't search it. `sitemap.js` is already a generated tree —
       a client-side title/heading index built by the same tool would be a
@@ -2107,14 +2154,15 @@ starting a new one.
       reads as instructions to Claude. A short human-facing README —
       how to run the tools, what the folder conventions are, how to start
       a new unit — would help another educator start cold. **S**
-- [ ] **The marimo workbook exports have nine broken `manifest.json`
+- [ ] **The Algorithmics exports have eight broken `manifest.json`
       links.** `node tools/check-links.js --all` reports every
       `unit-4/workbooks/u4w0*.html` linking a `./manifest.json` that was
-      never exported. Harmless in practice — it's a preload hint — but
-      it is the only breakage left in the repo, and it argues for the
-      "workbooks as downloads rather than committed pages" option in the
-      repo-weight item below. Do not hand-edit the exports; a re-export
-      overwrites. **S** *(found 2026-08-16)*
+      never exported. Harmless in practice — it's a preload hint. Fixed at
+      the source for new exports: `build-workbooks-web.py` strips the tag,
+      so the eight Applied Computing pages are clean and are checked
+      *without* `--all`. Re-exporting Algorithmics through that script
+      clears these too. Still do not hand-edit an export. **S**
+      *(found 2026-08-16; narrowed 29 Nov 2026)*
 - [ ] **Consider CI.** A GitHub Action running the link checker and
       confirming `sitemap.js` is current on every push would catch the
       two things most likely to silently rot. The checker now exists and

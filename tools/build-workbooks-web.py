@@ -75,10 +75,12 @@ def export_one(notebook: pathlib.Path, out_dir: pathlib.Path, shared_rel: str,
 
         # public/ carries the wheel marimo built from checks/, and anything
         # else the notebook fetches at runtime.
+        # public/ is MERGED, never replaced. Each notebook gets its own wheel
+        # (its bank module differs, so the version hash does too) and every
+        # page names the one it was built with — replacing the folder leaves
+        # the last notebook's wheel and 404s for all the others.
         if (tmp / "public").is_dir():
-            if (out_dir / "public").exists():
-                shutil.rmtree(out_dir / "public")
-            shutil.copytree(tmp / "public", out_dir / "public")
+            shutil.copytree(tmp / "public", out_dir / "public", dirs_exist_ok=True)
         return page
 
 

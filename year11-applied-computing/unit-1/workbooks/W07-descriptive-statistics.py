@@ -5,13 +5,49 @@ app = marimo.App(width="medium")
 
 
 @app.cell(hide_code=True)
-def _():
+async def _():
     import marimo as mo
     import sys, os
-    sys.path.insert(0, os.path.join(os.path.dirname(__file__), "checks"))
-    from contract import data_path
-    nb_dir = os.path.dirname(os.path.abspath(__file__))
-    return data_path, mo, nb_dir, os, sys
+
+    # This notebook runs two ways: downloaded and opened in marimo, or in the
+    # browser with no filesystem beside it. In the browser the dataset still
+    # lives on the site, so fetch it into the virtual filesystem first;
+    # everything below then reads the files normally.
+    WASM = sys.platform == "emscripten"
+    NEEDS = ("climate.db", "climate-raw.db", "observation.csv",
+             "observations_raw.csv", "station.csv", "region.csv")
+
+    if WASM:
+        from pyodide.http import pyfetch
+        # notebook_location() is documented as the base you join "public" to,
+        # but accept the page URL too rather than depend on which it is.
+        base = str(mo.notebook_location()).rstrip("/")
+        if base.endswith(".html"):
+            base = base.rsplit("/", 1)[0]
+        base += "/../data/"
+        os.makedirs("/data", exist_ok=True)
+        for _name in NEEDS:
+            _r = await pyfetch(base + _name)
+            if _r.status != 200:
+                raise RuntimeError(
+                    f"Could not load {_name} ({_r.status}) from {base} - "
+                    "the unit dataset is not where this page expected it.")
+            with open("/data/" + _name, "wb") as _f:
+                _f.write(await _r.bytes())
+        nb_dir = "/data"
+    else:
+        nb_dir = os.path.dirname(os.path.abspath(__file__))
+        sys.path.insert(0, nb_dir)
+
+    # Imported through the package, not as a bare `import contract`: the export
+    # traces imports to decide what to ship, and a module reached only through
+    # checks/__init__.py's sys.path shim is left out of the wheel.
+    from checks import contract
+    if WASM:
+        contract.set_data_dir(nb_dir)
+
+    data_path = contract.data_path
+    return NEEDS, WASM, contract, data_path, mo, nb_dir, os, sys
 
 
 @app.cell(hide_code=True)
@@ -28,8 +64,10 @@ def _(mo):
 
 
 @app.cell(hide_code=True)
-def _():
-    import w07_statistics as bank
+def _(contract):
+    # Takes `contract` so this cell can only run after the bootstrap
+    # above: the bank resolves its fixture paths at import time.
+    from checks import w07_statistics as bank
     CHECKS = bank.build()
     return CHECKS, bank
 

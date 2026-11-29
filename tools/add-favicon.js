@@ -36,7 +36,7 @@ const WRITE = process.argv.includes("--write");
 
 const SKIP_DIRS = new Set([".git", ".github", "node_modules", "assets", "img", "images", "fonts", "booklet"]);
 const SKIP_TOP = new Set(["algorithmics", "foundation", "methods", "specialist"]);
-const SKIP_PATH = [/\/workbooks\//, /-payload\.html$/];
+const SKIP_PATH = [/\/workbooks(-web)?\//, /-payload\.html$/];
 
 const THEME = "#24576f";   /* keep in step with site.webmanifest + build-icons.js */
 

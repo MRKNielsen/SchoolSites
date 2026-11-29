@@ -10,7 +10,7 @@
      p = PDF
    ============================================================ */
 window.SITEMAP = {
- "generated": "2026-11-23",
+ "generated": "2026-11-29",
  "tree": [
   {
    "t": "Home",
@@ -899,6 +899,38 @@ window.SITEMAP = {
            "k": "computing"
           },
           {
+           "t": "W01-exploring-the-dataset",
+           "h": "year11-applied-computing/unit-1/workbooks-web/w01.html"
+          },
+          {
+           "t": "W02-finding-the-faults",
+           "h": "year11-applied-computing/unit-1/workbooks-web/w02.html"
+          },
+          {
+           "t": "W03-database-design",
+           "h": "year11-applied-computing/unit-1/workbooks-web/w03.html"
+          },
+          {
+           "t": "W04-sql-selecting-and-filtering",
+           "h": "year11-applied-computing/unit-1/workbooks-web/w04.html"
+          },
+          {
+           "t": "W05-sql-joins",
+           "h": "year11-applied-computing/unit-1/workbooks-web/w05.html"
+          },
+          {
+           "t": "W06-sql-aggregation",
+           "h": "year11-applied-computing/unit-1/workbooks-web/w06.html"
+          },
+          {
+           "t": "W07-descriptive-statistics",
+           "h": "year11-applied-computing/unit-1/workbooks-web/w07.html"
+          },
+          {
+           "t": "W08-visualisation",
+           "h": "year11-applied-computing/unit-1/workbooks-web/w08.html"
+          },
+          {
            "t": "Unit 1 Workbooks — Data Analysis",
            "h": "year11-applied-computing/unit-1/workbooks.html",
            "k": "computing"
@@ -1530,6 +1562,15 @@ window.SITEMAP = {
       {
        "t": "Staff blob tool (encrypt / decrypt)",
        "h": "tools/staff-crypt.html",
+       "k": "science"
+      },
+      {
+       "t": "Test results checker",
+       "h": "tools/test-check.html"
+      },
+      {
+       "t": "Emailed Test — Demo",
+       "h": "tools/test-demo.html",
        "k": "science"
       }
      ]

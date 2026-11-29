@@ -32,7 +32,7 @@ const SKIP_DIRS = new Set([".git", ".github", "node_modules", "assets", "img", "
 const SKIP_TOP = new Set(["algorithmics", "foundation", "methods", "specialist"]);
 /* Generated third-party pages: editing them would be overwritten on the
    next export, and they carry their own full-page app chrome. */
-const SKIP_PATH = [/\/workbooks\//, /-payload\.html$/];
+const SKIP_PATH = [/\/workbooks(-web)?\//, /-payload\.html$/];
 
 function walk(dir, acc = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
