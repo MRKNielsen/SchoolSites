@@ -7,7 +7,7 @@ app = marimo.App(width="medium")
 @app.cell(hide_code=True)
 async def _():
     import marimo as mo
-    import sys, os
+    import importlib, sys, os
 
     # This notebook runs two ways: downloaded and opened in marimo, or in the
     # browser with no filesystem beside it. In the browser the dataset still
@@ -16,38 +16,45 @@ async def _():
     WASM = sys.platform == "emscripten"
     NEEDS = ("climate.db", "climate-raw.db", "observation.csv",
              "observations_raw.csv", "station.csv", "region.csv")
+    CHECK_FILES = ("__init__.py", "contract.py", "w08_visualisation.py")
 
     if WASM:
+        import js
         from pyodide.http import pyfetch
-        # notebook_location() is documented as the base you join "public" to,
-        # but accept the page URL too rather than depend on which it is.
-        base = str(mo.notebook_location()).rstrip("/")
-        if base.endswith(".html"):
-            base = base.rsplit("/", 1)[0]
-        base += "/../data/"
-        os.makedirs("/data", exist_ok=True)
-        for _name in NEEDS:
-            _r = await pyfetch(base + _name)
+
+        # Resolve against the page's own URL. mo.notebook_location() sits one
+        # level deeper than the folder this page is served from — that is why
+        # marimo's own generated paths carry an extra "../" — and the page URL
+        # has no such ambiguity.
+        _here = str(js.window.location.href).split("?")[0].split("#")[0].rsplit("/", 1)[0]
+
+        async def _grab(url, dest):
+            _r = await pyfetch(url)
             if _r.status != 200:
-                raise RuntimeError(
-                    f"Could not load {_name} ({_r.status}) from {base} - "
-                    "the unit dataset is not where this page expected it.")
-            with open("/data/" + _name, "wb") as _f:
+                raise RuntimeError(f"Could not load {url} ({_r.status}).")
+            os.makedirs(os.path.dirname(dest), exist_ok=True)
+            with open(dest, "wb") as _f:
                 _f.write(await _r.bytes())
-        nb_dir = "/data"
+
+        for _name in NEEDS:
+            await _grab(f"{_here}/../data/{_name}", "/site/data/" + _name)
+        for _name in CHECK_FILES:
+            await _grab(f"{_here}/../workbooks/checks/{_name}", "/site/checks/" + _name)
+        sys.path.insert(0, "/site")
+        nb_dir = "/site/data"
     else:
         nb_dir = os.path.dirname(os.path.abspath(__file__))
         sys.path.insert(0, nb_dir)
 
-    # Imported through the package, not as a bare `import contract`: the export
-    # traces imports to decide what to ship, and a module reached only through
-    # checks/__init__.py's sys.path shim is left out of the wheel.
-    from checks import contract
+    # Imported by name, not with `from checks import ...`: a static import of a
+    # local package makes the browser build ship it as a wheel and depend on it
+    # through PEP 723, which micropip cannot resolve from a relative path.
+    contract = importlib.import_module("checks.contract")
     if WASM:
         contract.set_data_dir(nb_dir)
 
     data_path = contract.data_path
-    return NEEDS, WASM, contract, data_path, mo, nb_dir, os, sys
+    return CHECK_FILES, NEEDS, WASM, contract, data_path, importlib, mo, nb_dir, os, sys
 
 
 @app.cell(hide_code=True)
@@ -64,10 +71,10 @@ def _(mo):
 
 
 @app.cell(hide_code=True)
-def _(contract):
+def _(contract, importlib):
     # Takes `contract` so this cell can only run after the bootstrap
     # above: the bank resolves its fixture paths at import time.
-    from checks import w08_visualisation as bank
+    bank = importlib.import_module("checks.w08_visualisation")
     CHECKS = bank.build()
     return CHECKS, bank
 

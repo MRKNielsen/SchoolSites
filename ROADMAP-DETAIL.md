@@ -9,7 +9,7 @@ Open this whenever you are picking up, finishing or adding work. Claim
 items before starting (Tier 2+), tick and date them on landing, and add
 anything you discover.
 
-Last full audit: 16 Aug 2026. Last addition: 29 Nov 2026 (Applied Computing — all eight workbooks run in a browser).
+Last full audit: 16 Aug 2026. Last addition: 30 Nov 2026 (Applied Computing — browser workbooks, second pass after live testing).
 
 Effort key: **S** = under one session · **M** = one to three sessions ·
 **L** = several sessions, worth splitting.
@@ -1210,6 +1210,40 @@ Course design decisions recorded: Python as the OOP language (so the
 marimo workbooks and the assessed language are the same), SQL against a
 relational database for Unit 1 AOS 1. Unit 1 = Semester 1, Unit 2 =
 Semester 2.
+
+### Fixed — The browser workbooks actually run (30 Nov 2026)
+
+The 29 Nov build looked right and did not work. Two faults, both only visible
+once Pyodide booted, which needs a network the build container does not have.
+Found by opening the live page in the browser pane and measuring, not by
+reading the export.
+
+- **The wheel was never fetched — no request was made at all.** Shipping
+  `checks/` as a package made the export add a PEP 723 dependency,
+  `checks @ ../public/wheels/...whl`. A *relative* path is not a valid PEP 508
+  direct reference, so micropip discarded the URL, looked `checks` up on PyPI
+  and showed a "Missing packages" dialog. **The wheel is gone entirely:**
+  `checks/*.py` is now fetched like the data files, and the import is
+  `importlib.import_module("checks.contract")` so the export's tracer no
+  longer sees a local package and emits no dependency. `public/` is no longer
+  produced, and the eight committed wheels are deleted.
+- **`mo.notebook_location()` resolves one level deeper than the served
+  folder** — which is exactly why marimo's own generated paths carry that
+  extra `../`. Measured on the live page: `../data/climate.db` is 200,
+  `./data/climate.db` is 404. The bootstrap now derives its base from
+  `js.window.location.href`, which is unambiguous. The 29 Nov guard that
+  stripped a trailing `.html` was guessing at the wrong thing.
+- `CHECK_FILES`, not `CHECKS`: marimo requires one definition per name across
+  cells, and `CHECKS` is already the bank's dict. The export "succeeds" and
+  every dependent cell fails at run time, so always run the notebooks after
+  touching the bootstrap.
+- `build-sitemap.js` now treats `workbooks-web` as an opaque dir like
+  `workbooks`, so the exports stay out of the search index, and labels them
+  "Workbook N" in the drawer instead of their build slug.
+
+**The lesson for next time:** a marimo WASM export cannot be verified in this
+container at all — everything past "the assets load" needs a real browser on
+a real network. Build it, then open it and look before calling it done.
 
 ### Landed — The Unit 1 workbooks run in a browser (29 Nov 2026)
 

@@ -955,36 +955,44 @@ window.SITEMAP = {
            "k": "computing"
           },
           {
-           "t": "W01-exploring-the-dataset",
-           "h": "year11-applied-computing/unit-1/workbooks-web/w01.html"
+           "t": "Workbook 1",
+           "h": "year11-applied-computing/unit-1/workbooks-web/w01.html",
+           "x": 1
           },
           {
-           "t": "W02-finding-the-faults",
-           "h": "year11-applied-computing/unit-1/workbooks-web/w02.html"
+           "t": "Workbook 2",
+           "h": "year11-applied-computing/unit-1/workbooks-web/w02.html",
+           "x": 1
           },
           {
-           "t": "W03-database-design",
-           "h": "year11-applied-computing/unit-1/workbooks-web/w03.html"
+           "t": "Workbook 3",
+           "h": "year11-applied-computing/unit-1/workbooks-web/w03.html",
+           "x": 1
           },
           {
-           "t": "W04-sql-selecting-and-filtering",
-           "h": "year11-applied-computing/unit-1/workbooks-web/w04.html"
+           "t": "Workbook 4",
+           "h": "year11-applied-computing/unit-1/workbooks-web/w04.html",
+           "x": 1
           },
           {
-           "t": "W05-sql-joins",
-           "h": "year11-applied-computing/unit-1/workbooks-web/w05.html"
+           "t": "Workbook 5",
+           "h": "year11-applied-computing/unit-1/workbooks-web/w05.html",
+           "x": 1
           },
           {
-           "t": "W06-sql-aggregation",
-           "h": "year11-applied-computing/unit-1/workbooks-web/w06.html"
+           "t": "Workbook 6",
+           "h": "year11-applied-computing/unit-1/workbooks-web/w06.html",
+           "x": 1
           },
           {
-           "t": "W07-descriptive-statistics",
-           "h": "year11-applied-computing/unit-1/workbooks-web/w07.html"
+           "t": "Workbook 7",
+           "h": "year11-applied-computing/unit-1/workbooks-web/w07.html",
+           "x": 1
           },
           {
-           "t": "W08-visualisation",
-           "h": "year11-applied-computing/unit-1/workbooks-web/w08.html"
+           "t": "Workbook 8",
+           "h": "year11-applied-computing/unit-1/workbooks-web/w08.html",
+           "x": 1
           },
           {
            "t": "Unit 1 Workbooks — Data Analysis",

@@ -56,7 +56,7 @@ const SKIP_TOP = new Set(["algorithmics", "foundation", "methods", "specialist"]
 const SKIP_FILE = /(-payload\.html$)|^404\.html$/;
 
 /* Third-party exports we link to but never inject into (marimo apps). */
-const OPAQUE_DIRS = new Set(["workbooks"]);
+const OPAQUE_DIRS = new Set(["workbooks", "workbooks-web"]);
 
 /* Pages whose <title> is useless (third-party exports name themselves
    after their build slug). Matched against the path from the repo root,
@@ -64,6 +64,7 @@ const OPAQUE_DIRS = new Set(["workbooks"]);
    slide decks share the workbooks' U4Wnn stem. */
 const FILE_LABEL_RULES = [
   { test: /\/workbooks\/u4w(\d+)\.html$/i, label: m => "Workbook " + Number(m[1]) },
+  { test: /\/workbooks-web\/w(\d+)\.html$/i, label: m => "Workbook " + Number(m[1]) },
 ];
 
 /* Titles that read badly when derived mechanically. Keyed by path from
