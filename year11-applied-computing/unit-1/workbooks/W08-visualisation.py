@@ -19,14 +19,7 @@ async def _():
     CHECK_FILES = ("__init__.py", "contract.py", "w08_visualisation.py")
 
     if WASM:
-        import js
         from pyodide.http import pyfetch
-
-        # Resolve against the page's own URL. mo.notebook_location() sits one
-        # level deeper than the folder this page is served from — that is why
-        # marimo's own generated paths carry an extra "../" — and the page URL
-        # has no such ambiguity.
-        _here = str(js.window.location.href).split("?")[0].split("#")[0].rsplit("/", 1)[0]
 
         async def _grab(url, dest):
             _r = await pyfetch(url)
@@ -36,10 +29,31 @@ async def _():
             with open(dest, "wb") as _f:
                 _f.write(await _r.bytes())
 
+        # Where the site is, relative to this notebook, is not something to
+        # assume. The cell runs in a web worker, so there is no window.location
+        # to read, and mo.notebook_location() does not sit at a documented
+        # depth. So ask: fetch one known file from each candidate and keep the
+        # base that answers 200.
+        _loc = str(mo.notebook_location()).rstrip("/")
+        _unit, _tried = None, []
+        for _cand in (_loc + "/..", _loc + "/../..", _loc, _loc + "/../../.."):
+            try:
+                _status = (await pyfetch(_cand + "/data/climate.db")).status
+            except Exception as _e:
+                _status = type(_e).__name__
+            _tried.append(f"{_cand} -> {_status}")
+            if _status == 200:
+                _unit = _cand
+                break
+        if _unit is None:
+            raise RuntimeError(
+                f"Could not find the unit folder. notebook_location()={_loc!r}. "
+                "Tried: " + " | ".join(_tried))
+
         for _name in NEEDS:
-            await _grab(f"{_here}/../data/{_name}", "/site/data/" + _name)
+            await _grab(f"{_unit}/data/{_name}", "/site/data/" + _name)
         for _name in CHECK_FILES:
-            await _grab(f"{_here}/../workbooks/checks/{_name}", "/site/checks/" + _name)
+            await _grab(f"{_unit}/workbooks/checks/{_name}", "/site/checks/" + _name)
         sys.path.insert(0, "/site")
         nb_dir = "/site/data"
     else:
