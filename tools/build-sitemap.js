@@ -96,6 +96,8 @@ const SUBJECT_LABELS = {
   specialist: "Specialist Mathematics",
   foundation: "Foundation Mathematics",
   algorithmics: "Algorithmics",
+  /* A whole folder name overrides the subject word for one year level. */
+  "year10-algorithmics": "Intro to Algorithms & Computer Science",
 };
 
 const YEAR_BANDS = {
@@ -274,7 +276,7 @@ for (const yr of [...byYear.keys()].sort((a, b) => a - b)) {
 
   for (const { dir, subj } of byYear.get(yr).sort((a, b) => natcmp(a.subj, b.subj))) {
     const subjIndex = dir + "/index.html";
-    const subjLabel = SUBJECT_LABELS[subj] ||
+    const subjLabel = SUBJECT_LABELS[dir] || SUBJECT_LABELS[subj] ||
       (info.has(subjIndex) ? label(subjIndex, ["Class Materials", "Year " + yr]) : subj);
     const contexts = [subjLabel, "Class Materials", "Year " + yr,
                       "Year " + yr + " " + subjLabel, subjLabel + " " + yr];
@@ -311,11 +313,19 @@ for (const yr of [...byYear.keys()].sort((a, b) => a - b)) {
       subjNode.c.push(unitNode);
     }
 
-    /* Loose pages sitting directly in the subject folder. */
+    /* Loose pages: directly in the subject folder, or in a subfolder that
+       has no index.html of its own (e.g. year10-algorithmics/<unit>/planner.html
+       before the unit has a landing page). Pages inside a unit stay with it. */
     const looseFiles = all.filter(r =>
       r.startsWith(dir + "/") && !used.has(r) &&
-      r.slice(dir.length + 1).indexOf("/") === -1);
-    for (const rel of looseFiles.sort(natcmp)) subjNode.c.push(node(rel, contexts, loose));
+      !unitDirs.some(ud => r.startsWith(ud + "/")));
+    /* Pages directly in the folder keep path order; pages from index-less
+       subfolders follow, in title order ("Unit 1 …", "Unit 2 …"). */
+    const flat = looseFiles.filter(r => r.slice(dir.length + 1).indexOf("/") === -1).sort(natcmp);
+    const nested = looseFiles.filter(r => !flat.includes(r))
+      .map(r => node(r, contexts, loose)).sort((x, y) => natcmp(x.t, y.t));
+    for (const rel of flat) subjNode.c.push(node(rel, contexts, loose));
+    subjNode.c.push(...nested);
 
     yearNode.c.push(subjNode);
   }

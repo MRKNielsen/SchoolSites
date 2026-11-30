@@ -1,0 +1,309 @@
+% ============================================================
+%  booklet-style.tex — shared A5 style for the six Year 10
+%  Intro to Algorithms & Computer Science unit booklets (2027).
+%
+%  Each unit's booklet lives in year10-algorithmics/<unit>/booklet/ and
+%  starts with
+%      \documentclass[11pt,a5paper,twoside]{article}
+%      \newcommand{\unitname}{Secure Systems}
+%      \newcommand{\unitcaps}{SECURE SYSTEMS}
+%      \newcommand{\unitnum}{1}
+%      \def\abbase{<jobname of the student copy>}
+%      \input{../../booklet-style.tex}
+%
+%  Built from the Year 7 A5 workbook style (year7-science/forces/booklet/a5/
+%  a5-style.tex and the Forces master's answer furniture) and the Applied
+%  Computing booklet's flipped-reading parts. Kodie's booklet rules, all
+%  applied here rather than per page:
+%    * no marks; task text on the line after its heading; (a), (b) each on
+%      their own line with their own box (\pt + \abox)
+%    * every written box >= 5 cm (one-word answers 1 cm), ruled in dotted
+%      thirds; calculation boxes (\wbox) stay plain
+%    * the four key questions of a reading fit on one page (\kqbox)
+%    * write-in table rows >= 1.5 cm (S column), first row a red scaffold
+%      (\scaf), vertical rules between columns and at both sides
+%    * every Part after A starts a new page; leftover space becomes notes
+%    * full-width questions only (A5) — never side by side
+%    * every I do (workedex) is followed by a We do
+%  Black-and-white inside, colour cover. Compile with xelatex, three times;
+%  fill.py (beside each booklet) sizes the boxes to fill each page.
+%
+%  Answer furniture carries a literal key (\abox{1.t2a}{5cm}, \cell{1.t1-r2c3})
+%  so a red teacher copy can be built the Forces way later: a wrapper that
+%  defines \teacheranswers and \input's the student file. Keys never change
+%  when the booklet is renumbered.
+% ============================================================
+
+% ── Student / teacher switch ─────────────────────────────────────────────────
+\newif\ifteacher
+\makeatletter
+\newcommand{\defans}[2]{\@namedef{kans@#1}{#2}}
+\newcommand{\getans}[1]{\@ifundefined{kans@#1}{\textbf{??#1??}}{\@nameuse{kans@#1}}}
+\makeatother
+\ifdefined\teacheranswers \teachertrue \teacheranswers \fi
+\providecommand\abbase{\jobname}
+
+% ── Packages ────────────────────────────────────────────────────────────────
+\usepackage{fontspec}
+\setmainfont{Lato}[Path=../../../assets/vendor/fonts/, Extension=.ttf, Ligatures=TeX,
+  UprightFont=Lato-Regular, ItalicFont=Lato-Italic, BoldFont=Lato-Bold, BoldItalicFont=Lato-BoldItalic]
+\newfontfamily\headingfont{Outfit}[Path=../../../assets/vendor/fonts/, Extension=.ttf, Ligatures=TeX,
+  UprightFont=Outfit-Regular, BoldFont=Outfit-SemiBold,
+  ItalicFont=Outfit-Regular, ItalicFeatures={FakeSlant=0.18},
+  BoldItalicFont=Outfit-SemiBold, BoldItalicFeatures={FakeSlant=0.18}]
+\newfontfamily\codefont{Lato}[Path=../../../assets/vendor/fonts/, Extension=.ttf,
+  UprightFont=Lato-Regular, BoldFont=Lato-Bold, LetterSpace=6]
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage[a5paper, inner=17mm, outer=13mm, top=19mm, bottom=17mm, headheight=14pt, headsep=4mm, footskip=8mm]{geometry}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, calc, positioning, shapes.geometric, patterns}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins, breakable}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{needspace}
+\usepackage{ragged2e}
+\usepackage{xparse}
+\usepackage[implicit=false, hidelinks]{hyperref}
+\usepackage{bookmark}
+
+\setlist{itemsep=2pt, topsep=3pt, leftmargin=1.4em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+
+% ── Colour: ink inside, the cover palette only on the cover ─────────────────
+\definecolor{Ink}{HTML}{111111}
+\colorlet{DarkGrey}{black!72}\colorlet{MidGrey}{black!45}\colorlet{Line}{black!45}
+\colorlet{Paper}{white}
+\definecolor{ScaffoldRed}{HTML}{C0392B}
+% cover palette (workbook.css --c-wb-*): rust is the Algorithmics unit colour
+\definecolor{WbRust}{HTML}{A8421D}
+\definecolor{WbMustard}{HTML}{D9A21B}
+\definecolor{WbTeal}{HTML}{2E7D74}
+\definecolor{WbNavy}{HTML}{1F3550}
+\definecolor{WbCream}{HTML}{F4ECD8}
+\arrayrulecolor{black!60}
+\setlength{\arrayrulewidth}{0.6pt}
+
+% ── Page style: mirrored, running head on the outside ───────────────────────
+\fancypagestyle{fancy}{\fancyhf{}%
+  \renewcommand{\headrulewidth}{0.4pt}%
+  \renewcommand{\headrule}{\hbox to\headwidth{\color{Ink}\leaders\hrule height \headrulewidth\hfill}}%
+  \fancyhead[LE]{\headingfont\footnotesize Unit \unitnum\ \textbullet\ \unitname}%
+  \fancyhead[RO]{\headingfont\footnotesize\leftmark}%
+  \fancyfoot[LE,RO]{\headingfont\footnotesize\thepage}}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}%
+  \fancyfoot[LE,RO]{\headingfont\footnotesize\thepage}}
+\fancypagestyle{opener}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}%
+  \fancyfoot[LE,RO]{\headingfont\footnotesize\thepage}}
+\pagestyle{fancy}\markboth{}{}
+
+\titleformat{\subsection}{\headingfont\large\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+
+% ── Lesson opener band ───────────────────────────────────────────────────────
+% \sectiondiv{title}{one-line summary}; the symbol is \lessonsym{N}, a TikZ
+% drawing defined per lesson in the unit's booklet (\newcommand\symN{...}).
+\newcommand{\lessonsym}[1]{\csname sym\romannumeral#1\endcsname}
+\newcommand{\sectiondiv}[2]{%
+  \clearpage\thispagestyle{opener}%
+  \refstepcounter{section}\markboth{Lesson \thesection\ \textbullet\ #1}{Lesson \thesection\ \textbullet\ #1}%
+  \pdfbookmark[1]{Lesson \thesection{} — #1}{lesson.\thesection}%
+  \noindent\begin{minipage}[b]{\dimexpr\linewidth-30mm\relax}
+    {\headingfont\bfseries\scriptsize\addfontfeatures{LetterSpace=14}UNIT \unitnum\ \textbullet\ \unitcaps\ \textbullet\ LESSON}\par\vspace{1mm}
+    {\headingfont\bfseries\fontsize{40}{40}\selectfont\thesection}\par\vspace{1.5mm}
+    {\headingfont\bfseries\fontsize{15}{18}\selectfont\RaggedRight #1\par}\vspace{1mm}
+    {\footnotesize\itshape\RaggedRight #2\par}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{28mm}\centering\lessonsym{\value{section}}\end{minipage}\par
+  \vspace{2.5mm}\noindent\rule{\linewidth}{1.6pt}\par\vspace{1mm}}
+\newcommand{\lessoncodes}[1]{{\small\itshape Victorian Curriculum 2.0: #1}\par\vspace{2pt}}
+
+% ── Lesson parts ─────────────────────────────────────────────────────────────
+% Part A follows the opener on the same page. Every later part starts a new
+% page, and whatever is left of the outgoing page becomes notes space.
+\newcommand{\notesfill}{\par
+  \ifdim\dimexpr\pagegoal-\pagetotal\relax>3.2cm
+    \vspace*{\fill}%
+    \begin{tcolorbox}[enhanced, breakable=false, arc=2mm, colback=Paper, colframe=Line,
+      left=2mm, right=2mm, top=1mm, bottom=1mm, boxrule=1pt,
+      height=\dimexpr\pagegoal-\pagetotal-1.0cm\relax]
+      {\small\headingfont\color{DarkGrey}Notes}
+    \end{tcolorbox}%
+  \fi}
+\newcommand{\lessonpart}[2]{%
+  \par\if#1A\needspace{10\baselineskip}\vspace{6pt}\else\notesfill\clearpage\fi
+  {\headingfont\bfseries\Large Part #1 \textbullet\ #2}\par\vspace{0.5mm}\noindent\rule{\linewidth}{0.6pt}\par\vspace{1mm}}
+
+% ── Box system (icon + frame style tell the boxes apart in black and white) ─
+%    I do ● solid · We do ●● dashed · You do ●●● heavy · key idea ◆ thin ·
+%    reading ▭ thin · Stretch ▲ double · mission ◉ thin rounded · Country ◎ dotted
+\newcommand{\icodots}[1]{\tikz[baseline=-0.6ex]{\foreach \k in {1,...,#1}{\fill[white] (\k*1.9mm,0) circle (0.7mm);}}}
+\newcommand{\icokey}{\tikz[baseline=-0.6ex]{\fill[white] (0,0.9mm)--(0.9mm,0)--(0,-0.9mm)--(-0.9mm,0)--cycle;}}
+\newcommand{\icoup}{\tikz[baseline=-0.6ex]{\fill[white] (-1mm,-0.8mm)--(1mm,-0.8mm)--(0,1mm)--cycle;}}
+\newcommand{\icocountry}{\tikz[baseline=-0.6ex]{\draw[white,line width=0.5pt] (0,0) circle (1mm); \fill[white] (0,0) circle (0.45mm);}}
+\newcommand{\icoread}{\tikz[baseline=-0.6ex]{\draw[white,line width=0.6pt] (-1.1mm,-0.8mm) rectangle (1.1mm,0.8mm); \draw[white,line width=0.5pt] (0,-0.8mm) -- (0,0.8mm);}}
+\newcommand{\icomission}{\tikz[baseline=-0.6ex]{\fill[white] (0,0) circle (1mm); \fill[Ink] (0.35mm,0.3mm) circle (0.3mm);}}
+\newcommand{\tagicon}[1]{\tikz[baseline=-0.6ex]\node[fill=Ink, rounded corners=0.8mm, inner xsep=1.2mm, inner ysep=1mm]{#1};}
+\tcbset{wbbase/.style={enhanced, colback=white, arc=1.2mm,
+    left=3mm, right=3mm, top=4.2mm, bottom=2.4mm, before skip=10pt, after skip=7pt,
+    attach boxed title to top left={xshift=3mm, yshift=-2.4mm},
+    boxed title style={colback=Ink, colframe=Ink, arc=0.8mm, boxrule=0pt,
+                       left=1.6mm, right=1.8mm, top=0.6mm, bottom=0.6mm},
+    fonttitle=\headingfont\bfseries\footnotesize, coltitle=white,
+    before upper={\setlength{\parskip}{4pt}}}}
+\newcounter{wenum}[section]
+\renewcommand{\thewenum}{\thesection.\arabic{wenum}}
+\newtcolorbox{workedexbox}[1]{wbbase, breakable, colframe=Ink, boxrule=1pt, title={\icodots{1}\ I do \textbullet\ #1}}
+\newenvironment{workedex}[1]
+  {\refstepcounter{wenum}\label{we:\thewenum}\begin{workedexbox}{Worked example \thewenum\ --- #1}}
+  {\end{workedexbox}}
+\newtcolorbox{wedobox}[1]{wbbase, breakable, frame hidden,
+  borderline={1.1pt}{0pt}{Ink, dash pattern=on 4pt off 2.6pt}, title={\icodots{2}\ #1}}
+\newenvironment{wedo}[1]
+  {\par\begin{wedobox}{We do \thewenum\ --- #1}\label{wd:\thewenum}\anslabelset{We do \thewenum}\ignorespaces}
+  {\end{wedobox}}
+\newtcolorbox{infobox}[1]{wbbase, breakable, colframe=Ink, boxrule=0.5pt, title={\icokey\ #1}}
+\newtcolorbox{readingbox}[1]{wbbase, breakable, colframe=Ink, boxrule=0.5pt, title={\icoread\ #1}}
+\newtcolorbox{missionbox}[1]{wbbase, breakable, colframe=Ink, boxrule=0.5pt, arc=3mm, title={\icomission\ #1}}
+\newtcolorbox{stretchbox}{wbbase, breakable, frame hidden,
+  borderline={0.6pt}{0pt}{Ink}, borderline={0.6pt}{1.6pt}{Ink}, title={\icoup\ Stretch}}
+\newtcolorbox{countrybox}[1]{wbbase, breakable, frame hidden,
+  borderline={1.4pt}{0pt}{Ink, line cap=round, dash pattern=on 0pt off 2.4pt}, title={\icocountry\ #1}}
+
+% ── Writing boxes, keyed, sized by fill.py ───────────────────────────────────
+% Each box logs "<n> <group> <page>" to \abbase.abp; fill.py measures the
+% space left on each page and writes extra height per box to \abbase.abx.
+\newcounter{abox}
+\newwrite\abpos \ifteacher\else\immediate\openout\abpos=\abbase.abp\fi
+\newwrite\akpos \immediate\openout\akpos=\jobname.akp
+\def\anslabel{}\def\anspart{}
+\newcommand{\anslabelset}[1]{\xdef\anslabel{#1}\gdef\anspart{}}
+\newcommand{\akplog}[1]{\edef\abtmp{\noexpand\write\akpos{#1\space\noexpand\thepage\space\theabox\space\anslabel\anspart}}\abtmp}
+\newcommand{\abset}[2]{\expandafter\gdef\csname abx@#1\endcsname{#2}}
+\InputIfFileExists{\abbase.abx}{}{}
+\def\abgrp{0}
+\newcommand{\abnext}{\stepcounter{abox}%
+  \edef\abcur{\ifcsname abx@\theabox\endcsname\csname abx@\theabox\endcsname\else 0pt\fi}}
+\newcommand{\ablog}{\ifteacher\else\edef\abtmp{\noexpand\write\abpos{\theabox\space\abgrp\space\noexpand\thepage}}\abtmp\fi}
+\newcommand{\abh}[1]{\dimexpr#1+\abcur\relax}
+% dotted-thirds ruling: dotted, dotted, solid, repeating; ends on one dotted line
+\newlength\thirdrow \setlength\thirdrow{9mm}
+\tikzset{thirdsolid/.style={draw=DarkGrey!70, line width=0.5pt},
+         thirddot/.style={draw=DarkGrey!70, line width=0.6pt, dash pattern=on 0.9pt off 1.6pt}}
+\newlength\lbH \newlength\lbO \newcount\lbN
+\newcommand{\thirdsmeasure}[1]{%
+  \setlength\lbH{\dimexpr\abh{#1}-2pt\relax}%
+  \lbN=\numexpr(\dimexpr\lbH-6mm-\thirdrow/2\relax)/\thirdrow\relax
+  \ifnum\lbN<1 \lbN=1 \fi
+  \setlength\lbO{\dimexpr(\lbH-\lbN\thirdrow)/2\relax}}
+\tcbset{thirds/.style={underlay={\begin{tcbclipinterior}
+      \foreach \i in {1,...,\the\lbN}{
+        \draw[thirddot] ([xshift=3mm,yshift=-\lbO-(\i-1)*\thirdrow]interior.north west) -- ([xshift=-3mm,yshift=-\lbO-(\i-1)*\thirdrow]interior.north east);
+        \draw[thirddot] ([xshift=3mm,yshift=-\lbO-(\i-1)*\thirdrow-\thirdrow/3]interior.north west) -- ([xshift=-3mm,yshift=-\lbO-(\i-1)*\thirdrow-\thirdrow/3]interior.north east);
+        \draw[thirdsolid] ([xshift=3mm,yshift=-\lbO-(\i-1)*\thirdrow-2*\thirdrow/3]interior.north west) -- ([xshift=-3mm,yshift=-\lbO-(\i-1)*\thirdrow-2*\thirdrow/3]interior.north east);}
+      \draw[thirddot] ([xshift=3mm,yshift=-\lbO-\lbN\thirdrow]interior.north west) -- ([xshift=-3mm,yshift=-\lbO-\lbN\thirdrow]interior.north east);
+    \end{tcbclipinterior}}},
+  plainbox/.style={}}
+\newsavebox\ansbx \newlength\ansH
+\makeatletter
+\newcommand\anstry[2]{\sbox\ansbx{\parbox[t]{\linewidth}{#2\color{ScaffoldRed}\ignorespaces\getans{#1}\par}}}
+\newcommand\ansfits{\ifdim\dimexpr\ht\ansbx+\dp\ansbx\relax>\ansH\relax\expandafter\@secondoftwo\else\expandafter\@firstoftwo\fi}
+\newcommand{\ansfit}[2]{\setlength\ansH{#2}\anstry{#1}{\small}%
+  \ansfits{}{\anstry{#1}{\footnotesize}\ansfits{}{\anstry{#1}{\scriptsize}\ansfits{}{\typeout{ANSOVERFLOW #1}}}}\usebox\ansbx}
+\makeatother
+\newcommand{\ansframe}[3]{%
+  \abnext
+  \ifteacher
+  \begin{tcolorbox}[enhanced, breakable=false, arc=2mm, colback=Paper, colframe=Line,
+    left=2.5mm, right=2.5mm, top=1.4mm, bottom=1mm, boxrule=1pt, height=\abh{#2}]
+  \akplog{#1}\ansfit{#1}{\dimexpr\abh{#2}-2.4mm-2pt-1pt\relax}%
+  \end{tcolorbox}%
+  \else
+  \thirdsmeasure{#2}%
+  \begin{tcolorbox}[enhanced, breakable=false, arc=2mm, colback=Paper, colframe=Line,
+    left=2mm, right=2mm, top=1mm, bottom=1mm, boxrule=1pt, height=\abh{#2}, #3]
+  \akplog{#1}%
+  \end{tcolorbox}%
+  \fi\ablog}
+\newcommand{\abox}[2]{\ansframe{#1}{#2}{thirds}}   % written answer: ruled
+\newcommand{\wbox}[2]{\ansframe{#1}{#2}{plainbox}} % working / calculation: plain
+\newcommand{\cell}[1]{\akplog{#1}\ifteacher{\color{ScaffoldRed}\small\getans{#1}}\fi}
+
+% ── Tasks ────────────────────────────────────────────────────────────────────
+\newcounter{tasknum}[section]
+\renewcommand{\thetasknum}{\thesection.\arabic{tasknum}}
+\NewDocumentCommand{\task}{}{\par\needspace{10\baselineskip}\vspace{4pt}\noindent\refstepcounter{tasknum}\label{task:\thetasknum}%
+  \anslabelset{Task \thetasknum}\textbf{Task \thetasknum}\par\nobreak\noindent\ignorespaces}
+\newcommand{\exttask}{\par\needspace{5\baselineskip}\vspace{4pt}\noindent\refstepcounter{tasknum}\label{task:\thetasknum}%
+  \anslabelset{Stretch \thetasknum}\textbf{Stretch \thetasknum}\par\nobreak\noindent\ignorespaces}
+\newcommand{\pt}[1]{\xdef\anspart{ (#1)}\par\needspace{4\baselineskip}\noindent\textbf{(#1)}\ \ignorespaces}
+
+% ── Flipped reading: Part A reading, Part B vocabulary, Part C key questions ─
+\newcommand{\beforelesson}{%
+  \begin{tcolorbox}[enhanced, breakable=false, arc=2mm, boxrule=0.8pt, colback=white, colframe=Ink,
+    left=3.5mm, right=3mm, top=1.8mm, bottom=1.8mm]
+  {\headingfont\bfseries Do this before the lesson.}\ Read the passage, fill in the key
+  vocabulary from it, then answer the four key questions. You are not expected to get
+  them all right --- they are what the lesson starts from.
+  \end{tcolorbox}\vspace{2pt}}
+\newcommand{\inlesson}{%
+  \begin{tcolorbox}[enhanced, breakable=false, arc=2mm, boxrule=0.8pt, colback=white, colframe=Ink,
+    left=3.5mm, right=3mm, top=1.8mm, bottom=1.8mm]
+  {\headingfont\bfseries We read this one together in class.}\ After this, each week's
+  reading is done \emph{before} its first lesson, at home.
+  \end{tcolorbox}\vspace{2pt}}
+\newcommand{\vocabintro}{%
+  \noindent Every word below appears in \textbf{bold} in the reading. Write what each one
+  means \emph{in your own words}, from the reading --- the first is done for you.
+  In the lesson, check each against the slide and correct it in another colour.\par\vspace{2pt}}
+\newcommand{\vocabnoreading}{%
+  \noindent Copy the meaning of each word from the slide. The first one has been done for you.\par\vspace{2pt}}
+\newcommand{\kqintro}{%
+  \noindent Answer these from the reading, in your own words. You are not expected to get
+  them all right --- they are what the lesson starts from.\par\vspace{2pt}}
+% The four key questions must fit one page, so their boxes share \kqbox.
+\newlength{\kqbox}\setlength{\kqbox}{1.5cm}
+\newcounter{kqnum}[section]
+\newcommand{\kq}[3]{% {key}{question}{height}
+  \stepcounter{kqnum}\anslabelset{Key question \thesection.\thekqnum}%
+  \par\needspace{4\baselineskip}\vspace{3pt}%
+  \noindent\textbf{Key question \thesection.\thekqnum}\par\nobreak\noindent#2\par\vspace{2pt}%
+  \abox{#1}{#3}}
+
+% ── Tables: light grid, write-in rows >= 1.5 cm ──────────────────────────────
+\newcommand{\thead}[1]{\headingfont\bfseries #1}
+\newcolumntype{W}[1]{>{\RaggedRight\arraybackslash}m{#1}}
+\newcolumntype{Z}[1]{>{\Centering\arraybackslash}m{#1}}
+\def\tbcur{0pt}
+\newcount\wtrows
+\newcommand{\wh}{\global\advance\wtrows1 \rule[\dimexpr-0.75cm-\tbcur/2\relax]{0pt}{\dimexpr1.5cm+\tbcur\relax}}
+\newif\ifnowh
+\newcolumntype{S}{@{}>{}c<{\ifnowh\else\wh\fi\global\nowhfalse}@{\hspace{\tabcolsep}}}
+\newcommand{\hd}{\global\nowhtrue}
+\newcommand{\scaf}[1]{\textcolor{ScaffoldRed}{\itshape #1}}
+\newenvironment{ctab}{\par\smallskip\begingroup\centering
+  \abnext\let\tbcur\abcur\global\wtrows0 }{\par
+  \ifteacher\else\ifnum\wtrows>0 \edef\abtmp{\noexpand\write\abpos{\theabox\space\abgrp\space\noexpand\thepage\space\the\wtrows}}\abtmp\fi\fi
+  \endgroup\smallskip}
+
+% ── Pseudocode / code listings (plain, monospaced feel without a mono font) ─
+\newtcolorbox{codebox}{enhanced, breakable=false, colback=white, colframe=Ink, boxrule=0.6pt,
+  arc=1mm, left=3mm, right=3mm, top=1.6mm, bottom=1.6mm, fontupper=\codefont\small}
+
+% ── Back matter: glossary, then notes pages to a multiple of 4 ──────────────
+\newcommand{\notespage}{\clearpage\markboth{Notes}{Notes}%
+  {\headingfont\bfseries\Large Notes}\par\vspace{3mm}%
+  \noindent\begin{tikzpicture}\foreach \y in {0,...,17}{\draw[black!35, line width=0.4pt] (0,-\y*9mm) -- (\linewidth,-\y*9mm);}\end{tikzpicture}}
+\newcount\padleft
+\newcommand{\padtofour}{\clearpage
+  \pgfmathtruncatemacro\pagesused{\the\value{page}-1}%
+  \pgfmathtruncatemacro\padn{mod(4-mod(\pagesused,4),4)}%
+  \padleft=\padn\relax
+  \loop\ifnum\padleft>0 \notespage\advance\padleft by -1 \repeat
+  \clearpage}

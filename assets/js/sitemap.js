@@ -10,7 +10,7 @@
      p = PDF
    ============================================================ */
 window.SITEMAP = {
- "generated": "2026-11-29",
+ "generated": "2026-11-30",
  "tree": [
   {
    "t": "Home",
@@ -595,8 +595,64 @@ window.SITEMAP = {
    "s": "Middle",
    "c": [
     {
-     "t": "Algorithmics",
-     "c": [],
+     "t": "Intro to Algorithms & Computer Science",
+     "c": [
+      {
+       "t": "Unit 1 · Secure Systems",
+       "h": "year10-algorithmics/secure-systems/index.html",
+       "u": 1,
+       "c": [
+        {
+         "t": "Lessons",
+         "g": 1,
+         "c": [
+          {
+           "t": "Lesson 1 · Welcome to Outpost Kepler",
+           "h": "year10-algorithmics/secure-systems/deck1.html",
+           "k": "algorithmics"
+          }
+         ]
+        },
+        {
+         "t": "Resources",
+         "g": 1,
+         "c": [
+          {
+           "t": "Unit Plan",
+           "h": "year10-algorithmics/secure-systems/planner.html",
+           "k": "algorithmics"
+          }
+         ]
+        }
+       ],
+       "k": "algorithmics"
+      },
+      {
+       "t": "Unit Plan · Unit 2 · Thinking Machines",
+       "h": "year10-algorithmics/thinking-machines/planner.html",
+       "k": "algorithmics"
+      },
+      {
+       "t": "Unit Plan · Unit 3 · First Programs",
+       "h": "year10-algorithmics/first-programs/planner.html",
+       "k": "algorithmics"
+      },
+      {
+       "t": "Unit Plan · Unit 4 · Data Structures",
+       "h": "year10-algorithmics/data-structures/planner.html",
+       "k": "algorithmics"
+      },
+      {
+       "t": "Unit Plan · Unit 5 · Searching & Sorting",
+       "h": "year10-algorithmics/searching-sorting/planner.html",
+       "k": "algorithmics"
+      },
+      {
+       "t": "Unit Plan · Unit 6 · Networks & Graphs",
+       "h": "year10-algorithmics/networks-graphs/planner.html",
+       "k": "algorithmics"
+      }
+     ],
      "h": "year10-algorithmics/index.html",
      "k": "algorithmics"
     },

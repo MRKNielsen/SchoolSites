@@ -27,6 +27,8 @@ import subprocess
 import sys
 import tempfile
 
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+
 SPAN = re.compile(r'(<span class="bk-page" data-label="([^"]+)">)([^<]*)(</span>)')
 BOOKLET = re.compile(r'data-booklet="([^"]+)"')
 NEWLABEL = re.compile(r'\\newlabel\{([^}]+)\}\{\{[^}]*\}\{([^}]*)\}')
@@ -36,8 +38,20 @@ def build_labels(tex_path):
     src_dir = os.path.dirname(os.path.abspath(tex_path))
     name = os.path.basename(tex_path)
     with tempfile.TemporaryDirectory() as tmp:
-        work = os.path.join(tmp, "booklet")
+        # Copy the booklet folder to the same depth it sits at in the repo,
+        # and link everything around it, so a booklet that reaches outside
+        # its folder (a shared style two levels up, assets/vendor/fonts)
+        # builds exactly as it does in place. Nothing is written to the repo.
+        rel = os.path.relpath(src_dir, ROOT)
+        work = os.path.join(tmp, rel)
         shutil.copytree(src_dir, work)
+        real, mirror = src_dir, work
+        while os.path.abspath(real) != ROOT:
+            up_real, up_mirror = os.path.dirname(real), os.path.dirname(mirror)
+            for entry in os.listdir(up_real):
+                if entry != os.path.basename(real) and not os.path.exists(os.path.join(up_mirror, entry)):
+                    os.symlink(os.path.join(up_real, entry), os.path.join(up_mirror, entry))
+            real, mirror = up_real, up_mirror
         for _ in range(2):
             r = subprocess.run(["xelatex", "-interaction=nonstopmode", "-halt-on-error", name],
                                cwd=work, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)

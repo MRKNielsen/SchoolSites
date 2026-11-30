@@ -32,7 +32,7 @@ Fourteen subject folders exist. Five carry content; nine are identical
 | year7-mathematics | Stub | — |
 | year8-mathematics | Stub | — |
 | year9-mathematics | Stub | — |
-| year10-algorithmics | Stub | — |
+| year10-algorithmics | Planned — 6 unit plans, no lessons yet | Intro to Algorithms & CS (2027), Kodie |
 | year11-algorithmics | Stub | — |
 | year11-specialist | Stub | — |
 | year11-foundation | Stub | — |
@@ -1904,7 +1904,35 @@ re-earn it.
       file — treat each as its own project, and probably don't start one
       until Tiers 0–3 are clear.
 - [ ] **year12-methods, year11-specialist, year11-foundation,
-      year12-foundation, year10-algorithmics. L each** Nothing exists.
+      year12-foundation. L each** Nothing exists.
+- [ ] **year10-algorithmics: Intro to Algorithms & Computer Science
+      (2027). L** *(in progress — Kodie, 2026-11-30)* Year 10 one-semester
+      elective, 18 weeks × 4 periods, six units around the Outpost Kepler
+      story (Secure Systems → Thinking Machines → First Programs → Data
+      Structures → Searching & Sorting → Networks & Graphs), 3 CATs.
+      Python in in-browser marimo workbooks only.
+  - [x] Unit plans for all six units *(done 2026-11-30)*:
+        `year10-algorithmics/<unit>/planner-data.json` →
+        `planner.html` + NHS Word copy via `tools/build-planners.js`
+        (now multi-course; Year 7 output unchanged). Scope & Sequence
+        (Word) from the same data via `tools/build-scope.js`, which stops
+        if a lesson's `wk` disagrees with its position in the sequence.
+        Curriculum text verbatim from VC2 Digital Technologies Levels 9–10.
+        Placeholders (`{{PH:…}}`) mark every deck, booklet page, workbook,
+        CAT paper and rubric still to build.
+  - [ ] Unit 1 Secure Systems: decks 1–8, A5 booklet (R1–R2), unit
+        landing page. All unplugged, no workbooks. **Lesson 1 landed
+        2026-11-30 for format sign-off** — `secure-systems/deck1.html`
+        (16 slides, booklet views), `secure-systems/booklet/`
+        (A5, 20 pp. with front matter and glossary; shared style
+        `year10-algorithmics/booklet-style.tex`, fonts from
+        `assets/vendor/fonts/`, Outfit vendored there), `secure-systems/index.html`.
+        `tools/booklet_pages.py` now builds in a scratch mirror of the repo
+        so booklets that reach outside `booklet/` resolve; Year 7 output
+        unchanged. Cover art (Kodie's, 30 Nov) in `year10-algorithmics/covers/` as 1024w + 480w 2:3 JPEGs, on the booklet (Name/Class box and label drawn over it in TeX, so the art carries neither), the unit hero, the deck title slide and the course home's cover shelf; Units 2–6 covers (Kodie's art, 30 Nov) carry a typeset title block added in PIL (Outfit SemiBold, navy) since the art came without lettering; they sit in the course home's Coming soon row until each unit lands. Lessons 2–8 wait on Kodie's sign-off of Lesson 1.
+  - [ ] Units 2–6, CAT papers and rubrics (add Digital Technologies to
+        `tools/build-curriculum.py` first, so the rubric builder has the codes).
+  - [ ] Unhide the root-page card once Unit 1 lessons land.
 - [ ] **Year 11 Applied Computing content → `year11-applied-computing`.
       L** Scaffold landed 3 Sep 2026 (see Part 1); the frame, outlines
       and PSM reference are done. Outstanding, in teaching order:
