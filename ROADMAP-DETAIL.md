@@ -1211,6 +1211,26 @@ marimo workbooks and the assessed language are the same), SQL against a
 relational database for Unit 1 AOS 1. Unit 1 = Semester 1, Unit 2 =
 Semester 2.
 
+### Gotcha — sharing the marimo runtime moves `notebook_location()`
+
+`mo.notebook_location()` reports the folder **marimo's own runtime was loaded
+from**, not the folder holding the page. Normally they are the same, so the
+distinction never shows. `tools/build-workbooks-web.py` moves the runtime to
+one shared `assets/marimo/`, so on this site it returns
+`https://mrknielsen.github.io/SchoolSites/assets/marimo` — nowhere near
+`unit-1/`. Every documented pattern built on it (`notebook_location() /
+"public" / "data.csv"`) is wrong here for the same reason.
+
+The bootstrap therefore splits the site root off that path
+(`_loc.split("/assets/")[0]`) and probes a short list of candidates, keeping
+the first that returns 200 for `data/climate.db`. An export that keeps its own
+assets beside the page still works, because the relative candidates remain in
+the list.
+
+**Cost of not knowing this:** three rebuild-and-push cycles, because nothing
+past "Pyodide starts" can be tested in the Claude container — it cannot reach
+the CDN. Build one page, push it, open it, and only then do the rest.
+
 ### Fixed — The browser workbooks actually run (30 Nov 2026)
 
 The 29 Nov build looked right and did not work. Two faults, both only visible

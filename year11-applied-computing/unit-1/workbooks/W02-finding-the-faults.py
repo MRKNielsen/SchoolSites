@@ -29,14 +29,18 @@ async def _():
             with open(dest, "wb") as _f:
                 _f.write(await _r.bytes())
 
-        # Where the site is, relative to this notebook, is not something to
-        # assume. The cell runs in a web worker, so there is no window.location
-        # to read, and mo.notebook_location() does not sit at a documented
-        # depth. So ask: fetch one known file from each candidate and keep the
-        # base that answers 200.
+        # Finding the unit folder from here is not obvious. The cell runs in a
+        # web worker, so there is no window.location for the page, and
+        # mo.notebook_location() reports the folder marimo's own runtime was
+        # loaded from - which this site shares across every workbook, so it is
+        # /assets/marimo, not the folder holding this page. Hence: derive the
+        # site root from it, and still probe, so a build with its own assets
+        # beside the page keeps working.
         _loc = str(mo.notebook_location()).rstrip("/")
+        _root = _loc.split("/assets/")[0]
         _unit, _tried = None, []
-        for _cand in (_loc + "/..", _loc + "/../..", _loc, _loc + "/../../.."):
+        for _cand in (_root + "/year11-applied-computing/unit-1",
+                      _loc + "/..", _loc + "/../..", _loc):
             try:
                 _status = (await pyfetch(_cand + "/data/climate.db")).status
             except Exception as _e:
