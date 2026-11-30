@@ -32,6 +32,11 @@
      an understanding LI (shown in the LI column), its activity sheet,
      a RiskAssess link and the science skill it builds.
 
+   OTHER COURSES (Nov 2026): year10-algorithmics/<unit>/planner-data.json
+   works the same way — see COURSES below. Optional per-unit fields:
+   back / backLabel (the bar's back link, default "./" / "Back to unit")
+   and per-lesson wk (the semester week, shown under the lesson number).
+
    INLINE MARKUP in any string
      **bold**  *italic*  [text](href)  \( maths \)  {{PH:placeholder}}
    Relative hrefs are relative to the unit folder; in Word they become
@@ -45,6 +50,16 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const Y7 = path.join(ROOT, 'year7-science');
 const SITE = 'https://mrknielsen.github.io/SchoolSites/year7-science/';
+/* COURSES — every course folder whose units carry a planner-data.json.
+   Year 7 Science is the original; its strings are the defaults, so its
+   output is unchanged. A unit names its course implicitly by the folder
+   it lives in; u.course is filled in by find() below. */
+const COURSES = {
+  'year7-science': { dir: Y7, label: 'Year 7 Science', level: 'Levels 7&#8211;8', levelTxt: 'Levels 7–8', suffix: 'Yr7', site: SITE },
+  'year10-algorithmics': { dir: path.join(ROOT, 'year10-algorithmics'), label: 'Intro to Algorithms &amp; Computer Science', labelTxt: 'Intro to Algorithms & Computer Science', level: 'Levels 9&#8211;10', levelTxt: 'Levels 9–10', suffix: 'Yr10', site: 'https://mrknielsen.github.io/SchoolSites/year10-algorithmics/' },
+};
+const C = u => COURSES[u.course || 'year7-science'];
+const CL = u => C(u).labelTxt || C(u).label;
 /* Faculty-agreed quality criteria for the science skills (Science Faculty
    OneNote on SharePoint, staff sign-in), kept in tools/science-quality-criteria.json.
    A practical names the criteria it builds in  prac.qc: ["tables", "errors"];
@@ -136,7 +151,7 @@ function rowHtml(u, l) {
 
   const cls = [l.cat && 'is-cat', l.above && 'is-above', l.optional && 'is-opt'].filter(Boolean).join(' ');
   return `    <tr${cls ? ` class="${cls}"` : ''}>
-      <td class="ln"><span class="ln-n">${esc(l.n)}</span>${lessonTag(l)}</td>
+      <td class="ln"><span class="ln-n">${esc(l.n)}</span>${l.wk ? `<span class="ln-tag">Week ${esc(l.wk)}</span>` : ''}${lessonTag(l)}</td>
       <td>
       ${li.join('\n      ')}
       </td>
@@ -172,7 +187,7 @@ ${mathjax ? `<script>
   };
 </script>
 <script src="../../assets/vendor/mathjax/tex-svg.js" async></script>
-` : ''}<title>Unit Plan &middot; ${esc(u.unit)} | Year 7 Science</title>
+` : ''}<title>Unit Plan &middot; ${esc(u.unit)} | ${C(u).label}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/css/tokens.css">
@@ -188,7 +203,7 @@ ${mathjax ? `<script>
 <body class="planner-page ${u.theme}">
 
 <div class="pl-bar">
-  <a href="./">&#8592; Back to unit</a>
+  <a href="${esc(u.back || './')}">&#8592; ${esc(u.backLabel || 'Back to unit')}</a>
   <button type="button" onclick="window.print()">Print / PDF</button>
   <span class="spacer"></span>
   <span class="hint">Prints A4 landscape &middot; column headings repeat on every page</span>
@@ -197,14 +212,14 @@ ${mathjax ? `<script>
 <div class="sheet">
 
   <header class="pl-head">
-    <div class="pl-tag">Year 7 Science · Unit plan</div>
+    <div class="pl-tag">${C(u).label} · Unit plan</div>
     <h1>Unit: ${esc(u.unit)}</h1>
     <p class="pl-meta">${esc(u.length)} · Victorian Curriculum F–10 v2.0</p>
     <p class="pl-desc">${inlineHtml(u.description)}</p>
 
     <section class="pl-as">
       <div class="pl-as-col">
-        <h2>Achievement standard &#183; Levels 7&#8211;8</h2>
+        <h2>Achievement standard &#183; ${C(u).level}</h2>
         <ul class="pl-list">
 ${u.achievement.map(a => `          <li><strong>${esc(a.strand)}.</strong> ${inlineHtml(a.text)}</li>`).join('\n')}
         </ul>
@@ -252,7 +267,7 @@ ${u.lessons.map(l => rowHtml(u, l)).join('\n')}
   </table>
   </div>
 
-  <p class="pl-foot">Generated from planner-data.json by tools/build-planners.js — the Word copy comes from the same file. ${esc(u.unit)} &middot; Year 7 Science &middot; Victorian Curriculum 2.0</p>
+  <p class="pl-foot">Generated from planner-data.json by tools/build-planners.js — the Word copy comes from the same file. ${esc(u.unit)} &middot; ${C(u).label} &middot; Victorian Curriculum 2.0</p>
 
 </div>
 
@@ -270,7 +285,7 @@ async function writeDocx(u, outDir) {
 
   const FONT = 'Calibri';
   const ACC = u.accent;
-  const abs = h => /^https?:/.test(h) ? h : SITE + (u.linkBase || u.slug) + '/' + h;
+  const abs = h => /^https?:/.test(h) ? h : C(u).site + (u.linkBase || u.slug) + '/' + h;
 
   const toRuns = (str, base = {}) => runs(str).map(r => {
     const o = { text: r.math ? texPlain(r.text) : r.text, font: FONT, size: base.size || 18,
@@ -297,7 +312,7 @@ async function writeDocx(u, outDir) {
   const tint = 'EEF3F6';
 
   const header = [
-    new Paragraph({ children: [new TextRun({ text: `Unit – ${u.unit} (Year 7 Science)`, font: FONT, size: 36, bold: true, color: ACC })], heading: HeadingLevel.TITLE, spacing: { after: 60 } }),
+    new Paragraph({ children: [new TextRun({ text: `Unit – ${u.unit} (${CL(u)})`, font: FONT, size: 36, bold: true, color: ACC })], heading: HeadingLevel.TITLE, spacing: { after: 60 } }),
     P(`${u.length} · Victorian Curriculum F–10 v2.0 · generated ${new Date().toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' })}`, { color: '666666', after: 160 }),
     table([W], [new TableRow({ children: [cell([H('Unit description:'), P(u.description)], W, { fill: tint })] })]),
     new Paragraph({ text: '', spacing: { after: 80 } }),
@@ -333,6 +348,7 @@ async function writeDocx(u, outDir) {
   for (const l of u.lessons) {
     const tag = l.cat ? 'CAT' : l.optional ? 'Optional' : l.above ? 'Above level' : l.prac ? 'Practical' : '';
     const c0 = [new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: l.n, font: FONT, size: 26, bold: true, color: ACC })] })];
+    if (l.wk) c0.push(new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: `Week ${l.wk}`, font: FONT, size: 14, color: '666666' })] }));
     if (tag) c0.push(new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: tag, font: FONT, size: 14, bold: true, color: l.cat ? 'B00020' : '666666' })] }));
 
     const c1 = [P(`**${l.title}**`), ...(l.li || []).map(t => B(t))];
@@ -358,21 +374,21 @@ async function writeDocx(u, outDir) {
   }
 
   const doc = new Document({
-    creator: 'Year 7 Science', title: `Unit – ${u.unit}`,
+    creator: CL(u), title: `Unit – ${u.unit}`,
     styles: { default: { document: { run: { font: FONT, size: 18 } } },
       paragraphStyles: [{ id: 'Title', name: 'Title', basedOn: 'Normal', run: { font: FONT, size: 36, bold: true }, paragraph: { spacing: { before: 0, after: 60 }, keepNext: true } }] },
     numbering: { config: [{ reference: 'dots', levels: [{ level: 0, format: LevelFormat.BULLET, text: '•', alignment: AlignmentType.LEFT, style: { paragraph: { indent: { left: 260, hanging: 200 } } } }] }] },
     sections: [{
       properties: { page: { size: { width: 11906, height: 16838, orientation: PageOrientation.LANDSCAPE }, margin: { top: 720, bottom: 720, left: 720, right: 720 } } },
       footers: { default: new Footer({ children: [new Paragraph({ alignment: AlignmentType.RIGHT, children: [
-        new TextRun({ text: `${u.unit} · Year 7 Science unit plan · page `, font: FONT, size: 14, color: '888888' }),
+        new TextRun({ text: `${u.unit} · ${CL(u)} unit plan · page `, font: FONT, size: 14, color: '888888' }),
         new TextRun({ children: [PageNumber.CURRENT], font: FONT, size: 14, color: '888888' }),
       ] })] }) },
       children: [...header, table(cw, rows)],
     }],
   });
   const name = u.unit.replace(/&/g, 'and').replace(/[^A-Za-z0-9]+/g, '_').replace(/^_|_$/g, '');
-  const file = path.join(outDir, u.file || `${name}_Unit_Plan_Yr7.docx`);
+  const file = path.join(outDir, u.file || `${name}_Unit_Plan_${C(u).suffix}.docx`);
   // Shading, not highlight: some docx versions also write <w:highlightCs>, which
   // fails schema validation. Folder entries are dropped from the zip because Word
   // has refused files that carry them when opened through OneDrive/SharePoint.
@@ -399,22 +415,26 @@ async function writeDocx(u, outDir) {
   // A unit with no site folder yet keeps its data in tools/planner-data/ and is Word-only.
   const DATA = path.join(__dirname, 'planner-data');
   const find = slug => {
-    const site = path.join(Y7, slug, 'planner-data.json');
-    if (fs.existsSync(site)) return { file: site, html: true };
+    for (const [key, c] of Object.entries(COURSES)) {
+      const site = path.join(c.dir, slug, 'planner-data.json');
+      if (fs.existsSync(site)) return { file: site, html: true, course: key, dir: c.dir };
+    }
     const tool = path.join(DATA, slug + '.json');
-    if (fs.existsSync(tool)) return { file: tool, html: false };
+    if (fs.existsSync(tool)) return { file: tool, html: false, course: 'year7-science' };
     throw new Error(`no planner-data for ${slug}`);
   };
   const units = args.length ? args : [
-    ...fs.readdirSync(Y7).filter(d => fs.existsSync(path.join(Y7, d, 'planner-data.json'))),
+    ...Object.values(COURSES).flatMap(c => fs.existsSync(c.dir)
+      ? fs.readdirSync(c.dir).filter(d => fs.existsSync(path.join(c.dir, d, 'planner-data.json'))) : []),
     ...(fs.existsSync(DATA) ? fs.readdirSync(DATA).filter(f => f.endsWith('.json')).map(f => f.slice(0, -5)) : []),
   ];
   for (const slug of units) {
-    const { file, html } = find(slug);
+    const { file, html, course, dir } = find(slug);
     const u = JSON.parse(fs.readFileSync(file, 'utf8'));
+    u.course = course;
     if (html) {
-      fs.writeFileSync(path.join(Y7, slug, 'planner.html'), pageHtml(u));
-      console.log(`wrote year7-science/${slug}/planner.html`);
+      fs.writeFileSync(path.join(dir, slug, 'planner.html'), pageHtml(u));
+      console.log(`wrote ${course}/${slug}/planner.html`);
     }
     if (docxDir) console.log(`wrote ${await writeDocx(u, docxDir)}`);
   }
