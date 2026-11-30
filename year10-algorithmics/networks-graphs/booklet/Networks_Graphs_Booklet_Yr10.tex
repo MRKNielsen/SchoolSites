@@ -1,0 +1,1389 @@
+% ============================================================
+%  Unit 6 · Networks \& Graphs — Lesson Booklet (A5)
+%  Year 10 · Intro to Algorithms & Computer Science · 2027
+%  Victorian Curriculum F–10 v2.0 Digital Technologies, Levels 9–10
+%
+%  Same structure as Unit 1 (secure-systems/booklet): shared style
+%  ../../booklet-style.tex; learning intentions match <unit>/planner-data.json;
+%  a lesson with the week's reading runs A reading · B vocabulary ·
+%  C key questions (facing pages) · D knowledge · E worked · F practice,
+%  any other lesson A vocabulary · B knowledge · C worked · D practice.
+%  Build: python3 fill.py Networks_Graphs_Booklet_Yr10  (xelatex three times plus page fill).
+%  Answer keys are literal (3.t1-r2c2, 3.kq1, 3.wd1b ...) and never change.
+% ============================================================
+\documentclass[11pt,a5paper,twoside]{article}
+\newcommand{\unitname}{Networks \& Graphs}
+\newcommand{\unitcaps}{NETWORKS \& GRAPHS}
+\newcommand{\unitnum}{6}
+\def\abbase{Networks_Graphs_Booklet_Yr10}
+\input{../../booklet-style.tex}
+\hypersetup{pdftitle={Unit 6 · Networks \& Graphs — Lesson Booklet},
+  pdfsubject={Year 10 Intro to Algorithms & Computer Science, Victorian Curriculum F–10 v2.0}}
+
+% The outpost tunnel map, used all unit. G garage, H hub, L lab, M medical,
+% F farm, P power. Tunnel lengths in hundreds of metres.
+\newcommand\opnodes{%
+  \coordinate (G) at (-26mm,-4mm); \coordinate (F) at (-20mm,18mm); \coordinate (P) at (22mm,18mm);
+  \coordinate (H) at (-8mm,2mm);   \coordinate (L) at (6mm,6mm);    \coordinate (M) at (4mm,-14mm);}
+\newcommand\opdraw{%
+  \foreach \v in {G,F,P,H,L,M}{\node[circle, draw=Ink, line width=0.9pt, fill=white, minimum size=6.5mm, inner sep=0pt, font=\headingfont\bfseries\small] at (\v) {\v};}}
+\newcommand\outpost{\begin{tikzpicture}[line width=0.9pt]\opnodes
+  \draw (G)--(F) (G)--(H) (H)--(L) (H)--(M) (L)--(M) (L)--(F) (F)--(P) (M)--(P); \opdraw
+\end{tikzpicture}}
+\newcommand\outpostw{\begin{tikzpicture}[line width=0.9pt, every node/.style={font=\small}]\opnodes
+  \draw (G)--node[left]{6}(F) (G)--node[below]{3}(H) (H)--node[above]{2}(L) (H)--node[left]{4}(M)
+        (L)--node[right]{1}(M) (L)--node[above, pos=0.6]{5}(F) (F)--node[above]{2}(P) (M)--node[right]{3}(P); \opdraw
+\end{tikzpicture}}
+% Lesson 1: a small graph
+\newcommand\symi{\begin{tikzpicture}[Ink, line width=1.2pt]
+  \draw (-8mm,-6mm) -- (8mm,-6mm) -- (0,8mm) -- cycle; \draw (0,8mm) -- (10mm,10mm);
+  \foreach \p in {(-8mm,-6mm),(8mm,-6mm),(0,8mm),(10mm,10mm)}{\fill \p circle (2.2mm);}
+\end{tikzpicture}}
+% Lesson 2: directed and weighted
+\newcommand\symii{\begin{tikzpicture}[Ink, line width=1.2pt]
+  \fill (-9mm,-5mm) circle (2.2mm); \fill (9mm,-5mm) circle (2.2mm); \fill (0,9mm) circle (2.2mm);
+  \draw[-{Stealth[length=2.4mm]}] (-7mm,-5mm) -- (6.5mm,-5mm); \draw[-{Stealth[length=2.4mm]}] (8mm,-3mm) -- (1.2mm,7mm);
+  \node[font=\headingfont\bfseries\small] at (-7mm,4mm) {3};
+\end{tikzpicture}}
+% Lesson 3: an adjacency matrix
+\newcommand\symiii{\begin{tikzpicture}[Ink, line width=0.8pt]
+  \draw (-9mm,-9mm) grid[step=6mm] (9mm,9mm);
+  \foreach \x/\y in {-6/0,0/6,0/-6,6/0,-6/6,6/-6}{\fill (\x mm-1.8mm,\y mm-1.8mm) rectangle ++(3.6mm,3.6mm);}
+\end{tikzpicture}}
+% Lesson 4: ripples (breadth first)
+\newcommand\symiv{\begin{tikzpicture}[Ink, line width=1.2pt]
+  \fill (0,0) circle (2mm); \draw (0,0) circle (6mm); \draw[dashed] (0,0) circle (10.5mm);
+\end{tikzpicture}}
+% Lesson 5: one deep path (depth first)
+\newcommand\symv{\begin{tikzpicture}[Ink, line width=1.2pt]
+  \fill (0,10mm) circle (2mm); \draw (0,10mm) -- (-6mm,3mm) -- (-3mm,-4mm) -- (-8mm,-11mm);
+  \foreach \p in {(-6mm,3mm),(-3mm,-4mm),(-8mm,-11mm)}{\fill \p circle (1.8mm);}
+  \draw[dashed] (0,10mm) -- (7mm,3mm); \draw (7mm,3mm) circle (1.8mm);
+\end{tikzpicture}}
+% Lesson 6: a route
+\newcommand\symvi{\begin{tikzpicture}[Ink, line width=1.4pt]
+  \fill (-10mm,-8mm) circle (2mm); \draw (10mm,9mm) circle (2.4mm);
+  \draw[dashed, -{Stealth[length=2.4mm]}] (-8mm,-7mm) .. controls (8mm,-10mm) and (-8mm,10mm) .. (7.5mm,9mm);
+\end{tikzpicture}}
+% Lesson 7: a spanning tree
+\newcommand\symvii{\begin{tikzpicture}[Ink, line width=1.2pt]
+  \draw (0,9mm) -- (-8mm,1mm) -- (-11mm,-9mm); \draw (-8mm,1mm) -- (-3mm,-9mm); \draw (0,9mm) -- (8mm,1mm) -- (8mm,-9mm);
+  \foreach \x/\y in {0/9,-8/1,8/1,-11/-9,-3/-9,8/-9}{\fill (\x mm,\y mm) circle (2mm);}
+\end{tikzpicture}}
+% Lesson 8: a fork, one way taken
+\newcommand\symviii{\begin{tikzpicture}[Ink, line width=1.4pt]
+  \draw (0,-11mm) -- (0,-1mm); \draw[line width=2.4pt, -{Stealth[length=2.6mm]}] (0,-1mm) -- (-8mm,9mm); \draw[dashed] (0,-1mm) -- (8mm,9mm);
+\end{tikzpicture}}
+% Lesson 9: a blocked tunnel
+\newcommand\symix{\begin{tikzpicture}[Ink, line width=1.3pt]
+  \fill (-10mm,0) circle (2.2mm); \fill (10mm,0) circle (2.2mm); \draw (-8mm,0) -- (8mm,0);
+  \draw[line width=2.2pt] (-4mm,-5mm) -- (4mm,5mm) (-4mm,5mm) -- (4mm,-5mm);
+\end{tikzpicture}}
+% Lesson 10: a checklist
+\newcommand\symx{\begin{tikzpicture}[Ink, line width=1.1pt]
+  \foreach \y in {6,0,-6}{\draw (-9mm,\y mm-2mm) rectangle ++(4mm,4mm); \draw (-2mm,\y mm) -- (9mm,\y mm);}
+  \draw[line width=1.5pt] (-8.5mm,6mm) -- (-7.3mm,4.8mm) -- (-5mm,8mm);
+\end{tikzpicture}}
+% Lesson 11: a target
+\newcommand\symxi{\begin{tikzpicture}[Ink, line width=1.3pt]
+  \draw (0,0) circle (10mm); \draw (0,0) circle (6mm); \fill (0,0) circle (2.4mm);
+\end{tikzpicture}}
+
+\begin{document}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\pdfbookmark[1]{Cover}{cover}
+
+% ── Cover: the unit cover art, full bleed; name box and label drawn over it ──
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture, overlay]
+  \fill[WbCream] (current page.south west) rectangle (current page.north east);
+  \node[anchor=north, inner sep=0pt] at ([yshift=4mm]current page.north)
+    {\includegraphics[width=\paperwidth]{../../covers/networks-graphs.jpg}};
+  \node[anchor=north east, fill=white, draw=WbNavy, line width=0.6pt, rounded corners=1.2mm,
+        inner xsep=2mm, inner ysep=1.8mm, text width=30mm, font=\headingfont\footnotesize, text=WbNavy]
+    at ([xshift=-6mm, yshift=-13mm]current page.north east)
+    {\textbf{Name}\par\vspace{4mm}\hrule\vspace{2mm}\textbf{Class}\par\vspace{4mm}\hrule};
+  \node[anchor=south east, fill=white, draw=WbNavy, line width=0.6pt, rounded corners=1.2mm,
+        inner xsep=2.6mm, inner ysep=2mm, font=\headingfont\bfseries, text=WbNavy, align=right]
+    at ([xshift=-6mm, yshift=6mm]current page.south east)
+    {Lesson Booklet\\[-1pt]{\normalfont\headingfont\scriptsize Year 10 \textbullet\ 2027}};
+\end{tikzpicture}
+\mbox{}
+\clearpage
+
+% ── Inside cover ─────────────────────────────────────────────────────────────
+\thispagestyle{plain}
+{\headingfont\bfseries\fontsize{22}{26}\selectfont Networks \& Graphs}\par\vspace{1mm}
+{\headingfont\large Unit 6 \textbullet\ Lesson Booklet \textbullet\ Year 10}\par\vspace{1mm}
+{\small\itshape Victorian Curriculum 2.0: VC2TDI10C02 \textbullet\ VC2TDI10C04 \textbullet\ VC2TDI10C05}\par\vspace{3mm}
+
+\begin{missionbox}{Mission 6 \textbullet\ The tunnel map}
+Outpost Kepler has grown into six domes joined by pressurised tunnels. When a
+dust storm hits, nobody goes outside: every trip happens underground. Which route is
+quickest? If a tunnel collapses, can everyone still be reached? Where should the next
+tunnel go?
+
+This unit turns the outpost into a \emph{graph} and gives you the algorithms to answer
+those questions --- the same ones that route your messages across the internet.
+\end{missionbox}
+
+\begin{countrybox}{Acknowledgement of Country}
+This booklet was created on the unceded Country of the Wurundjeri Woi-wurrung people of the Kulin Nation. We acknowledge Elders past, present and emerging.
+\end{countrybox}
+\clearpage
+
+\thispagestyle{plain}
+\begin{infobox}{How this booklet works}
+One section for each lesson. The week's first lesson starts with a reading:\par\smallskip
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}>{\RaggedRight}p{19mm}>{\RaggedRight\arraybackslash}p{78mm}@{}}
+\textbf{Part A} & the reading --- done before the lesson \\
+\textbf{Part B} & key vocabulary, from the reading \\
+\textbf{Part C} & four key questions on the reading \\
+\textbf{Part D} & key knowledge --- the ideas, set out \\
+\textbf{Part E} & worked examples: I do, then We do \\
+\textbf{Part F} & practice on your own, then a stretch \\
+\end{tabular}
+
+\smallskip
+Other lessons start at key vocabulary, copied from the slide.
+
+\smallskip
+\begin{tabular}{@{}>{\RaggedRight}p{26mm}>{\RaggedRight\arraybackslash}p{71mm}@{}}
+\textbf{I do} \tagicon{\icodots{1}} & your teacher works an example (solid frame) \\
+\textbf{We do} \tagicon{\icodots{2}} & you try one together (dashed frame) \\
+\textbf{Reading} \tagicon{\icoread} & a passage to read (thin frame) \\
+\textbf{Mission} \tagicon{\icomission} & the Outpost Kepler story (rounded frame) \\
+\textbf{Stretch} \tagicon{\icoup} & for when you're ready for more (double frame) \\
+\end{tabular}
+\renewcommand{\arraystretch}{1}
+\end{infobox}
+
+\begin{infobox}{By hand, then in code}
+You will trace every graph algorithm by hand in this booklet before running it
+in the workbooks. CAT 3 asks you to model a network as a graph and to run breadth-first
+and depth-first search on paper.
+\end{infobox}
+\clearpage
+
+% ── Contents ────────────────────────────────────────────────────────────────
+\markboth{Contents}{Contents}
+{\headingfont\bfseries\LARGE Contents}\par\vspace{1mm}\noindent\rule{\linewidth}{0.6pt}\par\vspace{2mm}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{|Z{1.4cm}|W{6.6cm}|Z{1.6cm}|}
+  \hline \thead{Lesson} & \thead{Title} & \thead{Page} \\ \hline
+
+  1 & \hyperref[sec:1]{Graph language: domes and tunnels} & \pageref{sec:1} \\ \hline
+  2 & \hyperref[sec:2]{Modelling with graphs} & \pageref{sec:2} \\ \hline
+  3 & \hyperref[sec:3]{Storing a graph} & \pageref{sec:3} \\ \hline
+  4 & \hyperref[sec:4]{Breadth-first search} & \pageref{sec:4} \\ \hline
+  5 & \hyperref[sec:5]{Depth-first search} & \pageref{sec:5} \\ \hline
+  6 & \hyperref[sec:6]{Shortest routes} & \pageref{sec:6} \\ \hline
+  7 & \hyperref[sec:7]{Connecting every dome} & \pageref{sec:7} \\ \hline
+  8 & \hyperref[sec:8]{Greedy versus brute force} & \pageref{sec:8} \\ \hline
+  9 & \hyperref[sec:9]{Rescue mission} & \pageref{sec:9} \\ \hline
+  10 & \hyperref[sec:10]{Unit review} & \pageref{sec:10} \\ \hline
+  11 & \hyperref[sec:11]{Revision for CAT 3} & \pageref{sec:11} \\ \hline
+  --- & \hyperref[sec:glossary]{Glossary} & \pageref{sec:glossary} \\ \hline
+\end{tabular}
+\renewcommand{\arraystretch}{1}
+
+% ════════════════════════════════════════════════════════════════════════════
+%  LESSON 1 — GRAPH LANGUAGE: DOMES AND TUNNELS
+% ════════════════════════════════════════════════════════════════════════════
+\sectiondiv{Graph language: domes and tunnels}{Vertices, edges, degree, paths and cycles}\label{sec:1}
+\lessoncodes{VC2TDI10C02}
+\lessonaims{\item Use graph terms: vertex, edge, degree, path, cycle, connected (as in General Maths networks).\item Draw a graph from a description.}{draw Kepler's domes and tunnels as a graph and describe it in graph terms.}
+
+\lessonpart{A}{The reading}\label{read:1}
+\beforelesson
+
+\begin{readingbox}{Reading R13 --- Networks everywhere}
+In 1736 the city of K\"onigsberg had seven bridges joining two islands to the river
+banks. Its people liked to ask whether you could walk through the city crossing every
+bridge exactly once. The mathematician Leonhard Euler showed that you couldn't --- and
+to do it, he threw away everything that didn't matter. The shape of the islands, the
+length of the bridges and the streets were irrelevant. All that mattered was which
+land masses were joined to which. He drew each land mass as a dot and each bridge as a
+line, and in doing so invented the \textbf{graph}.
+
+A graph is a set of \textbf{vertices} (the dots) joined by \textbf{edges} (the lines).
+The idea is so simple that it fits almost anything. In a social network the vertices
+are people and the edges are friendships. On the internet the vertices are routers and
+the edges are cables. In a timetable the vertices are stations and the edges are
+train lines. At Outpost Kepler the vertices are domes and the edges are tunnels.
+
+Some words describe what is going on in a graph. The \textbf{degree} of a vertex is how
+many edges meet there; the hub dome has a high degree. A \textbf{path} is a route from
+vertex to vertex along edges, never repeating a vertex. A \textbf{cycle} is a path that
+returns to where it started. A graph is \textbf{connected} if there is a path between
+every pair of vertices --- which is exactly what the crew need during a dust storm.
+
+Once a problem is drawn as a graph, a whole library of algorithms can be used on it,
+whatever the graph stands for. The algorithm that finds the shortest tunnel route also
+finds the fastest internet route and the cheapest flight. That is the power of
+\textbf{abstraction}: solve the graph problem once, and you have solved them all.
+\end{readingbox}
+
+\lessonpart{B}{Key vocabulary}\label{vocab:1}
+\vocabintro
+\anslabelset{Key vocabulary}
+\begin{vtab}
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  \hline\hd & \thead{Word} & \thead{What it means, from the reading} \\ \hline
+  & \scaf{\textbf{Graph}} & \scaf{A set of vertices joined by edges.} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Vertex} & \cell{1.v2} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Edge} & \cell{1.v3} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Degree} & \cell{1.v4} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Path} & \cell{1.v5} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Cycle} & \cell{1.v6} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Connected} & \cell{1.v7} \\ \hline
+\end{tabular}
+\end{vtab}
+
+\kqpart\label{kq:1}
+\kqintro
+\kq{1.kq1}{What did Euler throw away to solve the bridges problem, and why?}{\kqbox}
+\kq{1.kq2}{Give two real networks and say what the vertices and edges are.}{\kqbox}
+\kqturn
+\kq{1.kq3}{Why does it matter to the crew that the outpost graph is connected?}{\kqbox}
+\kq{1.kq4}{How does abstraction let one algorithm solve many problems?}{\kqbox}
+
+\lessonpart{D}{Key knowledge}\label{know:1}
+\subsection{The outpost as a graph}\label{sub:1.1}
+\begin{center}\outpost\end{center}
+\noindent G garage \textbullet\ H hub \textbullet\ L lab \textbullet\ M medical \textbullet\ F farm \textbullet\ P power
+
+\subsection{Reading a graph}\label{sub:1.2}
+The drawing doesn't have to look like the real outpost: only the connections matter.
+The degree of H is 3 (edges to G, L and M). Adding up every vertex's degree always gives
+twice the number of edges, because each edge has two ends.
+
+\lessonpart{E}{Worked examples}\label{wex:1}
+\begin{workedex}{Facts from the outpost graph}
+\textbf{Vertices:} 6.\quad \textbf{Edges:} 8.\\
+\textbf{Degrees:} G 2, F 3, P 2, H 3, L 3, M 3. Total 16 = $2\times8$, as expected.\\
+\textbf{A path from G to P:} G--H--M--P.\\
+\textbf{A cycle:} H--L--M--H.\\
+\textbf{Connected?} Yes: every dome can be reached from every other.
+\end{workedex}
+
+\begin{wedo}{Together}
+\pt{a} Write a different path from G to P.
+\abox{1.wd1a}{1cm}
+\pt{b} Write a cycle that uses F.
+\abox{1.wd1b}{1cm}
+\end{wedo}
+
+\lessonpart{F}{Practice}\label{prac:1}
+\task Use the outpost graph. The first row has been done for you.
+\begin{center}\outpost\end{center}
+\begin{ctab}
+\begin{tabular}{|SW{4.0cm}|W{6.1cm}|}
+  \hline\hd & \thead{Question} & \thead{Answer} \\ \hline
+  & \scaf{Degree of G} & \scaf{2} \\ \hline
+  & Vertices joined to L & \cell{1.t1-r2} \\ \hline
+  & A path from F to M with 3 edges & \cell{1.t1-r3} \\ \hline
+  & A cycle with 4 vertices & \cell{1.t1-r4} \\ \hline
+\end{tabular}
+\end{ctab}
+
+\task Draw the graph: vertices A, B, C, D, E; edges A--B, A--C, B--C, C--D. Is it connected? Explain.
+\wbox{1.t2}{6cm}
+
+\task The tunnels G--H and G--F collapse. Is the outpost still connected? Explain which domes can still reach each other.
+\abox{1.t3}{5cm}
+
+\begin{stretchbox}
+\exttask A graph has 5 vertices, each of degree 3. Explain why it can't exist.
+\abox{1.x4}{5cm}
+\end{stretchbox}
+
+\notesfill
+
+% ════════════════════════════════════════════════════════════════════════════
+%  LESSON 2 — MODELLING WITH GRAPHS
+% ════════════════════════════════════════════════════════════════════════════
+\sectiondiv{Modelling with graphs}{Weighted, directed, and trees}\label{sec:2}
+\lessoncodes{VC2TDI10C02}
+\lessonaims{\item Choose weighted, directed or tree models for situations.\item Explain what the vertices and edges represent.}{choose the right kind of graph for three outpost problems and justify each.}
+
+\lessonpart{A}{Key vocabulary}\label{vocab:2}
+\vocabnoreading
+\anslabelset{Key vocabulary}
+\begin{vtab}
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  \hline\hd & \thead{Word} & \thead{What it means} \\ \hline
+  & \scaf{\textbf{Model}} & \scaf{A simplified representation of a real situation, keeping only what matters.} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Weighted graph} & \cell{2.v2} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Directed graph} & \cell{2.v3} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Tree} & \cell{2.v4} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Weight} & \cell{2.v5} \\ \hline
+\end{tabular}
+\end{vtab}
+
+\lessonpart{B}{Key knowledge}\label{know:2}
+\subsection{Choosing the kind of graph}\label{sub:2.1}
+\begin{ctab}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|W{2.6cm}|W{4.0cm}|W{3.6cm}|}
+  \hline \thead{Kind} & \thead{Use it when\ldots} & \thead{Outpost example} \\ \hline
+  Weighted & edges differ in length, time or cost & tunnel lengths \\ \hline
+  Directed & a connection only goes one way & one-way air vents \\ \hline
+  Tree & there must be no loops & a family tree; a file system \\ \hline
+\end{tabular}
+\end{ctab}
+Graphs can be both: a directed, weighted graph of one-way vents with flow rates.
+
+\subsection{The weighted outpost}\label{sub:2.2}
+\begin{center}\outpostw\end{center}
+\noindent Each weight is a tunnel length in hundreds of metres.
+
+\lessonpart{C}{Worked examples}\label{wex:2}
+\begin{workedex}{The message relay}
+\textit{Messages go from the Earth antenna (E) to the hub (H), from H to every dome, and never back.}\\[3pt]
+\textbf{Vertices:} E, H and the domes. \textbf{Edges:} who passes messages to whom.\\
+\textbf{Directed:} yes, messages only go one way.\\
+\textbf{Weighted?} Only if we care about delay; here we don't.\\
+\textbf{Tree?} Yes: one route to each dome and no loops.
+\end{workedex}
+
+\begin{wedo}{Together}
+\textit{The crew want to know the cheapest way to lay power cables between domes.}
+\pt{a} What are the vertices, the edges and the weights?
+\abox{2.wd1a}{5cm}
+\pt{b} Directed or not? Explain.
+\abox{2.wd1b}{5cm}
+\end{wedo}
+
+\lessonpart{D}{Practice}\label{prac:2}
+\task Choose a model for each situation. The first row has been done for you.
+\begin{ctab}
+\begin{tabular}{|SW{3.2cm}|W{2.4cm}|W{2.2cm}|W{2.3cm}|}
+  \hline\hd & \thead{Situation} & \thead{Vertices / edges} & \thead{Weighted? Directed?} & \thead{Weights mean} \\ \hline
+  & \scaf{Rover tracks between sites} & \scaf{sites / tracks} & \scaf{weighted, not directed} & \scaf{driving time} \\ \hline
+  & Who follows whom on a social app & \cell{2.t1-r2c2} & \cell{2.t1-r2c3} & \cell{2.t1-r2c4} \\ \hline
+  & Flights between Australian cities & \cell{2.t1-r3c2} & \cell{2.t1-r3c3} & \cell{2.t1-r3c4} \\ \hline
+  & Folders inside folders on a laptop & \cell{2.t1-r4c2} & \cell{2.t1-r4c3} & \cell{2.t1-r4c4} \\ \hline
+\end{tabular}
+\end{ctab}
+
+\task Use the weighted outpost graph. Find the length of the route G--H--L--F, and of the direct tunnel G--F.
+\begin{center}\outpostw\end{center}
+\wbox{2.t2}{3cm}
+
+\task Draw a directed graph for the airflow: air goes from P to F, from F to L, from L to H, and from H back to P.
+\wbox{2.t3}{6cm}
+
+\begin{stretchbox}
+\exttask Explain why a tree with 6 vertices always has exactly 5 edges.
+\abox{2.x4}{5cm}
+\end{stretchbox}
+
+\notesfill
+
+% ════════════════════════════════════════════════════════════════════════════
+%  LESSON 3 — STORING A GRAPH
+% ════════════════════════════════════════════════════════════════════════════
+\sectiondiv{Storing a graph}{Adjacency matrices and adjacency lists}\label{sec:3}
+\lessoncodes{VC2TDI10C04}
+\lessonaims{\item Represent a graph as an adjacency matrix and an adjacency list.\item Store an adjacency list as a Python dictionary.}{convert between a drawn graph, a matrix and a dictionary.}
+
+\lessonpart{A}{Key vocabulary}\label{vocab:3}
+\vocabnoreading
+\anslabelset{Key vocabulary}
+\begin{vtab}
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  \hline\hd & \thead{Word} & \thead{What it means} \\ \hline
+  & \scaf{\textbf{Adjacent}} & \scaf{Joined by an edge.} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Adjacency matrix} & \cell{3.v2} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Adjacency list} & \cell{3.v3} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Neighbour} & \cell{3.v4} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Symmetric} & \cell{3.v5} \\ \hline
+\end{tabular}
+\end{vtab}
+
+\lessonpart{B}{Key knowledge}\label{know:3}
+\subsection{Adjacency matrix}\label{sub:3.1}
+One row and one column per vertex. Put 1 where the row's vertex and the column's vertex
+are joined, and 0 elsewhere. For a weighted graph, put the weight instead of 1.
+
+\subsection{Adjacency list}\label{sub:3.2}
+For each vertex, list its neighbours. In Python, a dictionary of lists:
+\begin{pycode}
+outpost = {
+    "F": ["G", "L", "P"],
+    "G": ["F", "H"],
+    "H": ["G", "L", "M"],
+    "L": ["F", "H", "M"],
+    "M": ["H", "L", "P"],
+    "P": ["F", "M"],
+}
+\end{pycode}
+\code{outpost["H"]} gives H's neighbours; \code{len(outpost["H"])} is its degree.
+
+\subsection{Which to use?}\label{sub:3.3}
+A matrix answers ``are X and Y joined?'' in one look but stores every pair. A list
+stores only real edges, so it suits large graphs with few edges each --- most real ones.
+
+\lessonpart{C}{Worked examples}\label{wex:3}
+\begin{workedex}{A matrix for four domes}
+Tunnels: G--H, H--L, H--M, L--M.
+\begin{center}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|c|c|c|c|c|}\hline & \textbf{G} & \textbf{H} & \textbf{L} & \textbf{M}\\\hline
+\textbf{G} & 0 & 1 & 0 & 0\\\hline \textbf{H} & 1 & 0 & 1 & 1\\\hline
+\textbf{L} & 0 & 1 & 0 & 1\\\hline \textbf{M} & 0 & 1 & 1 & 0\\\hline\end{tabular}
+\end{center}
+Each row adds up to that vertex's degree, and the matrix is symmetric because tunnels go both ways.
+\end{workedex}
+
+\begin{wedo}{Together}
+\pt{a} Write the adjacency list for these four domes as a Python dictionary.
+\wbox{3.wd1a}{4.5cm}
+\end{wedo}
+
+\lessonpart{D}{Practice}\label{prac:3}
+\task Complete the adjacency matrix for the outpost graph. The first row has been done for you.
+\begin{center}\outpost\end{center}
+\begin{ctab}
+\begin{tabular}{|SZ{1.0cm}|Z{1.4cm}|Z{1.4cm}|Z{1.4cm}|Z{1.4cm}|Z{1.4cm}|Z{1.4cm}|}
+  \hline\hd & & \thead{F} & \thead{G} & \thead{H} & \thead{L} & \thead{M} & \thead{P} \\ \hline
+  & \scaf{F} & \scaf{0} & \scaf{1} & \scaf{0} & \scaf{1} & \scaf{0} & \scaf{1} \\ \hline
+  & \textbf{G} & \cell{3.t1-r2c2} & \cell{3.t1-r2c3} & \cell{3.t1-r2c4} & \cell{3.t1-r2c5} & \cell{3.t1-r2c6} & \cell{3.t1-r2c7} \\ \hline
+  & \textbf{H} & \cell{3.t1-r3c2} & \cell{3.t1-r3c3} & \cell{3.t1-r3c4} & \cell{3.t1-r3c5} & \cell{3.t1-r3c6} & \cell{3.t1-r3c7} \\ \hline
+  & \textbf{L} & \cell{3.t1-r4c2} & \cell{3.t1-r4c3} & \cell{3.t1-r4c4} & \cell{3.t1-r4c5} & \cell{3.t1-r4c6} & \cell{3.t1-r4c7} \\ \hline
+  & \textbf{M} & \cell{3.t1-r5c2} & \cell{3.t1-r5c3} & \cell{3.t1-r5c4} & \cell{3.t1-r5c5} & \cell{3.t1-r5c6} & \cell{3.t1-r5c7} \\ \hline
+  & \textbf{P} & \cell{3.t1-r6c2} & \cell{3.t1-r6c3} & \cell{3.t1-r6c4} & \cell{3.t1-r6c5} & \cell{3.t1-r6c6} & \cell{3.t1-r6c7} \\ \hline
+\end{tabular}
+\end{ctab}
+
+\task Draw the graph stored in this adjacency list.
+\begin{pycode}
+g = {"A": ["B", "D"], "B": ["A", "C"],
+     "C": ["B", "D"], "D": ["A", "C", "E"],
+     "E": ["D"]}
+\end{pycode}
+\wbox{3.t2}{6cm}
+
+\task Write a function \code{degree(graph, v)} that returns the degree of vertex \code{v} in an adjacency-list dictionary.
+\wbox{3.t3}{3.5cm}
+
+\begin{stretchbox}
+\exttask A social app has a billion users, each with about 200 friends. Explain why it stores friendships as adjacency lists, not a matrix.
+\abox{3.x4}{5cm}
+\end{stretchbox}
+
+\notesfill
+
+% ════════════════════════════════════════════════════════════════════════════
+%  LESSON 4 — BREADTH-FIRST SEARCH
+% ════════════════════════════════════════════════════════════════════════════
+\sectiondiv{Breadth-first search}{Exploring in rings, with a queue}\label{sec:4}
+\lessoncodes{VC2TDI10C02 \textbullet\ VC2TDI10C04}
+\lessonaims{\item Trace BFS, showing the queue at each step.\item Run BFS in code on the outpost graph.}{trace BFS from the hab dome with the queue written out, and run it in code.}
+
+\lessonpart{A}{The reading}\label{read:4}
+\beforelesson
+
+\begin{readingbox}{Reading R14 --- Exploring a network}
+Suppose the alarm sounds and you must check every dome for a crew member who isn't
+answering the radio. You could wander from tunnel to tunnel, but you might miss a dome
+or check one twice. You need a system --- a way to \textbf{traverse} the graph, visiting
+every vertex exactly once.
+
+One system is to explore in rings. First check the domes one tunnel away. Then the
+domes two tunnels away. Then three. Like ripples spreading out from a stone dropped in a
+pond, the search covers everything nearby before going further. This is
+\textbf{breadth-first search}, or BFS. Because it explores in order of distance, it
+finds every dome by the route with the \textbf{fewest edges}.
+
+To keep track of which domes are waiting to be checked, BFS uses a \textbf{queue}: the
+data structure from Unit 4, first in, first out. When you check a dome, you add its
+unchecked neighbours to the back of the queue. The domes one tunnel away were added
+first, so they come out first. BFS also keeps a record of which domes have been
+\textbf{visited}, so it never adds the same one twice.
+
+The other system is to follow one tunnel as deep as it goes, and only turn back at a
+dead end. That is \textbf{depth-first search}, and it uses a stack instead of a queue.
+Both visit every connected vertex. They visit them in a different order, and each
+order is useful for different jobs: BFS for fewest steps, DFS for exploring every
+possible route, like a maze.
+\end{readingbox}
+
+\lessonpart{B}{Key vocabulary}\label{vocab:4}
+\vocabintro
+\anslabelset{Key vocabulary}
+\begin{vtab}
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  \hline\hd & \thead{Word} & \thead{What it means, from the reading} \\ \hline
+  & \scaf{\textbf{Traverse}} & \scaf{Visit every vertex of a graph in a systematic order.} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Breadth-first search} & \cell{4.v2} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Visited} & \cell{4.v3} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Queue} & \cell{4.v4} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Start vertex} & \cell{4.v5} \\ \hline
+\end{tabular}
+\end{vtab}
+
+\kqpart\label{kq:4}
+\kqintro
+\kq{4.kq1}{Why does a search of the outpost need a system?}{\kqbox}
+\kq{4.kq2}{Why does BFS find routes with the fewest edges?}{\kqbox}
+\kqturn
+\kq{4.kq3}{What is the queue for in BFS, and why is it a queue rather than a stack?}{\kqbox}
+\kq{4.kq4}{Give a job suited to BFS and a job suited to DFS.}{\kqbox}
+
+\lessonpart{D}{Key knowledge}\label{know:4}
+\subsection{The algorithm}\label{sub:4.1}
+\begin{pseudo}
+\kw{Algorithm} BFS(graph, start)
+  visited ← \{start\}
+  queue ← [start]
+  \kw{While} queue is not empty \kw{Do}
+    v ← dequeue(queue)
+    output v
+    \kw{Foreach} n \kw{in} neighbours(v) \kw{Do}
+      \kw{If} n \kw{not in} visited \kw{Do}
+        add n to visited
+        enqueue(queue, n)
+\end{pseudo}
+Take neighbours in alphabetical order, so everyone's trace matches.
+
+\subsection{The outpost graph}\label{sub:4.2}
+\begin{center}\outpost\end{center}
+
+\lessonpart{E}{Worked examples}\label{wex:4}
+\begin{workedex}{BFS from H}
+\begin{center}\renewcommand{\arraystretch}{1.25}\small
+\begin{tabular}{|c|l|l|l|}\hline \textbf{Visit} & \textbf{New neighbours} & \textbf{Queue after} & \textbf{Visited}\\\hline
+H & G, L, M & G, L, M & H, G, L, M\\\hline
+G & F & L, M, F & + F\\\hline
+L & --- & M, F & \\\hline
+M & P & F, P & + P\\\hline
+F & --- & P & \\\hline P & --- & (empty) & \\\hline\end{tabular}
+\end{center}
+\textbf{Order:} H, G, L, M, F, P. G, L and M are one tunnel from H; F and P are two.
+\end{workedex}
+
+\begin{wedo}{BFS from G}
+\pt{a} Trace BFS from G and write the order the domes are visited.
+\wbox{4.wd1a}{6cm}
+\end{wedo}
+
+\lessonpart{F}{Practice}\label{prac:4}
+\task Trace BFS from P on the outpost graph. The first row has been done for you.
+\begin{center}\outpost\end{center}
+\begin{ctab}
+\begin{tabular}{|SZ{1.4cm}|W{2.6cm}|W{3.0cm}|W{3.0cm}|}
+  \hline\hd & \thead{Visit} & \thead{New neighbours} & \thead{Queue after} & \thead{Visited} \\ \hline
+  & \scaf{P} & \scaf{F, M} & \scaf{F, M} & \scaf{P, F, M} \\ \hline
+  & \cell{4.t1-r2c1} & \cell{4.t1-r2c2} & \cell{4.t1-r2c3} & \cell{4.t1-r2c4} \\ \hline
+  & \cell{4.t1-r3c1} & \cell{4.t1-r3c2} & \cell{4.t1-r3c3} & \cell{4.t1-r3c4} \\ \hline
+  & \cell{4.t1-r4c1} & \cell{4.t1-r4c2} & \cell{4.t1-r4c3} & \cell{4.t1-r4c4} \\ \hline
+  & \cell{4.t1-r5c1} & \cell{4.t1-r5c2} & \cell{4.t1-r5c3} & \cell{4.t1-r5c4} \\ \hline
+  & \cell{4.t1-r6c1} & \cell{4.t1-r6c2} & \cell{4.t1-r6c3} & \cell{4.t1-r6c4} \\ \hline
+\end{tabular}
+\end{ctab}
+
+\task Using your trace, how many tunnels from P is each dome?
+\abox{4.t2}{1cm}
+
+\task Explain why BFS keeps a visited set. What would happen on the outpost graph without it?
+\abox{4.t3}{5cm}
+
+\begin{stretchbox}
+\exttask Write BFS in Python for an adjacency-list dictionary, returning the visit order as a list.
+\wbox{4.x4}{8cm}
+\end{stretchbox}
+
+\notesfill
+
+% ════════════════════════════════════════════════════════════════════════════
+%  LESSON 5 — DEPTH-FIRST SEARCH
+% ════════════════════════════════════════════════════════════════════════════
+\sectiondiv{Depth-first search}{Going deep, with a stack}\label{sec:5}
+\lessoncodes{VC2TDI10C02 \textbullet\ VC2TDI10C04}
+\lessonaims{\item Trace DFS, showing the stack at each step.\item Compare BFS and DFS orders on the same graph.}{trace DFS with the stack written out and explain how its order differs from BFS.}
+
+\lessonpart{A}{Key vocabulary}\label{vocab:5}
+\vocabnoreading
+\anslabelset{Key vocabulary}
+\begin{vtab}
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  \hline\hd & \thead{Word} & \thead{What it means} \\ \hline
+  & \scaf{\textbf{Depth-first search}} & \scaf{A traversal that follows one path as far as it can, then backtracks.} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Backtrack} & \cell{5.v2} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Stack} & \cell{5.v3} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Dead end} & \cell{5.v4} \\ \hline
+\end{tabular}
+\end{vtab}
+
+\lessonpart{B}{Key knowledge}\label{know:5}
+\subsection{The idea}\label{sub:5.1}
+From the current vertex, go to its first unvisited neighbour (alphabetically), and
+keep going. At a dead end, \textbf{backtrack} to the last vertex with an unvisited
+neighbour. A \textbf{stack} holds the path you came along, so you can backtrack.
+
+\subsection{The algorithm}\label{sub:5.2}
+\begin{pseudo}
+\kw{Algorithm} DFS(graph, start)
+  visited ← \{start\}; output start
+  stack ← [start]
+  \kw{While} stack is not empty \kw{Do}
+    v ← peek(stack)
+    \kw{If} v has an unvisited neighbour \kw{Do}
+      n ← first unvisited neighbour of v
+      add n to visited; output n
+      push(stack, n)
+    \kw{Else}
+      pop(stack)   \cmt{// backtrack}
+\end{pseudo}
+
+\subsection{The outpost graph}\label{sub:5.3}
+\begin{center}\outpost\end{center}
+
+\lessonpart{C}{Worked examples}\label{wex:5}
+\begin{workedex}{DFS from H}
+\begin{center}\renewcommand{\arraystretch}{1.25}\small
+\begin{tabular}{|c|l|l|}\hline \textbf{At} & \textbf{Action} & \textbf{Stack (bottom to top)}\\\hline
+H & visit G & H, G\\\hline G & visit F & H, G, F\\\hline F & visit L & H, G, F, L\\\hline
+L & visit M & H, G, F, L, M\\\hline M & visit P & H, G, F, L, M, P\\\hline
+P & dead end: pop & \ldots then everything pops\\\hline\end{tabular}
+\end{center}
+\textbf{Order:} H, G, F, L, M, P --- compare BFS from H: H, G, L, M, F, P.
+\end{workedex}
+
+\begin{wedo}{DFS from P}
+\pt{a} Trace DFS from P and write the order the domes are visited.
+\wbox{5.wd1a}{6cm}
+\end{wedo}
+
+\lessonpart{D}{Practice}\label{prac:5}
+\task Trace DFS from G on the outpost graph. The first row has been done for you.
+\begin{center}\outpost\end{center}
+\begin{ctab}
+\begin{tabular}{|SZ{1.3cm}|W{3.2cm}|W{5.6cm}|}
+  \hline\hd & \thead{At} & \thead{Action} & \thead{Stack (bottom to top)} \\ \hline
+  & \scaf{G} & \scaf{visit F} & \scaf{G, F} \\ \hline
+  & \cell{5.t1-r2c1} & \cell{5.t1-r2c2} & \cell{5.t1-r2c3} \\ \hline
+  & \cell{5.t1-r3c1} & \cell{5.t1-r3c2} & \cell{5.t1-r3c3} \\ \hline
+  & \cell{5.t1-r4c1} & \cell{5.t1-r4c2} & \cell{5.t1-r4c3} \\ \hline
+  & \cell{5.t1-r5c1} & \cell{5.t1-r5c2} & \cell{5.t1-r5c3} \\ \hline
+  & \cell{5.t1-r6c1} & \cell{5.t1-r6c2} & \cell{5.t1-r6c3} \\ \hline
+\end{tabular}
+\end{ctab}
+
+\task Write the BFS and the DFS orders from G, and describe how they differ.
+\abox{5.t2}{5cm}
+
+\task A rover explores an underground cave system and must map every passage. Would you use BFS or DFS? Explain.
+\abox{5.t3}{5cm}
+
+\begin{stretchbox}
+\exttask DFS can be written in a few lines using recursion. Write it in Python, and explain what plays the part of the stack.
+\wbox{5.x4}{7cm}
+\end{stretchbox}
+
+\notesfill
+
+% ════════════════════════════════════════════════════════════════════════════
+%  LESSON 6 — SHORTEST ROUTES
+% ════════════════════════════════════════════════════════════════════════════
+\sectiondiv{Shortest routes}{Fewest tunnels with BFS; shortest distance with Dijkstra}\label{sec:6}
+\lessoncodes{VC2TDI10C02}
+\lessonaims{\item Find the route with the fewest tunnels using BFS.\item Stretch: Dijkstra's algorithm for weighted tunnels.}{find the fewest-tunnel route between two domes and show it is shortest.}
+
+\lessonpart{A}{Key vocabulary}\label{vocab:6}
+\vocabnoreading
+\anslabelset{Key vocabulary}
+\begin{vtab}
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  \hline\hd & \thead{Word} & \thead{What it means} \\ \hline
+  & \scaf{\textbf{Shortest path}} & \scaf{The route between two vertices with the smallest total weight (or fewest edges).} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Parent} & \cell{6.v2} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Distance} & \cell{6.v3} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Dijkstra's algorithm} & \cell{6.v4} \\ \hline
+\end{tabular}
+\end{vtab}
+
+\lessonpart{B}{Key knowledge}\label{know:6}
+\subsection{Fewest tunnels: BFS with parents}\label{sub:6.1}
+When BFS first reaches a vertex, record the \textbf{parent} it came from. To find the
+route back, follow parents from the destination to the start.
+
+\subsection{Fewest tunnels is not always shortest}\label{sub:6.2}
+\begin{center}\outpostw\end{center}
+\noindent H to P: H--M--P uses 2 tunnels and is $4+3=7$ long. H--L--M--P uses 3 tunnels
+but is only $2+1+3=6$ long. With weights, you need a different algorithm.
+
+\subsection{Dijkstra's algorithm (stretch)}\label{sub:6.3}
+Give the start distance 0 and every other vertex ``unknown''. Repeatedly settle the
+unsettled vertex with the smallest distance, and update its neighbours: if going
+through it is shorter, write the new distance.
+
+\lessonpart{C}{Worked examples}\label{wex:6}
+\begin{workedex}{Fewest tunnels from G to P}
+BFS from G, recording parents:\\
+G: start. \quad F: parent G. \quad H: parent G. \quad L: parent F. \quad P: parent F. \quad M: parent H.\\[3pt]
+Route to P: P $\leftarrow$ F $\leftarrow$ G, so \textbf{G--F--P}, 2 tunnels.\\[2pt]
+Its length is $6+2=8$; here it happens to be the shortest distance too.
+\end{workedex}
+
+\begin{wedo}{Together}
+\pt{a} Use BFS parents from H to find the route with fewest tunnels from H to F.
+\wbox{6.wd1a}{4cm}
+\pt{b} Is it also the shortest distance? Check with the weights.
+\abox{6.wd1b}{5cm}
+\end{wedo}
+
+\lessonpart{D}{Practice}\label{prac:6}
+\task List every route from H to P that doesn't repeat a dome, with its tunnels and its length. The first row has been done for you.
+\begin{center}\outpostw\end{center}
+\begin{ctab}
+\begin{tabular}{|SW{4.0cm}|Z{2.4cm}|Z{3.7cm}|}
+  \hline\hd & \thead{Route} & \thead{Tunnels} & \thead{Length} \\ \hline
+  & \scaf{H--M--P} & \scaf{2} & \scaf{7} \\ \hline
+  & \cell{6.t1-r2c1} & \cell{6.t1-r2c2} & \cell{6.t1-r2c3} \\ \hline
+  & \cell{6.t1-r3c1} & \cell{6.t1-r3c2} & \cell{6.t1-r3c3} \\ \hline
+  & \cell{6.t1-r4c1} & \cell{6.t1-r4c2} & \cell{6.t1-r4c3} \\ \hline
+  & \cell{6.t1-r5c1} & \cell{6.t1-r5c2} & \cell{6.t1-r5c3} \\ \hline
+  & \cell{6.t1-r6c1} & \cell{6.t1-r6c2} & \cell{6.t1-r6c3} \\ \hline
+\end{tabular}
+\end{ctab}
+
+\task During a storm the crew want the route with fewest airlock doors, one per tunnel. On a normal day they want the shortest walk. Which route from H to P suits each? Explain.
+\abox{6.t2}{5cm}
+
+\task Explain why finding the best route by listing every possible route would be a bad method for a city's road network.
+\abox{6.t3}{5cm}
+
+\begin{stretchbox}
+\exttask Use Dijkstra's algorithm on the weighted outpost graph to find the shortest distance from G to every dome. Show the order the domes are settled.
+\wbox{6.x4}{8cm}
+\end{stretchbox}
+
+\notesfill
+
+% ════════════════════════════════════════════════════════════════════════════
+%  LESSON 7 — CONNECTING EVERY DOME
+% ════════════════════════════════════════════════════════════════════════════
+\sectiondiv{Connecting every dome}{Spanning trees, and the cheapest one}\label{sec:7}
+\lessoncodes{VC2TDI10C02}
+\lessonaims{\item Explain what a spanning tree is and find one.\item Stretch: Prim's algorithm for the cheapest spanning tree.}{find a spanning tree that connects every dome without a cycle.}
+
+\lessonpart{A}{Key vocabulary}\label{vocab:7}
+\vocabnoreading
+\anslabelset{Key vocabulary}
+\begin{vtab}
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  \hline\hd & \thead{Word} & \thead{What it means} \\ \hline
+  & \scaf{\textbf{Subgraph}} & \scaf{A graph made from some of another graph's vertices and edges.} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Spanning tree} & \cell{7.v2} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Minimum spanning tree} & \cell{7.v3} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Prim's algorithm} & \cell{7.v4} \\ \hline
+\end{tabular}
+\end{vtab}
+
+\lessonpart{B}{Key knowledge}\label{know:7}
+\subsection{Spanning trees}\label{sub:7.1}
+A \textbf{spanning tree} keeps every vertex connected using as few edges as possible:
+no cycles. A graph with $n$ vertices has spanning trees of exactly $n-1$ edges. The outpost
+has 6 domes, so any spanning tree has 5 tunnels.
+
+\subsection{Why the cheapest one matters}\label{sub:7.2}
+To lay a power cable that reaches every dome, you need a spanning tree. Laying cable
+costs money per metre, so you want the \textbf{minimum spanning tree}.
+
+\subsection{Prim's algorithm (stretch)}\label{sub:7.3}
+Start at any vertex. Repeatedly add the cheapest edge joining a vertex in the tree to a
+vertex not yet in it. Stop when every vertex is in.
+
+\lessonpart{C}{Worked examples}\label{wex:7}
+\begin{workedex}{A spanning tree from BFS}
+BFS from H used the edges H--G, H--L, H--M, G--F, M--P to reach each dome first.\\
+Those 5 edges connect all 6 domes with no cycle: a spanning tree.\\
+Its weight: $3+2+4+6+3 = 18$.
+\end{workedex}
+
+\begin{wedo}{Prim's algorithm from H, together}
+\begin{center}\outpostw\end{center}
+\pt{a} Add edges one at a time, each the cheapest from the tree to a new dome. Write each edge and its weight.
+\wbox{7.wd1a}{5cm}
+\pt{b} Find the total weight, and compare it with the BFS tree.
+\abox{7.wd1b}{5cm}
+\end{wedo}
+
+\lessonpart{D}{Practice}\label{prac:7}
+\task Draw two different spanning trees of the outpost graph, and give the weight of each.
+\begin{center}\outpostw\end{center}
+\wbox{7.t1}{8cm}
+
+\task Explain why a spanning tree of the outpost can't have 6 tunnels.
+\abox{7.t2}{5cm}
+
+\task A spanning tree is the cheapest way to connect every dome, but the crew dislike it. Give a reason why, thinking about tunnel collapses.
+\abox{7.t3}{5cm}
+
+\begin{stretchbox}
+\exttask Run Prim's algorithm starting from P. Do you get the same tree as starting from H? Explain.
+\wbox{7.x4}{6cm}
+\end{stretchbox}
+
+\notesfill
+
+% ════════════════════════════════════════════════════════════════════════════
+%  LESSON 8 — GREEDY VERSUS BRUTE FORCE
+% ════════════════════════════════════════════════════════════════════════════
+\sectiondiv{Greedy versus brute force}{Good enough, or the very best?}\label{sec:8}
+\lessoncodes{VC2TDI10C04 \textbullet\ VC2TDI10C05}
+\lessonaims{\item Solve a small route-planning problem by brute force and by a greedy rule.\item Explain when greedy fails.}{compare a greedy route with the best route and explain the difference.}
+
+\lessonpart{A}{The reading}\label{read:8}
+\beforelesson
+
+\begin{readingbox}{Reading R15 --- Good enough or best?}
+A supply rover must visit every dome once, deliver its cargo, and return to the
+garage. Which order of domes makes the shortest trip? This is a version of the
+\textbf{travelling salesperson problem}, one of the most famous problems in computer
+science, and it is far harder than it looks.
+
+The certain way to solve it is \textbf{brute force}: list every possible order, work out
+each trip's length, and keep the shortest. With five domes to visit there are 120
+orders --- easy. With ten there are over three million. With twenty-five, a computer
+checking a billion orders a second would still be working long after the Sun burns
+out. The number of possibilities grows explosively, and no amount of computer power
+keeps up.
+
+So people use a \textbf{greedy algorithm} instead. A greedy algorithm makes the choice
+that looks best right now and never reconsiders it. For the rover, the greedy rule is
+``always drive to the nearest dome not yet visited''. It is quick, simple, and usually
+gives a decent trip. But it can be fooled: grabbing a nearby dome early can strand the
+rover far from the rest later, so the greedy trip is not always the shortest.
+
+Some greedy algorithms are guaranteed to give the best answer --- Prim's algorithm for
+spanning trees is one. Others, like nearest-neighbour for the rover, are a
+\textbf{heuristic}: a rule of thumb that is fast and good enough, without a promise of
+being best. Choosing between them is a trade-off between \textbf{optimal} answers and
+answers you can actually get in time.
+\end{readingbox}
+
+\lessonpart{B}{Key vocabulary}\label{vocab:8}
+\vocabintro
+\anslabelset{Key vocabulary}
+\begin{vtab}
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  \hline\hd & \thead{Word} & \thead{What it means, from the reading} \\ \hline
+  & \scaf{\textbf{Travelling salesperson problem}} & \scaf{Finding the shortest trip that visits every place once and returns to the start.} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Brute force} & \cell{8.v2} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Greedy algorithm} & \cell{8.v3} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Heuristic} & \cell{8.v4} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Optimal} & \cell{8.v5} \\ \hline
+\end{tabular}
+\end{vtab}
+
+\kqpart\label{kq:8}
+\kqintro
+\kq{8.kq1}{Why is brute force fine for 5 domes but hopeless for 25?}{\kqbox}
+\kq{8.kq2}{What does a greedy algorithm do at each step?}{\kqbox}
+\kqturn
+\kq{8.kq3}{How can the nearest-neighbour rule be fooled?}{\kqbox}
+\kq{8.kq4}{What is the difference between an optimal algorithm and a heuristic?}{\kqbox}
+
+\lessonpart{D}{Key knowledge}\label{know:8}
+\subsection{Counting orders}\label{sub:8.1}
+With $n$ domes to visit there are $n\times(n-1)\times\ldots\times1$ orders, written $n!$.
+\begin{ctab}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|Z{2.4cm}|Z{4.4cm}|}
+  \hline \thead{Domes $n$} & \thead{Orders $n!$} \\ \hline
+  3 & 6 \\ \hline 5 & 120 \\ \hline 10 & 3\,628\,800 \\ \hline 20 & about $2.4\times10^{18}$ \\ \hline
+\end{tabular}
+\end{ctab}
+
+\subsection{Nearest neighbour}\label{sub:8.2}
+From the current place, go to the closest place not yet visited. When all are visited,
+go home.
+
+\lessonpart{E}{Worked examples}\label{wex:8}
+\begin{workedex}{Greedy and brute force on three sites}
+\textit{Distances from the garage G and between three sites A, B and C:}
+\begin{center}\renewcommand{\arraystretch}{1.2}\small
+\begin{tabular}{|c|c|c|c|c|}\hline & \textbf{G} & \textbf{A} & \textbf{B} & \textbf{C}\\\hline
+\textbf{G} & -- & 1 & 4 & 3\\\hline \textbf{A} & 1 & -- & 2 & 6\\\hline
+\textbf{B} & 4 & 2 & -- & 2\\\hline \textbf{C} & 3 & 6 & 2 & --\\\hline\end{tabular}
+\end{center}
+\textbf{Greedy:} from G the nearest is A (1); from A, B (2); from B, C (2); home (3). Total \textbf{8}.\\[2pt]
+\textbf{Brute force:} G--A--B--C--G is 8, G--A--C--B--G is 13, G--B--A--C--G is 15
+(the other three are these reversed). The best is 8, so here greedy found it ---
+but with only 3 comparisons of distances instead of 6 whole trips.
+\end{workedex}
+
+\begin{wedo}{Together}
+\pt{a} How many orders must brute force check for 4 sites?
+\abox{8.wd1a}{1cm}
+\pt{b} Explain why greedy never needs to check them all.
+\abox{8.wd1b}{5cm}
+\end{wedo}
+
+\lessonpart{F}{Practice}\label{prac:8}
+\task Use these distances. Find the greedy trip from G, and its length.
+\begin{ctab}
+\begin{tabular}{|Z{1.2cm}|Z{1.4cm}|Z{1.4cm}|Z{1.4cm}|Z{1.4cm}|}
+  \hline & \thead{G} & \thead{A} & \thead{B} & \thead{C} \\ \hline
+  \textbf{G} & -- & 1 & 3 & 10 \\ \hline
+  \textbf{A} & 1 & -- & 1 & 4 \\ \hline
+  \textbf{B} & 3 & 1 & -- & 2 \\ \hline
+  \textbf{C} & 10 & 4 & 2 & -- \\ \hline
+\end{tabular}
+\end{ctab}
+\wbox{8.t1}{3.5cm}
+
+\task Use the same distances. List all 6 trips from G and their lengths. The first row has been done for you.
+\begin{ctab}
+\begin{tabular}{|SW{5.0cm}|Z{5.1cm}|}
+  \hline\hd & \thead{Trip} & \thead{Length} \\ \hline
+  & \scaf{G--A--B--C--G} & \scaf{$1+1+2+10=14$} \\ \hline
+  & G--A--C--B--G & \cell{8.t2-r2} \\ \hline
+  & G--B--A--C--G & \cell{8.t2-r3} \\ \hline
+  & G--B--C--A--G & \cell{8.t2-r4} \\ \hline
+  & G--C--A--B--G & \cell{8.t2-r5} \\ \hline
+  & G--C--B--A--G & \cell{8.t2-r6} \\ \hline
+\end{tabular}
+\end{ctab}
+
+\task Compare the greedy trip with the best trip. Explain what the greedy rule got wrong.
+\abox{8.t3}{5cm}
+
+\begin{stretchbox}
+\exttask Write the nearest-neighbour rule as a Python function that takes a distance dictionary and a start, and returns the trip as a list.
+\wbox{8.x4}{8cm}
+\end{stretchbox}
+
+\notesfill
+
+% ════════════════════════════════════════════════════════════════════════════
+%  LESSON 9 — RESCUE MISSION
+% ════════════════════════════════════════════════════════════════════════════
+\sectiondiv{Rescue mission}{Re-planning when the network changes}\label{sec:9}
+\lessoncodes{VC2TDI10C04 \textbullet\ VC2TDI10C02}
+\lessonaims{\item Apply graph algorithms to a changed network.\item Re-plan routes when an edge is removed.}{re-plan the rescue route after a tunnel collapses and show my method.}
+
+\lessonpart{A}{Key vocabulary}\label{vocab:9}
+\vocabnoreading
+\anslabelset{Key vocabulary}
+\begin{vtab}
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  \hline\hd & \thead{Word} & \thead{What it means} \\ \hline
+  & \scaf{\textbf{Remove an edge}} & \scaf{Take a connection out of a graph, such as a collapsed tunnel.} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Reachable} & \cell{9.v2} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Bridge} & \cell{9.v3} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Robust} & \cell{9.v4} \\ \hline
+\end{tabular}
+\end{vtab}
+
+\lessonpart{B}{Key knowledge}\label{know:9}
+\subsection{When a tunnel collapses}\label{sub:9.1}
+A collapse removes an edge. To re-plan: remove it from the adjacency list (from
+\emph{both} vertices' lists), then run BFS again from where the crew are.
+\begin{pycode}
+def remove_tunnel(graph, a, b):
+    graph[a].remove(b)
+    graph[b].remove(a)
+\end{pycode}
+
+\subsection{Bridges}\label{sub:9.2}
+An edge is a \textbf{bridge} if removing it disconnects the graph. A network with no
+bridges is more \textbf{robust}: any one tunnel can fail and every dome can still be
+reached. To test an edge: remove it, run BFS, and see whether every vertex is visited.
+
+\lessonpart{C}{Worked examples}\label{wex:9}
+\begin{workedex}{The M--P tunnel collapses}
+\begin{center}\outpostw\end{center}
+Remove M--P. Fewest tunnels from H to P was H--M--P. Now BFS from H visits
+H, G, L, M, F, P; F is reached from G and P from F, so BFS gives \textbf{H--G--F--P}
+(3 tunnels, length $3+6+2=11$). H--L--F--P also uses 3 tunnels and is shorter, $2+5+2=9$:
+when routes tie on tunnels, check the weights. Everyone can still reach P, so M--P is not a bridge.
+\end{workedex}
+
+\begin{wedo}{Together}
+\pt{a} G--F and G--H both collapse. Which domes can the garage reach?
+\abox{9.wd1a}{1cm}
+\pt{b} Does the outpost graph have any bridges? Explain.
+\abox{9.wd1b}{5cm}
+\end{wedo}
+
+\lessonpart{D}{Practice}\label{prac:9}
+\task For each collapse, find the route from G to M with the fewest tunnels (if two tie, the shorter one), and its length. The first row has been done for you.
+\begin{center}\outpostw\end{center}
+\begin{ctab}
+\begin{tabular}{|SW{2.6cm}|W{4.2cm}|Z{3.3cm}|}
+  \hline\hd & \thead{Collapsed} & \thead{New route G to M} & \thead{Length} \\ \hline
+  & \scaf{none} & \scaf{G--H--M} & \scaf{7} \\ \hline
+  & H--M & \cell{9.t1-r2c2} & \cell{9.t1-r2c3} \\ \hline
+  & G--H & \cell{9.t1-r3c2} & \cell{9.t1-r3c3} \\ \hline
+  & H--M and L--M & \cell{9.t1-r4c2} & \cell{9.t1-r4c3} \\ \hline
+\end{tabular}
+\end{ctab}
+
+\task The crew can afford one new tunnel. Suggest where it should go to make the outpost more robust, and explain.
+\abox{9.t2}{5cm}
+
+\task Write Python that removes the tunnel H--M from the adjacency list \code{outpost} and prints whether M is still in BFS's visit order from G. Assume a function \code{bfs(graph, start)} that returns the visit order.
+\wbox{9.t3}{5cm}
+
+\begin{stretchbox}
+\exttask Describe an algorithm that finds every bridge in a graph using BFS. How many times does it run BFS?
+\abox{9.x4}{5cm}
+\end{stretchbox}
+
+\notesfill
+
+% ════════════════════════════════════════════════════════════════════════════
+%  LESSON 10 — UNIT REVIEW
+% ════════════════════════════════════════════════════════════════════════════
+\sectiondiv{Unit review}{Graphs, BFS and DFS: retrieve and apply}\label{sec:10}
+\lessoncodes{VC2TDI10C02 \textbullet\ VC2TDI10C04}
+\lessonaims{\item Retrieve and apply graphs, BFS and DFS.}{trace BFS and DFS on a new graph.}
+
+\lessonpart{A}{Key vocabulary}\label{vocab:10}
+\vocabnoreading
+\anslabelset{Key vocabulary}
+\begin{vtab}
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  \hline\hd & \thead{Word} & \thead{What it means} \\ \hline
+  & \scaf{\textbf{Vertex}} & \scaf{A point in a graph (plural: vertices).} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Edge} & \cell{10.v2} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Adjacency list} & \cell{10.v3} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Breadth-first search} & \cell{10.v4} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Depth-first search} & \cell{10.v5} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Spanning tree} & \cell{10.v6} \\ \hline
+\end{tabular}
+\end{vtab}
+
+\lessonpart{B}{Key knowledge}\label{know:10}
+\noindent Today's vocabulary is from memory: write each meaning without looking, then
+check against the slide and correct in another colour.
+
+\subsection{A new graph for review}\label{sub:10.1}
+\begin{center}
+\begin{tikzpicture}[line width=0.9pt]
+  \coordinate (A) at (0,0); \coordinate (B) at (18mm,8mm); \coordinate (C) at (18mm,-10mm);
+  \coordinate (D) at (36mm,0); \coordinate (E) at (54mm,8mm); \coordinate (F) at (54mm,-10mm);
+  \draw (A)--node[above]{4}(B) (A)--node[below]{2}(C) (B)--node[right]{1}(C) (B)--node[above]{5}(D)
+        (D)--node[above]{3}(E) (D)--node[below]{6}(F) (E)--node[right]{2}(F);
+  \foreach \v in {A,B,C,D,E,F}{\node[circle, draw=Ink, fill=white, minimum size=6.5mm, inner sep=0pt, font=\headingfont\bfseries\small] at (\v) {\v};}
+\end{tikzpicture}
+\end{center}
+
+\lessonpart{C}{Revision checklist}\label{wex:10}
+\noindent Tick one box for each skill.
+\begin{ctab}\small
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|W{5.8cm}|Z{1.3cm}|Z{1.3cm}|Z{1.3cm}|}
+  \hline \thead{I can\ldots} & \thead{Got it} & \thead{Nearly} & \thead{Not yet} \\ \hline
+  use vertex, edge, degree, path, cycle & & & \\ \hline
+  choose weighted, directed or tree models & & & \\ \hline
+  write an adjacency matrix and list & & & \\ \hline
+  trace BFS with its queue & & & \\ \hline
+  trace DFS with its stack & & & \\ \hline
+  find the route with fewest edges & & & \\ \hline
+  find a spanning tree & & & \\ \hline
+  compare greedy and brute force & & & \\ \hline
+  re-plan when an edge is removed & & & \\ \hline
+\end{tabular}
+\end{ctab}
+
+\lessonpart{D}{Mixed practice}\label{prac:10}
+\task Use the review graph. Write the degree of each vertex, and check the total.
+\begin{center}
+\begin{tikzpicture}[line width=0.9pt, scale=0.9]
+  \coordinate (A) at (0,0); \coordinate (B) at (18mm,8mm); \coordinate (C) at (18mm,-10mm);
+  \coordinate (D) at (36mm,0); \coordinate (E) at (54mm,8mm); \coordinate (F) at (54mm,-10mm);
+  \draw (A)--node[above]{4}(B) (A)--node[below]{2}(C) (B)--node[right]{1}(C) (B)--node[above]{5}(D)
+        (D)--node[above]{3}(E) (D)--node[below]{6}(F) (E)--node[right]{2}(F);
+  \foreach \v in {A,B,C,D,E,F}{\node[circle, draw=Ink, fill=white, minimum size=6.5mm, inner sep=0pt, font=\headingfont\bfseries\small] at (\v) {\v};}
+\end{tikzpicture}
+\end{center}
+\abox{10.t1}{1cm}
+
+\task Write the review graph as an adjacency list.
+\wbox{10.t2}{4.5cm}
+
+\task Trace BFS from A, showing the queue, and write the visit order.
+\wbox{10.t3}{6cm}
+
+\task Trace DFS from A, showing the stack, and write the visit order.
+\wbox{10.t4}{6cm}
+
+\task Which edge is a bridge? Explain.
+\abox{10.t5}{5cm}
+
+\begin{stretchbox}
+\exttask Find the shortest distance from A to F, and the minimum spanning tree's total weight.
+\wbox{10.x6}{6cm}
+\end{stretchbox}
+
+\notesfill
+
+% ════════════════════════════════════════════════════════════════════════════
+%  LESSON 11 — REVISION FOR CAT 3
+% ════════════════════════════════════════════════════════════════════════════
+\sectiondiv{Revision for CAT 3}{Units 5 and 6: searching, sorting, networks and graphs}\label{sec:11}
+\lessoncodes{VC2TDI10C02 \textbullet\ VC2TDI10C04 \textbullet\ VC2TDI10C05}
+\lessonaims{\item Retrieve and practise Units 5 and 6.}{use the revision checklist to find what I still need to practise.}
+
+\lessonpart{A}{Key vocabulary}\label{vocab:11}
+\vocabnoreading
+\anslabelset{Key vocabulary}
+\begin{vtab}
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  \hline\hd & \thead{Word} & \thead{What it means} \\ \hline
+  & \scaf{\textbf{Binary search}} & \scaf{Searching a sorted list by checking the middle and discarding the half that can't hold the target.} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Insertion sort} & \cell{11.v2} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Time complexity} & \cell{11.v3} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Queue} & \cell{11.v4} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Greedy algorithm} & \cell{11.v5} \\ \hline
+\end{tabular}
+\end{vtab}
+
+\lessonpart{B}{Key knowledge}\label{know:11}
+\noindent Today's vocabulary is from memory: write each meaning without looking, then
+check against the slide and correct in another colour.
+
+\subsection{CAT 3}\label{sub:11.1}
+CAT 3 is a paper test in class, with no devices. It covers Units 5 and 6. You will:
+\begin{itemize}
+  \item trace searches and sorts, step by step;
+  \item write an algorithm in VCAA-style pseudocode;
+  \item model a network as a graph, and run BFS and DFS by hand.
+\end{itemize}
+
+\subsection{How to revise}\label{sub:11.2}
+Redo the worked examples without looking, then check. Use the Unit 5 and Unit 6
+checklists to choose what to practise.
+
+\lessonpart{C}{What CAT 3 asks}\label{wex:11}
+\begin{infobox}{Showing your working}
+In a trace, write every step, not just the answer: the list after each pass; low, high
+and mid; the queue or stack after each visit. Most marks are for the steps.
+\end{infobox}
+
+\begin{infobox}{Pseudocode}
+Use \kw{Algorithm}, \kw{If}\ldots\kw{Do}, \kw{While}\ldots\kw{Do},
+\kw{For}\ldots\kw{To}\ldots\kw{Do}, \kw{Return} and ←. Indent each block.
+\end{infobox}
+
+\lessonpart{D}{Practice test}\label{prac:11}
+\task Trace a binary search for 40 in \code{[5, 12, 19, 26, 33, 40, 47]}, showing low, high and mid each step.
+\wbox{11.t1}{5cm}
+
+\task Sort \code{[7, 3, 9, 2, 5]} with selection sort, writing the list after each pass.
+\wbox{11.t2}{5cm}
+
+\task Write bubble sort in VCAA-style pseudocode.
+\wbox{11.t3}{8cm}
+
+\task A rover network has sites A--E with tracks A--B, A--C, B--D, C--D, D--E. Draw the graph, then write the BFS and DFS orders from A, taking neighbours alphabetically.
+\wbox{11.t4}{8cm}
+
+\task A list grows from 1000 to 4000 items. Describe what happens to the worst-case steps of linear and of binary search.
+\abox{11.t5}{5cm}
+
+\begin{stretchbox}
+\exttask Explain why a greedy route planner might be used for a delivery company with 500 stops, even though it isn't always optimal.
+\abox{11.x6}{5cm}
+\end{stretchbox}
+
+\notesfill
+
+% ── Back matter ─────────────────────────────────────────────────────────────
+\clearpage
+\markboth{Glossary}{Glossary}
+\phantomsection\label{sec:glossary}
+{\headingfont\bfseries\LARGE Glossary}\par\vspace{1mm}\noindent\rule{\linewidth}{0.6pt}\par\vspace{2mm}
+\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{|W{3.0cm}|Z{1.2cm}|W{6.0cm}|}
+  \hline \thead{Word} & \thead{Lesson} & \thead{Meaning} \\ \hline
+  \endfirsthead
+  \hline \thead{Word} & \thead{Lesson} & \thead{Meaning} \\ \hline
+  \endhead
+  Adjacency list & 3 & For each vertex, a list of its neighbours. \\ \hline
+  Adjacency matrix & 3 & A table with a row and column for each vertex, with 1 where two vertices are joined. \\ \hline
+  Adjacent & 3 & Joined by an edge. \\ \hline
+  Backtrack & 5 & Go back to the last vertex that still has an unvisited neighbour. \\ \hline
+  Binary search & 11 & Searching a sorted list by checking the middle and discarding the half that can't hold the target. \\ \hline
+  Breadth-first search & 4 & A traversal that visits all vertices one edge away, then two, and so on. \\ \hline
+  Bridge & 9 & An edge whose removal disconnects the graph. \\ \hline
+  Brute force & 8 & Trying every possibility until the answer is found. \\ \hline
+  Connected & 1 & Having a path between every pair of vertices. \\ \hline
+  Cycle & 1 & A path that returns to its starting vertex. \\ \hline
+  Dead end & 5 & A vertex with no unvisited neighbours. \\ \hline
+  Degree & 1 & The number of edges that meet at a vertex. \\ \hline
+  Depth-first search & 5 & A traversal that follows one path as far as it can, then backtracks. \\ \hline
+  Dijkstra's algorithm & 6 & An algorithm that finds shortest distances in a weighted graph, always settling the closest unsettled vertex next. \\ \hline
+  Directed graph & 2 & A graph whose edges have a direction, drawn as arrows. \\ \hline
+  Distance & 6 & The total weight of a route. \\ \hline
+  Edge & 1 & A line joining two vertices. \\ \hline
+  Graph & 1 & A set of vertices joined by edges. \\ \hline
+  Greedy algorithm & 8 & An algorithm that always makes the choice that looks best right now. \\ \hline
+  Heuristic & 8 & A rule of thumb that is fast and usually good, but not guaranteed best. \\ \hline
+  Insertion sort & 11 & Take each item in turn and slide it left into its place among the items already sorted. \\ \hline
+  Minimum spanning tree & 7 & The spanning tree with the smallest total weight. \\ \hline
+  Model & 2 & A simplified representation of a real situation, keeping only what matters. \\ \hline
+  Neighbour & 3 & A vertex joined to a given vertex by an edge. \\ \hline
+  Optimal & 8 & The best possible. \\ \hline
+  Parent & 6 & In a search, the vertex from which another vertex was first reached. \\ \hline
+  Path & 1 & A route along edges that never repeats a vertex. \\ \hline
+  Prim's algorithm & 7 & Builds a minimum spanning tree by repeatedly adding the cheapest edge from the tree to a new vertex. \\ \hline
+  Queue & 4 & An ADT where the first item added is the first removed (FIFO). \\ \hline
+  Reachable & 9 & Able to be reached from a given vertex by some path. \\ \hline
+  Remove an edge & 9 & Take a connection out of a graph, such as a collapsed tunnel. \\ \hline
+  Robust & 9 & Still working when part of it fails. \\ \hline
+  Shortest path & 6 & The route between two vertices with the smallest total weight (or fewest edges). \\ \hline
+  Spanning tree & 7 & A tree that includes every vertex of a graph. \\ \hline
+  Stack & 5 & An ADT where the last item added is the first removed (LIFO). \\ \hline
+  Start vertex & 4 & The vertex a search begins from. \\ \hline
+  Subgraph & 7 & A graph made from some of another graph's vertices and edges. \\ \hline
+  Symmetric & 3 & The same when reflected across the diagonal: true of every undirected graph's matrix. \\ \hline
+  Time complexity & 11 & A description of how an algorithm's steps grow with the input size. \\ \hline
+  Travelling salesperson problem & 8 & Finding the shortest trip that visits every place once and returns to the start. \\ \hline
+  Traverse & 4 & Visit every vertex of a graph in a systematic order. \\ \hline
+  Tree & 2 & A connected graph with no cycles. \\ \hline
+  Vertex & 1 & A point in a graph (plural: vertices). \\ \hline
+  Visited & 4 & Already reached by the search, so not to be added again. \\ \hline
+  Weight & 2 & The number on an edge. \\ \hline
+  Weighted graph & 2 & A graph whose edges carry numbers, such as distance, time or cost. \\ \hline
+\end{longtable}
+\renewcommand{\arraystretch}{1}
+
+\padtofour
+\end{document}

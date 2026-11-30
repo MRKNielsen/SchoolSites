@@ -1,0 +1,1317 @@
+% ============================================================
+%  Unit 5 · Searching \& Sorting — Lesson Booklet (A5)
+%  Year 10 · Intro to Algorithms & Computer Science · 2027
+%  Victorian Curriculum F–10 v2.0 Digital Technologies, Levels 9–10
+%
+%  Same structure as Unit 1 (secure-systems/booklet): shared style
+%  ../../booklet-style.tex; learning intentions match <unit>/planner-data.json;
+%  a lesson with the week's reading runs A reading · B vocabulary ·
+%  C key questions (facing pages) · D knowledge · E worked · F practice,
+%  any other lesson A vocabulary · B knowledge · C worked · D practice.
+%  Build: python3 fill.py Searching_Sorting_Booklet_Yr10  (xelatex three times plus page fill).
+%  Answer keys are literal (3.t1-r2c2, 3.kq1, 3.wd1b ...) and never change.
+% ============================================================
+\documentclass[11pt,a5paper,twoside]{article}
+\newcommand{\unitname}{Searching \& Sorting}
+\newcommand{\unitcaps}{SEARCHING \& SORTING}
+\newcommand{\unitnum}{5}
+\def\abbase{Searching_Sorting_Booklet_Yr10}
+\input{../../booklet-style.tex}
+\hypersetup{pdftitle={Unit 5 · Searching \& Sorting — Lesson Booklet},
+  pdfsubject={Year 10 Intro to Algorithms & Computer Science, Victorian Curriculum F–10 v2.0}}
+
+% Lesson 1: a magnifying glass
+\newcommand\symi{\begin{tikzpicture}[Ink, line width=1.6pt]
+  \draw (-2mm,2mm) circle (6.5mm); \draw[line width=2.6pt, line cap=round] (2.8mm,-2.8mm) -- (9mm,-9mm);
+\end{tikzpicture}}
+% Lesson 2: halving
+\newcommand\symii{\begin{tikzpicture}[Ink, line width=1.1pt]
+  \draw (-11mm,6mm) rectangle (11mm,10mm); \fill (0,-1mm) rectangle (11mm,3mm); \draw (-11mm,-1mm) rectangle (0,3mm);
+  \fill (0,-8mm) rectangle (5.5mm,-4mm); \draw (5.5mm,-8mm) rectangle (11mm,-4mm);
+\end{tikzpicture}}
+% Lesson 3: two growth curves
+\newcommand\symiii{\begin{tikzpicture}[Ink, line width=1.3pt]
+  \draw[-{Stealth[length=1.8mm]}] (-10mm,-10mm) -- (-10mm,10mm); \draw[-{Stealth[length=1.8mm]}] (-10mm,-10mm) -- (11mm,-10mm);
+  \draw (-10mm,-10mm) -- (9mm,8mm); \draw[line width=1.8pt] (-10mm,-10mm) .. controls (2mm,-8mm) and (6mm,-7mm) .. (10mm,-5mm);
+\end{tikzpicture}}
+% Lesson 4: bars, the smallest picked out
+\newcommand\symiv{\begin{tikzpicture}[Ink, line width=1pt]
+  \foreach \h [count=\i] in {12,7,16,4,10}{\draw (\i*4mm-12mm,-10mm) rectangle ++(3mm,\h mm);}
+  \fill (4mm,-10mm) rectangle ++(3mm,4mm); \draw[-{Stealth[length=2mm]}, line width=1.2pt] (5.5mm,-3mm) to[bend right=40] (-8.5mm,4mm);
+\end{tikzpicture}}
+% Lesson 5: a card slid into place
+\newcommand\symv{\begin{tikzpicture}[Ink, line width=1.1pt]
+  \foreach \x in {-10,-4,6}{\draw[rounded corners=0.8mm] (\x mm,-8mm) rectangle ++(5mm,9mm);}
+  \fill[rounded corners=0.8mm] (0.5mm,3mm) rectangle ++(5mm,9mm); \draw[-{Stealth[length=2mm]}] (3mm,2mm) -- (3mm,-6mm);
+\end{tikzpicture}}
+% Lesson 6: bubbles
+\newcommand\symvi{\begin{tikzpicture}[Ink, line width=1.2pt]
+  \draw (-5mm,-6mm) circle (4mm); \draw (4mm,1mm) circle (3mm); \fill (-3mm,7mm) circle (2mm); \draw (7mm,9mm) circle (1.5mm);
+\end{tikzpicture}}
+% Lesson 7: sorted bars
+\newcommand\symvii{\begin{tikzpicture}[Ink, line width=1pt]
+  \foreach \h [count=\i] in {4,7,10,13,16}{\fill (\i*4mm-12mm,-9mm) rectangle ++(3mm,\h mm);}
+\end{tikzpicture}}
+% Lesson 8: an empty list and a one-item list
+\newcommand\symviii{\begin{tikzpicture}[Ink, line width=1.3pt]
+  \node[font=\codefont\Large] at (-5mm,4mm) {[\,]}; \node[font=\codefont\Large] at (5mm,-5mm) {[7]};
+\end{tikzpicture}}
+% Lesson 9: divide and conquer tree
+\newcommand\symix{\begin{tikzpicture}[Ink, line width=1.1pt]
+  \fill (-6mm,7mm) rectangle (6mm,11mm);
+  \draw (-12mm,0) rectangle (-1mm,4mm); \draw (1mm,0) rectangle (12mm,4mm);
+  \foreach \x in {-12,-6.5,1,6.5}{\draw (\x mm,-8mm) rectangle ++(5.5mm,4mm);}
+  \draw (0,7mm) -- (-6.5mm,4mm) (0,7mm) -- (6.5mm,4mm);
+\end{tikzpicture}}
+% Lesson 10: a signpost
+\newcommand\symx{\begin{tikzpicture}[Ink, line width=1.2pt]
+  \draw[line width=1.8pt] (0,-12mm) -- (0,11mm);
+  \fill (0,4mm) -- (9mm,4mm) -- (12mm,7mm) -- (9mm,10mm) -- (0,10mm) -- cycle;
+  \fill (0,-6mm) -- (-9mm,-6mm) -- (-12mm,-3mm) -- (-9mm,0) -- (0,0) -- cycle;
+\end{tikzpicture}}
+% Lesson 11: a checklist
+\newcommand\symxi{\begin{tikzpicture}[Ink, line width=1.1pt]
+  \foreach \y in {6,0,-6}{\draw (-9mm,\y mm-2mm) rectangle ++(4mm,4mm); \draw (-2mm,\y mm) -- (9mm,\y mm);}
+  \draw[line width=1.5pt] (-8.5mm,6mm) -- (-7.3mm,4.8mm) -- (-5mm,8mm);
+\end{tikzpicture}}
+
+\begin{document}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\pdfbookmark[1]{Cover}{cover}
+
+% ── Cover: the unit cover art, full bleed; name box and label drawn over it ──
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture, overlay]
+  \fill[WbCream] (current page.south west) rectangle (current page.north east);
+  \node[anchor=north, inner sep=0pt] at ([yshift=4mm]current page.north)
+    {\includegraphics[width=\paperwidth]{../../covers/searching-sorting.jpg}};
+  \node[anchor=north east, fill=white, draw=WbNavy, line width=0.6pt, rounded corners=1.2mm,
+        inner xsep=2mm, inner ysep=1.8mm, text width=30mm, font=\headingfont\footnotesize, text=WbNavy]
+    at ([xshift=-6mm, yshift=-13mm]current page.north east)
+    {\textbf{Name}\par\vspace{4mm}\hrule\vspace{2mm}\textbf{Class}\par\vspace{4mm}\hrule};
+  \node[anchor=south east, fill=white, draw=WbNavy, line width=0.6pt, rounded corners=1.2mm,
+        inner xsep=2.6mm, inner ysep=2mm, font=\headingfont\bfseries, text=WbNavy, align=right]
+    at ([xshift=-6mm, yshift=6mm]current page.south east)
+    {Lesson Booklet\\[-1pt]{\normalfont\headingfont\scriptsize Year 10 \textbullet\ 2027}};
+\end{tikzpicture}
+\mbox{}
+\clearpage
+
+% ── Inside cover ─────────────────────────────────────────────────────────────
+\thispagestyle{plain}
+{\headingfont\bfseries\fontsize{22}{26}\selectfont Searching \& Sorting}\par\vspace{1mm}
+{\headingfont\large Unit 5 \textbullet\ Lesson Booklet \textbullet\ Year 10}\par\vspace{1mm}
+{\small\itshape Victorian Curriculum 2.0: VC2TDI10C02 \textbullet\ VC2TDI10C04 \textbullet\ VC2TDI10C05}\par\vspace{3mm}
+
+\begin{missionbox}{Mission 5 \textbullet\ Ten thousand rocks}
+The rovers have been busy. The sample archive now holds ten thousand rocks,
+each with a number, a mass and a mineral reading. Earth wants the heaviest fifty, by
+tomorrow. A crew member wants to know if sample 7342 has been tested.
+
+Looking through every rock by hand would take weeks. This unit is about doing it in
+seconds: how to find things fast, how to put things in order, and how to tell which
+method is faster.
+\end{missionbox}
+
+\begin{countrybox}{Acknowledgement of Country}
+This booklet was created on the unceded Country of the Wurundjeri Woi-wurrung people of the Kulin Nation. We acknowledge Elders past, present and emerging.
+\end{countrybox}
+\clearpage
+
+\thispagestyle{plain}
+\begin{infobox}{How this booklet works}
+One section for each lesson. The week's first lesson starts with a reading:\par\smallskip
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}>{\RaggedRight}p{19mm}>{\RaggedRight\arraybackslash}p{78mm}@{}}
+\textbf{Part A} & the reading --- done before the lesson \\
+\textbf{Part B} & key vocabulary, from the reading \\
+\textbf{Part C} & four key questions on the reading \\
+\textbf{Part D} & key knowledge --- the ideas, set out \\
+\textbf{Part E} & worked examples: I do, then We do \\
+\textbf{Part F} & practice on your own, then a stretch \\
+\end{tabular}
+
+\smallskip
+Other lessons start at key vocabulary, copied from the slide.
+
+\smallskip
+\begin{tabular}{@{}>{\RaggedRight}p{26mm}>{\RaggedRight\arraybackslash}p{71mm}@{}}
+\textbf{I do} \tagicon{\icodots{1}} & your teacher works an example (solid frame) \\
+\textbf{We do} \tagicon{\icodots{2}} & you try one together (dashed frame) \\
+\textbf{Reading} \tagicon{\icoread} & a passage to read (thin frame) \\
+\textbf{Mission} \tagicon{\icomission} & the Outpost Kepler story (rounded frame) \\
+\textbf{Stretch} \tagicon{\icoup} & for when you're ready for more (double frame) \\
+\end{tabular}
+\renewcommand{\arraystretch}{1}
+\end{infobox}
+
+\begin{infobox}{Algorithms first}
+Most of this unit is done by hand: you will search and sort small lists on paper,
+step by step, before coding them in the workbooks. CAT 3 asks you to trace searches and
+sorts and to write an algorithm in pseudocode.
+\end{infobox}
+\clearpage
+
+% ── Contents ────────────────────────────────────────────────────────────────
+\markboth{Contents}{Contents}
+{\headingfont\bfseries\LARGE Contents}\par\vspace{1mm}\noindent\rule{\linewidth}{0.6pt}\par\vspace{2mm}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{|Z{1.4cm}|W{6.6cm}|Z{1.6cm}|}
+  \hline \thead{Lesson} & \thead{Title} & \thead{Page} \\ \hline
+
+  1 & \hyperref[sec:1]{Linear search} & \pageref{sec:1} \\ \hline
+  2 & \hyperref[sec:2]{Binary search} & \pageref{sec:2} \\ \hline
+  3 & \hyperref[sec:3]{How fast is fast?} & \pageref{sec:3} \\ \hline
+  4 & \hyperref[sec:4]{Selection sort} & \pageref{sec:4} \\ \hline
+  5 & \hyperref[sec:5]{Insertion sort} & \pageref{sec:5} \\ \hline
+  6 & \hyperref[sec:6]{Bubble sort} & \pageref{sec:6} \\ \hline
+  7 & \hyperref[sec:7]{Sorting in pseudocode} & \pageref{sec:7} \\ \hline
+  8 & \hyperref[sec:8]{Testing algorithms} & \pageref{sec:8} \\ \hline
+  9 & \hyperref[sec:9]{Divide and conquer} & \pageref{sec:9} \\ \hline
+  10 & \hyperref[sec:10]{Choosing an algorithm} & \pageref{sec:10} \\ \hline
+  11 & \hyperref[sec:11]{Unit review} & \pageref{sec:11} \\ \hline
+  --- & \hyperref[sec:glossary]{Glossary} & \pageref{sec:glossary} \\ \hline
+\end{tabular}
+\renewcommand{\arraystretch}{1}
+
+% ════════════════════════════════════════════════════════════════════════════
+%  LESSON 1 — LINEAR SEARCH
+% ════════════════════════════════════════════════════════════════════════════
+\sectiondiv{Linear search}{Checking every item, one by one}\label{sec:1}
+\lessoncodes{VC2TDI10C04 \textbullet\ VC2TDI10C02}
+\lessonaims{\item Implement linear search.\item Count the comparisons it makes in the best and worst cases.}{search the cargo manifest for a faulty part and say how many checks the worst case takes.}
+
+\lessonpart{A}{Key vocabulary}\label{vocab:1}
+\vocabnoreading
+\anslabelset{Key vocabulary}
+\begin{vtab}
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  \hline\hd & \thead{Word} & \thead{What it means} \\ \hline
+  & \scaf{\textbf{Search}} & \scaf{Find whether an item is in a collection, and where.} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Linear search} & \cell{1.v2} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Target} & \cell{1.v3} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Comparison} & \cell{1.v4} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Best case} & \cell{1.v5} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Worst case} & \cell{1.v6} \\ \hline
+\end{tabular}
+\end{vtab}
+
+\lessonpart{B}{Key knowledge}\label{know:1}
+\subsection{The algorithm}\label{sub:1.1}
+\begin{pseudo}
+\kw{Algorithm} LinearSearch(L, target)
+  \kw{For} i \kw{from} 0 \kw{To} length(L) - 1 \kw{Do}
+    \kw{If} L[i] = target \kw{Do}
+      \kw{Return} i
+  \kw{Return} -1   \cmt{// not found}
+\end{pseudo}
+It works on \emph{any} list, sorted or not.
+
+\subsection{Counting comparisons}\label{sub:1.2}
+With $n$ items: \textbf{best case} 1 comparison (the target is first); \textbf{worst
+case} $n$ comparisons (the target is last, or not there at all). Double the list, and
+the worst case doubles too.
+
+\lessonpart{C}{Worked examples}\label{wex:1}
+\begin{workedex}{Find sample 31}
+\code{L = [17, 42, 8, 31, 26]}, target 31.\\[3pt]
+\code{L[0]} = 17? no. \code{L[1]} = 42? no. \code{L[2]} = 8? no. \code{L[3]} = 31? \textbf{yes}.\\[3pt]
+Returns 3, after 4 comparisons.
+\end{workedex}
+
+\begin{wedo}{Same list}
+\pt{a} How many comparisons to search for 26?
+\abox{1.wd1a}{1cm}
+\pt{b} How many comparisons to search for 50, and what is returned?
+\abox{1.wd1b}{1cm}
+\end{wedo}
+
+\lessonpart{D}{Practice}\label{prac:1}
+\task Use \code{L = [5, 19, 3, 27, 11, 8, 30]}. The first row has been done for you.
+\begin{ctab}
+\begin{tabular}{|SZ{1.8cm}|Z{3.6cm}|Z{4.7cm}|}
+  \hline\hd & \thead{Target} & \thead{Comparisons} & \thead{Returned} \\ \hline
+  & \scaf{19} & \scaf{2} & \scaf{1} \\ \hline
+  & 5 & \cell{1.t1-r2c2} & \cell{1.t1-r2c3} \\ \hline
+  & 11 & \cell{1.t1-r3c2} & \cell{1.t1-r3c3} \\ \hline
+  & 30 & \cell{1.t1-r4c2} & \cell{1.t1-r4c3} \\ \hline
+  & 4 & \cell{1.t1-r5c2} & \cell{1.t1-r5c3} \\ \hline
+\end{tabular}
+\end{ctab}
+
+\task Write \code{linear\_search(L, target)} in Python.
+\wbox{1.t2}{5cm}
+
+\task The archive holds 10\,000 samples. What is the worst-case number of comparisons, and when does it happen?
+\abox{1.t3}{5cm}
+
+\begin{stretchbox}
+\exttask Change the algorithm so it returns how many times the target appears, not where. How many comparisons does it always make, and why?
+\abox{1.x4}{5cm}
+\end{stretchbox}
+
+\notesfill
+
+% ════════════════════════════════════════════════════════════════════════════
+%  LESSON 2 — BINARY SEARCH
+% ════════════════════════════════════════════════════════════════════════════
+\sectiondiv{Binary search}{Halving the list each time --- if it is sorted}\label{sec:2}
+\lessoncodes{VC2TDI10C04 \textbullet\ VC2TDI10C02}
+\lessonaims{\item Explain why binary search needs sorted data.\item Trace and implement binary search.}{trace binary search on the sorted manifest and count how many halvings it takes.}
+
+\lessonpart{A}{Key vocabulary}\label{vocab:2}
+\vocabnoreading
+\anslabelset{Key vocabulary}
+\begin{vtab}
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  \hline\hd & \thead{Word} & \thead{What it means} \\ \hline
+  & \scaf{\textbf{Binary search}} & \scaf{Searching a sorted list by checking the middle and discarding the half that can't hold the target.} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Sorted} & \cell{2.v2} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Midpoint} & \cell{2.v3} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{low and high} & \cell{2.v4} \\ \hline
+\end{tabular}
+\end{vtab}
+
+\lessonpart{B}{Key knowledge}\label{know:2}
+\subsection{The idea}\label{sub:2.1}
+Look at the middle item. If it is the target, stop. If the target is smaller, it can
+only be in the left half; if bigger, the right half. Each comparison throws away half
+of what is left. This only works if the list is \textbf{sorted}.
+
+\subsection{The algorithm}\label{sub:2.2}
+\begin{pseudo}
+\kw{Algorithm} BinarySearch(L, target)
+  low ← 0
+  high ← length(L) - 1
+  \kw{While} low ≤ high \kw{Do}
+    mid ← (low + high) div 2
+    \kw{If} L[mid] = target \kw{Do}
+      \kw{Return} mid
+    \kw{Else If} L[mid] < target \kw{Do}
+      low ← mid + 1
+    \kw{Else}
+      high ← mid - 1
+  \kw{Return} -1
+\end{pseudo}
+\code{div} divides and drops the remainder, like Python's \code{//}.
+
+\lessonpart{C}{Worked examples}\label{wex:2}
+\begin{workedex}{Find 42}
+\code{L = [3, 8, 15, 21, 30, 42, 57]} \quad (positions 0--6)
+\begin{center}\renewcommand{\arraystretch}{1.25}\small
+\begin{tabular}{|c|c|c|c|l|}\hline \textbf{low} & \textbf{high} & \textbf{mid} & \textbf{L[mid]} & \textbf{Action}\\\hline
+0 & 6 & 3 & 21 & 21 < 42, so low ← 4\\\hline 4 & 6 & 5 & 42 & found: return 5\\\hline\end{tabular}
+\end{center}
+Two comparisons, where linear search needed six.
+\end{workedex}
+
+\begin{wedo}{Same list, find 8}
+\pt{a} Complete the trace table.
+\begin{center}\renewcommand{\arraystretch}{1.6}\small
+\begin{tabular}{|p{1cm}|p{1cm}|p{1cm}|p{1.3cm}|p{3.5cm}|}\hline \textbf{low} & \textbf{high} & \textbf{mid} & \textbf{L[mid]} & \textbf{Action}\\\hline
+ & & & & \\\hline & & & & \\\hline & & & & \\\hline\end{tabular}
+\end{center}
+\end{wedo}
+
+\lessonpart{D}{Practice}\label{prac:2}
+\task Trace a binary search for 64 in \code{[2, 9, 14, 23, 31, 47, 52, 64, 77, 90]}. The first row has been done for you.
+\begin{ctab}
+\begin{tabular}{|SZ{1.3cm}|Z{1.3cm}|Z{1.3cm}|Z{1.6cm}|W{4.1cm}|}
+  \hline\hd & \thead{low} & \thead{high} & \thead{mid} & \thead{L[mid]} & \thead{Action} \\ \hline
+  & \scaf{0} & \scaf{9} & \scaf{4} & \scaf{31} & \scaf{31 < 64, so low ← 5} \\ \hline
+  & \cell{2.t1-r2c1} & \cell{2.t1-r2c2} & \cell{2.t1-r2c3} & \cell{2.t1-r2c4} & \cell{2.t1-r2c5} \\ \hline
+  & \cell{2.t1-r3c1} & \cell{2.t1-r3c2} & \cell{2.t1-r3c3} & \cell{2.t1-r3c4} & \cell{2.t1-r3c5} \\ \hline
+  & \cell{2.t1-r4c1} & \cell{2.t1-r4c2} & \cell{2.t1-r4c3} & \cell{2.t1-r4c4} & \cell{2.t1-r4c5} \\ \hline
+\end{tabular}
+\end{ctab}
+
+\task Explain why binary search gives the wrong answer on \code{[30, 4, 17, 8, 25]}.
+\abox{2.t2}{5cm}
+
+\task Turn the pseudocode for binary search into Python.
+\wbox{2.t3}{8cm}
+
+\begin{stretchbox}
+\exttask Trace a binary search for 5 in \code{[2, 9, 14, 23, 31, 47, 52, 64, 77, 90]}. How do you know when it isn't there?
+\wbox{2.x4}{6cm}
+\end{stretchbox}
+
+\notesfill
+
+% ════════════════════════════════════════════════════════════════════════════
+%  LESSON 3 — HOW FAST IS FAST?
+% ════════════════════════════════════════════════════════════════════════════
+\sectiondiv{How fast is fast?}{Counting steps as the input grows}\label{sec:3}
+\lessoncodes{VC2TDI10C02 \textbullet\ VC2TDI10C05}
+\lessonaims{\item Compare algorithms by counting steps as the input grows.\item Describe growth in words (doubles, stays the same, grows by one step).}{use a step-count table to explain why binary search wins on large manifests.}
+
+\lessonpart{A}{The reading}\label{read:3}
+\beforelesson
+
+\begin{readingbox}{Reading R11 --- Finding things fast}
+Imagine a phone book with a million names, and you want to find ``Nguyen''. You could
+start at page one and read every name until you reach it. That is a
+\textbf{linear search}, and on average it means reading half a million names. Nobody
+does that. You open the book near the middle, see you have landed in ``M'', and know
+straight away that ``N'' is further on. Half the book is ruled out in one look.
+
+Repeat that --- open the remaining part in its middle, discard the wrong half --- and
+the book shrinks fast: a million names, then half a million, a quarter of a million,
+and so on. After about twenty looks you are down to one name. That is
+\textbf{binary search}, and twenty against half a million is the difference between a
+second and a day.
+
+To compare algorithms fairly, computer scientists don't time them with a stopwatch,
+because a faster computer would win whatever the method. Instead they count the
+\textbf{steps} each one takes and ask how that count \textbf{grows} as the input gets
+bigger. Linear search grows in step with the list: twice the names, twice the work.
+Binary search grows by just one step each time the list doubles. This way of describing
+growth is the start of \textbf{time complexity}, a big idea in VCE Algorithmics.
+
+There is a catch. Binary search only works if the list is \textbf{sorted}. A phone book
+is sorted for exactly this reason. Sorting takes work too, so a list that will be
+searched only once may not be worth sorting. A list searched thousands of times
+certainly is.
+\end{readingbox}
+
+\lessonpart{B}{Key vocabulary}\label{vocab:3}
+\vocabintro
+\anslabelset{Key vocabulary}
+\begin{vtab}
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  \hline\hd & \thead{Word} & \thead{What it means, from the reading} \\ \hline
+  & \scaf{\textbf{Step}} & \scaf{One basic action of an algorithm, such as a comparison.} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Input size} & \cell{3.v2} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Growth} & \cell{3.v3} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Time complexity} & \cell{3.v4} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Efficient} & \cell{3.v5} \\ \hline
+\end{tabular}
+\end{vtab}
+
+\kqpart\label{kq:3}
+\kqintro
+\kq{3.kq1}{Why is linear search slow on a phone book?}{\kqbox}
+\kq{3.kq2}{How does binary search rule out half the book with one look?}{\kqbox}
+\kqturn
+\kq{3.kq3}{Why do computer scientists count steps rather than use a stopwatch?}{\kqbox}
+\kq{3.kq4}{When is it not worth sorting a list before searching it?}{\kqbox}
+
+\lessonpart{D}{Key knowledge}\label{know:3}
+\subsection{Worst-case steps}\label{sub:3.1}
+\begin{ctab}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|Z{2.8cm}|Z{3.4cm}|Z{3.4cm}|}
+  \hline \thead{List size $n$} & \thead{Linear search} & \thead{Binary search} \\ \hline
+  8 & 8 & 4 \\ \hline
+  16 & 16 & 5 \\ \hline
+  1\,000 & 1\,000 & 10 \\ \hline
+  1\,000\,000 & 1\,000\,000 & 20 \\ \hline
+\end{tabular}
+\end{ctab}
+
+\subsection{Describing growth in words}\label{sub:3.2}
+\textbf{Stays the same:} the steps don't depend on $n$ (looking at the first item).\\
+\textbf{Grows by one step when $n$ doubles:} binary search.\\
+\textbf{Doubles when $n$ doubles:} linear search.\\
+\textbf{Quadruples when $n$ doubles:} comparing every item with every other.
+
+\lessonpart{E}{Worked examples}\label{wex:3}
+\begin{workedex}{Every pair}
+\textit{To find duplicate samples, compare every sample with every other.}\\[3pt]
+With 4 samples there are 6 pairs; with 8 samples, 28; with 16, 120.\\[3pt]
+Each time $n$ doubles, the work roughly \textbf{quadruples}. With 10\,000 samples that's
+about 50 million comparisons --- worth a smarter method.
+\end{workedex}
+
+\begin{wedo}{Together}
+\pt{a} A list grows from 1000 to 2000 items. How many more worst-case steps does binary search need?
+\abox{3.wd1a}{1cm}
+\pt{b} How many more does linear search need?
+\abox{3.wd1b}{1cm}
+\end{wedo}
+
+\lessonpart{F}{Practice}\label{prac:3}
+\task Describe how each algorithm's work grows when the input doubles. The first row has been done for you.
+\begin{ctab}
+\begin{tabular}{|SW{5.0cm}|W{5.1cm}|}
+  \hline\hd & \thead{Algorithm} & \thead{When $n$ doubles, the steps\ldots} \\ \hline
+  & \scaf{Print the first item} & \scaf{stay the same} \\ \hline
+  & Add up every item & \cell{3.t1-r2} \\ \hline
+  & Binary search & \cell{3.t1-r3} \\ \hline
+  & Compare every pair of items & \cell{3.t1-r4} \\ \hline
+\end{tabular}
+\end{ctab}
+
+\task The archive has 10\,000 sorted samples and is searched 5\,000 times a day. Compare the total worst-case comparisons for linear and binary search.
+\wbox{3.t2}{5cm}
+
+\task Explain why timing two programs on different laptops is not a fair way to compare their algorithms.
+\abox{3.t3}{5cm}
+
+\begin{stretchbox}
+\exttask How many worst-case steps does binary search need for a list of 1 billion items? Explain how you worked it out.
+\abox{3.x4}{5cm}
+\end{stretchbox}
+
+\notesfill
+
+% ════════════════════════════════════════════════════════════════════════════
+%  LESSON 4 — SELECTION SORT
+% ════════════════════════════════════════════════════════════════════════════
+\sectiondiv{Selection sort}{Find the smallest, put it next}\label{sec:4}
+\lessoncodes{VC2TDI10C02 \textbullet\ VC2TDI10C04}
+\lessonaims{\item Sort by hand with selection sort, recording each pass.\item Implement selection sort.}{show every pass of selection sort on the supply crates and code it.}
+
+\lessonpart{A}{Key vocabulary}\label{vocab:4}
+\vocabnoreading
+\anslabelset{Key vocabulary}
+\begin{vtab}
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  \hline\hd & \thead{Word} & \thead{What it means} \\ \hline
+  & \scaf{\textbf{Sort}} & \scaf{Put items in order.} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Selection sort} & \cell{4.v2} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Pass} & \cell{4.v3} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Swap} & \cell{4.v4} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Sorted part} & \cell{4.v5} \\ \hline
+\end{tabular}
+\end{vtab}
+
+\lessonpart{B}{Key knowledge}\label{know:4}
+\subsection{The method}\label{sub:4.1}
+On each pass, look through the \emph{unsorted} part, find the smallest item, and swap
+it with the first unsorted item. The sorted part grows by one each pass. With $n$ items
+you need $n-1$ passes.
+
+\subsection{In Python}\label{sub:4.2}
+\begin{pycode}
+def selection_sort(L):
+    for i in range(len(L) - 1):
+        smallest = i
+        for j in range(i + 1, len(L)):
+            if L[j] < L[smallest]:
+                smallest = j
+        L[i], L[smallest] = L[smallest], L[i]
+\end{pycode}
+\code{a, b = b, a} swaps two values in one line.
+
+\lessonpart{C}{Worked examples}\label{wex:4}
+\begin{workedex}{Sort [29, 10, 14, 37, 13]}
+Sorted part in \textbf{bold}.\\[3pt]
+Pass 1: smallest is 10; swap with 29 \quad $\to$ [\textbf{10}, 29, 14, 37, 13]\\
+Pass 2: smallest left is 13; swap with 29 \quad $\to$ [\textbf{10, 13}, 14, 37, 29]\\
+Pass 3: smallest left is 14; already in place \quad $\to$ [\textbf{10, 13, 14}, 37, 29]\\
+Pass 4: smallest left is 29; swap with 37 \quad $\to$ [\textbf{10, 13, 14, 29}, 37]\\[3pt]
+4 passes for 5 items; the last item is in place automatically.
+\end{workedex}
+
+\begin{wedo}{Together}
+\textit{Sort [8, 3, 6, 1] with selection sort.}
+\pt{a} Write the list after each pass.
+\wbox{4.wd1a}{4cm}
+\end{wedo}
+
+\lessonpart{D}{Practice}\label{prac:4}
+\task Sort \code{[64, 25, 12, 22, 11]} with selection sort, writing the list after each pass. The first row has been done for you.
+\begin{ctab}
+\begin{tabular}{|SZ{2.2cm}|W{7.9cm}|}
+  \hline\hd & \thead{After pass} & \thead{List} \\ \hline
+  & \scaf{1} & \scaf{[11, 25, 12, 22, 64]} \\ \hline
+  & 2 & \cell{4.t1-r2} \\ \hline
+  & 3 & \cell{4.t1-r3} \\ \hline
+  & 4 & \cell{4.t1-r4} \\ \hline
+\end{tabular}
+\end{ctab}
+
+\task How many comparisons does selection sort make on 5 items? (Pass 1 compares the first item with the other 4.)
+\wbox{4.t2}{3cm}
+
+\task A list is already sorted. Does selection sort finish any faster? Explain.
+\abox{4.t3}{5cm}
+
+\begin{stretchbox}
+\exttask Change the Python so it sorts from largest to smallest. Which one character changes?
+\abox{4.x4}{5cm}
+\end{stretchbox}
+
+\notesfill
+
+% ════════════════════════════════════════════════════════════════════════════
+%  LESSON 5 — INSERTION SORT
+% ════════════════════════════════════════════════════════════════════════════
+\sectiondiv{Insertion sort}{Slide each new item into place}\label{sec:5}
+\lessoncodes{VC2TDI10C02 \textbullet\ VC2TDI10C04}
+\lessonaims{\item Sort by hand with insertion sort, recording each pass.\item Implement insertion sort.}{show every pass of insertion sort and explain how it differs from selection sort.}
+
+\lessonpart{A}{Key vocabulary}\label{vocab:5}
+\vocabnoreading
+\anslabelset{Key vocabulary}
+\begin{vtab}
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  \hline\hd & \thead{Word} & \thead{What it means} \\ \hline
+  & \scaf{\textbf{Insertion sort}} & \scaf{Take each item in turn and slide it left into its place among the items already sorted.} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Shift} & \cell{5.v2} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Key} & \cell{5.v3} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Nearly sorted} & \cell{5.v4} \\ \hline
+\end{tabular}
+\end{vtab}
+
+\lessonpart{B}{Key knowledge}\label{know:5}
+\subsection{The method}\label{sub:5.1}
+It is how most people sort a hand of cards. The first item on its own is sorted. Take
+the next item (the \textbf{key}), shift bigger sorted items one place right, and drop
+the key into the gap. Repeat for every item.
+
+\subsection{In Python}\label{sub:5.2}
+\begin{pycode}
+def insertion_sort(L):
+    for i in range(1, len(L)):
+        key = L[i]
+        j = i - 1
+        while j >= 0 and L[j] > key:
+            L[j + 1] = L[j]
+            j = j - 1
+        L[j + 1] = key
+\end{pycode}
+On a nearly sorted list the \code{while} loop hardly runs, so insertion sort is fast.
+
+\lessonpart{C}{Worked examples}\label{wex:5}
+\begin{workedex}{Sort [29, 10, 14, 37, 13]}
+Sorted part in \textbf{bold}.\\[3pt]
+Start: [\textbf{29}, 10, 14, 37, 13]\\
+Key 10: shift 29 $\to$ [\textbf{10, 29}, 14, 37, 13]\\
+Key 14: shift 29 $\to$ [\textbf{10, 14, 29}, 37, 13]\\
+Key 37: no shift $\to$ [\textbf{10, 14, 29, 37}, 13]\\
+Key 13: shift 37, 29, 14 $\to$ [\textbf{10, 13, 14, 29, 37}]
+\end{workedex}
+
+\begin{wedo}{Together}
+\textit{Sort [5, 2, 4, 1] with insertion sort.}
+\pt{a} Write the list after each key is placed.
+\wbox{5.wd1a}{4cm}
+\pt{b} Which key needed the most shifts?
+\abox{5.wd1b}{1cm}
+\end{wedo}
+
+\lessonpart{D}{Practice}\label{prac:5}
+\task Sort \code{[31, 41, 59, 26, 53]} with insertion sort, writing the list after each key is placed. The first row has been done for you.
+\begin{ctab}
+\begin{tabular}{|SZ{2.2cm}|W{7.9cm}|}
+  \hline\hd & \thead{Key placed} & \thead{List} \\ \hline
+  & \scaf{41} & \scaf{[31, 41, 59, 26, 53]} \\ \hline
+  & 59 & \cell{5.t1-r2} \\ \hline
+  & 26 & \cell{5.t1-r3} \\ \hline
+  & 53 & \cell{5.t1-r4} \\ \hline
+\end{tabular}
+\end{ctab}
+
+\task Insertion sort is given \code{[1, 2, 3, 5, 4]}. How many shifts does it make in total? Explain why it is quick here.
+\abox{5.t2}{5cm}
+
+\task Compare selection sort and insertion sort on a list that is already sorted.
+\abox{5.t3}{5cm}
+
+\begin{stretchbox}
+\exttask Give a list of 5 items that makes insertion sort do the most shifts possible, and count them.
+\abox{5.x4}{5cm}
+\end{stretchbox}
+
+\notesfill
+
+% ════════════════════════════════════════════════════════════════════════════
+%  LESSON 6 — BUBBLE SORT
+% ════════════════════════════════════════════════════════════════════════════
+\sectiondiv{Bubble sort}{Swap neighbours until nothing moves}\label{sec:6}
+\lessoncodes{VC2TDI10C04}
+\lessonaims{\item Implement bubble sort.\item Add an early stop when a pass makes no swaps.}{code bubble sort and make it stop early on sorted data.}
+
+\lessonpart{A}{Key vocabulary}\label{vocab:6}
+\vocabnoreading
+\anslabelset{Key vocabulary}
+\begin{vtab}
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  \hline\hd & \thead{Word} & \thead{What it means} \\ \hline
+  & \scaf{\textbf{Bubble sort}} & \scaf{Repeatedly compare neighbours and swap them if they are in the wrong order.} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Adjacent} & \cell{6.v2} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Early stop} & \cell{6.v3} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Flag} & \cell{6.v4} \\ \hline
+\end{tabular}
+\end{vtab}
+
+\lessonpart{B}{Key knowledge}\label{know:6}
+\subsection{The method}\label{sub:6.1}
+Go along the list comparing each pair of \textbf{adjacent} items, swapping any pair in
+the wrong order. After one pass the largest item has ``bubbled'' to the end. Repeat on
+the rest.
+
+\subsection{Early stop}\label{sub:6.2}
+If a whole pass makes no swaps, the list is sorted and you can stop. A \textbf{flag}
+records whether a swap happened.
+\begin{pycode}
+def bubble_sort(L):
+    for end in range(len(L) - 1, 0, -1):
+        swapped = False
+        for i in range(end):
+            if L[i] > L[i + 1]:
+                L[i], L[i + 1] = L[i + 1], L[i]
+                swapped = True
+        if not swapped:
+            break
+\end{pycode}
+
+\lessonpart{C}{Worked examples}\label{wex:6}
+\begin{workedex}{Pass 1 on [5, 1, 4, 2, 8]}
+5,1: swap $\to$ [1, 5, 4, 2, 8]\quad 5,4: swap $\to$ [1, 4, 5, 2, 8]\\
+5,2: swap $\to$ [1, 4, 2, 5, 8]\quad 5,8: no swap.\\[3pt]
+After pass 1: [1, 4, 2, 5, \textbf{8}] --- the 8 is in its final place.\\
+Pass 2: [1, 2, 4, \textbf{5, 8}].\quad Pass 3: no swaps, so stop early.
+\end{workedex}
+
+\begin{wedo}{Together}
+\textit{Bubble sort [3, 1, 2].}
+\pt{a} Write the list after each pass.
+\wbox{6.wd1a}{3cm}
+\pt{b} On which pass does the early stop happen?
+\abox{6.wd1b}{1cm}
+\end{wedo}
+
+\lessonpart{D}{Practice}\label{prac:6}
+\task Bubble sort \code{[6, 3, 8, 2, 5]}, writing the list after each pass, until a pass makes no swaps. The first row has been done for you.
+\begin{ctab}
+\begin{tabular}{|SZ{2.2cm}|W{7.9cm}|}
+  \hline\hd & \thead{After pass} & \thead{List} \\ \hline
+  & \scaf{1} & \scaf{[3, 6, 2, 5, 8]} \\ \hline
+  & 2 & \cell{6.t1-r2} \\ \hline
+  & 3 & \cell{6.t1-r3} \\ \hline
+  & 4 & \cell{6.t1-r4} \\ \hline
+\end{tabular}
+\end{ctab}
+
+\task How many swaps does pass 1 make on \code{[5, 4, 3, 2, 1]}? Explain.
+\abox{6.t2}{5cm}
+
+\task Explain what the \code{swapped} flag is for, and what would happen without it on a sorted list.
+\abox{6.t3}{5cm}
+
+\begin{stretchbox}
+\exttask Explain why the inner loop in the Python stops at \code{end} instead of going to the end of the list each time.
+\abox{6.x4}{5cm}
+\end{stretchbox}
+
+\notesfill
+
+% ════════════════════════════════════════════════════════════════════════════
+%  LESSON 7 — SORTING IN PSEUDOCODE
+% ════════════════════════════════════════════════════════════════════════════
+\sectiondiv{Sorting in pseudocode}{Writing and checking a sort in VCAA style}\label{sec:7}
+\lessoncodes{VC2TDI10C02}
+\lessonaims{\item Write a sorting algorithm in VCAA-style pseudocode.\item Check pseudocode by tracing it.}{write insertion sort in pseudocode and trace it to show it works.}
+
+\lessonpart{A}{The reading}\label{read:7}
+\beforelesson
+
+\begin{readingbox}{Reading R12 --- Putting things in order}
+Sorting is one of the most studied problems in computer science, because so much
+depends on it. Search engines rank pages, shops list products by price, and the
+outpost lists samples by mass. A sorted list can be searched with binary search, have
+its duplicates found by checking neighbours, and have its median read straight from the
+middle.
+
+There are dozens of sorting algorithms, and they don't all perform alike.
+\textbf{Selection sort} always makes the same number of comparisons, however the list
+starts. \textbf{Insertion sort} is very quick on a list that is nearly in order,
+because each item only slides a short way. \textbf{Bubble sort} with an early stop can
+also finish fast on a sorted list, but it does many swaps on a messy one. For small
+lists the differences hardly matter. For a million items they matter a lot.
+
+Before coding an algorithm, computer scientists write it in \textbf{pseudocode}.
+Pseudocode is precise enough to follow step by step, but not tied to any language, so
+anyone can read it. The VCAA conventions you met in Unit 3 --- \textbf{For},
+\textbf{While}, \textbf{If} and \textbf{←} --- are the ones used in VCE Algorithmics.
+
+Pseudocode is only useful if it is right. The way to check it is to \textbf{trace} it:
+follow it by hand on a small example, writing down the values as they change. If the
+trace sorts the list, that is good evidence. If it doesn't, the trace shows exactly
+where it goes wrong.
+\end{readingbox}
+
+\lessonpart{B}{Key vocabulary}\label{vocab:7}
+\vocabintro
+\anslabelset{Key vocabulary}
+\begin{vtab}
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  \hline\hd & \thead{Word} & \thead{What it means, from the reading} \\ \hline
+  & \scaf{\textbf{Algorithm design}} & \scaf{Planning the steps of an algorithm before coding it.} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Pseudocode} & \cell{7.v2} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Trace} & \cell{7.v3} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Median} & \cell{7.v4} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Correct} & \cell{7.v5} \\ \hline
+\end{tabular}
+\end{vtab}
+
+\kqpart\label{kq:7}
+\kqintro
+\kq{7.kq1}{Give three things that are easier once a list is sorted.}{\kqbox}
+\kq{7.kq2}{Which sort is quickest on a nearly sorted list, and why?}{\kqbox}
+\kqturn
+\kq{7.kq3}{Why write pseudocode before code?}{\kqbox}
+\kq{7.kq4}{How do you check that a piece of pseudocode works?}{\kqbox}
+
+\lessonpart{D}{Key knowledge}\label{know:7}
+\subsection{Selection sort in pseudocode}\label{sub:7.1}
+\begin{pseudo}
+\kw{Algorithm} SelectionSort(L)
+  n ← length(L)
+  \kw{For} i \kw{from} 0 \kw{To} n - 2 \kw{Do}
+    min ← i
+    \kw{For} j \kw{from} i + 1 \kw{To} n - 1 \kw{Do}
+      \kw{If} L[j] < L[min] \kw{Do}
+        min ← j
+    swap L[i] and L[min]
+  \kw{Return} L
+\end{pseudo}
+VCAA \kw{For} loops include both ends: \kw{from} 0 \kw{To} 3 means 0, 1, 2, 3.
+
+\subsection{Checking by tracing}\label{sub:7.2}
+Pick a small list with a few items out of order, including a repeat. Trace every
+variable. Check the result is sorted and nothing was lost or added.
+
+\lessonpart{E}{Worked examples}\label{wex:7}
+\begin{workedex}{Trace SelectionSort on [3, 1, 2]}
+\begin{center}\renewcommand{\arraystretch}{1.25}\small
+\begin{tabular}{|c|c|c|l|}\hline \textbf{i} & \textbf{j} & \textbf{min} & \textbf{L}\\\hline
+0 & & 0 & [3, 1, 2]\\\hline 0 & 1 & 1 & \\\hline 0 & 2 & 1 & \\\hline 0 & & & swap: [1, 3, 2]\\\hline
+1 & & 1 & \\\hline 1 & 2 & 2 & \\\hline 1 & & & swap: [1, 2, 3]\\\hline\end{tabular}
+\end{center}
+At j = 2 in the first pass, \code{L[2] < L[1]} is $2 < 1$: false, so min stays 1.
+\end{workedex}
+
+\begin{wedo}{Write it together}
+\pt{a} Write pseudocode for an algorithm \code{IsSorted(L)} that returns true if every item is no bigger than the one after it.
+\wbox{7.wd1a}{5.5cm}
+\end{wedo}
+
+\lessonpart{F}{Practice}\label{prac:7}
+\task Write insertion sort in VCAA-style pseudocode.
+\wbox{7.t1}{8cm}
+
+\task Trace your pseudocode on \code{[4, 2, 3]}, in a table of your own.
+\wbox{7.t2}{8cm}
+
+\task This pseudocode is meant to find the largest item, but it is wrong. Trace it on \code{[2, 9, 4]}, find the bug, and fix it.
+\begin{pseudo}
+\kw{Algorithm} Largest(L)
+  big ← L[0]
+  \kw{For} i \kw{from} 1 \kw{To} length(L) - 1 \kw{Do}
+    \kw{If} L[i] < big \kw{Do}
+      big ← L[i]
+  \kw{Return} big
+\end{pseudo}
+\abox{7.t3}{5cm}
+
+\begin{stretchbox}
+\exttask Write bubble sort with an early stop in pseudocode.
+\wbox{7.x4}{8cm}
+\end{stretchbox}
+
+\notesfill
+
+% ════════════════════════════════════════════════════════════════════════════
+%  LESSON 8 — TESTING ALGORITHMS
+% ════════════════════════════════════════════════════════════════════════════
+\sectiondiv{Testing algorithms}{The edge cases that break sorts and searches}\label{sec:8}
+\lessoncodes{VC2TDI10C02 \textbullet\ VC2TDI10C04}
+\lessonaims{\item Test sorts and searches on edge cases: empty, one item, already sorted, reversed, duplicates.\item Explain what each case can reveal.}{design a test set that would catch a broken sort.}
+
+\lessonpart{A}{Key vocabulary}\label{vocab:8}
+\vocabnoreading
+\anslabelset{Key vocabulary}
+\begin{vtab}
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  \hline\hd & \thead{Word} & \thead{What it means} \\ \hline
+  & \scaf{\textbf{Edge case}} & \scaf{An unusual input at the limit of what the algorithm handles.} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Empty list} & \cell{8.v2} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Duplicate} & \cell{8.v3} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Reversed} & \cell{8.v4} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Index error} & \cell{8.v5} \\ \hline
+\end{tabular}
+\end{vtab}
+
+\lessonpart{B}{Key knowledge}\label{know:8}
+\subsection{Five lists to test every sort}\label{sub:8.1}
+\begin{ctab}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|W{2.6cm}|W{2.4cm}|W{5.2cm}|}
+  \hline \thead{Case} & \thead{Example} & \thead{Can reveal} \\ \hline
+  Empty & \code{[]} & loops or indexes that assume an item \\ \hline
+  One item & \code{[7]} & off-by-one loop limits \\ \hline
+  Already sorted & \code{[1, 2, 3, 4]} & wasted work; early stop \\ \hline
+  Reversed & \code{[4, 3, 2, 1]} & the worst case \\ \hline
+  Duplicates & \code{[3, 1, 3, 1]} & \code{<} where \code{<=} was meant \\ \hline
+\end{tabular}
+\end{ctab}
+
+\subsection{For searches, also test}\label{sub:8.2}
+The target first, last, missing, and (for binary search) smaller than everything and
+bigger than everything.
+
+\lessonpart{C}{Worked examples}\label{wex:8}
+\begin{workedex}{An empty list breaks it}
+\begin{pycode}
+def smallest(L):
+    best = L[0]
+    for x in L:
+        if x < best:
+            best = x
+    return best
+\end{pycode}
+Typical, sorted, reversed and duplicate lists all work. But \code{smallest([])} crashes
+on line 2 with an \code{IndexError}: there is no \code{L[0]}.\\[2pt]
+\textbf{Fix:} check \code{if len(L) == 0: return None} first.
+\end{workedex}
+
+\begin{wedo}{Together}
+\pt{a} Which edge case would show that a binary search loop uses \code{low < high} instead of \code{low <= high}?
+\abox{8.wd1a}{5cm}
+\end{wedo}
+
+\lessonpart{D}{Practice}\label{prac:8}
+\task Plan tests for \code{insertion\_sort}. The first row has been done for you.
+\begin{ctab}
+\begin{tabular}{|SW{2.6cm}|W{3.2cm}|W{4.3cm}|}
+  \hline\hd & \thead{Case} & \thead{Input} & \thead{Expected} \\ \hline
+  & \scaf{Typical} & \scaf{[5, 2, 9, 1]} & \scaf{[1, 2, 5, 9]} \\ \hline
+  & Empty & \cell{8.t1-r2c2} & \cell{8.t1-r2c3} \\ \hline
+  & One item & \cell{8.t1-r3c2} & \cell{8.t1-r3c3} \\ \hline
+  & Reversed & \cell{8.t1-r4c2} & \cell{8.t1-r4c3} \\ \hline
+  & Duplicates & \cell{8.t1-r5c2} & \cell{8.t1-r5c3} \\ \hline
+\end{tabular}
+\end{ctab}
+
+\task Plan five tests for a binary search on \code{[10, 20, 30, 40, 50]}, giving each target, why you chose it, and the expected result.
+\abox{8.t2}{5cm}
+
+\task A sort passes every test except the duplicates test, where it loops forever. Suggest what in its code might cause this.
+\abox{8.t3}{5cm}
+
+\begin{stretchbox}
+\exttask Write a function \code{is\_sorted(L)} and explain how you would use it to test a sort on hundreds of random lists automatically.
+\wbox{8.x4}{6cm}
+\end{stretchbox}
+
+\notesfill
+
+% ════════════════════════════════════════════════════════════════════════════
+%  LESSON 9 — DIVIDE AND CONQUER
+% ════════════════════════════════════════════════════════════════════════════
+\sectiondiv{Divide and conquer}{Split the problem, solve the pieces, combine}\label{sec:9}
+\lessoncodes{VC2TDI10C02}
+\lessonaims{\item Explain the divide-and-conquer idea using binary search and splitting piles.\item Stretch: merge sort, and recursion.}{explain why halving a problem repeatedly makes it fast.}
+
+\lessonpart{A}{Key vocabulary}\label{vocab:9}
+\vocabnoreading
+\anslabelset{Key vocabulary}
+\begin{vtab}
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  \hline\hd & \thead{Word} & \thead{What it means} \\ \hline
+  & \scaf{\textbf{Divide and conquer}} & \scaf{Solve a problem by splitting it into smaller problems of the same kind, solving those, and combining the answers.} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Subproblem} & \cell{9.v2} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Merge} & \cell{9.v3} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Recursion} & \cell{9.v4} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Base case} & \cell{9.v5} \\ \hline
+\end{tabular}
+\end{vtab}
+
+\lessonpart{B}{Key knowledge}\label{know:9}
+\subsection{The idea}\label{sub:9.1}
+\textbf{Divide} the problem into smaller pieces; \textbf{conquer} each piece;
+\textbf{combine} the results. Binary search is divide and conquer: it divides the list,
+keeps one half, and has nothing to combine.
+
+\subsection{Sorting piles}\label{sub:9.2}
+To sort 1000 sample cards with three friends: split them into four piles, each person
+sorts a pile, then merge the sorted piles. Merging is easy: keep comparing the top
+cards of two piles and take the smaller.
+
+\subsection{Merging two sorted lists}\label{sub:9.3}
+\code{[2, 9, 15]} and \code{[4, 5, 20]}: compare 2 and 4, take 2; compare 9 and 4, take
+4; then 5; then 9; then 15; then 20. Result: \code{[2, 4, 5, 9, 15, 20]}.
+
+\lessonpart{C}{Worked examples}\label{wex:9}
+\begin{workedex}{Merge sort on [38, 27, 43, 3]}
+\textbf{Divide:} [38, 27] and [43, 3]; then [38] [27] [43] [3].\\
+\textbf{Base case:} a list of one item is already sorted.\\
+\textbf{Merge:} [38] + [27] $\to$ [27, 38]; [43] + [3] $\to$ [3, 43].\\
+\textbf{Merge:} [27, 38] + [3, 43] $\to$ [3, 27, 38, 43].
+\end{workedex}
+
+\begin{wedo}{Together}
+\pt{a} Merge \code{[1, 6, 8]} and \code{[2, 3, 9]}, showing each comparison.
+\wbox{9.wd1a}{4cm}
+\end{wedo}
+
+\lessonpart{D}{Practice}\label{prac:9}
+\task Merge these pairs of sorted lists. The first row has been done for you.
+\begin{ctab}
+\begin{tabular}{|SW{2.4cm}|W{2.4cm}|W{5.3cm}|}
+  \hline\hd & \thead{List A} & \thead{List B} & \thead{Merged} \\ \hline
+  & \scaf{[3, 7]} & \scaf{[1, 9]} & \scaf{[1, 3, 7, 9]} \\ \hline
+  & [2, 4, 6] & [1, 5, 7] & \cell{9.t1-r2} \\ \hline
+  & [10, 20] & [5, 15, 25, 30] & \cell{9.t1-r3} \\ \hline
+  & [4, 4, 8] & [4, 6] & \cell{9.t1-r4} \\ \hline
+\end{tabular}
+\end{ctab}
+
+\task Show every divide and every merge for merge sort on \code{[5, 2, 8, 1, 9, 3, 7, 4]}.
+\wbox{9.t2}{9cm}
+
+\task Explain how binary search fits the divide-and-conquer pattern.
+\abox{9.t3}{5cm}
+
+\begin{stretchbox}
+\exttask Write merge sort in pseudocode using recursion, with a base case for a list of 0 or 1 items.
+\wbox{9.x4}{8cm}
+\end{stretchbox}
+
+\notesfill
+
+% ════════════════════════════════════════════════════════════════════════════
+%  LESSON 10 — CHOOSING AN ALGORITHM
+% ════════════════════════════════════════════════════════════════════════════
+\sectiondiv{Choosing an algorithm}{Brute force or something smarter?}\label{sec:10}
+\lessoncodes{VC2TDI10C05 \textbullet\ VC2TDI10C02}
+\lessonaims{\item Compare brute force with smarter algorithms for the same problem.\item Choose and justify an algorithm for a situation.}{recommend a search or sort for a given situation and justify it.}
+
+\lessonpart{A}{Key vocabulary}\label{vocab:10}
+\vocabnoreading
+\anslabelset{Key vocabulary}
+\begin{vtab}
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  \hline\hd & \thead{Word} & \thead{What it means} \\ \hline
+  & \scaf{\textbf{Brute force}} & \scaf{Trying every possibility until the answer is found.} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Trade-off} & \cell{10.v2} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Scale} & \cell{10.v3} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Justify} & \cell{10.v4} \\ \hline
+\end{tabular}
+\end{vtab}
+
+\lessonpart{B}{Key knowledge}\label{know:10}
+\subsection{Brute force}\label{sub:10.1}
+Brute force is simple and always finds the answer: try every key of a Caesar cipher,
+every route, every pair. It is fine when there are few possibilities and hopeless
+when there are many.
+
+\subsection{Things to weigh}\label{sub:10.2}
+\begin{itemize}
+  \item \textbf{Size:} how big is the input now, and how big could it get?
+  \item \textbf{How often:} run once, or thousands of times?
+  \item \textbf{The data:} sorted? nearly sorted? lots of duplicates?
+  \item \textbf{Simplicity:} a simple method is easier to get right and to check.
+\end{itemize}
+
+\lessonpart{C}{Worked examples}\label{wex:10}
+\begin{workedex}{The probe's message}
+\textit{A Caesar-encrypted message arrives. Brute force or frequency analysis?}\\[3pt]
+There are only 25 keys. Trying them all takes a computer a fraction of a second, and a
+person can spot the readable result. \textbf{Brute force}: simple and certain.\\[3pt]
+A cipher with $26!$ possible keys (about $4\times10^{26}$) is different: brute force
+would take longer than the age of the universe, so the smarter method is the only option.
+\end{workedex}
+
+\begin{wedo}{Together}
+\textit{A list of 12 crew names, searched once a week.}
+\pt{a} Would you sort it and use binary search, or use linear search? Justify.
+\abox{10.wd1a}{5cm}
+\end{wedo}
+
+\lessonpart{D}{Practice}\label{prac:10}
+\task Choose an algorithm and justify it. The first row has been done for you.
+\begin{ctab}
+\begin{tabular}{|SW{3.8cm}|W{2.4cm}|W{3.9cm}|}
+  \hline\hd & \thead{Situation} & \thead{Algorithm} & \thead{Why} \\ \hline
+  & \scaf{Find one sample in an unsorted list of 20, once} & \scaf{Linear search} & \scaf{Small, unsorted, once: sorting isn't worth it.} \\ \hline
+  & Look up samples in a sorted archive of 10\,000, all day & \cell{10.t1-r2c2} & \cell{10.t1-r2c3} \\ \hline
+  & Sort a list where one new reading is added to the end & \cell{10.t1-r3c2} & \cell{10.t1-r3c3} \\ \hline
+  & Sort 8 numbers by hand in a test & \cell{10.t1-r4c2} & \cell{10.t1-r4c3} \\ \hline
+\end{tabular}
+\end{ctab}
+
+\task A 4-digit door code has 10\,000 possibilities. Explain whether brute force is a sensible way to crack it, and what that means for the outpost's security.
+\abox{10.t2}{5cm}
+
+\task Explain a trade-off between a simple algorithm and a faster but more complicated one.
+\abox{10.t3}{5cm}
+
+\begin{stretchbox}
+\exttask Ten samples must be packed into a box that holds 5 kg, choosing the most valuable set. Explain why brute force works for 10 samples but not for 100.
+\abox{10.x4}{5cm}
+\end{stretchbox}
+
+\notesfill
+
+% ════════════════════════════════════════════════════════════════════════════
+%  LESSON 11 — UNIT REVIEW
+% ════════════════════════════════════════════════════════════════════════════
+\sectiondiv{Unit review}{Searching and sorting: retrieve and apply}\label{sec:11}
+\lessoncodes{VC2TDI10C02 \textbullet\ VC2TDI10C04}
+\lessonaims{\item Retrieve and apply searching and sorting.}{trace any of the unit's algorithms on a new list.}
+
+\lessonpart{A}{Key vocabulary}\label{vocab:11}
+\vocabnoreading
+\anslabelset{Key vocabulary}
+\begin{vtab}
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  \hline\hd & \thead{Word} & \thead{What it means} \\ \hline
+  & \scaf{\textbf{Linear search}} & \scaf{Checking each item in turn from the start until the target is found or the list ends.} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Binary search} & \cell{11.v2} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Selection sort} & \cell{11.v3} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Insertion sort} & \cell{11.v4} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Bubble sort} & \cell{11.v5} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Edge case} & \cell{11.v6} \\ \hline
+\end{tabular}
+\end{vtab}
+
+\lessonpart{B}{Key knowledge}\label{know:11}
+\noindent Today's vocabulary is from memory: write each meaning without looking, then
+check against the slide and correct in another colour.
+
+\subsection{The big ideas}\label{sub:11.1}
+\begin{itemize}
+  \item Linear search works on anything; binary search needs sorted data and is far faster.
+  \item Compare algorithms by how their steps grow as the input grows.
+  \item Selection, insertion and bubble sort each build a sorted part a step at a time.
+  \item Test with edge cases: empty, one item, sorted, reversed, duplicates.
+  \item Choose an algorithm for the situation, and justify it.
+\end{itemize}
+
+\lessonpart{C}{Revision checklist}\label{wex:11}
+\noindent Tick one box for each skill.
+\begin{ctab}\small
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|W{5.8cm}|Z{1.3cm}|Z{1.3cm}|Z{1.3cm}|}
+  \hline \thead{I can\ldots} & \thead{Got it} & \thead{Nearly} & \thead{Not yet} \\ \hline
+  trace linear search and count comparisons & & & \\ \hline
+  trace binary search with low, high and mid & & & \\ \hline
+  describe how steps grow as $n$ doubles & & & \\ \hline
+  sort by hand with selection sort & & & \\ \hline
+  sort by hand with insertion sort & & & \\ \hline
+  sort by hand with bubble sort & & & \\ \hline
+  write a sort in VCAA pseudocode & & & \\ \hline
+  choose edge-case tests & & & \\ \hline
+  merge two sorted lists & & & \\ \hline
+  choose and justify an algorithm & & & \\ \hline
+\end{tabular}
+\end{ctab}
+
+\lessonpart{D}{Mixed practice}\label{prac:11}
+\task Trace a binary search for 23 in \code{[4, 8, 15, 16, 23, 42]}, showing low, high and mid each step.
+\wbox{11.t1}{5cm}
+
+\task Sort \code{[9, 4, 7, 1]} with insertion sort, writing the list after each key is placed.
+\wbox{11.t2}{4cm}
+
+\task Sort \code{[9, 4, 7, 1]} with selection sort, writing the list after each pass.
+\wbox{11.t3}{4cm}
+
+\task Write linear search in VCAA-style pseudocode.
+\wbox{11.t4}{5cm}
+
+\task A list doubles from 500 to 1000 items. Describe what happens to the worst-case steps of linear search and of binary search.
+\abox{11.t5}{5cm}
+
+\begin{stretchbox}
+\exttask Explain why bubble sort with an early stop beats selection sort on an already sorted list, counting the comparisons each makes on 5 items.
+\abox{11.x6}{5cm}
+\end{stretchbox}
+
+\notesfill
+
+% ── Back matter ─────────────────────────────────────────────────────────────
+\clearpage
+\markboth{Glossary}{Glossary}
+\phantomsection\label{sec:glossary}
+{\headingfont\bfseries\LARGE Glossary}\par\vspace{1mm}\noindent\rule{\linewidth}{0.6pt}\par\vspace{2mm}
+\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{|W{3.0cm}|Z{1.2cm}|W{6.0cm}|}
+  \hline \thead{Word} & \thead{Lesson} & \thead{Meaning} \\ \hline
+  \endfirsthead
+  \hline \thead{Word} & \thead{Lesson} & \thead{Meaning} \\ \hline
+  \endhead
+  Adjacent & 6 & Next to each other. \\ \hline
+  Algorithm design & 7 & Planning the steps of an algorithm before coding it. \\ \hline
+  Base case & 9 & The input small enough to solve directly, where recursion stops. \\ \hline
+  Best case & 1 & The input that makes an algorithm do the least work. \\ \hline
+  Binary search & 2 & Searching a sorted list by checking the middle and discarding the half that can't hold the target. \\ \hline
+  Brute force & 10 & Trying every possibility until the answer is found. \\ \hline
+  Bubble sort & 6 & Repeatedly compare neighbours and swap them if they are in the wrong order. \\ \hline
+  Comparison & 1 & One check of an item against the target. \\ \hline
+  Correct & 7 & Giving the right result for every valid input. \\ \hline
+  Divide and conquer & 9 & Solve a problem by splitting it into smaller problems of the same kind, solving those, and combining the answers. \\ \hline
+  Duplicate & 8 & A value that appears more than once. \\ \hline
+  Early stop & 6 & Ending the sort as soon as a pass makes no swaps, because the list is sorted. \\ \hline
+  Edge case & 8 & An unusual input at the limit of what the algorithm handles. \\ \hline
+  Efficient & 3 & Using few steps for the job, especially as the input grows. \\ \hline
+  Empty list & 8 & A list with no items. \\ \hline
+  Flag & 6 & A Boolean variable that records whether something happened. \\ \hline
+  Growth & 3 & How the number of steps changes as the input size increases. \\ \hline
+  Index error & 8 & Trying to use a list position that doesn't exist. \\ \hline
+  Input size & 3 & How much data an algorithm is given, usually written n. \\ \hline
+  Insertion sort & 5 & Take each item in turn and slide it left into its place among the items already sorted. \\ \hline
+  Justify & 10 & Give reasons, with evidence, for a choice. \\ \hline
+  Key & 5 & In insertion sort, the item currently being placed. \\ \hline
+  Linear search & 1 & Checking each item in turn from the start until the target is found or the list ends. \\ \hline
+  low and high & 2 & The first and last positions of the part still being searched. \\ \hline
+  Median & 7 & The middle value of a sorted list. \\ \hline
+  Merge & 9 & Combine two sorted lists into one sorted list. \\ \hline
+  Midpoint & 2 & The middle position of the part still being searched. \\ \hline
+  Nearly sorted & 5 & A list with only a few items out of place. \\ \hline
+  Pass & 4 & One trip through the list during a sort. \\ \hline
+  Pseudocode & 7 & An algorithm written in structured English, not in any one programming language. \\ \hline
+  Recursion & 9 & An algorithm that calls itself on a smaller input. \\ \hline
+  Reversed & 8 & In the opposite order to the one wanted. \\ \hline
+  Scale & 10 & How well a method copes as the problem gets bigger. \\ \hline
+  Search & 1 & Find whether an item is in a collection, and where. \\ \hline
+  Selection sort & 4 & Repeatedly find the smallest unsorted item and swap it to the front of the unsorted part. \\ \hline
+  Shift & 5 & Move an item one position to make room. \\ \hline
+  Sort & 4 & Put items in order. \\ \hline
+  Sorted & 2 & In order, smallest to largest (or the reverse). \\ \hline
+  Sorted part & 4 & The section of the list already in its final order. \\ \hline
+  Step & 3 & One basic action of an algorithm, such as a comparison. \\ \hline
+  Subproblem & 9 & A smaller version of the original problem. \\ \hline
+  Swap & 4 & Exchange the positions of two items. \\ \hline
+  Target & 1 & The item being searched for. \\ \hline
+  Time complexity & 3 & A description of how an algorithm's steps grow with the input size. \\ \hline
+  Trace & 7 & Follow an algorithm by hand, recording values as they change. \\ \hline
+  Trade-off & 10 & Gaining one thing by giving up another. \\ \hline
+  Worst case & 1 & The input that makes an algorithm do the most work. \\ \hline
+\end{longtable}
+\renewcommand{\arraystretch}{1}
+
+\padtofour
+\end{document}

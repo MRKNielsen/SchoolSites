@@ -32,7 +32,7 @@ Fourteen subject folders exist. Five carry content; nine are identical
 | year7-mathematics | Stub | — |
 | year8-mathematics | Stub | — |
 | year9-mathematics | Stub | — |
-| year10-algorithmics | Planned — 6 unit plans, no lessons yet | Intro to Algorithms & CS (2027), Kodie |
+| year10-algorithmics | **In build** — 6 unit plans, all 6 A5 lesson booklets, Unit 1 Lesson 1 deck | Intro to Algorithms & CS (2027), Kodie |
 | year11-algorithmics | Stub | — |
 | year11-specialist | Stub | — |
 | year11-foundation | Stub | — |
@@ -1930,6 +1930,27 @@ re-earn it.
         `tools/booklet_pages.py` now builds in a scratch mirror of the repo
         so booklets that reach outside `booklet/` resolve; Year 7 output
         unchanged. Cover art (Kodie's, 30 Nov) in `year10-algorithmics/covers/` as 1024w + 480w 2:3 JPEGs, on the booklet (Name/Class box and label drawn over it in TeX, so the art carries neither), the unit hero, the deck title slide and the course home's cover shelf; Units 2–6 covers (Kodie's art, 30 Nov) carry a typeset title block added in PIL (Outfit SemiBold, navy) since the art came without lettering; they sit in the course home's Coming soon row until each unit lands. Lessons 2–8 wait on Kodie's sign-off of Lesson 1.
+  - [x] A5 lesson booklets for all six units *(done 2026-11-30)*:
+        `<unit>/booklet/<Unit>_Booklet_Yr10.{tex,pdf,abx}` + `fill.py` +
+        `pages/pNN.jpg` (Units 1–6: 80, 80, 144, 88, 92, 104 pp.). One
+        section per lesson, learning intentions verbatim from the planner;
+        a reading lesson runs A reading · B vocabulary · C key questions
+        (two per page, on facing pages) · D knowledge · E I do + We do ·
+        F practice + stretch, any other lesson starts at vocabulary. Each
+        lesson has an ink symbol (`\symi`…) in its opener. Coding lessons
+        (Units 3–6) are paper practice: predict the output, trace tables,
+        fix the bug, pseudocode in VCAA conventions (`pycode` / `pseudo`
+        environments, DejaVu Sans Mono vendored). Unit 6 uses one outpost
+        tunnel graph throughout; its weights are chosen so fewest-tunnels
+        and shortest routes differ (H to P). Answer slots carry literal
+        keys (`3.t1-r2c2` …) ready for teacher copies. The `.tex` is the
+        source of truth — edit it, then `python3 fill.py` in its folder.
+        Planner booklet lines are generated: after a rebuild run
+        `python3 tools/year10_planner_pages.py` then
+        `node tools/build-planners.js` (needs each booklet's `.aux`).
+  - [ ] Teacher answer copies of the six booklets (keys are in place).
+  - [ ] Decks 1.2 onwards, marimo workbooks for Units 3–6, unit landing
+        pages for Units 2–6.
   - [ ] Units 2–6, CAT papers and rubrics (add Digital Technologies to
         `tools/build-curriculum.py` first, so the rubric builder has the codes).
   - [ ] Unhide the root-page card once Unit 1 lessons land.

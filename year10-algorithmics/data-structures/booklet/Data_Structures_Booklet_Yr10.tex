@@ -1,0 +1,1373 @@
+% ============================================================
+%  Unit 4 · Data Structures — Lesson Booklet (A5)
+%  Year 10 · Intro to Algorithms & Computer Science · 2027
+%  Victorian Curriculum F–10 v2.0 Digital Technologies, Levels 9–10
+%
+%  Same structure as Unit 1 (secure-systems/booklet): shared style
+%  ../../booklet-style.tex; learning intentions match <unit>/planner-data.json;
+%  a lesson with the week's reading runs A reading · B vocabulary ·
+%  C key questions (facing pages) · D knowledge · E worked · F practice,
+%  any other lesson A vocabulary · B knowledge · C worked · D practice.
+%  Build: python3 fill.py Data_Structures_Booklet_Yr10  (xelatex three times plus page fill).
+%  Answer keys are literal (3.t1-r2c2, 3.kq1, 3.wd1b ...) and never change.
+% ============================================================
+\documentclass[11pt,a5paper,twoside]{article}
+\newcommand{\unitname}{Data Structures}
+\newcommand{\unitcaps}{DATA STRUCTURES}
+\newcommand{\unitnum}{4}
+\def\abbase{Data_Structures_Booklet_Yr10}
+\input{../../booklet-style.tex}
+\hypersetup{pdftitle={Unit 4 · Data Structures — Lesson Booklet},
+  pdfsubject={Year 10 Intro to Algorithms & Computer Science, Victorian Curriculum F–10 v2.0}}
+
+% Lesson 1: a grid map
+\newcommand\symi{\begin{tikzpicture}[Ink, line width=0.9pt]
+  \draw (-9mm,-9mm) grid[step=6mm] (9mm,9mm); \fill (-3mm,-3mm) rectangle (3mm,3mm); \fill (3mm,3mm) rectangle (9mm,9mm);
+\end{tikzpicture}}
+% Lesson 2: a luggage tag (key to value)
+\newcommand\symii{\begin{tikzpicture}[Ink, line width=1.3pt]
+  \draw (-10mm,-5mm) -- (3mm,-5mm) -- (9mm,0) -- (3mm,5mm) -- (-10mm,5mm) -- cycle; \draw (4.5mm,0) circle (1.3mm);
+  \draw (-7mm,1.5mm) -- (-1mm,1.5mm) (-7mm,-1.5mm) -- (0,-1.5mm);
+\end{tikzpicture}}
+% Lesson 3: a Venn diagram
+\newcommand\symiii{\begin{tikzpicture}[Ink, line width=1.3pt]
+  \draw (-3.5mm,0) circle (7mm); \draw (3.5mm,0) circle (7mm);
+  \begin{scope}\clip (-3.5mm,0) circle (7mm); \fill (3.5mm,0) circle (7mm);\end{scope}
+\end{tikzpicture}}
+% Lesson 4: a black box with buttons
+\newcommand\symiv{\begin{tikzpicture}[Ink, line width=1.3pt]
+  \fill[rounded corners=1mm] (-9mm,-5mm) rectangle (9mm,7mm);
+  \foreach \x in {-6,0,6}{\draw[fill=white] (\x mm,-9.5mm) circle (2mm); \draw (\x mm,-7.5mm) -- (\x mm,-5mm);}
+\end{tikzpicture}}
+% Lesson 5: a stack
+\newcommand\symv{\begin{tikzpicture}[Ink, line width=1.2pt]
+  \foreach \y in {-10,-5,0}{\draw (-8mm,\y mm) rectangle (8mm,\y mm+4mm);}
+  \fill (-8mm,5mm) rectangle (8mm,9mm); \draw[-{Stealth[length=2mm]}] (11mm,12mm) -- (11mm,6mm);
+\end{tikzpicture}}
+% Lesson 6: a queue
+\newcommand\symvi{\begin{tikzpicture}[Ink, line width=1.2pt]
+  \foreach \x in {-8,-2,4}{\draw (\x mm,-4mm) rectangle (\x mm+5mm,4mm);}
+  \draw[-{Stealth[length=2mm]}] (-13mm,0) -- (-9mm,0); \draw[-{Stealth[length=2mm]}] (10mm,0) -- (14mm,0);
+\end{tikzpicture}}
+% Lesson 7: a blueprint and its object
+\newcommand\symvii{\begin{tikzpicture}[Ink, line width=1.1pt]
+  \draw[dashed] (-11mm,-6mm) rectangle (-1mm,8mm); \draw[dashed] (-9mm,3mm) -- (-3mm,3mm) (-9mm,0) -- (-3mm,0);
+  \fill (2mm,-8mm) rectangle (11mm,6mm);
+  \draw[-{Stealth[length=2mm]}] (-1mm,1mm) -- (2mm,1mm);
+\end{tikzpicture}}
+% Lesson 8: a two-word chain
+\newcommand\symviii{\begin{tikzpicture}[Ink, line width=1.2pt]
+  \draw (-6mm,0) circle (4mm); \fill (7mm,0) circle (4mm);
+  \draw[-{Stealth[length=2mm]}] (-2mm,1.5mm) to[bend left] (3mm,1.5mm);
+  \draw[-{Stealth[length=2mm]}] (-8mm,4mm) arc (30:310:3mm);
+\end{tikzpicture}}
+% Lesson 9: generated text
+\newcommand\symix{\begin{tikzpicture}[Ink, line width=1.6pt, line cap=round]
+  \draw (-10mm,7mm) -- (8mm,7mm); \draw (-10mm,2mm) -- (4mm,2mm); \draw (-10mm,-3mm) -- (10mm,-3mm);
+  \draw[dashed] (-10mm,-8mm) -- (2mm,-8mm);
+\end{tikzpicture}}
+% Lesson 10: a checklist
+\newcommand\symx{\begin{tikzpicture}[Ink, line width=1.1pt]
+  \foreach \y in {6,0,-6}{\draw (-9mm,\y mm-2mm) rectangle ++(4mm,4mm); \draw (-2mm,\y mm) -- (9mm,\y mm);}
+  \draw[line width=1.5pt] (-8.5mm,6mm) -- (-7.3mm,4.8mm) -- (-5mm,8mm);
+\end{tikzpicture}}
+
+\begin{document}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\pdfbookmark[1]{Cover}{cover}
+
+% ── Cover: the unit cover art, full bleed; name box and label drawn over it ──
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture, overlay]
+  \fill[WbCream] (current page.south west) rectangle (current page.north east);
+  \node[anchor=north, inner sep=0pt] at ([yshift=4mm]current page.north)
+    {\includegraphics[width=\paperwidth]{../../covers/data-structures.jpg}};
+  \node[anchor=north east, fill=white, draw=WbNavy, line width=0.6pt, rounded corners=1.2mm,
+        inner xsep=2mm, inner ysep=1.8mm, text width=30mm, font=\headingfont\footnotesize, text=WbNavy]
+    at ([xshift=-6mm, yshift=-13mm]current page.north east)
+    {\textbf{Name}\par\vspace{4mm}\hrule\vspace{2mm}\textbf{Class}\par\vspace{4mm}\hrule};
+  \node[anchor=south east, fill=white, draw=WbNavy, line width=0.6pt, rounded corners=1.2mm,
+        inner xsep=2.6mm, inner ysep=2mm, font=\headingfont\bfseries, text=WbNavy, align=right]
+    at ([xshift=-6mm, yshift=6mm]current page.south east)
+    {Lesson Booklet\\[-1pt]{\normalfont\headingfont\scriptsize Year 10 \textbullet\ 2027}};
+\end{tikzpicture}
+\mbox{}
+\clearpage
+
+% ── Inside cover ─────────────────────────────────────────────────────────────
+\thispagestyle{plain}
+{\headingfont\bfseries\fontsize{22}{26}\selectfont Data Structures}\par\vspace{1mm}
+{\headingfont\large Unit 4 \textbullet\ Lesson Booklet \textbullet\ Year 10}\par\vspace{1mm}
+{\small\itshape Victorian Curriculum 2.0: VC2TDI10C02 \textbullet\ VC2TDI10C04 \textbullet\ VC2TDI10C05}\par\vspace{3mm}
+
+\begin{missionbox}{Mission 4 \textbullet\ Order in the stores}
+The supply dome is chaos. Oxygen canisters are logged in three different
+notebooks, nobody knows which crew members can fix a pump, and everyone wants the
+airlock at once.
+
+The outpost needs its data organised. This unit gives you the tools --- lists,
+dictionaries, sets, stacks, queues and classes --- and ends with a program that writes
+its own sentences.
+\end{missionbox}
+
+\begin{countrybox}{Acknowledgement of Country}
+This booklet was created on the unceded Country of the Wurundjeri Woi-wurrung people of the Kulin Nation. We acknowledge Elders past, present and emerging.
+\end{countrybox}
+\clearpage
+
+\thispagestyle{plain}
+\begin{infobox}{How this booklet works}
+One section for each lesson. The week's first lesson starts with a reading:\par\smallskip
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}>{\RaggedRight}p{19mm}>{\RaggedRight\arraybackslash}p{78mm}@{}}
+\textbf{Part A} & the reading --- done before the lesson \\
+\textbf{Part B} & key vocabulary, from the reading \\
+\textbf{Part C} & four key questions on the reading \\
+\textbf{Part D} & key knowledge --- the ideas, set out \\
+\textbf{Part E} & worked examples: I do, then We do \\
+\textbf{Part F} & practice on your own, then a stretch \\
+\end{tabular}
+
+\smallskip
+Other lessons start at key vocabulary, copied from the slide.
+
+\smallskip
+\begin{tabular}{@{}>{\RaggedRight}p{26mm}>{\RaggedRight\arraybackslash}p{71mm}@{}}
+\textbf{I do} \tagicon{\icodots{1}} & your teacher works an example (solid frame) \\
+\textbf{We do} \tagicon{\icodots{2}} & you try one together (dashed frame) \\
+\textbf{Reading} \tagicon{\icoread} & a passage to read (thin frame) \\
+\textbf{Mission} \tagicon{\icomission} & the Outpost Kepler story (rounded frame) \\
+\textbf{Stretch} \tagicon{\icoup} & for when you're ready for more (double frame) \\
+\end{tabular}
+\renewcommand{\arraystretch}{1}
+\end{infobox}
+
+\begin{infobox}{Paper and workbook}
+As in Unit 3, you write the Python in the marimo workbooks. This booklet is for
+the ideas and for practice reading, tracing and designing --- the skills CAT 2's
+explain-your-code conference will ask about.
+\end{infobox}
+\clearpage
+
+% ── Contents ────────────────────────────────────────────────────────────────
+\markboth{Contents}{Contents}
+{\headingfont\bfseries\LARGE Contents}\par\vspace{1mm}\noindent\rule{\linewidth}{0.6pt}\par\vspace{2mm}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{|Z{1.4cm}|W{6.6cm}|Z{1.6cm}|}
+  \hline \thead{Lesson} & \thead{Title} & \thead{Page} \\ \hline
+
+  1 & \hyperref[sec:1]{Lists deeper: slicing and grids} & \pageref{sec:1} \\ \hline
+  2 & \hyperref[sec:2]{Dictionaries: the supply inventory} & \pageref{sec:2} \\ \hline
+  3 & \hyperref[sec:3]{Sets: crew skills} & \pageref{sec:3} \\ \hline
+  4 & \hyperref[sec:4]{What is an ADT?} & \pageref{sec:4} \\ \hline
+  5 & \hyperref[sec:5]{Stacks} & \pageref{sec:5} \\ \hline
+  6 & \hyperref[sec:6]{Queues: airlock requests} & \pageref{sec:6} \\ \hline
+  7 & \hyperref[sec:7]{Classes: building a Stack} & \pageref{sec:7} \\ \hline
+  8 & \hyperref[sec:8]{Markov text generator, part 1} & \pageref{sec:8} \\ \hline
+  9 & \hyperref[sec:9]{Markov text generator, part 2} & \pageref{sec:9} \\ \hline
+  10 & \hyperref[sec:10]{Revision for CAT 2} & \pageref{sec:10} \\ \hline
+  --- & \hyperref[sec:glossary]{Glossary} & \pageref{sec:glossary} \\ \hline
+\end{tabular}
+\renewcommand{\arraystretch}{1}
+
+% ════════════════════════════════════════════════════════════════════════════
+%  LESSON 1 — LISTS DEEPER: SLICING AND GRIDS
+% ════════════════════════════════════════════════════════════════════════════
+\sectiondiv{Lists deeper: slicing and grids}{Taking parts of a list, and lists inside lists}\label{sec:1}
+\lessoncodes{VC2TDI10C04}
+\lessonaims{\item Slice lists and use nested lists.\item Represent a grid map of the outpost as a list of lists.}{store the outpost map as a grid and read and change any square.}
+
+\lessonpart{A}{Key vocabulary}\label{vocab:1}
+\vocabnoreading
+\anslabelset{Key vocabulary}
+\begin{vtab}
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  \hline\hd & \thead{Word} & \thead{What it means} \\ \hline
+  & \scaf{\textbf{Slice}} & \scaf{A part of a list, taken with [start:stop].} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Nested list} & \cell{1.v2} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Grid} & \cell{1.v3} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Row} & \cell{1.v4} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Column} & \cell{1.v5} \\ \hline
+\end{tabular}
+\end{vtab}
+
+\lessonpart{B}{Key knowledge}\label{know:1}
+\subsection{Slicing}\label{sub:1.1}
+\code{s[start:stop]} gives the elements from \code{start} up to, but not including,
+\code{stop}. Leave one out to go from the beginning or to the end.
+\begin{pycode}
+sols = [10, 20, 30, 40, 50]
+sols[1:3]   # [20, 30]
+sols[:2]    # [10, 20]
+sols[3:]    # [40, 50]
+\end{pycode}
+
+\subsection{Grids}\label{sub:1.2}
+A grid is a list of rows. \code{grid[r][c]} is row \code{r}, column \code{c}; both count
+from 0.
+\begin{pycode}
+grid = [["D", ".", "."],
+        [".", "#", "."],
+        [".", ".", "G"]]
+grid[2][2]  # "G"
+\end{pycode}
+Here \code{D} is a dome, \code{\#} a crater and \code{G} the garage.
+
+\lessonpart{C}{Worked examples}\label{wex:1}
+\begin{workedex}{Counting craters}
+\begin{pycode}
+craters = 0
+for row in grid:
+    for cell in row:
+        if cell == "#":
+            craters = craters + 1
+print(craters)
+\end{pycode}
+The outer loop takes each row; the inner loop takes each cell in it. Every cell is
+checked once, so it prints \code{1}.
+\end{workedex}
+
+\begin{wedo}{Your turn, together}
+\pt{a} Write the code to change the top-right cell of \code{grid} to \code{"D"}.
+\abox{1.wd1a}{1cm}
+\pt{b} What does \code{grid[1]} give?
+\abox{1.wd1b}{1cm}
+\end{wedo}
+
+\lessonpart{D}{Practice}\label{prac:1}
+\task Use \code{t = [-60, -55, -50, -48, -52, -58]}. Write each result. The first row has been done for you.
+\begin{ctab}
+\begin{tabular}{|SW{4.0cm}|W{6.1cm}|}
+  \hline\hd & \thead{Code} & \thead{Result} \\ \hline
+  & \scaf{\code{t[0:2]}} & \scaf{\code{[-60, -55]}} \\ \hline
+  & \code{t[2:5]} & \cell{1.t1-r2} \\ \hline
+  & \code{t[4:]} & \cell{1.t1-r3} \\ \hline
+  & \code{t[:3]} & \cell{1.t1-r4} \\ \hline
+\end{tabular}
+\end{ctab}
+
+\task Use this grid. Write the value of each expression.
+\begin{pycode}
+m = [[1, 0, 0, 1],
+     [0, 0, 1, 0],
+     [1, 1, 0, 0]]
+\end{pycode}
+\pt{a} \code{m[0][3]}
+\abox{1.t2a}{1cm}
+\pt{b} \code{m[2][1]}
+\abox{1.t2b}{1cm}
+\pt{c} \code{len(m)} and \code{len(m[0])}
+\abox{1.t2c}{1cm}
+
+\task Write code that prints the total of every number in \code{m}.
+\wbox{1.t3}{5cm}
+
+\begin{stretchbox}
+\exttask Write code that prints the total of column 0 of \code{m} only.
+\wbox{1.x4}{4cm}
+\end{stretchbox}
+
+\notesfill
+
+% ════════════════════════════════════════════════════════════════════════════
+%  LESSON 2 — DICTIONARIES: THE SUPPLY INVENTORY
+% ════════════════════════════════════════════════════════════════════════════
+\sectiondiv{Dictionaries: the supply inventory}{Looking things up by name}\label{sec:2}
+\lessoncodes{VC2TDI10C04}
+\lessonaims{\item Create, look up, update and loop over dictionaries.\item Choose between a list and a dictionary for a task.}{keep the supply inventory in a dictionary and update it as supplies are used.}
+
+\lessonpart{A}{Key vocabulary}\label{vocab:2}
+\vocabnoreading
+\anslabelset{Key vocabulary}
+\begin{vtab}
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  \hline\hd & \thead{Word} & \thead{What it means} \\ \hline
+  & \scaf{\textbf{Dictionary}} & \scaf{A collection of key--value pairs, written in curly brackets.} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Key} & \cell{2.v2} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Value} & \cell{2.v3} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Look up} & \cell{2.v4} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{KeyError} & \cell{2.v5} \\ \hline
+\end{tabular}
+\end{vtab}
+
+\lessonpart{B}{Key knowledge}\label{know:2}
+\subsection{Making and using a dictionary}\label{sub:2.1}
+\begin{pycode}
+stock = {"oxygen": 12, "water": 40, "food": 25}
+stock["water"]          # 40
+stock["water"] = 38     # change a value
+stock["filters"] = 6    # add a new pair
+"food" in stock         # True
+\end{pycode}
+
+\subsection{Looping}\label{sub:2.2}
+\code{for item in stock:} gives each \emph{key}; look up its value inside the loop.
+
+\subsection{List or dictionary?}\label{sub:2.3}
+Use a \textbf{list} when order matters and you find things by position (readings in
+time order). Use a \textbf{dictionary} when you find things by name (stock by item).
+
+\lessonpart{C}{Worked examples}\label{wex:2}
+\begin{workedex}{The low-stock report}
+\begin{pycode}
+stock = {"oxygen": 12, "water": 40, "food": 8}
+for item in stock:
+    n = stock[item]
+    if n < 10:
+        print(f"Reorder {item}: only {n}")
+\end{pycode}
+\code{item} is \code{"oxygen"}, then \code{"water"}, then \code{"food"}.
+Only food is below 10, so it prints \code{Reorder food: only 8}.
+\end{workedex}
+
+\begin{wedo}{Your turn, together}
+\pt{a} Write one line that uses 3 oxygen canisters from \code{stock}.
+\abox{2.wd1a}{1cm}
+\pt{b} What happens if you run \code{stock["fuel"]}?
+\abox{2.wd1b}{5cm}
+\end{wedo}
+
+\lessonpart{D}{Practice}\label{prac:2}
+\task Use \code{crew = \{"Ava": "pilot", "Lee": "medic", "Sam": "engineer"\}}. Write each result. The first row has been done for you.
+\begin{ctab}
+\begin{tabular}{|SW{4.4cm}|W{5.7cm}|}
+  \hline\hd & \thead{Code} & \thead{Result} \\ \hline
+  & \scaf{\code{crew["Lee"]}} & \scaf{\code{"medic"}} \\ \hline
+  & \code{len(crew)} & \cell{2.t1-r2} \\ \hline
+  & \code{"Jo" in crew} & \cell{2.t1-r3} \\ \hline
+  & \code{crew["Sam"].upper()} & \cell{2.t1-r4} \\ \hline
+\end{tabular}
+\end{ctab}
+
+\task List or dictionary? Give a reason. The first row has been done for you.
+\begin{ctab}
+\begin{tabular}{|SW{4.0cm}|Z{2.0cm}|W{4.1cm}|}
+  \hline\hd & \thead{Data} & \thead{Which?} & \thead{Why} \\ \hline
+  & \scaf{Each crew member's room number} & \scaf{Dictionary} & \scaf{Looked up by name.} \\ \hline
+  & Hourly temperatures for one sol & \cell{2.t2-r2c2} & \cell{2.t2-r2c3} \\ \hline
+  & The price of each spare part & \cell{2.t2-r3c2} & \cell{2.t2-r3c3} \\ \hline
+  & The order rovers left the garage & \cell{2.t2-r4c2} & \cell{2.t2-r4c3} \\ \hline
+\end{tabular}
+\end{ctab}
+
+\task Write code that counts how many times each word appears in \code{words = ["ice", "dust", "ice", "rock", "ice"]}, storing the counts in a dictionary.
+\wbox{2.t3}{6cm}
+
+\begin{stretchbox}
+\exttask Write a function \code{total\_stock(stock)} that returns the sum of every value in a stock dictionary.
+\wbox{2.x4}{4.5cm}
+\end{stretchbox}
+
+\notesfill
+
+% ════════════════════════════════════════════════════════════════════════════
+%  LESSON 3 — SETS: CREW SKILLS
+% ════════════════════════════════════════════════════════════════════════════
+\sectiondiv{Sets: crew skills}{Membership, union, intersection and difference}\label{sec:3}
+\lessoncodes{VC2TDI10C04}
+\lessonaims{\item Use sets for membership, union, intersection and difference.\item Remove duplicates with a set.}{find which crew members have both medical and engineering skills using sets.}
+
+\lessonpart{A}{The reading}\label{read:3}
+\beforelesson
+
+\begin{readingbox}{Reading R9 --- Organising data}
+A program is only as good as the way it organises its data. The same information can
+be stored in many ways, and the choice decides which jobs are quick and which are
+slow. A \textbf{data structure} is a way of organising data in a program so that it can
+be used efficiently.
+
+You already know two. A \textbf{list} keeps items in order, so it is ideal for things
+that happen in sequence --- readings in time order, rovers in a convoy --- and you find
+an item by its position. A \textbf{dictionary} stores pairs: a key and its value.
+Asking ``how many oxygen canisters?'' is instant, because the dictionary goes straight
+to the key instead of searching.
+
+A third structure, the \textbf{set}, stores items with no order and no repeats. If you
+add the same item twice, a set keeps one. Sets are built for one question: is this
+item in here? They also answer questions about groups the way a Venn diagram does.
+Which crew members can both pilot \emph{and} repair a pump? That is the
+\textbf{intersection} of two sets. Who can do either? That is the \textbf{union}.
+
+Choosing a structure means asking what the program will do most often. If it will
+mostly look things up by name, use a dictionary. If order matters, use a list. If
+you only care whether something is present, or you need to remove duplicates, use a
+set. Good programmers choose the structure first and write the code second.
+\end{readingbox}
+
+\lessonpart{B}{Key vocabulary}\label{vocab:3}
+\vocabintro
+\anslabelset{Key vocabulary}
+\begin{vtab}
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  \hline\hd & \thead{Word} & \thead{What it means, from the reading} \\ \hline
+  & \scaf{\textbf{Data structure}} & \scaf{A way of organising data in a program so it can be used efficiently.} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Set} & \cell{3.v2} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Membership} & \cell{3.v3} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Union} & \cell{3.v4} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Intersection} & \cell{3.v5} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Difference} & \cell{3.v6} \\ \hline
+\end{tabular}
+\end{vtab}
+
+\kqpart\label{kq:3}
+\kqintro
+\kq{3.kq1}{Why does the choice of data structure matter?}{\kqbox}
+\kq{3.kq2}{What makes looking something up in a dictionary fast?}{\kqbox}
+\kqturn
+\kq{3.kq3}{What happens if you add the same item to a set twice?}{\kqbox}
+\kq{3.kq4}{Which structure would you choose for a list of rocks with duplicates you want to remove, and why?}{\kqbox}
+
+\lessonpart{D}{Key knowledge}\label{know:3}
+\subsection{Making sets}\label{sub:3.1}
+\begin{pycode}
+pilots = {"Ava", "Sam", "Jo"}
+medics = {"Lee", "Jo"}
+pilots.add("Kai")
+set(["ice", "ice", "dust"])   # {"ice", "dust"}
+\end{pycode}
+A set has no order, so it has no indexes: \code{pilots[0]} is an error.
+
+\subsection{Set operations}\label{sub:3.2}
+\begin{ctab}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|W{3.4cm}|W{3.0cm}|W{3.6cm}|}
+  \hline \thead{Code} & \thead{Result} & \thead{Meaning} \\ \hline
+  \code{pilots | medics} & all five names & union \\ \hline
+  \code{pilots \& medics} & \code{\{"Jo"\}} & intersection \\ \hline
+  \code{medics - pilots} & \code{\{"Lee"\}} & difference \\ \hline
+  \code{"Lee" in medics} & \code{True} & membership \\ \hline
+\end{tabular}
+\end{ctab}
+
+\lessonpart{E}{Worked examples}\label{wex:3}
+\begin{workedex}{Who can go on the rescue?}
+\textit{The rescue needs someone who is a pilot and a medic.}
+\begin{pycode}
+pilots = {"Ava", "Sam", "Jo"}
+medics = {"Lee", "Jo", "Ava"}
+both = pilots & medics
+print(both)
+\end{pycode}
+Ava and Jo appear in both sets, so it prints \code{\{"Ava", "Jo"\}} (in either order: sets have none).
+\end{workedex}
+
+\begin{wedo}{Your turn, together}
+\pt{a} Write the set of crew who are pilots but not medics.
+\abox{3.wd1a}{1cm}
+\pt{b} How many names are in \code{pilots | medics}?
+\abox{3.wd1b}{1cm}
+\end{wedo}
+
+\lessonpart{F}{Practice}\label{prac:3}
+\task Use \code{A = \{1, 2, 3, 4\}} and \code{B = \{3, 4, 5\}}. Write each result. The first row has been done for you.
+\begin{ctab}
+\begin{tabular}{|SW{4.0cm}|W{6.1cm}|}
+  \hline\hd & \thead{Code} & \thead{Result} \\ \hline
+  & \scaf{\code{A \& B}} & \scaf{\code{\{3, 4\}}} \\ \hline
+  & \code{A | B} & \cell{3.t1-r2} \\ \hline
+  & \code{A - B} & \cell{3.t1-r3} \\ \hline
+  & \code{B - A} & \cell{3.t1-r4} \\ \hline
+  & \code{len(A | B)} & \cell{3.t1-r5} \\ \hline
+\end{tabular}
+\end{ctab}
+
+\task Predict the output.
+\begin{pycode}
+samples = ["ice", "rock", "ice", "dust", "rock"]
+kinds = set(samples)
+print(len(samples), len(kinds))
+\end{pycode}
+\wbox{3.t2}{2.5cm}
+
+\task Two shifts each have a set of crew. Write code that prints the crew on \emph{exactly one} of the two shifts.
+\wbox{3.t3}{4.5cm}
+
+\begin{stretchbox}
+\exttask Explain why \code{"Jo" in crew\_set} is faster than \code{"Jo" in crew\_list} when there are thousands of names.
+\abox{3.x4}{5cm}
+\end{stretchbox}
+
+\notesfill
+
+% ════════════════════════════════════════════════════════════════════════════
+%  LESSON 4 — WHAT IS AN ADT?
+% ════════════════════════════════════════════════════════════════════════════
+\sectiondiv{What is an ADT?}{What a structure does, apart from how it is built}\label{sec:4}
+\lessoncodes{VC2TDI10C02 \textbullet\ VC2TDI10C04}
+\lessonaims{\item Explain an abstract data type as a specification of operations, separate from how it is built.\item Describe the operations of a list, dictionary, set, stack and queue.}{describe a stack and a queue by their operations, without mentioning Python.}
+
+\lessonpart{A}{Key vocabulary}\label{vocab:4}
+\vocabnoreading
+\anslabelset{Key vocabulary}
+\begin{vtab}
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  \hline\hd & \thead{Word} & \thead{What it means} \\ \hline
+  & \scaf{\textbf{Abstract data type}} & \scaf{A description of a data structure by the operations it offers, not how it is built.} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Operation} & \cell{4.v2} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Specification} & \cell{4.v3} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Implementation} & \cell{4.v4} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Abstraction} & \cell{4.v5} \\ \hline
+\end{tabular}
+\end{vtab}
+
+\lessonpart{B}{Key knowledge}\label{know:4}
+\subsection{Abstraction}\label{sub:4.1}
+You drive a rover with a stick and two pedals without knowing how its motors are
+wired. An \textbf{abstract data type} is the same idea for data: a list of
+\textbf{operations} and what each does, with the inner workings hidden. The same ADT
+can be built in different ways without changing the code that uses it.
+
+\subsection{Five ADTs}\label{sub:4.2}
+\begin{ctab}
+\renewcommand{\arraystretch}{1.3}\small
+\begin{tabular}{|W{1.8cm}|W{4.6cm}|W{3.8cm}|}
+  \hline \thead{ADT} & \thead{Main operations} & \thead{Good for} \\ \hline
+  List & get/set by position, append, length & things in order \\ \hline
+  Dictionary & look up, add, remove by key & finding by name \\ \hline
+  Set & add, remove, contains, union & membership, no repeats \\ \hline
+  Stack & push, pop, peek, is empty & last in, first out \\ \hline
+  Queue & enqueue, dequeue, is empty & first in, first out \\ \hline
+\end{tabular}
+\end{ctab}
+VCE Algorithmics describes every structure this way, so you will see these tables again.
+
+\lessonpart{C}{Worked examples}\label{wex:4}
+\begin{workedex}{Which ADT?}
+\textit{The medical bay records which crew have had their check-up this month.}\\[3pt]
+The only question asked is ``has this person had it?''. There is no order and no
+repeats. That is \textbf{membership}, so a \textbf{set} fits.
+\end{workedex}
+
+\begin{wedo}{Which ADT?}
+\textit{Messages arrive from Earth and must be read in the order they arrived.}
+
+\pt{a} Name the ADT that fits.
+\abox{4.wd1a}{1cm}
+\pt{b} Explain your choice using its operations.
+\abox{4.wd1b}{5cm}
+\end{wedo}
+
+\lessonpart{D}{Practice}\label{prac:4}
+\task Choose the ADT for each job, and give the operation you'd use most. The first row has been done for you.
+\begin{ctab}
+\begin{tabular}{|SW{4.4cm}|Z{2.0cm}|W{3.7cm}|}
+  \hline\hd & \thead{Job} & \thead{ADT} & \thead{Main operation} \\ \hline
+  & \scaf{Undo the last edit to a map} & \scaf{Stack} & \scaf{pop} \\ \hline
+  & Each crew member's blood type & \cell{4.t1-r2c2} & \cell{4.t1-r2c3} \\ \hline
+  & Rovers waiting to charge, served in order & \cell{4.t1-r3c2} & \cell{4.t1-r3c3} \\ \hline
+  & The different minerals found so far & \cell{4.t1-r4c2} & \cell{4.t1-r4c3} \\ \hline
+  & Oxygen readings every hour & \cell{4.t1-r5c2} & \cell{4.t1-r5c3} \\ \hline
+\end{tabular}
+\end{ctab}
+
+\task Explain the difference between an ADT's specification and its implementation.
+\abox{4.t2}{5cm}
+
+\task Explain why it helps that code using a stack doesn't need to know how the stack is built.
+\abox{4.t3}{5cm}
+
+\begin{stretchbox}
+\exttask A priority queue serves the most urgent item first, not the earliest. Give an outpost job it would suit, and list its operations.
+\abox{4.x4}{5cm}
+\end{stretchbox}
+
+\notesfill
+
+% ════════════════════════════════════════════════════════════════════════════
+%  LESSON 5 — STACKS
+% ════════════════════════════════════════════════════════════════════════════
+\sectiondiv{Stacks}{Last in, first out}\label{sec:5}
+\lessoncodes{VC2TDI10C04 \textbullet\ VC2TDI10C02}
+\lessonaims{\item Use push, pop and peek, and trace a stack.\item Solve bracket matching with a stack.}{trace a stack through a sequence of operations and check a command's brackets match.}
+
+\lessonpart{A}{Key vocabulary}\label{vocab:5}
+\vocabnoreading
+\anslabelset{Key vocabulary}
+\begin{vtab}
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  \hline\hd & \thead{Word} & \thead{What it means} \\ \hline
+  & \scaf{\textbf{Stack}} & \scaf{An ADT where the last item added is the first removed (LIFO).} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Push} & \cell{5.v2} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Pop} & \cell{5.v3} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Peek} & \cell{5.v4} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{LIFO} & \cell{5.v5} \\ \hline
+\end{tabular}
+\end{vtab}
+
+\lessonpart{B}{Key knowledge}\label{know:5}
+\subsection{A stack of crates}\label{sub:5.1}
+Crates in the supply dome are stacked one on another. You can only add to the top and
+take from the top, so the last crate in is the first out. Undo buttons, the back button
+in a browser and Python's own function calls all work this way.
+
+\subsection{A stack in Python}\label{sub:5.2}
+A list can act as a stack, with its end as the top.
+\begin{pycode}
+s = []
+s.append("A")   # push
+s.append("B")   # push
+top = s[-1]     # peek: "B"
+x = s.pop()     # pop: "B"; s is now ["A"]
+\end{pycode}
+Popping an empty stack is an error, so check \code{len(s) > 0} first.
+
+\lessonpart{C}{Worked examples}\label{wex:5}
+\begin{workedex}{Bracket matching}
+Every \code{(} must have a matching \code{)}. Push each \code{(}; at each \code{)}, pop.
+If you pop an empty stack, or the stack isn't empty at the end, the brackets don't match.\\[3pt]
+Input \code{(()())}:\quad push, push, pop, push, pop, pop.\\
+The stack never pops while empty and ends empty, so the brackets \textbf{match}.\\[3pt]
+Input \code{())(}:\quad push, pop, then pop an \emph{empty} stack: \textbf{no match}.
+\end{workedex}
+
+\begin{wedo}{Trace it together}
+\textit{Start with an empty stack. Push 4, push 7, pop, push 2, push 9, pop.}
+
+\pt{a} Which values were popped, in order?
+\abox{5.wd1a}{1cm}
+\pt{b} What is left in the stack, bottom to top?
+\abox{5.wd1b}{1cm}
+\end{wedo}
+
+\lessonpart{D}{Practice}\label{prac:5}
+\task Trace the stack. The first row has been done for you.
+\begin{ctab}
+\begin{tabular}{|SW{3.0cm}|W{4.0cm}|W{3.1cm}|}
+  \hline\hd & \thead{Operation} & \thead{Stack (bottom to top)} & \thead{Returned} \\ \hline
+  & \scaf{push("D1")} & \scaf{D1} & \scaf{} \\ \hline
+  & push("D2") & \cell{5.t1-r2c2} & \cell{5.t1-r2c3} \\ \hline
+  & push("D3") & \cell{5.t1-r3c2} & \cell{5.t1-r3c3} \\ \hline
+  & pop() & \cell{5.t1-r4c2} & \cell{5.t1-r4c3} \\ \hline
+  & peek() & \cell{5.t1-r5c2} & \cell{5.t1-r5c3} \\ \hline
+  & pop() & \cell{5.t1-r6c2} & \cell{5.t1-r6c3} \\ \hline
+\end{tabular}
+\end{ctab}
+
+\task Use the bracket-matching method on each. Do they match? Show the pushes and pops.
+\pt{a} \code{(()(()))}
+\abox{5.t2a}{5cm}
+\pt{b} \code{(()))(}
+\abox{5.t2b}{5cm}
+
+\task Predict the output.
+\begin{pycode}
+s = []
+for word in ["one", "small", "step"]:
+    s.append(word)
+while len(s) > 0:
+    print(s.pop())
+\end{pycode}
+\wbox{5.t3}{3cm}
+
+\begin{stretchbox}
+\exttask Write a function \code{matches(text)} that returns \code{True} if the round brackets in \code{text} match, using a stack.
+\wbox{5.x4}{7cm}
+\end{stretchbox}
+
+\notesfill
+
+% ════════════════════════════════════════════════════════════════════════════
+%  LESSON 6 — QUEUES: AIRLOCK REQUESTS
+% ════════════════════════════════════════════════════════════════════════════
+\sectiondiv{Queues: airlock requests}{First in, first out}\label{sec:6}
+\lessoncodes{VC2TDI10C04 \textbullet\ VC2TDI10C02}
+\lessonaims{\item Use enqueue and dequeue, and trace a queue.\item Simulate the airlock request queue.}{simulate the airlock queue and explain why a queue, not a stack, is fair here.}
+
+\lessonpart{A}{Key vocabulary}\label{vocab:6}
+\vocabnoreading
+\anslabelset{Key vocabulary}
+\begin{vtab}
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  \hline\hd & \thead{Word} & \thead{What it means} \\ \hline
+  & \scaf{\textbf{Queue}} & \scaf{An ADT where the first item added is the first removed (FIFO).} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Enqueue} & \cell{6.v2} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Dequeue} & \cell{6.v3} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Front} & \cell{6.v4} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{FIFO} & \cell{6.v5} \\ \hline
+\end{tabular}
+\end{vtab}
+
+\lessonpart{B}{Key knowledge}\label{know:6}
+\subsection{The airlock queue}\label{sub:6.1}
+Only one crew member can use the airlock at a time. Requests join the back of a queue
+and are served from the front, so whoever asked first goes first. Print jobs, messages
+and network packets are all queued the same way.
+
+\subsection{A queue in Python}\label{sub:6.2}
+\begin{pycode}
+from collections import deque
+q = deque()
+q.append("Ava")       # enqueue
+q.append("Lee")       # enqueue
+first = q.popleft()   # dequeue: "Ava"
+\end{pycode}
+A \code{deque} removes from the front quickly; \code{list.pop(0)} works too, but slowly
+for long queues.
+
+\lessonpart{C}{Worked examples}\label{wex:6}
+\begin{workedex}{A morning at the airlock}
+\textit{Ava, Lee and Sam request the airlock, one each minute. Each use takes 2 minutes.}\\[3pt]
+Minute 0: Ava joins and is served at once.\\
+Minute 1: Lee joins; queue is [Lee].\\
+Minute 2: Ava done. Lee served. Sam joins; queue is [Sam].\\
+Minute 4: Lee done. Sam served.\\
+Minute 6: Sam done. Sam waited from minute 2 to 4: 2 minutes.
+\end{workedex}
+
+\begin{wedo}{Trace it together}
+\textit{Empty queue. Enqueue R1, enqueue R2, dequeue, enqueue R3, dequeue.}
+
+\pt{a} Which items were dequeued, in order?
+\abox{6.wd1a}{1cm}
+\pt{b} What is left in the queue?
+\abox{6.wd1b}{1cm}
+\end{wedo}
+
+\lessonpart{D}{Practice}\label{prac:6}
+\task Trace the queue. The first row has been done for you.
+\begin{ctab}
+\begin{tabular}{|SW{3.0cm}|W{4.0cm}|W{3.1cm}|}
+  \hline\hd & \thead{Operation} & \thead{Queue (front to back)} & \thead{Returned} \\ \hline
+  & \scaf{enqueue("Jo")} & \scaf{Jo} & \scaf{} \\ \hline
+  & enqueue("Kai") & \cell{6.t1-r2c2} & \cell{6.t1-r2c3} \\ \hline
+  & dequeue() & \cell{6.t1-r3c2} & \cell{6.t1-r3c3} \\ \hline
+  & enqueue("Mo") & \cell{6.t1-r4c2} & \cell{6.t1-r4c3} \\ \hline
+  & enqueue("Ida") & \cell{6.t1-r5c2} & \cell{6.t1-r5c3} \\ \hline
+  & dequeue() & \cell{6.t1-r6c2} & \cell{6.t1-r6c3} \\ \hline
+\end{tabular}
+\end{ctab}
+
+\task Stack or queue? Give a reason. The first row has been done for you.
+\begin{ctab}
+\begin{tabular}{|SW{4.4cm}|Z{1.8cm}|W{3.9cm}|}
+  \hline\hd & \thead{Situation} & \thead{Which?} & \thead{Why} \\ \hline
+  & \scaf{Rovers waiting at one charger} & \scaf{Queue} & \scaf{Fair: first come, first served.} \\ \hline
+  & The back button in a browser & \cell{6.t2-r2c2} & \cell{6.t2-r2c3} \\ \hline
+  & Messages from Earth & \cell{6.t2-r3c2} & \cell{6.t2-r3c3} \\ \hline
+  & Plates in the galley & \cell{6.t2-r4c2} & \cell{6.t2-r4c3} \\ \hline
+\end{tabular}
+\end{ctab}
+
+\task Four crew request the airlock at minutes 0, 1, 1 and 5, and each use takes 3 minutes. When does each one finish?
+\wbox{6.t3}{5cm}
+
+\begin{stretchbox}
+\exttask Write code that serves every name in a queue, printing \code{Now serving ...} for each, until the queue is empty.
+\wbox{6.x4}{5cm}
+\end{stretchbox}
+
+\notesfill
+
+% ════════════════════════════════════════════════════════════════════════════
+%  LESSON 7 — CLASSES: BUILDING A STACK
+% ════════════════════════════════════════════════════════════════════════════
+\sectiondiv{Classes: building a Stack}{Your own types, with data and methods together}\label{sec:7}
+\lessoncodes{VC2TDI10C04}
+\lessonaims{\item Define a class with attributes and methods.\item Implement the Stack ADT as a class.}{write a Stack class with push, pop, peek and is\_empty, and use it.}
+
+\lessonpart{A}{The reading}\label{read:7}
+\beforelesson
+
+\begin{readingbox}{Reading R10 --- Objects and classes}
+Python's built-in types --- numbers, strings, lists, dictionaries --- go a long way. But
+sometimes a program needs a type of its own. The outpost has rovers, and each rover
+has a name, a battery level and a position. It can drive, charge and report. It would
+be tidy to keep all of that together, as one thing.
+
+That one thing is an \textbf{object}. An object bundles data with the actions that use
+it. The data are its \textbf{attributes}: \code{name}, \code{battery}, \code{position}.
+The actions are its \textbf{methods}: \code{drive}, \code{charge}, \code{report}.
+You have been using objects already. A list is an object, and \code{append} is one of
+its methods.
+
+To make objects of a new type, you write a \textbf{class}. A class is a blueprint: it
+says which attributes every object of that type has, and what its methods do. From one
+\code{Rover} class you can make as many rover objects as you like, each with its own
+name and battery, all working the same way. Making an object from a class is called
+creating an \textbf{instance}.
+
+Classes are how ADTs are built. A \code{Stack} class can keep a list hidden inside it
+and offer only \code{push}, \code{pop}, \code{peek} and \code{is\_empty}. Code that uses
+the stack calls those methods and never touches the list. If you later rebuild the
+inside in a better way, nothing outside needs to change. That is abstraction, put into
+practice.
+\end{readingbox}
+
+\lessonpart{B}{Key vocabulary}\label{vocab:7}
+\vocabintro
+\anslabelset{Key vocabulary}
+\begin{vtab}
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  \hline\hd & \thead{Word} & \thead{What it means, from the reading} \\ \hline
+  & \scaf{\textbf{Object}} & \scaf{A bundle of data and the methods that act on it.} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Attribute} & \cell{7.v2} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Method} & \cell{7.v3} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Class} & \cell{7.v4} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Instance} & \cell{7.v5} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Constructor} & \cell{7.v6} \\ \hline
+\end{tabular}
+\end{vtab}
+
+\kqpart\label{kq:7}
+\kqintro
+\kq{7.kq1}{Why might a program need a type of its own?}{\kqbox}
+\kq{7.kq2}{What is the difference between an attribute and a method?}{\kqbox}
+\kqturn
+\kq{7.kq3}{How is a class like a blueprint?}{\kqbox}
+\kq{7.kq4}{How does a Stack class keep the details hidden?}{\kqbox}
+
+\lessonpart{D}{Key knowledge}\label{know:7}
+\subsection{A class}\label{sub:7.1}
+\begin{pycode}
+class Rover:
+    def __init__(self, name):
+        self.name = name
+        self.battery = 100
+
+    def drive(self, km):
+        self.battery = self.battery - km * 5
+
+r1 = Rover("Dusty")
+r1.drive(4)
+print(r1.battery)    # 80
+\end{pycode}
+\code{\_\_init\_\_} runs when an object is made. \code{self} means ``this object'', so
+\code{self.battery} is \emph{this} rover's battery.
+
+\subsection{Two instances}\label{sub:7.2}
+\code{r2 = Rover("Spark")} makes a second rover with its own battery. Driving \code{r1}
+doesn't change \code{r2}.
+
+\lessonpart{E}{Worked examples}\label{wex:7}
+\begin{workedex}{The Stack ADT as a class}
+\begin{pycode}
+class Stack:
+    def __init__(self):
+        self.items = []
+    def push(self, x):
+        self.items.append(x)
+    def pop(self):
+        return self.items.pop()
+    def peek(self):
+        return self.items[-1]
+    def is_empty(self):
+        return len(self.items) == 0
+\end{pycode}
+Code using it writes \code{s = Stack()}, \code{s.push(5)}, \code{s.pop()} --- the list inside stays hidden.
+\end{workedex}
+
+\begin{wedo}{Use it together}
+\begin{pycode}
+s = Stack()
+s.push(3)
+s.push(8)
+print(s.pop() + s.peek())
+\end{pycode}
+\pt{a} Write what it prints.
+\abox{7.wd1a}{1cm}
+\pt{b} Write what \code{s.is\_empty()} returns afterwards.
+\abox{7.wd1b}{1cm}
+\end{wedo}
+
+\lessonpart{F}{Practice}\label{prac:7}
+\task Predict the output.
+\begin{pycode}
+a = Rover("Dusty")
+b = Rover("Spark")
+a.drive(2)
+b.drive(6)
+a.drive(1)
+print(a.name, a.battery)
+print(b.name, b.battery)
+\end{pycode}
+\wbox{7.t1}{3cm}
+
+\task Add a method \code{charge(self, amount)} to \code{Rover} that adds to the battery but never lets it go above 100.
+\wbox{7.t2}{5cm}
+
+\task Write a \code{Queue} class with \code{enqueue}, \code{dequeue} and \code{is\_empty}, keeping a list inside.
+\wbox{7.t3}{8cm}
+
+\begin{stretchbox}
+\exttask Change the \code{Stack} class so \code{pop} on an empty stack returns \code{None} instead of crashing. Explain why code that uses the stack doesn't need to change.
+\abox{7.x4}{5cm}
+\end{stretchbox}
+
+\notesfill
+
+% ════════════════════════════════════════════════════════════════════════════
+%  LESSON 8 — MARKOV TEXT GENERATOR, PART 1
+% ════════════════════════════════════════════════════════════════════════════
+\sectiondiv{Markov text generator, part 1}{Which word comes next?}\label{sec:8}
+\lessoncodes{VC2TDI10C04}
+\lessonaims{\item Build a dictionary that maps each word to the words that follow it.\item Explain a Markov chain in plain words.}{build the next-word dictionary for a passage of radio chatter.}
+
+\lessonpart{A}{Key vocabulary}\label{vocab:8}
+\vocabnoreading
+\anslabelset{Key vocabulary}
+\begin{vtab}
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  \hline\hd & \thead{Word} & \thead{What it means} \\ \hline
+  & \scaf{\textbf{Markov chain}} & \scaf{A model where the next step depends only on the current one.} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Next-word table} & \cell{8.v2} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Corpus} & \cell{8.v3} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Probability} & \cell{8.v4} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Pair} & \cell{8.v5} \\ \hline
+\end{tabular}
+\end{vtab}
+
+\lessonpart{B}{Key knowledge}\label{know:8}
+\subsection{The idea}\label{sub:8.1}
+Read a text and note, for every word, which words came straight after it. To write new
+text, start with a word and keep choosing one of the words that followed it. The next
+word depends only on the current one: that is a \textbf{Markov chain}.
+
+\subsection{The next-word table}\label{sub:8.2}
+A dictionary is the natural structure: each key is a word; its value is a list of the
+words that followed it, with repeats kept so common pairs are more likely.
+
+\lessonpart{C}{Worked examples}\label{wex:8}
+\begin{workedex}{Building the table}
+Corpus: \textit{the rover saw the dome and the rover stopped}
+\begin{pycode}
+text = ("the rover saw the dome "
+        "and the rover stopped")
+words = text.split()
+nxt = {}
+for i in range(len(words) - 1):
+    w = words[i]
+    if w not in nxt:
+        nxt[w] = []
+    nxt[w].append(words[i + 1])
+\end{pycode}
+\begin{center}\renewcommand{\arraystretch}{1.2}\small
+\begin{tabular}{|l|l|}\hline \textbf{Key} & \textbf{Value}\\\hline
+the & [rover, dome, rover]\\\hline rover & [saw, stopped]\\\hline saw & [the]\\\hline dome & [and]\\\hline and & [the]\\\hline\end{tabular}
+\end{center}
+After ``the'', ``rover'' has a 2 in 3 chance of being chosen.
+\end{workedex}
+
+\begin{wedo}{Together}
+\pt{a} Why does the loop stop at \code{len(words) - 1}?
+\abox{8.wd1a}{5cm}
+\pt{b} Why does ``stopped'' have no entry in the table?
+\abox{8.wd1b}{5cm}
+\end{wedo}
+
+\lessonpart{D}{Practice}\label{prac:8}
+\task Build the next-word table for: \textit{ice is cold and ice is hard and dust is soft}. The first row has been done for you.
+\begin{ctab}
+\begin{tabular}{|SW{3.0cm}|W{7.1cm}|}
+  \hline\hd & \thead{Key} & \thead{Value} \\ \hline
+  & \scaf{ice} & \scaf{[is, is]} \\ \hline
+  & is & \cell{8.t1-r2} \\ \hline
+  & cold & \cell{8.t1-r3} \\ \hline
+  & and & \cell{8.t1-r4} \\ \hline
+  & hard & \cell{8.t1-r5} \\ \hline
+  & dust & \cell{8.t1-r6} \\ \hline
+\end{tabular}
+\end{ctab}
+
+\task In the text \textit{ice is cold and ice is hard and dust is soft}, what is the chance that the word after ``is'' is ``cold''?
+\abox{8.t2}{1cm}
+
+\task Explain why a dictionary is a better choice for the table than a list.
+\abox{8.t3}{5cm}
+
+\begin{stretchbox}
+\exttask A better model looks at the last \emph{two} words. Describe what the keys of its table would be, and why its text would make more sense.
+\abox{8.x4}{5cm}
+\end{stretchbox}
+
+\notesfill
+
+% ════════════════════════════════════════════════════════════════════════════
+%  LESSON 9 — MARKOV TEXT GENERATOR, PART 2
+% ════════════════════════════════════════════════════════════════════════════
+\sectiondiv{Markov text generator, part 2}{Writing new text, and comparing it with a chatbot}\label{sec:9}
+\lessoncodes{VC2TDI10C04 \textbullet\ VC2TDI10C05}
+\lessonaims{\item Generate text from the next-word dictionary.\item Compare a Markov generator with a chatbot and evaluate both.}{generate new chatter and explain one way a chatbot is like my generator and one way it is different.}
+
+\lessonpart{A}{Key vocabulary}\label{vocab:9}
+\vocabnoreading
+\anslabelset{Key vocabulary}
+\begin{vtab}
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  \hline\hd & \thead{Word} & \thead{What it means} \\ \hline
+  & \scaf{\textbf{Random choice}} & \scaf{Picking one item from a list with every item equally likely.} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Generate} & \cell{9.v2} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Dead end} & \cell{9.v3} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Seed word} & \cell{9.v4} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Evaluate} & \cell{9.v5} \\ \hline
+\end{tabular}
+\end{vtab}
+
+\lessonpart{B}{Key knowledge}\label{know:9}
+\subsection{Generating}\label{sub:9.1}
+\begin{pycode}
+import random
+word = "the"
+out = [word]
+for step in range(8):
+    if word not in nxt:
+        break
+    word = random.choice(nxt[word])
+    out.append(word)
+print(" ".join(out))
+\end{pycode}
+\code{break} leaves the loop early, at a dead end. \code{" ".join(out)} glues the list
+into one string with spaces.
+
+\subsection{Markov and chatbots}\label{sub:9.2}
+A chatbot also predicts the next word, but it looks at thousands of words of context
+and has learned from enormous amounts of text. A Markov chain looks at one word and
+remembers only its corpus. Both produce text by prediction, not understanding --- the
+Chinese Room from Unit 2.
+
+\lessonpart{C}{Worked examples}\label{wex:9}
+\begin{workedex}{One possible run}
+Corpus: \textit{the rover saw the dome and the rover stopped}. Its next-word table:
+\begin{center}\renewcommand{\arraystretch}{1.2}\small
+\begin{tabular}{|l|l|}\hline \textbf{Key} & \textbf{Value}\\\hline
+the & [rover, dome, rover]\\\hline rover & [saw, stopped]\\\hline saw & [the]\\\hline dome & [and]\\\hline and & [the]\\\hline\end{tabular}
+\end{center}
+Seed ``the'':\\[3pt]
+the $\to$ (choose from rover, dome, rover) rover $\to$ (saw, stopped) saw $\to$ the
+$\to$ dome $\to$ and $\to$ the $\to$ rover $\to$ stopped $\to$ dead end.\\[3pt]
+Output: \textit{the rover saw the dome and the rover stopped} --- the original, by chance.
+Another run might give \textit{the rover stopped}.
+\end{workedex}
+
+\begin{wedo}{Together}
+\pt{a} Using the same table, write a different possible output starting at ``the''.
+\abox{9.wd1a}{1cm}
+\pt{b} Can the generator ever write a word that wasn't in its corpus? Explain.
+\abox{9.wd1b}{5cm}
+\end{wedo}
+
+\lessonpart{D}{Practice}\label{prac:9}
+\task A generator learns from \textit{ice is cold and ice is hard and dust is soft}. Write two different outputs it could give starting from ``ice'', each of at most 6 words.
+\abox{9.t1}{5cm}
+
+\task Compare the Markov generator with a chatbot. The first row has been done for you.
+\begin{ctab}
+\begin{tabular}{|SW{2.8cm}|W{3.5cm}|W{3.8cm}|}
+  \hline\hd & \thead{Feature} & \thead{Markov generator} & \thead{Chatbot} \\ \hline
+  & \scaf{Context used} & \scaf{one word} & \scaf{thousands of words} \\ \hline
+  & Training text & \cell{9.t2-r2c2} & \cell{9.t2-r2c3} \\ \hline
+  & Can it be wrong? & \cell{9.t2-r3c2} & \cell{9.t2-r3c3} \\ \hline
+  & Does it understand? & \cell{9.t2-r4c2} & \cell{9.t2-r4c3} \\ \hline
+\end{tabular}
+\end{ctab}
+
+\task Evaluate the Markov generator as a way to write the outpost's daily report. Give one strength and one weakness, with evidence.
+\abox{9.t3}{5cm}
+
+\begin{stretchbox}
+\exttask Explain how to change the generator so it always ends at a full stop, rather than after a fixed number of words.
+\abox{9.x4}{5cm}
+\end{stretchbox}
+
+\notesfill
+
+% ════════════════════════════════════════════════════════════════════════════
+%  LESSON 10 — REVISION FOR CAT 2
+% ════════════════════════════════════════════════════════════════════════════
+\sectiondiv{Revision for CAT 2}{Units 3 and 4: practise, and prepare to explain your code}\label{sec:10}
+\lessoncodes{VC2TDI10C02 \textbullet\ VC2TDI10C04}
+\lessonaims{\item Retrieve and practise the programming skills of Units 3 and 4.}{complete a practice task like the CAT and explain my code out loud.}
+
+\lessonpart{A}{Key vocabulary}\label{vocab:10}
+\vocabnoreading
+\anslabelset{Key vocabulary}
+\begin{vtab}
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  \hline\hd & \thead{Word} & \thead{What it means} \\ \hline
+  & \scaf{\textbf{Variable}} & \scaf{A name that points at a value stored by the program.} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Loop} & \cell{10.v2} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Function} & \cell{10.v3} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Dictionary} & \cell{10.v4} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Class} & \cell{10.v5} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Trace table} & \cell{10.v6} \\ \hline
+\end{tabular}
+\end{vtab}
+
+\lessonpart{B}{Key knowledge}\label{know:10}
+\noindent Today's vocabulary is from memory: write each meaning without looking, then
+check against the slide and correct in another colour.
+
+\subsection{What CAT 2 is}\label{sub:10.1}
+CAT 2 is a practical in class, on your device. You write, test and debug short
+programs using decisions, loops, functions, lists, dictionaries and a class. Then you
+explain your code to your teacher in a short conversation.
+
+\subsection{The conference}\label{sub:10.2}
+Expect questions like: \textit{What does this line do? What would happen if this value
+were 0? Why did you choose a dictionary? How did you test it?} Practise answering out
+loud, using the vocabulary.
+
+\lessonpart{C}{Revision checklist}\label{wex:10}
+\noindent Tick one box for each skill.
+\begin{ctab}\small
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|W{5.8cm}|Z{1.3cm}|Z{1.3cm}|Z{1.3cm}|}
+  \hline \thead{I can\ldots} & \thead{Got it} & \thead{Nearly} & \thead{Not yet} \\ \hline
+  use variables of the right type, and convert & & & \\ \hline
+  write if/elif/else with and, or, not & & & \\ \hline
+  write while and for loops that stop & & & \\ \hline
+  complete a trace table & & & \\ \hline
+  choose test data, including boundaries & & & \\ \hline
+  write a function with parameters and return & & & \\ \hline
+  use lists, slices and nested lists & & & \\ \hline
+  use dictionaries and sets & & & \\ \hline
+  trace a stack and a queue & & & \\ \hline
+  write a class with methods & & & \\ \hline
+  name and fix syntax, runtime and logic errors & & & \\ \hline
+\end{tabular}
+\end{ctab}
+
+\lessonpart{D}{Mixed practice}\label{prac:10}
+\task Predict the output.
+\begin{pycode}
+stock = {"o2": 5, "h2o": 12}
+for k in stock:
+    stock[k] = stock[k] * 2
+print(stock["o2"] + stock["h2o"])
+\end{pycode}
+\wbox{10.t1}{2.5cm}
+
+\task Trace this in a table, and write its output.
+\begin{pycode}
+n = 10
+steps = 0
+while n != 1:
+    if n % 2 == 0:
+        n = n // 2
+    else:
+        n = 3 * n + 1
+    steps = steps + 1
+print(steps)
+\end{pycode}
+\wbox{10.t2}{8cm}
+
+\task This function should return the largest value in the dictionary, but it has a bug. Find it and fix it.
+\begin{pycode}
+def biggest(d):
+    best = 0
+    for k in d:
+        if d[k] > best:
+            best = k
+    return best
+\end{pycode}
+\abox{10.t3}{5cm}
+
+\task Write a function \code{crew\_on(shift, roster)} that returns a list of the names whose value in the dictionary \code{roster} equals \code{shift}.
+\wbox{10.t4}{5cm}
+
+\task Explain, as you would in the conference, what \code{self} means in a class method.
+\abox{10.t5}{5cm}
+
+\begin{stretchbox}
+\exttask Explain how you would test the function \code{biggest}, listing at least three test dictionaries and why you chose each.
+\abox{10.x6}{5cm}
+\end{stretchbox}
+
+\notesfill
+
+% ── Back matter ─────────────────────────────────────────────────────────────
+\clearpage
+\markboth{Glossary}{Glossary}
+\phantomsection\label{sec:glossary}
+{\headingfont\bfseries\LARGE Glossary}\par\vspace{1mm}\noindent\rule{\linewidth}{0.6pt}\par\vspace{2mm}
+\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{|W{3.0cm}|Z{1.2cm}|W{6.0cm}|}
+  \hline \thead{Word} & \thead{Lesson} & \thead{Meaning} \\ \hline
+  \endfirsthead
+  \hline \thead{Word} & \thead{Lesson} & \thead{Meaning} \\ \hline
+  \endhead
+  Abstract data type & 4 & A description of a data structure by the operations it offers, not how it is built. \\ \hline
+  Abstraction & 4 & Hiding the details so you can think about what something does. \\ \hline
+  Attribute & 7 & A piece of data that belongs to an object. \\ \hline
+  Class & 7 & A blueprint describing the attributes and methods of a type of object. \\ \hline
+  Column & 1 & One vertical line of a grid: the same position in every row. \\ \hline
+  Constructor & 7 & The method \_\_init\_\_ that sets up a new object's attributes. \\ \hline
+  Corpus & 8 & The collection of text a model learns from. \\ \hline
+  Data structure & 3 & A way of organising data in a program so it can be used efficiently. \\ \hline
+  Dead end & 9 & A word with no next words, where generation must stop. \\ \hline
+  Dequeue & 6 & Remove and return the item at the front of a queue. \\ \hline
+  Dictionary & 2 & A collection of key--value pairs, written in curly brackets. \\ \hline
+  Difference & 3 & What is in the first set but not the second (-). \\ \hline
+  Enqueue & 6 & Add an item to the back of a queue. \\ \hline
+  Evaluate & 9 & Judge how well a solution meets its purpose, using evidence. \\ \hline
+  FIFO & 6 & First in, first out. \\ \hline
+  Front & 6 & The end of a queue where items leave. \\ \hline
+  Function & 10 & A named block of code that does one job. \\ \hline
+  Generate & 9 & Produce new output from a model. \\ \hline
+  Grid & 1 & A table of rows and columns, stored as a list of rows. \\ \hline
+  Implementation & 4 & The actual code that makes the operations work. \\ \hline
+  Instance & 7 & One object made from a class. \\ \hline
+  Intersection & 3 & Only what is in both sets (\&). \\ \hline
+  Key & 2 & The name used to look a value up; each key appears once. \\ \hline
+  KeyError & 2 & The error when you look up a key that isn't there. \\ \hline
+  LIFO & 5 & Last in, first out. \\ \hline
+  Look up & 2 & Find the value for a key, as in stock["water"]. \\ \hline
+  Loop & 10 & A block of code that repeats. \\ \hline
+  Markov chain & 8 & A model where the next step depends only on the current one. \\ \hline
+  Membership & 3 & Whether an item is in a collection, tested with in. \\ \hline
+  Method & 7 & A function that belongs to an object. \\ \hline
+  Nested list & 1 & A list whose elements are themselves lists. \\ \hline
+  Next-word table & 8 & A dictionary mapping each word to the list of words that followed it. \\ \hline
+  Object & 7 & A bundle of data and the methods that act on it. \\ \hline
+  Operation & 4 & Something you can do to an ADT, such as add or remove. \\ \hline
+  Pair & 8 & Two words that appear one after the other in the text. \\ \hline
+  Peek & 5 & Look at the top item without removing it. \\ \hline
+  Pop & 5 & Remove and return the top item of a stack. \\ \hline
+  Probability & 8 & How likely something is, from 0 (never) to 1 (always). \\ \hline
+  Push & 5 & Add an item to the top of a stack. \\ \hline
+  Queue & 6 & An ADT where the first item added is the first removed (FIFO). \\ \hline
+  Random choice & 9 & Picking one item from a list with every item equally likely. \\ \hline
+  Row & 1 & One horizontal line of a grid: one inner list. \\ \hline
+  Seed word & 9 & The word generation starts from. \\ \hline
+  Set & 3 & An unordered collection with no repeated items. \\ \hline
+  Slice & 1 & A part of a list, taken with [start:stop]. \\ \hline
+  Specification & 4 & An exact description of what each operation does. \\ \hline
+  Stack & 5 & An ADT where the last item added is the first removed (LIFO). \\ \hline
+  Trace table & 10 & A table with a column for each variable and a row for each change. \\ \hline
+  Union & 3 & Everything in either set (|). \\ \hline
+  Value & 2 & The data stored against a key. \\ \hline
+  Variable & 10 & A name that points at a value stored by the program. \\ \hline
+\end{longtable}
+\renewcommand{\arraystretch}{1}
+
+\padtofour
+\end{document}

@@ -1,0 +1,2302 @@
+% ============================================================
+%  Unit 3 · First Programs — Lesson Booklet (A5)
+%  Year 10 · Intro to Algorithms & Computer Science · 2027
+%  Victorian Curriculum F–10 v2.0 Digital Technologies, Levels 9–10
+%
+%  Same structure as Unit 1 (secure-systems/booklet): shared style
+%  ../../booklet-style.tex; learning intentions match <unit>/planner-data.json;
+%  a lesson with the week's reading runs A reading · B vocabulary ·
+%  C key questions (facing pages) · D knowledge · E worked · F practice,
+%  any other lesson A vocabulary · B knowledge · C worked · D practice.
+%  Build: python3 fill.py First_Programs_Booklet_Yr10  (xelatex three times plus page fill).
+%  Answer keys are literal (3.t1-r2c2, 3.kq1, 3.wd1b ...) and never change.
+% ============================================================
+\documentclass[11pt,a5paper,twoside]{article}
+\newcommand{\unitname}{First Programs}
+\newcommand{\unitcaps}{FIRST PROGRAMS}
+\newcommand{\unitnum}{3}
+\def\abbase{First_Programs_Booklet_Yr10}
+\input{../../booklet-style.tex}
+\hypersetup{pdftitle={Unit 3 · First Programs — Lesson Booklet},
+  pdfsubject={Year 10 Intro to Algorithms & Computer Science, Victorian Curriculum F–10 v2.0}}
+
+\tikzset{fcterm/.style={draw, rounded corners=2.2mm, minimum width=14mm, minimum height=5mm, inner sep=1pt, font=\scriptsize},
+  fcproc/.style={draw, minimum width=14mm, minimum height=5mm, inner sep=1pt, font=\scriptsize},
+  fcio/.style={draw, trapezium, trapezium left angle=70, trapezium right angle=110, minimum width=12mm, minimum height=5mm, inner sep=1pt, font=\scriptsize},
+  fcdec/.style={draw, diamond, aspect=2, inner sep=0.6pt, font=\scriptsize},
+  fcarr/.style={-{Stealth[length=1.8mm]}, line width=0.6pt}}
+% Lesson 1: a tiny flowchart
+\newcommand\symi{\begin{tikzpicture}[Ink, line width=1.1pt]
+  \draw[rounded corners=2mm] (-6mm,8mm) rectangle (6mm,12mm);
+  \draw (0,-1mm) -- (7mm,3mm) -- (0,7mm) -- (-7mm,3mm) -- cycle;
+  \draw (-6mm,-12mm) rectangle (6mm,-7mm);
+  \draw[-{Stealth[length=1.6mm]}] (0,8mm) -- (0,7mm); \draw[-{Stealth[length=1.6mm]}] (0,-1mm) -- (0,-7mm);
+\end{tikzpicture}}
+% Lesson 2: a notebook cell with a run button
+\newcommand\symii{\begin{tikzpicture}[Ink, line width=1.2pt]
+  \draw[rounded corners=1mm] (-11mm,-6mm) rectangle (11mm,6mm);
+  \fill (-8mm,-3mm) -- (-8mm,3mm) -- (-3mm,0) -- cycle;
+  \draw (0,2.5mm) -- (8mm,2.5mm) (0,-2.5mm) -- (5mm,-2.5mm);
+\end{tikzpicture}}
+% Lesson 3: a labelled box
+\newcommand\symiii{\begin{tikzpicture}[Ink, line width=1.4pt]
+  \draw (-8mm,-7mm) rectangle (8mm,5mm);
+  \fill (-8mm,5mm) rectangle (8mm,10mm);
+  \node[white, font=\codefont\small] at (0,7.5mm) {x};
+  \node[font=\codefont\Large] at (0,-1mm) {7};
+\end{tikzpicture}}
+% Lesson 4: a prompt
+\newcommand\symiv{\begin{tikzpicture}[Ink, line width=1.2pt]
+  \draw[rounded corners=1mm] (-11mm,-8mm) rectangle (11mm,8mm);
+  \node[font=\codefont\bfseries\large] at (-3mm,0) {>\_};
+  \fill (4mm,-2.5mm) rectangle (6.5mm,2.5mm);
+\end{tikzpicture}}
+% Lesson 5: a decision diamond with two exits
+\newcommand\symv{\begin{tikzpicture}[Ink, line width=1.3pt]
+  \draw (0,-5mm) -- (9mm,0) -- (0,5mm) -- (-9mm,0) -- cycle;
+  \draw[-{Stealth[length=2mm]}] (0,-5mm) -- (0,-11mm); \draw[-{Stealth[length=2mm]}] (9mm,0) -- (13mm,0);
+  \draw[-{Stealth[length=2mm]}] (0,11mm) -- (0,5mm);
+\end{tikzpicture}}
+% Lesson 6: pseudocode lines with indentation
+\newcommand\symvi{\begin{tikzpicture}[Ink, line width=1.6pt, line cap=round]
+  \draw (-10mm,8mm) -- (6mm,8mm); \draw (-5mm,3mm) -- (9mm,3mm); \draw (-5mm,-2mm) -- (4mm,-2mm);
+  \draw (-10mm,-7mm) -- (2mm,-7mm); \draw (-5mm,-12mm) -- (8mm,-12mm);
+\end{tikzpicture}}
+% Lesson 7: a loop arrow
+\newcommand\symvii{\begin{tikzpicture}[Ink, line width=1.6pt]
+  \draw[-{Stealth[length=3mm]}] (20:9mm) arc (20:330:9mm);
+\end{tikzpicture}}
+% Lesson 8: counting along a row
+\newcommand\symviii{\begin{tikzpicture}[Ink, line width=1pt]
+  \foreach \i in {0,1,2,3}{\draw (\i*6mm-12mm,-3mm) rectangle ++(6mm,6mm); \node[font=\codefont\small] at (\i*6mm-9mm,0) {\i};}
+  \draw[-{Stealth[length=2mm]}, line width=1.2pt] (-11mm,-7mm) -- (11mm,-7mm);
+\end{tikzpicture}}
+% Lesson 9: a trace table
+\newcommand\symix{\begin{tikzpicture}[Ink, line width=0.9pt]
+  \draw (-10mm,-9mm) grid[xstep=10mm, ystep=4.5mm] (10mm,9mm); \fill (-10mm,4.5mm) rectangle (10mm,9mm);
+  \draw[line width=1.6pt] (-6mm,0) -- (-3mm,-2.5mm) -- (2mm,2.5mm);
+\end{tikzpicture}}
+% Lesson 10: a tick and a cross
+\newcommand\symx{\begin{tikzpicture}[Ink, line width=2pt, line cap=round]
+  \draw (-11mm,0) -- (-7mm,-4mm) -- (-1mm,5mm);
+  \draw (3mm,-4mm) -- (11mm,4mm) (3mm,4mm) -- (11mm,-4mm);
+\end{tikzpicture}}
+% Lesson 11: a function box, input in and output out
+\newcommand\symxi{\begin{tikzpicture}[Ink, line width=1.3pt]
+  \draw[rounded corners=1.5mm] (-5mm,-6mm) rectangle (5mm,6mm); \node[font=\codefont\bfseries] at (0,0) {f};
+  \draw[-{Stealth[length=2mm]}] (-12mm,0) -- (-5mm,0); \draw[-{Stealth[length=2mm]}] (5mm,0) -- (12mm,0);
+\end{tikzpicture}}
+% Lesson 12: a list with indexes
+\newcommand\symxii{\begin{tikzpicture}[Ink, line width=1.1pt]
+  \foreach \v [count=\i from 0] in {4,9,2,7}{\draw (\i*5.5mm-11mm,-2mm) rectangle ++(5.5mm,6mm);
+    \node[font=\codefont\small] at (\i*5.5mm-8.25mm,1mm) {\v}; \node[font=\codefont\tiny] at (\i*5.5mm-8.25mm,-5mm) {\i};}
+\end{tikzpicture}}
+% Lesson 13: a bug
+\newcommand\symxiii{\begin{tikzpicture}[Ink, line width=1.2pt]
+  \fill (0,-1mm) ellipse (4.5mm and 6.5mm); \fill (0,6.5mm) circle (2.6mm);
+  \foreach \y in {2,-1.5,-5}{\draw (-4mm,\y mm) -- (-9mm,\y mm+1.5mm); \draw (4mm,\y mm) -- (9mm,\y mm+1.5mm);}
+  \draw (-1.2mm,8.5mm) -- (-3.5mm,12mm) (1.2mm,8.5mm) -- (3.5mm,12mm);
+\end{tikzpicture}}
+% Lesson 14: decomposition tree
+\newcommand\symxiv{\begin{tikzpicture}[Ink, line width=1.1pt]
+  \draw (-3.5mm,6mm) rectangle (3.5mm,11mm);
+  \foreach \x in {-9,0,9}{\draw (0,6mm) -- (\x mm,1mm); \draw (\x mm-3mm,-4mm) rectangle (\x mm+3mm,1mm);}
+  \draw (-9mm,-4mm) -- (-9mm,-7mm); \draw (-11.5mm,-11.5mm) rectangle (-6.5mm,-7mm);
+\end{tikzpicture}}
+% Lesson 15: building blocks
+\newcommand\symxv{\begin{tikzpicture}[Ink, line width=1.2pt]
+  \draw (-10mm,-10mm) rectangle (0,-3mm); \fill (0,-10mm) rectangle (10mm,-3mm);
+  \fill (-5mm,-3mm) rectangle (5mm,4mm); \draw (-5mm,4mm) rectangle (5mm,11mm);
+\end{tikzpicture}}
+% Lesson 16: a flag on a pole
+\newcommand\symxvi{\begin{tikzpicture}[Ink, line width=1.4pt]
+  \draw (-6mm,-12mm) -- (-6mm,11mm); \fill (-6mm,11mm) -- (9mm,6mm) -- (-6mm,1mm) -- cycle;
+  \draw (-11mm,-12mm) -- (-1mm,-12mm);
+\end{tikzpicture}}
+
+\begin{document}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\pdfbookmark[1]{Cover}{cover}
+
+% ── Cover: the unit cover art, full bleed; name box and label drawn over it ──
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture, overlay]
+  \fill[WbCream] (current page.south west) rectangle (current page.north east);
+  \node[anchor=north, inner sep=0pt] at ([yshift=4mm]current page.north)
+    {\includegraphics[width=\paperwidth]{../../covers/first-programs.jpg}};
+  \node[anchor=north east, fill=white, draw=WbNavy, line width=0.6pt, rounded corners=1.2mm,
+        inner xsep=2mm, inner ysep=1.8mm, text width=30mm, font=\headingfont\footnotesize, text=WbNavy]
+    at ([xshift=-6mm, yshift=-13mm]current page.north east)
+    {\textbf{Name}\par\vspace{4mm}\hrule\vspace{2mm}\textbf{Class}\par\vspace{4mm}\hrule};
+  \node[anchor=south east, fill=white, draw=WbNavy, line width=0.6pt, rounded corners=1.2mm,
+        inner xsep=2.6mm, inner ysep=2mm, font=\headingfont\bfseries, text=WbNavy, align=right]
+    at ([xshift=-6mm, yshift=6mm]current page.south east)
+    {Lesson Booklet\\[-1pt]{\normalfont\headingfont\scriptsize Year 10 \textbullet\ 2027}};
+\end{tikzpicture}
+\mbox{}
+\clearpage
+
+% ── Inside cover ─────────────────────────────────────────────────────────────
+\thispagestyle{plain}
+{\headingfont\bfseries\fontsize{22}{26}\selectfont First Programs}\par\vspace{1mm}
+{\headingfont\large Unit 3 \textbullet\ Lesson Booklet \textbullet\ Year 10}\par\vspace{1mm}
+{\small\itshape Victorian Curriculum 2.0: VC2TDI10C01 \textbullet\ VC2TDI10C02 \textbullet\ VC2TDI10C04 \textbullet\ VC2TDI10C05}\par\vspace{3mm}
+
+\begin{missionbox}{Mission 3 \textbullet\ Teach the rover}
+The outpost's new rover sits in the garage, switched on and waiting. It can drive,
+turn, scan rocks and report its battery, but it has no idea what to do. Nobody has
+written its program yet.
+
+That is your job. By the end of this unit you will have designed, built and tested a
+program that sends the rover out to collect samples and brings it home safely.
+\end{missionbox}
+
+\begin{countrybox}{Acknowledgement of Country}
+This booklet was created on the unceded Country of the Wurundjeri Woi-wurrung people of the Kulin Nation. We acknowledge Elders past, present and emerging.
+\end{countrybox}
+\clearpage
+
+\thispagestyle{plain}
+\begin{infobox}{How this booklet works}
+One section for each lesson. The week's first lesson starts with a reading:\par\smallskip
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}>{\RaggedRight}p{19mm}>{\RaggedRight\arraybackslash}p{78mm}@{}}
+\textbf{Part A} & the reading --- done before the lesson \\
+\textbf{Part B} & key vocabulary, from the reading \\
+\textbf{Part C} & four key questions on the reading \\
+\textbf{Part D} & key knowledge --- the ideas, set out \\
+\textbf{Part E} & worked examples: I do, then We do \\
+\textbf{Part F} & practice on your own, then a stretch \\
+\end{tabular}
+
+\smallskip
+Other lessons start at key vocabulary, copied from the slide.
+
+\smallskip
+\begin{tabular}{@{}>{\RaggedRight}p{26mm}>{\RaggedRight\arraybackslash}p{71mm}@{}}
+\textbf{I do} \tagicon{\icodots{1}} & your teacher works an example (solid frame) \\
+\textbf{We do} \tagicon{\icodots{2}} & you try one together (dashed frame) \\
+\textbf{Reading} \tagicon{\icoread} & a passage to read (thin frame) \\
+\textbf{Mission} \tagicon{\icomission} & the Outpost Kepler story (rounded frame) \\
+\textbf{Stretch} \tagicon{\icoup} & for when you're ready for more (double frame) \\
+\end{tabular}
+\renewcommand{\arraystretch}{1}
+\end{infobox}
+
+\begin{infobox}{Paper first, then the workbook}
+You will write Python in the marimo workbooks in class. This booklet is the
+paper half: the ideas, worked examples, and practice reading, tracing, fixing and
+designing code --- the skills you need when there is no computer to try things on,
+like in a CAT.
+\end{infobox}
+\clearpage
+
+% ── Contents ────────────────────────────────────────────────────────────────
+\markboth{Contents}{Contents}
+{\headingfont\bfseries\LARGE Contents}\par\vspace{1mm}\noindent\rule{\linewidth}{0.6pt}\par\vspace{2mm}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{|Z{1.4cm}|W{6.6cm}|Z{1.6cm}|}
+  \hline \thead{Lesson} & \thead{Title} & \thead{Page} \\ \hline
+
+  1 & \hyperref[sec:1]{What is a program?} & \pageref{sec:1} \\ \hline
+  2 & \hyperref[sec:2]{Meet marimo} & \pageref{sec:2} \\ \hline
+  3 & \hyperref[sec:3]{Variables and types} & \pageref{sec:3} \\ \hline
+  4 & \hyperref[sec:4]{Input, output and strings} & \pageref{sec:4} \\ \hline
+  5 & \hyperref[sec:5]{Making decisions} & \pageref{sec:5} \\ \hline
+  6 & \hyperref[sec:6]{Flowcharts and pseudocode} & \pageref{sec:6} \\ \hline
+  7 & \hyperref[sec:7]{while loops} & \pageref{sec:7} \\ \hline
+  8 & \hyperref[sec:8]{for loops and range} & \pageref{sec:8} \\ \hline
+  9 & \hyperref[sec:9]{Tracing tables} & \pageref{sec:9} \\ \hline
+  10 & \hyperref[sec:10]{Testing} & \pageref{sec:10} \\ \hline
+  11 & \hyperref[sec:11]{Functions} & \pageref{sec:11} \\ \hline
+  12 & \hyperref[sec:12]{Lists} & \pageref{sec:12} \\ \hline
+  13 & \hyperref[sec:13]{Debugging} & \pageref{sec:13} \\ \hline
+  14 & \hyperref[sec:14]{Rover mission project: decompose and design} & \pageref{sec:14} \\ \hline
+  15 & \hyperref[sec:15]{Rover mission project: build and test} & \pageref{sec:15} \\ \hline
+  16 & \hyperref[sec:16]{Rover mission project: finish and evaluate} & \pageref{sec:16} \\ \hline
+  --- & \hyperref[sec:glossary]{Glossary} & \pageref{sec:glossary} \\ \hline
+\end{tabular}
+\renewcommand{\arraystretch}{1}
+
+% ════════════════════════════════════════════════════════════════════════════
+%  LESSON 1 — WHAT IS A PROGRAM?
+% ════════════════════════════════════════════════════════════════════════════
+\sectiondiv{What is a program?}{Precise steps, in order, and flowcharts}\label{sec:1}
+\lessoncodes{VC2TDI10C02}
+\lessonaims{\item Explain an algorithm as a precise, ordered set of steps.\item Write unplugged instructions for the rover and draw them as a flowchart with sequence and a decision.}{write instructions precise enough for a classmate 'rover' to follow exactly, and draw them as a flowchart.}
+
+\lessonpart{A}{Key vocabulary}\label{vocab:1}
+\vocabnoreading
+\anslabelset{Key vocabulary}
+\begin{vtab}
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  \hline\hd & \thead{Word} & \thead{What it means} \\ \hline
+  & \scaf{\textbf{Algorithm}} & \scaf{A precise, ordered set of steps that solves a problem.} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Program} & \cell{1.v2} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Sequence} & \cell{1.v3} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Decision} & \cell{1.v4} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Flowchart} & \cell{1.v5} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Ambiguous} & \cell{1.v6} \\ \hline
+\end{tabular}
+\end{vtab}
+
+\lessonpart{B}{Key knowledge}\label{know:1}
+\subsection{Computers do exactly what they're told}\label{sub:1.1}
+A person told ``drive to the rock'' fills in the gaps: which rock, how fast, what to do
+about the crater on the way. A computer fills in nothing. Every step must be
+\textbf{precise} (only one meaning), in the right \textbf{order}, and must
+\textbf{finish}.
+
+\subsection{Flowchart symbols}\label{sub:1.2}
+\begin{center}
+\begin{tikzpicture}[font=\small]
+  \node[fcterm] (a) at (0,0) {Start};      \node[anchor=west, text width=60mm] at (14mm,0) {Start or Stop: every flowchart has one of each};
+  \node[fcio] (b) at (0,-9mm) {Input};     \node[anchor=west, text width=60mm] at (14mm,-9mm) {Input or output: read a value, show a result};
+  \node[fcproc] (c) at (0,-18mm) {Process};\node[anchor=west, text width=60mm] at (14mm,-18mm) {Process: do something, such as a calculation};
+  \node[fcdec] (d) at (0,-29mm) {?};       \node[anchor=west, text width=60mm] at (14mm,-29mm) {Decision: a yes/no question with two exits};
+\end{tikzpicture}
+\end{center}
+Arrows show the order. Follow them from Start; you should always reach Stop.
+
+\lessonpart{C}{Worked examples}\label{wex:1}
+\begin{workedex}{Charge the rover}
+\textbf{Rule:} if the battery is below 20\%, drive to the charger; otherwise start the mission.
+
+\begin{center}
+\begin{tikzpicture}[node distance=5mm]
+  \node[fcterm] (s) {Start};
+  \node[fcio, below=of s] (i) {Read battery};
+  \node[fcdec, below=of i] (d) {battery < 20?};
+  \node[fcproc, below left=6mm and 2mm of d] (c) {Go to charger};
+  \node[fcproc, below right=6mm and 2mm of d] (m) {Start mission};
+  \node[fcterm, below=16mm of d] (e) {Stop};
+  \draw[fcarr] (s) -- (i); \draw[fcarr] (i) -- (d);
+  \draw[fcarr] (d) -| node[above, font=\scriptsize, pos=0.25]{Yes} (c);
+  \draw[fcarr] (d) -| node[above, font=\scriptsize, pos=0.25]{No} (m);
+  \draw[fcarr] (c) |- (e); \draw[fcarr] (m) |- (e);
+\end{tikzpicture}
+\end{center}
+Every path from Start reaches Stop, and the decision is a question with only yes or no as answers.
+\end{workedex}
+
+\begin{wedo}{Make it precise}
+\textit{An instruction for the rover: ``Drive forward a bit, then turn towards the rock.''}
+
+\pt{a} Explain why a computer could not follow this instruction.
+\abox{1.wd1a}{5cm}
+\pt{b} Rewrite it so it has exactly one meaning.
+\abox{1.wd1b}{5cm}
+\end{wedo}
+
+\lessonpart{D}{Practice}\label{prac:1}
+\task Rewrite each instruction so a rover could follow it exactly. The first row has been done for you.
+\begin{ctab}
+\begin{tabular}{|SW{4.2cm}|W{6.0cm}|}
+  \hline\hd & \thead{Ambiguous} & \thead{Precise} \\ \hline
+  & \scaf{Go fast.} & \scaf{Drive at 2 metres per second.} \\ \hline
+  & Turn a little to the left. & \cell{1.t1-r2} \\ \hline
+  & Stop near the dome. & \cell{1.t1-r3} \\ \hline
+  & Collect some rocks. & \cell{1.t1-r4} \\ \hline
+\end{tabular}
+\end{ctab}
+
+\task Draw a flowchart for this algorithm: read the oxygen level; if it is below 19.5, sound the alarm; then stop.
+\wbox{1.t2}{9cm}
+
+\task These steps for sending a photo home are in the wrong order. Write them in the right order.\par
+\textit{Send the file} \textbullet\ \textit{Take the photo} \textbullet\ \textit{Compress the file} \textbullet\ \textit{Point the camera at the rock} \textbullet\ \textit{Save the photo as a file}
+\abox{1.t3}{5cm}
+
+\begin{stretchbox}
+\exttask Draw a flowchart in which the rover keeps scanning rocks until it finds one containing ice. (Hint: an arrow can go back up the page.)
+\wbox{1.x4}{9cm}
+\end{stretchbox}
+
+\notesfill
+
+% ════════════════════════════════════════════════════════════════════════════
+%  LESSON 2 — MEET MARIMO
+% ════════════════════════════════════════════════════════════════════════════
+\sectiondiv{Meet marimo}{Workbooks, cells, and reading error messages}\label{sec:2}
+\lessoncodes{VC2TDI10C04}
+\lessonaims{\item Open, run and edit cells in an in-browser marimo workbook.\item Read an error message to find the line and the kind of error.}{run a workbook, change a cell and use an error message to fix a broken line.}
+
+\lessonpart{A}{Key vocabulary}\label{vocab:2}
+\vocabnoreading
+\anslabelset{Key vocabulary}
+\begin{vtab}
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  \hline\hd & \thead{Word} & \thead{What it means} \\ \hline
+  & \scaf{\textbf{Workbook}} & \scaf{A page of cells holding code, results and notes, run in a web browser.} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Cell} & \cell{2.v2} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Run} & \cell{2.v3} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Error message} & \cell{2.v4} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Syntax} & \cell{2.v5} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Comment} & \cell{2.v6} \\ \hline
+\end{tabular}
+\end{vtab}
+
+\lessonpart{B}{Key knowledge}\label{know:2}
+\subsection{Workbooks}\label{sub:2.1}
+A marimo workbook runs in your browser. Each \textbf{cell} holds a little code. When
+you run a cell, its result appears with it. Change a cell and run it again to see
+what changes.
+
+\subsection{print}\label{sub:2.2}
+\code{print(...)} shows whatever is in the brackets. Text goes in quotes; numbers and
+sums don't. A line starting with \code{\#} is a \textbf{comment}: Python skips it.
+\begin{pycode}
+# The rover says hello
+print("Hello from Outpost Kepler")
+print(3 + 4)
+\end{pycode}
+
+\subsection{Reading an error message}\label{sub:2.3}
+Read an error from the \emph{bottom}. The last line says what kind of error it is; the
+line above points at where.
+\begin{ctab}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|W{3.0cm}|W{7.2cm}|}
+  \hline \thead{Error} & \thead{Usually means} \\ \hline
+  \code{SyntaxError} & broken grammar: a missing bracket, quote or colon \\ \hline
+  \code{NameError} & a name Python doesn't know: often a typo \\ \hline
+  \code{TypeError} & mixing things that don't go together, like text + a number \\ \hline
+\end{tabular}
+\end{ctab}
+
+\lessonpart{C}{Worked examples}\label{wex:2}
+\begin{workedex}{Fixing a broken line}
+\begin{pycode}
+print("Battery check)
+\end{pycode}
+\textbf{Error:} \code{SyntaxError: unterminated string literal} on line 1.\\[2pt]
+\textbf{Meaning:} a piece of text (a string) was started with \code{"} and never closed.\\[2pt]
+\textbf{Fix:} \code{print("Battery check")}
+\end{workedex}
+
+\begin{wedo}{Two more}
+\pt{a} \code{prnt("Rover ready")} gives \code{NameError: name 'prnt' is not defined}. Write the fix.
+\abox{2.wd1a}{1cm}
+\pt{b} \code{print("Sol " + 12)} gives a \code{TypeError}. Explain what Python is complaining about.
+\abox{2.wd1b}{5cm}
+\end{wedo}
+
+\lessonpart{D}{Practice}\label{prac:2}
+\task Predict exactly what this cell prints.
+\begin{pycode}
+# Daily report
+print("Sol 12")
+print(10 + 5)
+print("10 + 5")
+\end{pycode}
+\wbox{2.t1}{3cm}
+
+\task Name the kind of error each line causes, and write the fix. The first row has been done for you.
+\begin{ctab}
+\begin{tabular}{|SW{3.8cm}|W{2.4cm}|W{3.9cm}|}
+  \hline\hd & \thead{Line} & \thead{Error} & \thead{Fix} \\ \hline
+  & \scaf{\code{print(Hello)}} & \scaf{NameError} & \scaf{\code{print("Hello")}} \\ \hline
+  & \code{print("Oxygen OK"} & \cell{2.t2-r2c2} & \cell{2.t2-r2c3} \\ \hline
+  & \code{Print("Dome 2")} & \cell{2.t2-r3c2} & \cell{2.t2-r3c3} \\ \hline
+  & \code{print("Day " + 3)} & \cell{2.t2-r4c2} & \cell{2.t2-r4c3} \\ \hline
+\end{tabular}
+\end{ctab}
+
+\task Explain why programmers write comments, even though Python ignores them.
+\abox{2.t3}{5cm}
+
+\begin{stretchbox}
+\exttask Python says the error is on line 4, but the mistake is a missing \code{)} at the end of line 3. Explain how that can happen.
+\abox{2.x4}{5cm}
+\end{stretchbox}
+
+\notesfill
+
+% ════════════════════════════════════════════════════════════════════════════
+%  LESSON 3 — VARIABLES AND TYPES
+% ════════════════════════════════════════════════════════════════════════════
+\sectiondiv{Variables and types}{Storing values, and the kinds of value Python knows}\label{sec:3}
+\lessoncodes{VC2TDI10C04}
+\lessonaims{\item Store values in variables and choose between int, float, str and bool.\item Convert between types.}{store the rover's battery, speed and name in variables of the right type and convert between them.}
+
+\lessonpart{A}{The reading}\label{read:3}
+\beforelesson
+
+\begin{readingbox}{Reading R5 --- Instructions a computer can follow}
+A computer program is a list of instructions, but not instructions in English. English
+is full of guesses: ``put it over there'' only works if the listener knows what ``it''
+and ``there'' are. A \textbf{programming language} has strict rules about what each
+instruction means, so that a computer can follow it without guessing. Python is one
+such language. It was designed to be easy to read, which is why so many people learn
+it first.
+
+To do anything useful, a program must remember things: the rover's battery level, the
+name of the crew member at the controls, whether the airlock is sealed. It keeps each
+one in a \textbf{variable}: a name that points at a value. In Python you make a
+variable with an \textbf{assignment}, such as \code{battery = 87}. Read the \code{=}
+as ``becomes'', not ``equals'': the variable \code{battery} becomes 87. If you later
+write \code{battery = 80}, the old value is gone and the variable holds 80.
+
+Values come in different kinds, called \textbf{data types}. Whole numbers such as 87
+are \textbf{integers}. Numbers with a decimal point, such as 21.4, are
+\textbf{floats}. Text, written in quotes like \code{"Kepler"}, is a \textbf{string}.
+And a value that can only be \code{True} or \code{False} --- the Boolean values from
+Unit 2 --- has the type \code{bool}.
+
+The type matters because it decides what you can do with a value. You can subtract one
+integer from another, but you can't subtract a word. Adding two strings joins them end
+to end, so \code{"7" + "3"} is \code{"73"}, not 10. When a value arrives as the wrong
+type, you convert it: \code{int("7")} turns the string \code{"7"} into the number 7.
+Many beginner bugs are really type mix-ups, so it is worth asking ``what type is
+this?'' every time you meet a value.
+\end{readingbox}
+
+\lessonpart{B}{Key vocabulary}\label{vocab:3}
+\vocabintro
+\anslabelset{Key vocabulary}
+\begin{vtab}
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  \hline\hd & \thead{Word} & \thead{What it means, from the reading} \\ \hline
+  & \scaf{\textbf{Programming language}} & \scaf{A language with strict rules, so a computer can follow instructions without guessing.} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Variable} & \cell{3.v2} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Assignment} & \cell{3.v3} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Data type} & \cell{3.v4} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Integer} & \cell{3.v5} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Float} & \cell{3.v6} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{String} & \cell{3.v7} \\ \hline
+\end{tabular}
+\end{vtab}
+
+\kqpart\label{kq:3}
+\kqintro
+\kq{3.kq1}{Why can't computers be programmed in ordinary English?}{\kqbox}
+\kq{3.kq2}{What happens to a variable's old value when it is assigned a new one?}{\kqbox}
+\kqturn
+\kq{3.kq3}{Why is \code{"7" + "3"} not 10?}{\kqbox}
+\kq{3.kq4}{Give an example of a value of each type: int, float, str and bool.}{\kqbox}
+
+\lessonpart{D}{Key knowledge}\label{know:3}
+\subsection{Assignment}\label{sub:3.1}
+The name goes on the left, the value on the right. Python works out the right-hand side
+first, then stores it.
+\begin{pycode}
+battery = 87
+speed = 1.5
+name = "Rover-1"
+sealed = True
+battery = battery - 7    # battery is now 80
+\end{pycode}
+
+\subsection{The four types}\label{sub:3.2}
+\begin{ctab}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|Z{1.4cm}|W{3.0cm}|W{5.6cm}|}
+  \hline \thead{Type} & \thead{Examples} & \thead{Used for} \\ \hline
+  \code{int} & \code{87}, \code{-3}, \code{0} & counting: samples, sols, steps \\ \hline
+  \code{float} & \code{21.4}, \code{1.5} & measuring: oxygen, speed, distance \\ \hline
+  \code{str} & \code{"Kepler"}, \code{"7"} & names, messages, codes \\ \hline
+  \code{bool} & \code{True}, \code{False} & yes/no facts: sealed, armed \\ \hline
+\end{tabular}
+\end{ctab}
+
+\subsection{Converting}\label{sub:3.3}
+\code{int("7")} gives 7. \code{float("2.5")} gives 2.5. \code{str(80)} gives \code{"80"}.
+\code{int(2.9)} gives 2: it chops off the decimal part, it doesn't round.
+
+\lessonpart{E}{Worked examples}\label{wex:3}
+\begin{workedex}{Following the values}
+\begin{pycode}
+samples = 4
+samples = samples + 3
+label = "Box " + str(samples)
+\end{pycode}
+\textbf{Line 1:} \code{samples} is 4.\\[2pt]
+\textbf{Line 2:} the right side is $4+3=7$, so \code{samples} becomes 7.\\[2pt]
+\textbf{Line 3:} \code{str(7)} is \code{"7"}; joining gives \code{label} = \code{"Box 7"}.
+\end{workedex}
+
+\begin{wedo}{Your turn, together}
+\begin{pycode}
+fuel = 50
+fuel = fuel - 12
+fuel = fuel * 2
+\end{pycode}
+\pt{a} What is \code{fuel} at the end?
+\abox{3.wd1a}{1cm}
+\pt{b} What type is \code{fuel}?
+\abox{3.wd1b}{1cm}
+\end{wedo}
+
+\lessonpart{F}{Practice}\label{prac:3}
+\task Write the value and type of each expression. The first row has been done for you.
+\begin{ctab}
+\begin{tabular}{|SW{3.6cm}|W{3.2cm}|W{2.8cm}|}
+  \hline\hd & \thead{Expression} & \thead{Value} & \thead{Type} \\ \hline
+  & \scaf{\code{3 + 4}} & \scaf{\code{7}} & \scaf{\code{int}} \\ \hline
+  & \code{"3" + "4"} & \cell{3.t1-r2c2} & \cell{3.t1-r2c3} \\ \hline
+  & \code{10 / 4} & \cell{3.t1-r3c2} & \cell{3.t1-r3c3} \\ \hline
+  & \code{int("12") + 1} & \cell{3.t1-r4c2} & \cell{3.t1-r4c3} \\ \hline
+  & \code{5 > 3} & \cell{3.t1-r5c2} & \cell{3.t1-r5c3} \\ \hline
+\end{tabular}
+\end{ctab}
+
+\task Predict what this prints.
+\begin{pycode}
+crew = 6
+crew = crew + 2
+crew = crew - 1
+print(crew)
+\end{pycode}
+\wbox{3.t2}{2.5cm}
+
+\task Choose a variable name and a type for each value the rover stores: its battery percentage, its top speed in metres per second, its call sign, and whether its arm is extended. Explain one of your choices.
+\abox{3.t3}{5cm}
+
+\begin{stretchbox}
+\exttask \code{days = input("How many sols? ")} always gives a string, even if the user types 12. Explain the bug in \code{print(days + 1)} and write the fix.
+\abox{3.x4}{5cm}
+\end{stretchbox}
+
+\notesfill
+
+% ════════════════════════════════════════════════════════════════════════════
+%  LESSON 4 — INPUT, OUTPUT AND STRINGS
+% ════════════════════════════════════════════════════════════════════════════
+\sectiondiv{Input, output and strings}{Asking, answering, and working with text}\label{sec:4}
+\lessoncodes{VC2TDI10C04}
+\lessonaims{\item Take input and produce formatted output with f-strings.\item Use common string operations.}{write a program that asks for a crew name and prints a formatted mission badge.}
+
+\lessonpart{A}{Key vocabulary}\label{vocab:4}
+\vocabnoreading
+\anslabelset{Key vocabulary}
+\begin{vtab}
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  \hline\hd & \thead{Word} & \thead{What it means} \\ \hline
+  & \scaf{\textbf{Input}} & \scaf{Data a program receives, for example from the keyboard.} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Output} & \cell{4.v2} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{f-string} & \cell{4.v3} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Concatenation} & \cell{4.v4} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Index} & \cell{4.v5} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Method} & \cell{4.v6} \\ \hline
+\end{tabular}
+\end{vtab}
+
+\lessonpart{B}{Key knowledge}\label{know:4}
+\subsection{input and print}\label{sub:4.1}
+\code{input("prompt")} shows the prompt, waits for the user to type, and gives back what
+they typed --- \emph{always as a string}. Convert it if you need a number.
+\begin{pycode}
+name = input("Crew name? ")
+age = int(input("Age? "))
+\end{pycode}
+
+\subsection{f-strings}\label{sub:4.2}
+Put \code{f} before the quotes, and any value in curly brackets is filled in. It is
+easier than joining strings with \code{+} and converting each number.
+\begin{pycode}
+print(f"{name} is {age} years old")
+\end{pycode}
+
+\subsection{String tools}\label{sub:4.3}
+\begin{ctab}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|W{3.4cm}|W{3.2cm}|W{3.4cm}|}
+  \hline \thead{Code} & \thead{Gives} & \thead{Why} \\ \hline
+  \code{len("Mars")} & \code{4} & number of characters \\ \hline
+  \code{"Mars"[0]} & \code{"M"} & indexes start at 0 \\ \hline
+  \code{"Mars"[-1]} & \code{"s"} & \code{-1} is the last \\ \hline
+  \code{"mars".upper()} & \code{"MARS"} & capitals \\ \hline
+  \code{"Hi" * 3} & \code{"HiHiHi"} & repeat \\ \hline
+\end{tabular}
+\end{ctab}
+
+\lessonpart{C}{Worked examples}\label{wex:4}
+\begin{workedex}{A mission badge}
+\begin{pycode}
+name = "Ava Chen"
+sol = 31
+print(f"*** {name.upper()} ***")
+print(f"Sol {sol}, letters in name: {len(name)}")
+\end{pycode}
+\textbf{Output:}\par
+\code{*** AVA CHEN ***}\par
+\code{Sol 31, letters in name: 8}\\[3pt]
+The space counts as a character, so \code{len("Ava Chen")} is 8.
+\end{workedex}
+
+\begin{wedo}{Your turn, together}
+\begin{pycode}
+base = "Kepler"
+print(base[0] + base[-1])
+print(f"{base} has {len(base)} letters")
+\end{pycode}
+\pt{a} Write the first line of output.
+\abox{4.wd1a}{1cm}
+\pt{b} Write the second line of output.
+\abox{4.wd1b}{1cm}
+\end{wedo}
+
+\lessonpart{D}{Practice}\label{prac:4}
+\task Predict each result. The first row has been done for you.
+\begin{ctab}
+\begin{tabular}{|SW{4.2cm}|W{5.9cm}|}
+  \hline\hd & \thead{Code} & \thead{Result} \\ \hline
+  & \scaf{\code{len("Rover")}} & \scaf{\code{5}} \\ \hline
+  & \code{"Rover"[1]} & \cell{4.t1-r2} \\ \hline
+  & \code{"dome".upper()} & \cell{4.t1-r3} \\ \hline
+  & \code{"ab" * 2 + "c"} & \cell{4.t1-r4} \\ \hline
+  & \code{"Mars"[-2]} & \cell{4.t1-r5} \\ \hline
+\end{tabular}
+\end{ctab}
+
+\task Predict exactly what this prints, if the user types \code{Lee} and then \code{5}.
+\begin{pycode}
+who = input("Name? ")
+hrs = int(input("Hours on shift? "))
+print(f"{who}: {hrs * 60} minutes")
+\end{pycode}
+\wbox{4.t2}{2.5cm}
+
+\task Write Python that asks for the name of a rock sample and its mass in grams, then prints a label like \code{Sample BASALT: 340 g}, with the name in capitals.
+\wbox{4.t3}{5cm}
+
+\begin{stretchbox}
+\exttask Write one line that prints the initials of \code{first = "Ava"} and \code{last = "Chen"}, as \code{A.C.}
+\wbox{4.x4}{3cm}
+\end{stretchbox}
+
+\notesfill
+
+% ════════════════════════════════════════════════════════════════════════════
+%  LESSON 5 — MAKING DECISIONS
+% ════════════════════════════════════════════════════════════════════════════
+\sectiondiv{Making decisions}{if, elif and else, and conditions from Unit 2}\label{sec:5}
+\lessoncodes{VC2TDI10C02 \textbullet\ VC2TDI10C04}
+\lessonaims{\item Write if/elif/else statements using comparison operators.\item Combine conditions with and, or and not, as in Unit 2 logic.}{code the airlock safety rule from Unit 2 and test it with each row of its truth table.}
+
+\lessonpart{A}{Key vocabulary}\label{vocab:5}
+\vocabnoreading
+\anslabelset{Key vocabulary}
+\begin{vtab}
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  \hline\hd & \thead{Word} & \thead{What it means} \\ \hline
+  & \scaf{\textbf{Condition}} & \scaf{An expression that is either True or False.} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Comparison operator} & \cell{5.v2} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{if statement} & \cell{5.v3} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{elif} & \cell{5.v4} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{else} & \cell{5.v5} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Indentation} & \cell{5.v6} \\ \hline
+\end{tabular}
+\end{vtab}
+
+\lessonpart{B}{Key knowledge}\label{know:5}
+\subsection{Comparisons}\label{sub:5.1}
+\code{==} asks ``are these equal?'' (one \code{=} is assignment). \code{!=} means not
+equal. \code{<}, \code{>}, \code{<=} and \code{>=} work as in maths. Each comparison gives
+\code{True} or \code{False}.
+
+\subsection{if, elif, else}\label{sub:5.2}
+Python checks the conditions from the top. The \emph{first} true one runs its block and
+the rest are skipped. If none is true, \code{else} runs. The colon and the indent are
+required.
+\begin{pycode}
+if oxygen < 19.5:
+    print("ALARM")
+elif oxygen > 23.5:
+    print("Too rich")
+else:
+    print("Normal")
+\end{pycode}
+
+\subsection{and, or, not}\label{sub:5.3}
+The Unit 2 operations, written in lowercase:
+\code{if inner\_closed and pressure\_ok:} is the airlock rule from Lesson 5 of Unit 2.
+
+\lessonpart{C}{Worked examples}\label{wex:5}
+\begin{workedex}{Tracing a three-way decision}
+\begin{pycode}
+battery = 35
+if battery < 20:
+    print("Return to base")
+elif battery < 50:
+    print("Short trips only")
+else:
+    print("Full mission")
+\end{pycode}
+\textbf{Line 2:} \code{35 < 20} is False, so skip.\\[2pt]
+\textbf{Line 4:} \code{35 < 50} is True, so print \code{Short trips only} and skip the rest.\\[3pt]
+Order matters: if the second test came first, a battery of 10 would also pass
+\code{< 50} and get the wrong message.
+\end{workedex}
+
+\begin{wedo}{Same code, new values}
+\pt{a} What does it print when \code{battery} is 50?
+\abox{5.wd1a}{1cm}
+\pt{b} What does it print when \code{battery} is 19?
+\abox{5.wd1b}{1cm}
+\end{wedo}
+
+\lessonpart{D}{Practice}\label{prac:5}
+\task The airlock code is below. Complete the table for every combination of inputs. The first row has been done for you.
+\begin{pycode}
+if inner_closed and pressure_ok:
+    print("Open")
+else:
+    print("Locked")
+\end{pycode}
+\begin{ctab}
+\begin{tabular}{|SZ{3.0cm}|Z{3.0cm}|W{3.6cm}|}
+  \hline\hd & \thead{\code{inner\_closed}} & \thead{\code{pressure\_ok}} & \thead{Prints} \\ \hline
+  & \scaf{False} & \scaf{False} & \scaf{Locked} \\ \hline
+  & False & True & \cell{5.t1-r2} \\ \hline
+  & True & False & \cell{5.t1-r3} \\ \hline
+  & True & True & \cell{5.t1-r4} \\ \hline
+\end{tabular}
+\end{ctab}
+
+\task Predict the output when \code{temp} is $-70$.
+\begin{pycode}
+if temp > 0:
+    print("Thawing")
+elif temp > -60:
+    print("Cold")
+else:
+    print("Deep freeze")
+print("Check done")
+\end{pycode}
+\wbox{5.t2}{2.5cm}
+
+\task This code is meant to print \code{Ice found} when the scan is \code{"ice"}, but it gives an error. Find the two mistakes and write the fixed code.
+\begin{pycode}
+if scan = "ice"
+    print("Ice found")
+\end{pycode}
+\wbox{5.t3}{4cm}
+
+\begin{stretchbox}
+\exttask Write an \code{if} statement for the rover rule from Unit 2: it moves if the battery is OK and the path is clear, or if the commander overrides.
+\wbox{5.x4}{4cm}
+\end{stretchbox}
+
+\notesfill
+
+% ════════════════════════════════════════════════════════════════════════════
+%  LESSON 6 — FLOWCHARTS AND PSEUDOCODE
+% ════════════════════════════════════════════════════════════════════════════
+\sectiondiv{Flowcharts and pseudocode}{Writing an algorithm before writing Python}\label{sec:6}
+\lessoncodes{VC2TDI10C02}
+\lessonaims{\item Represent a decision algorithm as a flowchart and in VCAA-style pseudocode.\item Convert between flowchart, pseudocode and Python.}{write the airlock algorithm in pseudocode and draw it as a flowchart.}
+
+\lessonpart{A}{Key vocabulary}\label{vocab:6}
+\vocabnoreading
+\anslabelset{Key vocabulary}
+\begin{vtab}
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  \hline\hd & \thead{Word} & \thead{What it means} \\ \hline
+  & \scaf{\textbf{Pseudocode}} & \scaf{An algorithm written in structured English, not in any one programming language.} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Convention} & \cell{6.v2} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Block} & \cell{6.v3} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Return} & \cell{6.v4} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Design} & \cell{6.v5} \\ \hline
+\end{tabular}
+\end{vtab}
+
+\lessonpart{B}{Key knowledge}\label{know:6}
+\subsection{Why pseudocode?}\label{sub:6.1}
+Pseudocode lets you think about \emph{what} the algorithm does without fussing over
+Python's grammar. VCE Algorithmics uses these conventions, and so will we.
+
+\subsection{The conventions}\label{sub:6.2}
+\begin{ctab}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|W{4.4cm}|W{5.8cm}|}
+  \hline \thead{Pseudocode} & \thead{Meaning} \\ \hline
+  \kw{Algorithm} \textit{Name}(inputs) & the start, with its inputs \\ \hline
+  x $\leftarrow$ 5 & assignment: x becomes 5 \\ \hline
+  \kw{If} \textit{condition} \kw{Do} \ldots\ \kw{Else} & a decision \\ \hline
+  \kw{While} \textit{condition} \kw{Do} & repeat while true \\ \hline
+  \kw{For} i \kw{from} 1 \kw{To} 10 \kw{Do} & count \\ \hline
+  \kw{Return} x & give back a result \\ \hline
+  \cmt{// a comment} & a note for the reader \\ \hline
+\end{tabular}
+\end{ctab}
+Indenting shows which lines are inside a block. There are no ``End'' lines.
+
+\subsection{Three views of one algorithm}\label{sub:6.3}
+A flowchart, pseudocode and Python can all describe the same algorithm. Each line of
+pseudocode usually becomes one line of Python.
+
+\lessonpart{C}{Worked examples}\label{wex:6}
+\begin{workedex}{The airlock, three ways}
+\begin{pseudo}
+\kw{Algorithm} Airlock(inner, pressure)
+  \cmt{// both must be safe to open}
+  \kw{If} inner = closed \kw{and} pressure = safe \kw{Do}
+    state ← "open"
+  \kw{Else}
+    state ← "locked"
+  \kw{Return} state
+\end{pseudo}
+\begin{pycode}
+def airlock(inner, pressure):
+    if inner == "closed" and pressure == "safe":
+        state = "open"
+    else:
+        state = "locked"
+    return state
+\end{pycode}
+\code{←} becomes \code{=}; \code{=} in a condition becomes \code{==}; Python needs colons.
+\end{workedex}
+
+\begin{wedo}{The oxygen alarm}
+\textit{Read the oxygen level. If it is below 19.5, set alarm to on; otherwise set it to off. Return alarm.}
+
+\pt{a} Write the algorithm in pseudocode.
+\wbox{6.wd1a}{4.5cm}
+\pt{b} Draw it as a flowchart.
+\wbox{6.wd1b}{8cm}
+\end{wedo}
+
+\lessonpart{D}{Practice}\label{prac:6}
+\task Turn this pseudocode into Python.
+\begin{pseudo}
+\kw{Algorithm} Speed(distance, time)
+  \kw{If} time = 0 \kw{Do}
+    \kw{Return} 0
+  \kw{Else}
+    \kw{Return} distance / time
+\end{pseudo}
+\wbox{6.t1}{4.5cm}
+
+\task Write pseudocode for: given a score out of 10, return ``pass'' if it is at least 5, and ``not yet'' otherwise.
+\wbox{6.t2}{4.5cm}
+
+\task Turn this Python into pseudocode.
+\begin{pycode}
+def badge(sols):
+    if sols >= 100:
+        level = "veteran"
+    elif sols >= 30:
+        level = "crew"
+    else:
+        level = "new"
+    return level
+\end{pycode}
+\wbox{6.t3}{5.5cm}
+
+\begin{stretchbox}
+\exttask Explain one advantage of designing in pseudocode before writing Python, and one advantage of a flowchart over pseudocode.
+\abox{6.x4}{5cm}
+\end{stretchbox}
+
+\notesfill
+
+% ════════════════════════════════════════════════════════════════════════════
+%  LESSON 7 — WHILE LOOPS
+% ════════════════════════════════════════════════════════════════════════════
+\sectiondiv{while loops}{Repeating until a condition is false}\label{sec:7}
+\lessoncodes{VC2TDI10C02 \textbullet\ VC2TDI10C04}
+\lessonaims{\item Write a while loop with a correct stopping condition.\item Identify and fix an infinite loop.}{write a loop that drains the battery until it is safe to stop, and explain why it ends.}
+
+\lessonpart{A}{The reading}\label{read:7}
+\beforelesson
+
+\begin{readingbox}{Reading R6 --- Doing things again and again}
+Computers are not clever, but they are tireless. A rover scanning the ground does not
+get bored on the thousandth rock. Much of the power of a program comes from
+\textbf{iteration}: repeating a set of steps many times without anyone writing them out
+many times. A block of repeated steps is called a \textbf{loop}.
+
+Some loops repeat while something stays true. Picture the rover draining power on a
+long drive: \emph{while} the battery is above 20\%, keep driving. Each time round the
+loop the rover drives a little and the battery drops a little. Before every pass it
+checks the \textbf{loop condition} again. The moment the condition is false, the loop
+ends and the program moves on to whatever comes next. In Python this is a
+\textbf{while loop}.
+
+A while loop must change something that its condition depends on. If the rover forgot
+to lower the battery figure each time round, the condition would stay true forever and
+the program would never stop. This is an \textbf{infinite loop}, one of the most common
+bugs there is. When a program ``hangs'' and stops responding, an infinite loop is often
+to blame.
+
+Other loops repeat a known number of times, or once for each item in a collection:
+scan each of the ten rocks; send each line of the log. Python's \textbf{for loop} is
+built for that, and is the next lesson. A useful rule of thumb: if you know how many
+times to repeat before you start, use for. If you only know \emph{when to stop}, use
+while.
+\end{readingbox}
+
+\lessonpart{B}{Key vocabulary}\label{vocab:7}
+\vocabintro
+\anslabelset{Key vocabulary}
+\begin{vtab}
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  \hline\hd & \thead{Word} & \thead{What it means, from the reading} \\ \hline
+  & \scaf{\textbf{Iteration}} & \scaf{Repeating a set of steps.} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Loop} & \cell{7.v2} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Loop condition} & \cell{7.v3} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{while loop} & \cell{7.v4} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Infinite loop} & \cell{7.v5} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Counter} & \cell{7.v6} \\ \hline
+\end{tabular}
+\end{vtab}
+
+\kqpart\label{kq:7}
+\kqintro
+\kq{7.kq1}{Why are loops so useful to a rover?}{\kqbox}
+\kq{7.kq2}{When exactly does a while loop check its condition?}{\kqbox}
+\kqturn
+\kq{7.kq3}{What causes an infinite loop, and how do you prevent one?}{\kqbox}
+\kq{7.kq4}{How do you choose between a while loop and a for loop?}{\kqbox}
+
+\lessonpart{D}{Key knowledge}\label{know:7}
+\subsection{The shape of a while loop}\label{sub:7.1}
+\begin{pycode}
+battery = 50
+while battery > 20:
+    print(f"Driving, battery {battery}")
+    battery = battery - 10
+print("Stop and recharge")
+\end{pycode}
+The indented lines repeat. The last line is not indented, so it runs once, after the loop.
+
+\subsection{Three questions for every loop}\label{sub:7.2}
+\begin{itemize}
+  \item \textbf{Start:} what is the value before the loop?
+  \item \textbf{Change:} what changes each time round?
+  \item \textbf{Stop:} will the condition definitely become False?
+\end{itemize}
+If the answer to the third is ``no'', it is an infinite loop.
+
+\lessonpart{E}{Worked examples}\label{wex:7}
+\begin{workedex}{How many times round?}
+\begin{pycode}
+battery = 50
+while battery > 20:
+    print(f"Driving, battery {battery}")
+    battery = battery - 10
+print("Stop and recharge")
+\end{pycode}
+For this loop: \textbf{start} 50; \textbf{change} $-10$ each pass; \textbf{stop} when not $> 20$.\\[3pt]
+battery 50: True, print, becomes 40\\
+battery 40: True, print, becomes 30\\
+battery 30: True, print, becomes 20\\
+battery 20: \code{20 > 20} is False, so the loop ends.\\[3pt]
+Three lines start with \code{Driving}, then \code{Stop and recharge}.
+\end{workedex}
+
+\begin{wedo}{A countdown}
+\begin{pycode}
+n = 3
+while n > 0:
+    print(n)
+    n = n - 1
+print("Launch")
+\end{pycode}
+\pt{a} Write the exact output.
+\wbox{7.wd1a}{3cm}
+\pt{b} What would happen if line 4 were deleted?
+\abox{7.wd1b}{5cm}
+\end{wedo}
+
+\lessonpart{F}{Practice}\label{prac:7}
+\task Predict the output.
+\begin{pycode}
+water = 100
+days = 0
+while water >= 30:
+    water = water - 25
+    days = days + 1
+print(f"{days} days, {water} litres left")
+\end{pycode}
+\wbox{7.t1}{3cm}
+
+\task This loop is meant to print 1 to 5, but it never stops. Explain why, and write the fix.
+\begin{pycode}
+i = 1
+while i <= 5:
+    print(i)
+i = i + 1
+\end{pycode}
+\abox{7.t2}{5cm}
+
+\task Write a while loop that starts \code{depth} at 0 and drills 15 cm at a time, printing the depth, until the depth is at least 100.
+\wbox{7.t3}{5cm}
+
+\begin{stretchbox}
+\exttask Write a while loop that keeps asking the user for a password until they type \code{kepler}, then prints \code{Access granted}.
+\wbox{7.x4}{5cm}
+\end{stretchbox}
+
+\notesfill
+
+% ════════════════════════════════════════════════════════════════════════════
+%  LESSON 8 — FOR LOOPS AND RANGE
+% ════════════════════════════════════════════════════════════════════════════
+\sectiondiv{for loops and range}{Counting loops, and coding the Caesar cipher}\label{sec:8}
+\lessoncodes{VC2TDI10C04 \textbullet\ VC2TDI10S01}
+\lessonaims{\item Use for loops with range and over strings.\item Code the Unit 1 Caesar cipher.}{write a for loop that encrypts a message with a Caesar shift.}
+
+\lessonpart{A}{Key vocabulary}\label{vocab:8}
+\vocabnoreading
+\anslabelset{Key vocabulary}
+\begin{vtab}
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  \hline\hd & \thead{Word} & \thead{What it means} \\ \hline
+  & \scaf{\textbf{for loop}} & \scaf{A loop that runs once for each item in a sequence.} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{range} & \cell{8.v2} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Loop variable} & \cell{8.v3} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Accumulator} & \cell{8.v4} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{ord and chr} & \cell{8.v5} \\ \hline
+\end{tabular}
+\end{vtab}
+
+\lessonpart{B}{Key knowledge}\label{know:8}
+\subsection{range}\label{sub:8.1}
+\begin{ctab}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|W{3.4cm}|W{6.8cm}|}
+  \hline \thead{Code} & \thead{Numbers} \\ \hline
+  \code{range(5)} & 0, 1, 2, 3, 4 \quad (stops \emph{before} 5) \\ \hline
+  \code{range(1, 6)} & 1, 2, 3, 4, 5 \\ \hline
+  \code{range(0, 20, 5)} & 0, 5, 10, 15 \quad (steps of 5) \\ \hline
+\end{tabular}
+\end{ctab}
+
+\subsection{Looping over a string}\label{sub:8.2}
+\code{for ch in "MARS":} runs four times, with \code{ch} as \code{"M"}, then \code{"A"},
+\code{"R"}, \code{"S"}.
+
+\subsection{The accumulator pattern}\label{sub:8.3}
+Start a result before the loop; add to it inside; use it after.
+\begin{pycode}
+total = 0
+for sol in range(1, 4):
+    total = total + sol
+print(total)    # 6
+\end{pycode}
+
+\lessonpart{C}{Worked examples}\label{wex:8}
+\begin{workedex}{A Caesar cipher in Python}
+\code{ord("A")} is 65 and \code{chr(65)} is \code{"A"}, as in ASCII. To shift a capital
+letter by 3, wrapping Z round to A:
+\begin{pycode}
+message = "MARS"
+secret = ""
+for ch in message:
+    n = (ord(ch) - 65 + 3) % 26
+    secret = secret + chr(n + 65)
+print(secret)
+\end{pycode}
+\code{\%} gives the remainder, so position 25 (Z) + 3 = 28 becomes 2 (C).\\[2pt]
+M $\to$ P, A $\to$ D, R $\to$ U, S $\to$ V. It prints \code{PDUV}.
+\end{workedex}
+
+\begin{wedo}{Your turn, together}
+\pt{a} What would the program print if \code{message} were \code{"ZOO"}?
+\abox{8.wd1a}{1cm}
+\pt{b} Which single number would you change to make it decrypt instead?
+\abox{8.wd1b}{5cm}
+\end{wedo}
+
+\lessonpart{D}{Practice}\label{prac:8}
+\task Write the numbers each range gives. The first row has been done for you.
+\begin{ctab}
+\begin{tabular}{|SW{3.6cm}|W{6.5cm}|}
+  \hline\hd & \thead{Code} & \thead{Numbers} \\ \hline
+  & \scaf{\code{range(3)}} & \scaf{0, 1, 2} \\ \hline
+  & \code{range(2, 7)} & \cell{8.t1-r2} \\ \hline
+  & \code{range(10, 0, -2)} & \cell{8.t1-r3} \\ \hline
+  & \code{range(1, 10, 3)} & \cell{8.t1-r4} \\ \hline
+\end{tabular}
+\end{ctab}
+
+\task Predict the output.
+\begin{pycode}
+count = 0
+for ch in "KEPLER":
+    if ch == "E":
+        count = count + 1
+print(count)
+\end{pycode}
+\wbox{8.t2}{2.5cm}
+
+\task Write a for loop that prints the 5 times table from $5\times1$ to $5\times10$, one line each, like \code{5 x 3 = 15}.
+\wbox{8.t3}{4.5cm}
+
+\begin{stretchbox}
+\exttask The probe sends \code{"KHOOR"}, encrypted with an unknown Caesar key. Write a loop that prints the message decrypted with every key from 1 to 25, so a person can spot the real one.
+\wbox{8.x4}{6cm}
+\end{stretchbox}
+
+\notesfill
+
+% ════════════════════════════════════════════════════════════════════════════
+%  LESSON 9 — TRACING TABLES
+% ════════════════════════════════════════════════════════════════════════════
+\sectiondiv{Tracing tables}{Running a program by hand, one line at a time}\label{sec:9}
+\lessoncodes{VC2TDI10C02}
+\lessonaims{\item Trace a program line by line, recording each variable in a trace table.\item Predict output before running.}{complete a trace table for a loop and predict exactly what it prints.}
+
+\lessonpart{A}{Key vocabulary}\label{vocab:9}
+\vocabnoreading
+\anslabelset{Key vocabulary}
+\begin{vtab}
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  \hline\hd & \thead{Word} & \thead{What it means} \\ \hline
+  & \scaf{\textbf{Trace}} & \scaf{Follow a program line by line, recording what happens.} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Trace table} & \cell{9.v2} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Dry run} & \cell{9.v3} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Predict} & \cell{9.v4} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{State} & \cell{9.v5} \\ \hline
+\end{tabular}
+\end{vtab}
+
+\lessonpart{B}{Key knowledge}\label{know:9}
+\subsection{Why trace?}\label{sub:9.1}
+In a CAT, and whenever a program does something unexpected, you need to know what the
+computer does at each step. Tracing turns a program into a table you can check.
+
+\subsection{How to fill in a trace table}\label{sub:9.2}
+\begin{enumerate}[leftmargin=6mm]
+  \item One column for each variable, a column for the condition, and one for output.
+  \item Each time a variable changes, write its new value in a new row.
+  \item Each time the loop condition is checked, write True or False.
+  \item Write output exactly as printed.
+\end{enumerate}
+Leave a cell blank if that variable didn't change on that step.
+
+\lessonpart{C}{Worked examples}\label{wex:9}
+\begin{workedex}{A tripling signal}
+\begin{pycode}
+s = 1
+n = 0
+while s < 20:
+    s = s * 3
+    n = n + 1
+print(n, s)
+\end{pycode}
+\begin{center}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|c|c|c|c|}\hline \textbf{s} & \textbf{n} & \textbf{s < 20?} & \textbf{Output}\\\hline
+1 & 0 & True & \\\hline 3 & 1 & True & \\\hline 9 & 2 & True & \\\hline 27 & 3 & False & \code{3 27}\\\hline\end{tabular}
+\end{center}
+After \code{s} becomes 27 the condition is False, so the loop ends and line 6 prints.
+\end{workedex}
+
+\begin{wedo}{A sum}
+\begin{pycode}
+t = 0
+for k in range(1, 5):
+    t = t + k
+print(t)
+\end{pycode}
+\pt{a} Complete the trace table.
+\begin{center}\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{|p{2cm}|p{2cm}|p{2.6cm}|}\hline \textbf{k} & \textbf{t} & \textbf{Output}\\\hline
+ & 0 & \\\hline & & \\\hline & & \\\hline & & \\\hline & & \\\hline\end{tabular}
+\end{center}
+\end{wedo}
+
+\lessonpart{D}{Practice}\label{prac:9}
+\task Complete the trace table. The first row has been done for you.
+\begin{pycode}
+fuel = 40
+trips = 0
+while fuel >= 15:
+    fuel = fuel - 15
+    trips = trips + 1
+print(trips)
+\end{pycode}
+\begin{ctab}
+\begin{tabular}{|SZ{2.4cm}|Z{2.4cm}|Z{2.8cm}|Z{2.4cm}|}
+  \hline\hd & \thead{fuel} & \thead{trips} & \thead{fuel >= 15?} & \thead{Output} \\ \hline
+  & \scaf{40} & \scaf{0} & \scaf{True} & \scaf{} \\ \hline
+  & \cell{9.t1-r2c1} & \cell{9.t1-r2c2} & \cell{9.t1-r2c3} & \cell{9.t1-r2c4} \\ \hline
+  & \cell{9.t1-r3c1} & \cell{9.t1-r3c2} & \cell{9.t1-r3c3} & \cell{9.t1-r3c4} \\ \hline
+  & \cell{9.t1-r4c1} & \cell{9.t1-r4c2} & \cell{9.t1-r4c3} & \cell{9.t1-r4c4} \\ \hline
+\end{tabular}
+\end{ctab}
+
+\task Trace this program in a table of your own, and write its output.
+\begin{pycode}
+word = "ROVER"
+out = ""
+for ch in word:
+    out = ch + out
+print(out)
+\end{pycode}
+\wbox{9.t2}{7cm}
+
+\task Explain why tracing a program by hand can find bugs that running it once does not.
+\abox{9.t3}{5cm}
+
+\begin{stretchbox}
+\exttask Trace this, and describe in words what it does for any positive whole number \code{x}.
+\begin{pycode}
+x = 13
+b = ""
+while x > 0:
+    b = str(x % 2) + b
+    x = x // 2
+print(b)
+\end{pycode}
+\wbox{9.x4}{7cm}
+\end{stretchbox}
+
+\notesfill
+
+% ════════════════════════════════════════════════════════════════════════════
+%  LESSON 10 — TESTING
+% ════════════════════════════════════════════════════════════════════════════
+\sectiondiv{Testing}{Choosing test data and recording results}\label{sec:10}
+\lessoncodes{VC2TDI10C02}
+\lessonaims{\item Choose central, boundary and invalid test values.\item Record expected and actual results in a test table.}{design a test table that finds the bug in the oxygen-alarm program.}
+
+\lessonpart{A}{Key vocabulary}\label{vocab:10}
+\vocabnoreading
+\anslabelset{Key vocabulary}
+\begin{vtab}
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  \hline\hd & \thead{Word} & \thead{What it means} \\ \hline
+  & \scaf{\textbf{Test data}} & \scaf{Inputs chosen to check whether a program works.} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Expected result} & \cell{10.v2} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Actual result} & \cell{10.v3} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Boundary value} & \cell{10.v4} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Invalid data} & \cell{10.v5} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Test table} & \cell{10.v6} \\ \hline
+\end{tabular}
+\end{vtab}
+
+\lessonpart{B}{Key knowledge}\label{know:10}
+\subsection{Choose tests with a purpose}\label{sub:10.1}
+Testing with random values wastes time. For each rule, pick:
+\begin{itemize}
+  \item a \textbf{typical} value well inside each case;
+  \item \textbf{boundary} values on the edge, and one either side;
+  \item \textbf{invalid} values the program shouldn't accept.
+\end{itemize}
+Most bugs live at boundaries: \code{<} where \code{<=} was meant.
+
+\subsection{The test table}\label{sub:10.2}
+Write the expected result \emph{before} running the test. If expected and actual
+differ, you have found a bug --- which is the point of testing.
+
+\lessonpart{C}{Worked examples}\label{wex:10}
+\begin{workedex}{The oxygen alarm}
+\textbf{Rule:} the alarm sounds when oxygen is below 19.5\%.
+\begin{pycode}
+if oxygen <= 19.5:
+    print("ALARM")
+\end{pycode}
+\begin{center}\renewcommand{\arraystretch}{1.25}\small
+\begin{tabular}{|c|l|c|c|}\hline \textbf{Input} & \textbf{Why} & \textbf{Expected} & \textbf{Actual}\\\hline
+21.0 & typical, safe & no alarm & no alarm\\\hline 15.0 & typical, low & ALARM & ALARM\\\hline
+19.5 & boundary & no alarm & \textbf{ALARM}\\\hline 19.4 & just below & ALARM & ALARM\\\hline\end{tabular}
+\end{center}
+The boundary test fails: 19.5 is not \emph{below} 19.5. Fix: use \code{<}.
+\end{workedex}
+
+\begin{wedo}{The speed limit}
+\textit{Rule: the rover may drive at speeds from 0 up to and including 3 m/s.}
+
+\pt{a} Give three boundary values to test.
+\abox{10.wd1a}{1cm}
+\pt{b} Give one invalid value, and say what the program should do with it.
+\abox{10.wd1b}{5cm}
+\end{wedo}
+
+\lessonpart{D}{Practice}\label{prac:10}
+\task A crew member may use the gym if they are at least 16. The program uses \code{if age > 16:}. Complete the test table. The first row has been done for you.
+\begin{ctab}
+\begin{tabular}{|SZ{1.4cm}|W{2.6cm}|W{2.4cm}|W{2.4cm}|}
+  \hline\hd & \thead{Input} & \thead{Why this value} & \thead{Expected} & \thead{Actual} \\ \hline
+  & \scaf{30} & \scaf{typical, allowed} & \scaf{allowed} & \scaf{allowed} \\ \hline
+  & 10 & \cell{10.t1-r2c2} & \cell{10.t1-r2c3} & \cell{10.t1-r2c4} \\ \hline
+  & 16 & \cell{10.t1-r3c2} & \cell{10.t1-r3c3} & \cell{10.t1-r3c4} \\ \hline
+  & 15 & \cell{10.t1-r4c2} & \cell{10.t1-r4c3} & \cell{10.t1-r4c4} \\ \hline
+\end{tabular}
+\end{ctab}
+
+\task Using your table, describe the bug and write the corrected line.
+\abox{10.t2}{5cm}
+
+\task A grade program gives A for 80--100, B for 60--79 and C below 60. List at least six test values you would use, and say why.
+\abox{10.t3}{5cm}
+
+\begin{stretchbox}
+\exttask Explain why a program that passes every test can still have bugs.
+\abox{10.x4}{5cm}
+\end{stretchbox}
+
+\notesfill
+
+% ════════════════════════════════════════════════════════════════════════════
+%  LESSON 11 — FUNCTIONS
+% ════════════════════════════════════════════════════════════════════════════
+\sectiondiv{Functions}{Naming a job, giving it inputs, getting a result back}\label{sec:11}
+\lessoncodes{VC2TDI10C04}
+\lessonaims{\item Define and call functions with parameters and return values.\item Explain why functions make programs modular.}{turn repeated code into a function with parameters and a return value.}
+
+\lessonpart{A}{The reading}\label{read:11}
+\beforelesson
+
+\begin{readingbox}{Reading R7 --- Building blocks: functions}
+A big program is built from small pieces, the way the outpost is built from modules: a
+dome, an airlock, a greenhouse. Each module has one job, can be tested on its own, and
+can be swapped out without rebuilding everything else. In a program, the modules are
+\textbf{functions}.
+
+A function is a named block of code that does one job. You \textbf{define} it once,
+giving it a name and the instructions. Then you \textbf{call} it --- use its name ---
+whenever you need that job done. You have been calling functions since Lesson 2:
+\code{print}, \code{input} and \code{len} are functions someone else wrote.
+
+Most functions need information to work with. A function that converts a temperature
+needs to know the temperature. The names a function uses for its inputs are its
+\textbf{parameters}; the actual values you pass in when you call it are
+\textbf{arguments}. When the function finishes, it can hand a result back with
+\textbf{return}. The call is then replaced by that value, so
+\code{area = square(5)} stores 25.
+
+Functions make programs shorter, because code written once can be used many times.
+They make programs easier to read, because \code{check\_airlock()} says what it does in
+its name. And they make programs easier to fix: if the airlock check is wrong, there is
+exactly one place to look. Breaking a program into functions is a kind of
+\textbf{decomposition}, which you will use to plan your rover project.
+\end{readingbox}
+
+\lessonpart{B}{Key vocabulary}\label{vocab:11}
+\vocabintro
+\anslabelset{Key vocabulary}
+\begin{vtab}
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  \hline\hd & \thead{Word} & \thead{What it means, from the reading} \\ \hline
+  & \scaf{\textbf{Function}} & \scaf{A named block of code that does one job.} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Define} & \cell{11.v2} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Call} & \cell{11.v3} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Parameter} & \cell{11.v4} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Argument} & \cell{11.v5} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Return value} & \cell{11.v6} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Decomposition} & \cell{11.v7} \\ \hline
+\end{tabular}
+\end{vtab}
+
+\kqpart\label{kq:11}
+\kqintro
+\kq{11.kq1}{How is a function like a module of the outpost?}{\kqbox}
+\kq{11.kq2}{What is the difference between a parameter and an argument?}{\kqbox}
+\kqturn
+\kq{11.kq3}{What happens to a function call once the function returns?}{\kqbox}
+\kq{11.kq4}{Give three reasons programmers break programs into functions.}{\kqbox}
+
+\lessonpart{D}{Key knowledge}\label{know:11}
+\subsection{Defining and calling}\label{sub:11.1}
+\begin{pycode}
+def to_fahrenheit(c):
+    f = c * 9 / 5 + 32
+    return f
+
+print(to_fahrenheit(100))   # 212.0
+outside = to_fahrenheit(-60)
+\end{pycode}
+\code{def}, the name, the parameters in brackets, a colon, and an indented body.
+Nothing runs until the function is called.
+
+\subsection{return versus print}\label{sub:11.2}
+\code{print} shows a value on screen and the program can't use it again.
+\code{return} hands the value back, so it can be stored, compared or passed on. A
+function that only prints gives back \code{None}.
+
+\lessonpart{E}{Worked examples}\label{wex:11}
+\begin{workedex}{One function, many calls}
+\begin{pycode}
+def trip_time(distance, speed):
+    return distance / speed
+
+a = trip_time(300, 2)
+b = trip_time(90, 3)
+print(a + b)
+\end{pycode}
+\textbf{Line 4:} \code{distance} is 300, \code{speed} is 2; returns 150.0.\\[2pt]
+\textbf{Line 5:} returns 30.0.\\[2pt]
+\textbf{Line 6:} prints \code{180.0}.
+\end{workedex}
+
+\begin{wedo}{Write one together}
+\pt{a} Write a function \code{area(w, h)} that returns the area of a rectangle.
+\wbox{11.wd1a}{3cm}
+\pt{b} Write a line that uses it to store the area of a 12 by 8 solar panel in \code{panel}.
+\wbox{11.wd1b}{2cm}
+\end{wedo}
+
+\lessonpart{F}{Practice}\label{prac:11}
+\task Predict the output.
+\begin{pycode}
+def bonus(points):
+    if points > 50:
+        return points + 10
+    return points
+
+print(bonus(40))
+print(bonus(60))
+\end{pycode}
+\wbox{11.t1}{2.5cm}
+
+\task This code is meant to print 20, but it prints \code{None}. Explain why, and fix the function.
+\begin{pycode}
+def double(n):
+    print(n * 2)
+
+x = double(10)
+print(x)
+\end{pycode}
+\abox{11.t2}{5cm}
+
+\task Write a function \code{is\_safe(oxygen)} that returns \code{True} if oxygen is from 19.5 to 23.5 inclusive, and \code{False} otherwise.
+\wbox{11.t3}{4.5cm}
+
+\begin{stretchbox}
+\exttask Write a function \code{caesar(message, key)} that returns a message of capital letters encrypted with a Caesar cipher, shifting each letter \code{key} places and wrapping Z round to A.
+\wbox{11.x4}{6cm}
+\end{stretchbox}
+
+\notesfill
+
+% ════════════════════════════════════════════════════════════════════════════
+%  LESSON 12 — LISTS
+% ════════════════════════════════════════════════════════════════════════════
+\sectiondiv{Lists}{Storing many values under one name}\label{sec:12}
+\lessoncodes{VC2TDI10C04}
+\lessonaims{\item Create, index, change and loop over lists.\item Build a list inside a loop.}{store a sol's sensor readings in a list and find their total and maximum.}
+
+\lessonpart{A}{Key vocabulary}\label{vocab:12}
+\vocabnoreading
+\anslabelset{Key vocabulary}
+\begin{vtab}
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  \hline\hd & \thead{Word} & \thead{What it means} \\ \hline
+  & \scaf{\textbf{List}} & \scaf{An ordered collection of values, written in square brackets.} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Element} & \cell{12.v2} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Length} & \cell{12.v3} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{append} & \cell{12.v4} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Traverse} & \cell{12.v5} \\ \hline
+\end{tabular}
+\end{vtab}
+
+\lessonpart{B}{Key knowledge}\label{know:12}
+\subsection{Making and indexing}\label{sub:12.1}
+\begin{pycode}
+temps = [-62, -55, -48, -51]
+print(temps[0])     # -62: indexes start at 0
+print(temps[-1])    # -51: the last one
+temps[1] = -50      # change an element
+print(len(temps))   # 4
+\end{pycode}
+
+\subsection{Growing a list}\label{sub:12.2}
+\code{readings = []} makes an empty list; \code{readings.append(7)} adds 7 to the end.
+
+\subsection{Traversing}\label{sub:12.3}
+\code{for t in temps:} visits every element. Combine it with an accumulator to find a
+total, a count, or the biggest value.
+
+\lessonpart{C}{Worked examples}\label{wex:12}
+\begin{workedex}{Total and maximum}
+\begin{pycode}
+dust = [12, 30, 7, 25]
+total = 0
+biggest = dust[0]
+for d in dust:
+    total = total + d
+    if d > biggest:
+        biggest = d
+print(total, biggest)
+\end{pycode}
+\code{biggest} starts at the first reading, not 0, so the code still works if every reading is negative.\\[2pt]
+Output: \code{74 30}.
+\end{workedex}
+
+\begin{wedo}{Your turn, together}
+\begin{pycode}
+crew = ["Ava", "Lee", "Sam"]
+crew.append("Jo")
+crew[0] = "Ana"
+\end{pycode}
+\pt{a} Write \code{crew} after these lines.
+\abox{12.wd1a}{1cm}
+\pt{b} What is \code{len(crew)}?
+\abox{12.wd1b}{1cm}
+\end{wedo}
+
+\lessonpart{D}{Practice}\label{prac:12}
+\task Use \code{s = [4, 8, 15, 16, 23]}. Write each result. The first row has been done for you.
+\begin{ctab}
+\begin{tabular}{|SW{4.2cm}|W{5.9cm}|}
+  \hline\hd & \thead{Code} & \thead{Result} \\ \hline
+  & \scaf{\code{s[0]}} & \scaf{\code{4}} \\ \hline
+  & \code{s[2]} & \cell{12.t1-r2} \\ \hline
+  & \code{s[-1]} & \cell{12.t1-r3} \\ \hline
+  & \code{len(s)} & \cell{12.t1-r4} \\ \hline
+  & \code{s[1] + s[3]} & \cell{12.t1-r5} \\ \hline
+\end{tabular}
+\end{ctab}
+
+\task Predict the output.
+\begin{pycode}
+levels = [3, 9, 4, 12, 6]
+high = []
+for x in levels:
+    if x > 5:
+        high.append(x)
+print(high, len(high))
+\end{pycode}
+\wbox{12.t2}{2.5cm}
+
+\task Write code that finds the average of \code{temps = [-62, -55, -48, -51]}.
+\wbox{12.t3}{5cm}
+
+\begin{stretchbox}
+\exttask Write a function \code{coldest(temps)} that returns the lowest value in a list without using Python's \code{min}.
+\wbox{12.x4}{5.5cm}
+\end{stretchbox}
+
+\notesfill
+
+% ════════════════════════════════════════════════════════════════════════════
+%  LESSON 13 — DEBUGGING
+% ════════════════════════════════════════════════════════════════════════════
+\sectiondiv{Debugging}{Syntax, runtime and logic errors, and how to find each}\label{sec:13}
+\lessoncodes{VC2TDI10C04 \textbullet\ VC2TDI10C02}
+\lessonaims{\item Use tracebacks to locate syntax and runtime errors.\item Find logic errors by tracing and testing.}{find and fix three bugs in the rover program and say which kind each was.}
+
+\lessonpart{A}{Key vocabulary}\label{vocab:13}
+\vocabnoreading
+\anslabelset{Key vocabulary}
+\begin{vtab}
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  \hline\hd & \thead{Word} & \thead{What it means} \\ \hline
+  & \scaf{\textbf{Bug}} & \scaf{A mistake in a program that makes it behave wrongly.} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Debugging} & \cell{13.v2} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Syntax error} & \cell{13.v3} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Runtime error} & \cell{13.v4} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Logic error} & \cell{13.v5} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Traceback} & \cell{13.v6} \\ \hline
+\end{tabular}
+\end{vtab}
+
+\lessonpart{B}{Key knowledge}\label{know:13}
+\subsection{Three kinds of error}\label{sub:13.1}
+\begin{ctab}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|W{2.3cm}|W{3.6cm}|W{4.2cm}|}
+  \hline \thead{Kind} & \thead{What you see} & \thead{How to find it} \\ \hline
+  Syntax & error before anything runs & read the traceback's line \\ \hline
+  Runtime & a crash part way through & read the traceback; check the values on that line \\ \hline
+  Logic & wrong answers, no error & trace and test; compare expected with actual \\ \hline
+\end{tabular}
+\end{ctab}
+Logic errors are the hardest, because Python can't tell you about them.
+
+\subsection{A debugging routine}\label{sub:13.2}
+\begin{enumerate}[leftmargin=6mm]
+  \item Find a test that fails, and write its expected result.
+  \item Add \code{print} lines to show the values as it runs, or trace it on paper.
+  \item Find the first line where a value goes wrong.
+  \item Fix it, then run \emph{all} your tests again.
+\end{enumerate}
+
+\lessonpart{C}{Worked examples}\label{wex:13}
+\begin{workedex}{The average that's too small}
+\begin{pycode}
+scores = [8, 6, 10]
+total = 0
+for s in scores:
+    total = total + s
+    avg = total / len(scores)
+print(avg)
+\end{pycode}
+It prints 8.0, which is correct --- but only by luck. Line 5 is indented, so it runs inside the loop.
+Here that's harmless, but if \code{scores} were empty \code{avg} would never be set and line 6 would crash.\\[2pt]
+\textbf{Kind:} logic. \textbf{Fix:} unindent line 5 so it runs once, after the loop.
+\end{workedex}
+
+\begin{wedo}{Name the kind}
+\pt{a} \code{distance = speed * time} where \code{time} was never set. Which kind of error, and what would Python report?
+\abox{13.wd1a}{5cm}
+\pt{b} A program meant to add 10\% tax multiplies the price by 0.1. Which kind of error?
+\abox{13.wd1b}{1cm}
+\end{wedo}
+
+\lessonpart{D}{Practice}\label{prac:13}
+\task This rover program has three bugs. For each, give its line number, its kind, and the fix. The first has been done for you.
+\begin{pycode}
+def report(samples)
+    total = 0
+    for s in samples:
+        total = total + s
+    return total / len(samples)
+
+print("Average mass: " + report([4, 6]))
+print(report([]))
+\end{pycode}
+\begin{ctab}
+\begin{tabular}{|SZ{1.2cm}|W{2.2cm}|W{6.6cm}|}
+  \hline\hd & \thead{Line} & \thead{Kind} & \thead{Fix} \\ \hline
+  & \scaf{1} & \scaf{syntax} & \scaf{add a colon after the brackets} \\ \hline
+  & \cell{13.t1-r2c1} & \cell{13.t1-r2c2} & \cell{13.t1-r2c3} \\ \hline
+  & \cell{13.t1-r3c1} & \cell{13.t1-r3c2} & \cell{13.t1-r3c3} \\ \hline
+\end{tabular}
+\end{ctab}
+
+\task This loop should count the readings above 20 but always prints 0. Find the bug and fix it.
+\begin{pycode}
+readings = [25, 18, 31, 22]
+count = 0
+for r in readings:
+    if r > 20:
+        count + 1
+print(count)
+\end{pycode}
+\abox{13.t2}{5cm}
+
+\task Explain why a logic error is usually harder to find than a syntax error.
+\abox{13.t3}{5cm}
+
+\begin{stretchbox}
+\exttask A classmate says ``my program has no bugs because it doesn't show any errors''. Write a reply that explains why they could be wrong.
+\abox{13.x4}{5cm}
+\end{stretchbox}
+
+\notesfill
+
+% ════════════════════════════════════════════════════════════════════════════
+%  LESSON 14 — ROVER MISSION PROJECT: DECOMPOSE AND DESIGN
+% ════════════════════════════════════════════════════════════════════════════
+\sectiondiv{Rover mission project: decompose and design}{Requirements, decomposition and a pseudocode design}\label{sec:14}
+\lessoncodes{VC2TDI10C01 \textbullet\ VC2TDI10C02}
+\lessonaims{\item Interview a stakeholder (the mission commander) to find needs.\item Write functional and non-functional requirements and decompose the problem.\item Design the solution in pseudocode.}{write requirements for the rover program and a pseudocode design that meets them.}
+
+\lessonpart{A}{Key vocabulary}\label{vocab:14}
+\vocabnoreading
+\anslabelset{Key vocabulary}
+\begin{vtab}
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  \hline\hd & \thead{Word} & \thead{What it means} \\ \hline
+  & \scaf{\textbf{Stakeholder}} & \scaf{A person with an interest in what the program does: here, the mission commander.} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Requirement} & \cell{14.v2} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Functional requirement} & \cell{14.v3} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Non-functional requirement} & \cell{14.v4} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Constraint} & \cell{14.v5} \\ \hline
+\end{tabular}
+\end{vtab}
+
+\lessonpart{B}{Key knowledge}\label{know:14}
+\subsection{The brief}\label{sub:14.1}
+The rover starts at the garage with a full battery. The commander wants a program that
+sends it to collect rock samples from a list of sites, scanning each one, and brings it
+home before the battery runs low. It should report what it is doing as it goes.
+
+\subsection{From needs to requirements}\label{sub:14.2}
+Listen to the stakeholder, then write each need as a requirement you can \emph{test}.
+``It shouldn't get stuck out there'' becomes ``the rover returns to base when the
+battery drops below 25\%''.
+
+\subsection{Decompose}\label{sub:14.3}
+Break the job into functions, each with one job. Draw them as a tree: the whole program
+at the top, the functions beneath it.
+
+\lessonpart{C}{Worked example}\label{wex:14}
+\begin{workedex}{Part of a design}
+\textbf{Requirement F1:} after each move, print the site and the battery.\\
+\textbf{Requirement F2:} return home when the battery is below 25.\\
+\textbf{Non-functional N1:} messages are short and start with the sol number.
+
+\begin{pseudo}
+\kw{Algorithm} Mission(sites)
+  battery ← 100
+  \kw{Foreach} site \kw{in} sites \kw{Do}
+    \kw{If} battery < 25 \kw{Do}
+      \kw{Call} GoHome()
+      \kw{Return} "returned early"
+    \kw{Call} DriveTo(site)
+    battery ← battery - 15
+    \kw{Call} Report(site, battery)
+  \kw{Call} GoHome()
+  \kw{Return} "complete"
+\end{pseudo}
+\end{workedex}
+
+\begin{wedo}{From need to requirement}
+\textit{The commander says: ``I don't want it scanning the same rock twice.''}
+\pt{a} Write this as a testable functional requirement.
+\abox{14.wd1a}{5cm}
+\pt{b} Describe a test that would check it.
+\abox{14.wd1b}{5cm}
+\end{wedo}
+
+\lessonpart{D}{Your design}\label{prac:14}
+\task Write the requirements for your rover program, from the commander interview. Write at least four functional and two non-functional. The first row has been done for you.
+\begin{ctab}
+\begin{tabular}{|SZ{1.2cm}|W{6.0cm}|W{3.0cm}|}
+  \hline\hd & \thead{ID} & \thead{Requirement} & \thead{How I'll test it} \\ \hline
+  & \scaf{F1} & \scaf{Print the site and battery after each move.} & \scaf{Run with 3 sites; count the reports.} \\ \hline
+  & F2 & \cell{14.t1-r2c2} & \cell{14.t1-r2c3} \\ \hline
+  & F3 & \cell{14.t1-r3c2} & \cell{14.t1-r3c3} \\ \hline
+  & F4 & \cell{14.t1-r4c2} & \cell{14.t1-r4c3} \\ \hline
+  & N1 & \cell{14.t1-r5c2} & \cell{14.t1-r5c3} \\ \hline
+  & N2 & \cell{14.t1-r6c2} & \cell{14.t1-r6c3} \\ \hline
+\end{tabular}
+\end{ctab}
+
+\task Draw your decomposition tree: the program at the top, and a box for each function with a one-line job.
+\wbox{14.t2}{9cm}
+
+\task Write the pseudocode for your main algorithm.
+\wbox{14.t3}{11cm}
+
+\task List two constraints your program must work within.
+\abox{14.t4}{5cm}
+
+\notesfill
+
+% ════════════════════════════════════════════════════════════════════════════
+%  LESSON 15 — ROVER MISSION PROJECT: BUILD AND TEST
+% ════════════════════════════════════════════════════════════════════════════
+\sectiondiv{Rover mission project: build and test}{From design to working, tested code}\label{sec:15}
+\lessoncodes{VC2TDI10C04 \textbullet\ VC2TDI10C02}
+\lessonaims{\item Implement the design as a modular program.\item Test it against the requirements with a test table.}{build my rover program from my design and record test results.}
+
+\lessonpart{A}{The reading}\label{read:15}
+\beforelesson
+
+\begin{readingbox}{Reading R8 --- Building a solution}
+Professional programmers rarely sit down and type a whole program from top to bottom.
+They build it the way the outpost was built: one module at a time, each tested before
+the next is added. This is \textbf{incremental development}. Write a small piece, run
+it, check it, then add the next piece. When something breaks, you know it was in the
+piece you just added.
+
+The design is the map. Each function in the decomposition tree becomes a function in
+the code, and each line of pseudocode usually becomes a line of Python. Starting from
+the design keeps the program organised, and it means the program is built to meet the
+requirements rather than whatever came to mind. If you find the design was wrong,
+change the design too, so the two stay in step.
+
+As the program grows, keep it readable. Use \textbf{meaningful names}: \code{battery}
+says more than \code{b}. Keep each function short and doing one thing. Add comments
+where the \emph{why} isn't obvious --- not to repeat what the code says. Code is read
+far more often than it is written, and the next person to read yours may be you, a
+week later, having forgotten everything.
+
+Finally, test against the requirements, one by one. Each requirement should have at
+least one test with an expected result. A program is finished not when it runs, but
+when it does what the stakeholder needed --- and you have the evidence to show it.
+\end{readingbox}
+
+\lessonpart{B}{Key vocabulary}\label{vocab:15}
+\vocabintro
+\anslabelset{Key vocabulary}
+\begin{vtab}
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  \hline\hd & \thead{Word} & \thead{What it means, from the reading} \\ \hline
+  & \scaf{\textbf{Incremental development}} & \scaf{Building a program a small piece at a time, testing each piece before adding the next.} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Implement} & \cell{15.v2} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Meaningful name} & \cell{15.v3} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Readability} & \cell{15.v4} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Evidence} & \cell{15.v5} \\ \hline
+\end{tabular}
+\end{vtab}
+
+\kqpart\label{kq:15}
+\kqintro
+\kq{15.kq1}{Why do programmers build a program one small piece at a time?}{\kqbox}
+\kq{15.kq2}{How does the design help when writing the code?}{\kqbox}
+\kqturn
+\kq{15.kq3}{Give two ways to make code easier for someone else to read.}{\kqbox}
+\kq{15.kq4}{When is a program finished?}{\kqbox}
+
+\lessonpart{D}{Key knowledge}\label{know:15}
+\subsection{Build order}\label{sub:15.1}
+\begin{enumerate}[leftmargin=6mm]
+  \item Write the smallest function first (often a report or a check). Test it alone.
+  \item Add the next function and test it.
+  \item Write the main algorithm last, calling the tested functions.
+  \item Run the full test table against the requirements.
+\end{enumerate}
+
+\subsection{Testing one function alone}\label{sub:15.2}
+Call it with chosen arguments and compare with the expected result:
+\code{print(needs\_return(24))} should print \code{True}.
+
+\lessonpart{E}{Worked example}\label{wex:15}
+\begin{workedex}{Building one piece}
+\begin{pycode}
+def needs_return(battery):
+    # 25 leaves enough charge to reach the garage
+    return battery < 25
+
+print(needs_return(30))   # False
+print(needs_return(25))   # False: boundary
+print(needs_return(24))   # True
+\end{pycode}
+All three match, so this piece is done and the next can be added.
+\end{workedex}
+
+\begin{wedo}{Check the comment}
+\pt{a} Explain why the comment on line 2 is useful but \code{\# return battery < 25} would not be.
+\abox{15.wd1a}{5cm}
+\end{wedo}
+
+\lessonpart{F}{Build log}\label{prac:15}
+\task Keep a build log as you go. The first row has been done for you.
+\begin{ctab}
+\begin{tabular}{|SW{3.2cm}|W{3.6cm}|W{3.3cm}|}
+  \hline\hd & \thead{Piece added} & \thead{How I tested it} & \thead{Result / fix} \\ \hline
+  & \scaf{\code{needs\_return}} & \scaf{called with 30, 25, 24} & \scaf{all as expected} \\ \hline
+  & \cell{15.t1-r2c1} & \cell{15.t1-r2c2} & \cell{15.t1-r2c3} \\ \hline
+  & \cell{15.t1-r3c1} & \cell{15.t1-r3c2} & \cell{15.t1-r3c3} \\ \hline
+  & \cell{15.t1-r4c1} & \cell{15.t1-r4c2} & \cell{15.t1-r4c3} \\ \hline
+  & \cell{15.t1-r5c1} & \cell{15.t1-r5c2} & \cell{15.t1-r5c3} \\ \hline
+\end{tabular}
+\end{ctab}
+
+\task Test your finished program against your requirements. The first row has been done for you.
+\begin{ctab}
+\begin{tabular}{|SZ{1.1cm}|W{3.0cm}|W{2.6cm}|W{2.6cm}|}
+  \hline\hd & \thead{Req.} & \thead{Test} & \thead{Expected} & \thead{Actual} \\ \hline
+  & \scaf{F1} & \scaf{3 sites} & \scaf{3 reports} & \scaf{3 reports} \\ \hline
+  & \cell{15.t2-r2c1} & \cell{15.t2-r2c2} & \cell{15.t2-r2c3} & \cell{15.t2-r2c4} \\ \hline
+  & \cell{15.t2-r3c1} & \cell{15.t2-r3c2} & \cell{15.t2-r3c3} & \cell{15.t2-r3c4} \\ \hline
+  & \cell{15.t2-r4c1} & \cell{15.t2-r4c2} & \cell{15.t2-r4c3} & \cell{15.t2-r4c4} \\ \hline
+  & \cell{15.t2-r5c1} & \cell{15.t2-r5c2} & \cell{15.t2-r5c3} & \cell{15.t2-r5c4} \\ \hline
+\end{tabular}
+\end{ctab}
+
+\task Describe one change you made to your design while building, and why.
+\abox{15.t3}{5cm}
+
+\notesfill
+
+% ════════════════════════════════════════════════════════════════════════════
+%  LESSON 16 — ROVER MISSION PROJECT: FINISH AND EVALUATE
+% ════════════════════════════════════════════════════════════════════════════
+\sectiondiv{Rover mission project: finish and evaluate}{Did it meet the commander's needs? And Unit 3 review}\label{sec:16}
+\lessoncodes{VC2TDI10C05 \textbullet\ VC2TDI10C04}
+\lessonaims{\item Evaluate the program against its requirements and the commander's needs.\item Review Unit 3.}{say which requirements my program meets, with test evidence, and what I would improve.}
+
+\lessonpart{A}{Key vocabulary}\label{vocab:16}
+\vocabnoreading
+\anslabelset{Key vocabulary}
+\begin{vtab}
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  \hline\hd & \thead{Word} & \thead{What it means} \\ \hline
+  & \scaf{\textbf{Evaluate}} & \scaf{Judge how well a solution meets its requirements, using evidence.} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Criteria} & \cell{16.v2} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Improvement} & \cell{16.v3} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Efficiency} & \cell{16.v4} \\ \hline
+\end{tabular}
+\vrowbreak
+\begin{tabular}{|SW{3.1cm}|W{6.9cm}|}
+  & \textbf{Maintainability} & \cell{16.v5} \\ \hline
+\end{tabular}
+\end{vtab}
+
+\lessonpart{B}{Key knowledge}\label{know:16}
+\subsection{Evaluating}\label{sub:16.1}
+An evaluation answers three questions, each with evidence:
+\begin{itemize}
+  \item \textbf{Which requirements are met?} Point to the test that shows it.
+  \item \textbf{Which are not, or only partly?} Say what happens instead.
+  \item \textbf{What would you improve?} Tie each improvement to a need.
+\end{itemize}
+``It works well'' is not an evaluation. ``F2 is met: with the battery at 24 the rover
+went home (test 4)'' is.
+
+\subsection{What Unit 3 covered}\label{sub:16.2}
+Variables and types; input, output and strings; if/elif/else; while and for loops;
+tracing; testing; functions; lists; debugging; and designing with pseudocode.
+CAT 2 asks you to build and explain a program like your rover project.
+
+\lessonpart{C}{Worked example}\label{wex:16}
+\begin{workedex}{One evaluation entry}
+\textbf{N1 (messages short, starting with the sol):} \textit{partly met.} Test 6 shows
+the drive reports start with the sol, but the return-home message doesn't. Improvement:
+pass the sol number into \code{GoHome} so every message is built the same way.
+\end{workedex}
+
+\begin{wedo}{Spot the weak entry}
+\textit{``F3 works fine and the program is good.''}
+\pt{a} Explain what is missing from this evaluation entry.
+\abox{16.wd1a}{5cm}
+\end{wedo}
+
+\lessonpart{D}{Evaluation and review}\label{prac:16}
+\task Evaluate your program against each requirement. The first row has been done for you.
+\begin{ctab}
+\begin{tabular}{|SZ{1.1cm}|Z{1.8cm}|W{7.2cm}|}
+  \hline\hd & \thead{Req.} & \thead{Met?} & \thead{Evidence} \\ \hline
+  & \scaf{F1} & \scaf{Yes} & \scaf{Test 1: three sites gave three reports.} \\ \hline
+  & \cell{16.t1-r2c1} & \cell{16.t1-r2c2} & \cell{16.t1-r2c3} \\ \hline
+  & \cell{16.t1-r3c1} & \cell{16.t1-r3c2} & \cell{16.t1-r3c3} \\ \hline
+  & \cell{16.t1-r4c1} & \cell{16.t1-r4c2} & \cell{16.t1-r4c3} \\ \hline
+  & \cell{16.t1-r5c1} & \cell{16.t1-r5c2} & \cell{16.t1-r5c3} \\ \hline
+\end{tabular}
+\end{ctab}
+
+\task Describe two improvements you would make, and the need each one serves.
+\abox{16.t2}{5cm}
+
+\task Review: predict the output.
+\begin{pycode}
+def scan(rocks):
+    found = 0
+    for r in rocks:
+        if r == "ice":
+            found = found + 1
+    return found
+
+print(scan(["dust", "ice", "basalt", "ice"]))
+\end{pycode}
+\wbox{16.t3}{2.5cm}
+
+\task Review: write a function \code{countdown(n)} that prints the numbers from \code{n} down to 1 using a while loop.
+\wbox{16.t4}{5cm}
+
+\begin{stretchbox}
+\exttask Explain how your program could be made more maintainable, for the crew member who has to change it next year.
+\abox{16.x5}{5cm}
+\end{stretchbox}
+
+\notesfill
+
+% ── Back matter ─────────────────────────────────────────────────────────────
+\clearpage
+\markboth{Glossary}{Glossary}
+\phantomsection\label{sec:glossary}
+{\headingfont\bfseries\LARGE Glossary}\par\vspace{1mm}\noindent\rule{\linewidth}{0.6pt}\par\vspace{2mm}
+\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{|W{3.0cm}|Z{1.2cm}|W{6.0cm}|}
+  \hline \thead{Word} & \thead{Lesson} & \thead{Meaning} \\ \hline
+  \endfirsthead
+  \hline \thead{Word} & \thead{Lesson} & \thead{Meaning} \\ \hline
+  \endhead
+  Accumulator & 8 & A variable that builds up a total or a result across a loop. \\ \hline
+  Actual result & 10 & What the program really does. \\ \hline
+  Algorithm & 1 & A precise, ordered set of steps that solves a problem. \\ \hline
+  Ambiguous & 1 & Able to be understood in more than one way. \\ \hline
+  append & 12 & A list method that adds an element to the end. \\ \hline
+  Argument & 11 & The actual value passed to a function when it is called. \\ \hline
+  Assignment & 3 & Giving a variable a value, as in battery = 87. \\ \hline
+  Block & 6 & Lines that belong together, shown by indenting them the same amount. \\ \hline
+  Boundary value & 10 & A value right on the edge where the program's behaviour should change. \\ \hline
+  Bug & 13 & A mistake in a program that makes it behave wrongly. \\ \hline
+  Call & 11 & Use a function by writing its name with brackets. \\ \hline
+  Cell & 2 & One box of code in a workbook, which runs as a unit. \\ \hline
+  Comment & 2 & A note for people, starting with \#, which Python ignores. \\ \hline
+  Comparison operator & 5 & A symbol that compares two values: ==, !=, <, >, <=, >=. \\ \hline
+  Concatenation & 4 & Joining strings end to end with +. \\ \hline
+  Condition & 5 & An expression that is either True or False. \\ \hline
+  Constraint & 14 & A limit the solution must work within, such as time or battery. \\ \hline
+  Convention & 6 & An agreed way of writing something, so everyone reads it the same way. \\ \hline
+  Counter & 7 & A variable that goes up (or down) by a fixed amount each time round a loop. \\ \hline
+  Criteria & 16 & The standards a solution is judged against. \\ \hline
+  Data type & 3 & The kind of value, which decides what you can do with it. \\ \hline
+  Debugging & 13 & Finding and fixing bugs. \\ \hline
+  Decision & 1 & A point where the next step depends on whether a condition is true or false. \\ \hline
+  Decomposition & 11 & Breaking a problem into smaller parts that can each be solved on their own. \\ \hline
+  Define & 11 & Write a function once, with def, its name and its instructions. \\ \hline
+  Design & 6 & Plan how a program will work before writing it. \\ \hline
+  Dry run & 9 & Running a program on paper rather than on a computer. \\ \hline
+  Efficiency & 16 & How little time, battery or effort a solution uses. \\ \hline
+  Element & 12 & One value in a list. \\ \hline
+  elif & 5 & Short for ``else if: a second condition, checked only if the ones before were False. \\ \hline
+  else & 5 & The code that runs when none of the conditions were True. \\ \hline
+  Error message & 2 & Python's report of what went wrong and on which line. \\ \hline
+  Evaluate & 16 & Judge how well a solution meets its requirements, using evidence. \\ \hline
+  Evidence & 15 & Test results that show whether a requirement is met. \\ \hline
+  Expected result & 10 & What the program should do with an input, worked out before running it. \\ \hline
+  f-string & 4 & A string starting with f, where values in curly brackets are filled in. \\ \hline
+  Float & 3 & A number with a decimal point (Python type float). \\ \hline
+  Flowchart & 1 & A diagram of an algorithm, with shapes for each kind of step and arrows between them. \\ \hline
+  for loop & 8 & A loop that runs once for each item in a sequence. \\ \hline
+  Function & 11 & A named block of code that does one job. \\ \hline
+  Functional requirement & 14 & What the program must do, such as ``report the battery after each move. \\ \hline
+  if statement & 5 & Code that only runs when its condition is True. \\ \hline
+  Implement & 15 & Turn a design into working code. \\ \hline
+  Improvement & 16 & A change that would make the solution better meet a need. \\ \hline
+  Incremental development & 15 & Building a program a small piece at a time, testing each piece before adding the next. \\ \hline
+  Indentation & 5 & The spaces at the start of a line, which show which block it belongs to. \\ \hline
+  Index & 4 & The position of an item, counting from 0. \\ \hline
+  Infinite loop & 7 & A loop whose condition never becomes False, so it never stops. \\ \hline
+  Input & 4 & Data a program receives, for example from the keyboard. \\ \hline
+  Integer & 3 & A whole number (Python type int). \\ \hline
+  Invalid data & 10 & Input the program should refuse or handle, such as a word where a number is needed. \\ \hline
+  Iteration & 7 & Repeating a set of steps. \\ \hline
+  Length & 12 & The number of elements in a list, found with len. \\ \hline
+  List & 12 & An ordered collection of values, written in square brackets. \\ \hline
+  Logic error & 13 & The program runs without crashing but gives the wrong result. \\ \hline
+  Loop & 7 & A block of code that repeats. \\ \hline
+  Loop condition & 7 & The condition checked before each pass; the loop stops when it is False. \\ \hline
+  Loop variable & 8 & The variable that takes the next item each time round a for loop. \\ \hline
+  Maintainability & 16 & How easily a program can be understood and changed later. \\ \hline
+  Meaningful name & 15 & A variable or function name that says what it holds or does. \\ \hline
+  Method & 4 & An action belonging to a value, written after a dot, such as name.upper(). \\ \hline
+  Non-functional requirement & 14 & How well it must do it, such as ``easy to read for a tired crew member. \\ \hline
+  ord and chr & 8 & Python functions turning a character into its code number and back. \\ \hline
+  Output & 4 & Data a program gives back, for example printed on screen. \\ \hline
+  Parameter & 11 & A name a function uses for one of its inputs. \\ \hline
+  Predict & 9 & Say what a program will output before it runs. \\ \hline
+  Program & 1 & An algorithm written in a language a computer can run. \\ \hline
+  Programming language & 3 & A language with strict rules, so a computer can follow instructions without guessing. \\ \hline
+  Pseudocode & 6 & An algorithm written in structured English, not in any one programming language. \\ \hline
+  range & 8 & Python's sequence of whole numbers, such as range(5) for 0, 1, 2, 3, 4. \\ \hline
+  Readability & 15 & How easily another person can understand the code. \\ \hline
+  Requirement & 14 & Something the program must do or be. \\ \hline
+  Return & 6 & Hand a result back at the end of an algorithm. \\ \hline
+  Return value & 11 & The result a function hands back to where it was called. \\ \hline
+  Run & 2 & Make the computer carry out the code. \\ \hline
+  Runtime error & 13 & The program starts but crashes part way, for example dividing by zero. \\ \hline
+  Sequence & 1 & Steps carried out one after another, in order. \\ \hline
+  Stakeholder & 14 & A person with an interest in what the program does: here, the mission commander. \\ \hline
+  State & 9 & The values of all the variables at one moment. \\ \hline
+  String & 3 & Text, written in quotes (Python type str). \\ \hline
+  Syntax & 2 & The spelling and grammar rules of a programming language. \\ \hline
+  Syntax error & 13 & A rule of the language is broken, so the program won't start. \\ \hline
+  Test data & 10 & Inputs chosen to check whether a program works. \\ \hline
+  Test table & 10 & A table of test data with expected and actual results. \\ \hline
+  Trace & 9 & Follow a program line by line, recording what happens. \\ \hline
+  Trace table & 9 & A table with a column for each variable and a row for each change. \\ \hline
+  Traceback & 13 & The error report Python prints, showing where things went wrong. \\ \hline
+  Traverse & 12 & Go through every element of a list in order. \\ \hline
+  Variable & 3 & A name that points at a value stored by the program. \\ \hline
+  while loop & 7 & A loop that repeats as long as its condition is True. \\ \hline
+  Workbook & 2 & A page of cells holding code, results and notes, run in a web browser. \\ \hline
+\end{longtable}
+\renewcommand{\arraystretch}{1}
+
+\padtofour
+\end{document}
