@@ -54,10 +54,24 @@ gloss = ['\\clearpage\\markboth{Glossary}{Glossary}\\hypertarget{glossary}{}\\pd
          '{\\headingfont\\bfseries\\LARGE Glossary}\\label{sec:glossary}\\par\\vspace{1mm}\\noindent\\rule{\\linewidth}{0.6pt}\\par',
          '{\\small Every key word in this booklet and the page it is introduced on.}\\par\\smallskip',
          '\\renewcommand{\\arraystretch}{1.3}',
-         '\\begin{longtable}{|>{\\RaggedRight}p{34mm}|p{9mm}|p{\\dimexpr\\linewidth-43mm-6\\tabcolsep-4\\arrayrulewidth-1pt\\relax}|}',
-         '\\hline \\rule{0pt}{4mm}\\headingfont\\bfseries Word & \\headingfont\\bfseries Page & \\headingfont\\bfseries In my own words \\\\ \\hline \\endhead']
+         # The rows share two pages and fill them: TeX takes the room left under the heading on the
+         # first page and a whole second page (less the repeated head row), puts that share of the
+         # words on the first page, and sizes every row so that page is full and the rest fit on the
+         # next. Words are centred in their rows like the booklet's other write-in tables. G is a
+         # zero-width strut column (as S is in the write-in tables) that sets each row's height.
+         '\\newcolumntype{G}{@{}>{}c<{\\ifnowh\\else\\rule[-0.5\\glrow]{0pt}{\\glrow}\\fi\\global\\nowhfalse}@{\\hspace{\\tabcolsep}}}',
+         '\\newcolumntype{Q}{|G>{\\RaggedRight}m{34mm}|m{9mm}|m{\\dimexpr\\linewidth-43mm-6\\tabcolsep-4\\arrayrulewidth-1pt\\relax}|}',
+         '\\newcommand{\\glhead}{\\hline\\hd & \\rule{0pt}{4mm}\\headingfont\\bfseries Word & \\headingfont\\bfseries Page & \\headingfont\\bfseries In my own words \\\\ \\hline}',
+         '\\newlength\\glrow \\newlength\\glA \\newlength\\glB \\newlength\\glH',
+         '\\setlength\\glrow{0pt}\\setbox0\\hbox{\\begin{tabular}{Q}\\glhead\\end{tabular}}\\setlength\\glH{\\dimexpr\\ht0+\\dp0\\relax}',
+         '\\penalty10000 \\setlength\\glA{\\dimexpr\\pagegoal-\\pagetotal-\\LTpre-\\glH-1.5mm\\relax}\\setlength\\glB{\\dimexpr\\textheight-\\glH-1.5mm\\relax}',
+         '\\edef\\glfirst{\\the\\numexpr %d*\\glA/(\\glA+\\glB)\\relax}' % len(words),
+         '\\setlength\\glrow{\\dimexpr\\glA/\\glfirst\\relax}\\ifdim\\dimexpr\\glB/(%d-\\glfirst)\\relax<\\glrow \\setlength\\glrow{\\dimexpr\\glB/(%d-\\glfirst)\\relax}\\fi' % (len(words), len(words)),
+         '\\addtolength\\glrow{-\\arrayrulewidth}',
+         '\\begin{longtable}{Q}',
+         '\\glhead \\endhead']
 for w, s in sorted(words, key=lambda x: x[0].lower()):
-    gloss.append('  %s & \\pageref{voc:%s} & \\\\ \\hline' % (w, s))
+    gloss.append('  & %s & \\pageref{voc:%s} & \\\\ \\hline' % (w, s))
 gloss += ['\\end{longtable}', '\\padtofour']
 
 rows = []
