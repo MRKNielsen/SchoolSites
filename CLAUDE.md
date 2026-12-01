@@ -785,6 +785,15 @@ unconfirmed milestone carries `"tbc": true`. Week cards carry their own
 term's last week stops being "current" in the holidays. Topics 7–9 link
 into the 2026 `term-3/` decks by relative path; don't move those files.
 
+**Topic numbering is positional** — the generator prints `Topic N` from
+each topic's index, so inserting an entry renumbers everything after it
+*and* every pager link. A topic that sits outside the sequence carries
+`"label": "Orientation"` instead; labelled topics are skipped when the
+numbers are assigned, so Topics 1–10 keep their numbers. `t00-orientation`
+is the one that uses this. A labelled topic may also omit `unit`. Verify
+any change to the generator with `--check` *before* editing course.json:
+with no `label` anywhere the output must be byte-identical.
+
 ## Species / case-study profile pages
 
 Use `assets/css/profile.css` + `assets/js/profile.js` with

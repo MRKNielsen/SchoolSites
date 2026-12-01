@@ -10,7 +10,7 @@
      p = PDF
    ============================================================ */
 window.SITEMAP = {
- "generated": "2026-11-30",
+ "generated": "2026-12-01",
  "tree": [
   {
    "t": "Home",
@@ -1394,6 +1394,11 @@ window.SITEMAP = {
          "g": 1,
          "c": [
           {
+           "t": "Orientation — Course, assessment and holiday homework",
+           "h": "year12-specialist/2027/slides/orientation.html",
+           "k": "specialist"
+          },
+          {
            "t": "4A — Introduction to vectors",
            "h": "year12-specialist/2027/slides/v4a.html",
            "k": "specialist"
@@ -1459,6 +1464,11 @@ window.SITEMAP = {
          "t": "Resources",
          "g": 1,
          "c": [
+          {
+           "t": "Orientation · Course Orientation | Specialist Maths 2027",
+           "h": "year12-specialist/2027/t00-orientation.html",
+           "k": "specialist"
+          },
           {
            "t": "Topic 1 · Vectors, Lines and Planes | Specialist Maths 2027",
            "h": "year12-specialist/2027/t01-vectors.html",
