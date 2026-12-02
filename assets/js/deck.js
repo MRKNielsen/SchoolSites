@@ -15,7 +15,8 @@
    - A "deck:goto" event ({detail: {slide: index}}) jumps to a slide;
      the nav drawer's in-lesson search uses it
    - Optional on .steps lists: li[data-part] paged steps and
-     li[data-reveal-svg] diagram-layer reveals (see syncStepExtras)
+     li[data-reveal-svg] / li[data-fill-svg] diagram-layer reveals, and
+     list data-shown (see syncStepExtras)
    ============================================================ */
 (function () {
   "use strict";
@@ -85,16 +86,30 @@
          with that id while the step is shown (see svg .gated in deck.css). */
   function syncStepExtras(list) {
     const items = Array.from(list.querySelectorAll(":scope > li"));
+    // expose how many steps are showing, so a deck script can fade its own
+    // figures in with the working (MutationObserver on data-shown)
+    const nShown = items.filter(li => li.classList.contains("shown")).length;
+    if (list.dataset.shown !== String(nShown)) list.dataset.shown = nShown;
     if (items.some(li => li.dataset.part)) {
       let hi = -1;
       items.forEach((li, i) => { if (li.classList.contains("shown")) hi = i; });
       const part = hi >= 0 ? items[hi].dataset.part : null;
       items.forEach(li => { li.style.display = (part === null || li.dataset.part === part) ? "" : "none"; });
     }
-    items.forEach(li => {
-      if (!li.dataset.revealSvg) return;
-      const t = document.getElementById(li.dataset.revealSvg);
-      if (t) t.classList.toggle("revealed", li.classList.contains("shown"));
+    let top = -1;
+    items.forEach((li, i) => { if (li.classList.contains("shown")) top = i; });
+    items.forEach((li, i) => {
+      if (li.dataset.revealSvg) {
+        // a layer belongs to its step: off again once another part takes over
+        const t = document.getElementById(li.dataset.revealSvg);
+        if (t) t.classList.toggle("revealed", li.classList.contains("shown") && li.style.display !== "none");
+      }
+      if (li.dataset.fillSvg) {
+        // sticky layer: stays on once the working has reached this step,
+        // whichever part is showing; clears only when the list resets
+        const f = document.getElementById(li.dataset.fillSvg);
+        if (f) f.classList.toggle("revealed", i <= top);
+      }
     });
   }
   function syncStepBtn(list) {

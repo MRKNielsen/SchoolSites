@@ -1106,6 +1106,30 @@ window.SITEMAP = {
        "k": "methods"
       },
       {
+       "t": "Chapter 10 · Counting Methods",
+       "h": "year11-methods/chapter-10/index.html",
+       "u": 1,
+       "c": [
+        {
+         "t": "Lessons",
+         "g": 1,
+         "c": [
+          {
+           "t": "10A–10B — Counting Principles & Arrangements",
+           "h": "year11-methods/chapter-10/10AB_Counting_Principles_Prep_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "10C — Selections",
+           "h": "year11-methods/chapter-10/10C_Selections_Slides.html",
+           "k": "methods"
+          }
+         ]
+        }
+       ],
+       "k": "methods"
+      },
+      {
        "t": "Chapter 11 · Discrete Probability Distributions",
        "h": "year11-methods/chapter-11/index.html",
        "u": 1,
@@ -1116,11 +1140,18 @@ window.SITEMAP = {
          "c": [
           {
            "t": "11A — Discrete Random Variables",
-           "h": "year11-methods/chapter-11/11A_Discrete_Random_Variables_Slides.html"
+           "h": "year11-methods/chapter-11/11A_Discrete_Random_Variables_Slides.html",
+           "k": "methods"
           },
           {
-           "t": "11C — The Binomial Distribution",
-           "h": "year11-methods/chapter-11/11C_Binomial_Distribution_Slides.html"
+           "t": "11C (Part 1) — Recognising & Calculating",
+           "h": "year11-methods/chapter-11/11C_Binomial_Distribution_Part1_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "11C (Part 2) — Least-n, Conditional & Exam-style",
+           "h": "year11-methods/chapter-11/11C_Binomial_Distribution_Part2_Slides.html",
+           "k": "methods"
           }
          ]
         }

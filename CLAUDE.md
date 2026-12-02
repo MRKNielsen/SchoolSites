@@ -146,7 +146,7 @@ Optional modules — link only when a deck uses them:
   are drawn level at the tipped positions. Colours come from tokens;
   controls are hidden in print. Live in `styleguide/deck-demo.html`.
 - `assets/js/probgfx.js` — the SVG helpers the Year 11 Methods probability
-  decks (`year11-methods/chapter-9`, `chapter-11`) share: `el()`, `fmt()`,
+  decks (`year11-methods/chapter-9`, `chapter-10`, `chapter-11`) share: `el()`, `fmt()`,
   `Graph` (axes, grid, curves), `rightAngle()` and the palette constants
   (`BLUE`, `RED`, `AMBER`, `INK`, …). A **classic script, not deferred** —
   link it straight before the deck's own `<script>`, which draws that
@@ -163,8 +163,13 @@ Optional modules — link only when a deck uses them:
   the other parts' steps are hidden, so each part of a worked example gets
   the whole slide), and `<li data-reveal-svg="id">` toggles `.revealed` on
   the SVG element with that id while the step is shown (`svg .gated` in
-  deck.css fades it in). Both read the DOM, so the button, the arrow keys
-  and the reset on leaving a slide agree.
+  deck.css fades it in; it goes off again when another part takes over).
+  `<li data-fill-svg="id">` is the sticky version: the layer stays on once
+  the working has reached that step, whichever part is showing (the 10AB
+  contingency table fills in this way). deck.js also keeps `data-shown` on
+  the list as the count of steps showing, so a deck script can fade its own
+  figures in with a `MutationObserver` (11A does). All of these read the
+  DOM, so the button, the arrow keys and the reset on leaving a slide agree.
 - Slide-jump menu — add `<button class="navbtn menubtn">` inside
   `.chrome` plus a `.slidemenu` overlay containing `.menugrid`, and give
   each slide a `data-menu="…"` title. deck.js builds the contents grid
@@ -425,10 +430,10 @@ other without going back through the index.
     orbit / season / binomial / lever widgets (their text is generated and
     changes as they move). Opt anything else out with `data-nosearch`.
   - The jump is a `deck:goto` event (`detail: {slide: <0-based
-    index>}`) that deck.js answers with `preventDefault()`. The legacy
-    year11-methods `chapter-11` decks have no listener, so sitenav.js falls
-    back to their global `go()` — remove that fallback when they're
-    ported.
+    index>}`) that deck.js answers with `preventDefault()`. Every deck
+    now has a listener (the year11-methods decks were the last without
+    one), so the fallback to a global `go()` in sitenav.js is dead code
+    and can be removed.
 - **Site-wide search.** The same box searches the text of every page,
   under *Found in page text* below the page tree. It reads
   `assets/js/searchindex.js` (~1.2 MB, ~380 KB gzipped), fetched the
@@ -1479,11 +1484,13 @@ unnumbered "Part B" heading so `\subsection` numbering just continues
 (2.1…2.5) rather than being demoted, which would have pushed a
 `\subsubsection` down to `\paragraph` and broken its styling.
 
-Still on inline styles: year11-methods `chapter-11` (11A, 11C). Chapter 9
-was ported in Dec 2026 and is the reference for the rest: `9F` shows paged
-steps and diagram reveals, `9D` the region buttons, `9E` the sliders. When
-touching a chapter-11 deck, port it to the shared assets rather than
-extending its inline styles.
+Nothing is left on inline styles: year11-methods chapters 9, 10 and 11 were
+ported in Dec 2026 and are the reference for maths decks with diagrams: `9F`
+shows paged steps and diagram reveals, `9D` the region buttons, `9E` the
+sliders, `10AB` the sticky table fill, `10C` binomial coefficients
+(`\binom`) and `.pairgrid` / `.pc` colour-paired cells, `11A` the
+`data-shown` fades. The converter used (`port_deck.py`) was a one-off kept
+outside the repo.
 
 **A slide *export* is a different job from a unit-local deck.** Year 7
 Space's `revision1.html` came in with 688 inline `style=` attributes, 53
