@@ -96,3 +96,29 @@ build_advanced(here=HERE, pre=pre, style=style, front_tpl=open(os.path.join(HERE
                unit='Water Cycle and Resources', adv=ADV, cover='\\wrcover', vc='',
                fit=lambda t: t.replace('\\begin{tikzpicture}', '\\begin{fitbox}\\begin{tikzpicture}').replace('\\end{tikzpicture}', '\\end{tikzpicture}\\end{fitbox}'),
                full_width=full_width, front_fix=cover_fix)
+
+
+# ---- A5 formatting rules (Dec 2026) --------------------------------------------
+# Every book gets the keep-together rules (a question on the same page as its box,
+# a task with its table, I do and We do boxes never broken), a glossary with rows
+# about 1.8 cm on as many pages as that takes, and the page fixes listed here,
+# found by building each book and checking where everything fell (see a5_finish.py):
+#   vocab  - a key vocabulary table split after n rows, or its rows started lower, so
+#            it starts under its lesson opener
+#   fit    - a We do box taller than a page: its writing boxes start smaller by this much
+#   layout - (what, old text, new text): page breaks, Notes boxes and sizes, never wording
+from a5_finish import finish
+FINISH = {
+    'Water_Resources_Lesson_Booklet_Yr7_A5': dict(layout=[
+        ('a Notes box under the table on p.28 (5 rows would each grow 12 mm)',
+         '  & Taking shorter showers & \\\\ \\hline\n\\end{tabular}\n\\end{ctab}',
+         '  & Taking shorter showers & \\\\ \\hline\n\\end{tabular}\n\\end{ctab}\n\\notesfill'),
+    ]),
+    'Advanced_Water_Resources_Yr7_A5': dict(layout=[
+        ('a Notes box in the 84 mm left on p.21 (the box after it does not fit there)',
+         "\\begin{wedo}{One person's day}",
+         "\\notesfill\n\\begin{wedo}{One person's day}"),
+    ]),
+}
+for name, fixes in FINISH.items():
+    finish(os.path.join(HERE, name + '.tex'), **fixes)

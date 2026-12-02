@@ -210,3 +210,61 @@ build_advanced(here=HERE, pre=pre.replace('{SEPARATION}', '{ADVANCED SEPARATION}
                unit='Separation Technologies and Techniques', adv=ADV, cover='covers/separation.jpg',
                vc='VC2S8U06 \\textbullet\\ VC2S8U07 \\textbullet\\ VC2S10U07 \\textbullet\\ VC2S10H02--H03',
                fit=lambda t: fit_pictures(tabspec(t)), full_width=full_width)
+
+
+# ---- A5 formatting rules (Dec 2026) --------------------------------------------
+# Every book gets the keep-together rules (a question on the same page as its box,
+# a task with its table, I do and We do boxes never broken), a glossary with rows
+# about 1.8 cm on as many pages as that takes, and the page fixes listed here,
+# found by building each book and checking where everything fell (see a5_finish.py):
+#   vocab  - a key vocabulary table split after n rows, or its rows started lower, so
+#            it starts under its lesson opener
+#   fit    - a We do box taller than a page: its writing boxes start smaller by this much
+#   layout - (what, old text, new text): page breaks, Notes boxes and sizes, never wording
+from a5_finish import finish
+FINISH = {
+    'Separation_Lesson_Booklet_Yr7_A5_Book1': dict(vocab=[('separation-technique', '1.4cm')],
+                                                    layout=[
+        ('the contents table rows a little closer, so the table ends above the page number',
+         '\\renewcommand{\\arraystretch}{1.45}\n\\begin{tabular}{|C{1.1cm}|L{6.0cm}|C{2.4cm}|}',
+         '\\renewcommand{\\arraystretch}{1.25}\n\\begin{tabular}{|C{1.1cm}|L{6.0cm}|C{2.4cm}|}'),
+        ('Task 1.2 starts p.14, with its diagrams and table',
+         '\\task For each diagram, write \\textbf{pure} or \\textbf{not pure}.',
+         '\\newpage\n\\task For each diagram, write \\textbf{pure} or \\textbf{not pure}.'),
+        ('the 4.1 flowchart at 80% size, so Worked example 4.1 fits under it on p.31',
+         '\\begin{fitbox}\\begin{tikzpicture}[font=\\small, every node/.style={align=center},',
+         '\\begin{fitbox}\\begin{tikzpicture}[scale=0.8, transform shape, font=\\small, every node/.style={align=center},'),
+        ('Task 4.1 table: the Diagram column wide enough for its heading, and its rows start at 1.1 cm so the task fits under the Part C heading',
+         '\\begin{ctab}\n\\begin{tabular}{|SZ{1.09cm}|Z{3.01cm}|Z{3.01cm}|W{3.01cm}|}',
+         '\\begin{ctab}\\renewcommand{\\whbase}{1.1cm}\n\\begin{tabular}{|SZ{1.65cm}|Z{2.82cm}|Z{2.82cm}|W{2.82cm}|}'),
+        ('a Notes box in the 51 mm left on p.10 (the box after it does not fit there)',
+         '\\begin{wedo}{Reading a particle diagram}',
+         '\\notesfill\n\\begin{wedo}{Reading a particle diagram}'),
+        ('a Notes box under the table on p.13 (4 rows would each grow 16 mm)',
+         '  & A 24-carat gold nugget & & Orange juice & \\\\ \\hline\n\\end{tabular}\n\\end{ctab}',
+         '  & A 24-carat gold nugget & & Orange juice & \\\\ \\hline\n\\end{tabular}\n\\end{ctab}\n\\notesfill'),
+        ('a Notes box under the table on p.24 (4 rows would each grow 16 mm)',
+         '  & Muddy water & & Black coffee & \\\\ \\hline\n\\end{tabular}\n\\end{ctab}',
+         '  & Muddy water & & Black coffee & \\\\ \\hline\n\\end{tabular}\n\\end{ctab}\n\\notesfill'),
+        ('a Notes box in the 65 mm left on p.20 (the box after it does not fit there)',
+         '\\begin{wedo}{Uniform or non-uniform?}',
+         '\\notesfill\n\\begin{wedo}{Uniform or non-uniform?}'),
+        ('a Notes box in the 45 mm left on p.51 (the box after it does not fit there)',
+         '\\begin{wedo}{Choosing a technique}',
+         '\\notesfill\n\\begin{wedo}{Choosing a technique}'),
+    ]),
+    'Separation_Lesson_Booklet_Yr7_A5_Book2': dict(vocab=[('distillation', 3)],
+                                                    layout=[
+        ('the contents table rows a little closer, so the table ends above the page number',
+         '\\renewcommand{\\arraystretch}{1.45}\n\\begin{tabular}{|C{1.1cm}|L{6.0cm}|C{2.4cm}|}',
+         '\\renewcommand{\\arraystretch}{1.25}\n\\begin{tabular}{|C{1.1cm}|L{6.0cm}|C{2.4cm}|}'),
+    ]),
+    'Advanced_Separation_Yr7_A5': dict(vocab=[('fractional-distillation', 3)],
+                                        layout=[
+        ('a Notes box in the 76 mm left on p.26 (the box after it does not fit there)',
+         '\\begin{wedo}{Four ingredients}',
+         '\\notesfill\n\\begin{wedo}{Four ingredients}'),
+    ]),
+}
+for name, fixes in FINISH.items():
+    finish(os.path.join(HERE, name + '.tex'), **fixes)
