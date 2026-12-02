@@ -115,9 +115,9 @@
     boxed title style={colback=Ink, colframe=Ink, arc=0.8mm, boxrule=0pt,
                        left=1.6mm, right=1.8mm, top=0.6mm, bottom=0.6mm},
     fonttitle=\headingfont\bfseries\footnotesize, coltitle=white}}
-\newtcolorbox{idobox}[1]{wbbase, breakable=false, colframe=Ink, boxrule=1pt,
+\newtcolorbox{idobox}[1]{wbbase, breakable, colframe=Ink, boxrule=1pt,
   title={\icodots{1}\ I do \textbullet\ #1}}
-\newtcolorbox{wedobox}[1]{wbbase, breakable=false, frame hidden,
+\newtcolorbox{wedobox}[1]{wbbase, breakable, frame hidden,
   borderline={1.1pt}{0pt}{Ink, dash pattern=on 4pt off 2.6pt},
   title={\icodots{2}\ We do \textbullet\ #1}}
 \newtcolorbox{youdobox}[1][Check your understanding]{wbbase, breakable,
@@ -137,7 +137,7 @@
 \renewcommand{\theqnum}{\thesection.\arabic{qnum}}
 \newcommand{\question}[2]{\refstepcounter{qnum}\par\needspace{5\baselineskip}%
   \vspace{4pt}\noindent{\headingfont\bfseries Q\theqnum}\par\nobreak
-  \noindent #2\abpar\vspace{2pt}}
+  \noindent #2\par\nobreak\vspace{2pt}}
 \newcommand{\vocab}[1]{\textbf{#1}}
 \newcommand{\figcap}[1]{\begin{center}\small\itshape #1\end{center}}
 \newcommand{\vc}[2]{{\small\itshape VC 2.0: #1 --- #2}\par}
@@ -249,41 +249,6 @@
 \newsavebox\tfitb
 \newenvironment{tfitbox}{\begin{lrbox}{\tfitb}}{\end{lrbox}%
   \ifdim\wd\tfitb>\linewidth\resizebox{\linewidth}{!}{\usebox\tfitb}\else\usebox\tfitb\fi}
-\makeatletter
-% ── Keep-together rules (A5 booklets, Dec 2026; added by a5_finish.py) ─────
-% \abpar ends the paragraph before a writing box or table without letting it
-% break across a page, and \abnb then forbids a page break before the box or
-% table - unless the last thing set was itself a box, a table or a framed box
-% (I do, We do, reading ...), so a question stays with its box and a task with
-% its table, but two boxes in a row may still part. Every box and table starts
-% with \abnext, so it gets both.
-\newif\ifabboxlast
-\AddToHook{para/begin}{\global\abboxlastfalse}
-\newcommand{\abnb}{\ifvmode\ifabboxlast\else\nobreak\fi\fi}
-\newcommand{\abpar}{\ifhmode\begingroup\interlinepenalty10000 \clubpenalty10000 \widowpenalty10000 \par\endgroup\fi\abnb}
-\let\abnextplain\abnext
-\renewcommand{\abnext}{\abpar\abnextplain\global\ablogpendingtrue}
-% A box logs its page for fill_a5.py from inside itself (it used to log just
-% after it, and a page break under the box could carry the log over).
-\newif\ifablogpending
-\let\ablogplain\ablog
-\tcbset{every box/.append style={before upper={\ifablogpending\global\ablogpendingfalse\ablogplain\fi}}}
-\renewcommand{\ablog}{\ifablogpending\global\ablogpendingfalse\ablogplain\fi\global\abboxlasttrue}
-\AddToHook{env/ctab/end}{\global\ablogpendingfalse}
-\AddToHook{env/ctab/after}{\global\abboxlasttrue}
-% Notes box: fills whatever is left of the page (if worth it)
-\providecommand{\notesfill}{\par
-  \ifdim\dimexpr\pagegoal-\pagetotal\relax>3.2cm
-    \vspace*{\fill}%
-    \begin{tcolorbox}[enhanced, breakable=false, arc=1.2mm, colback=white, colframe=black!45,
-      left=2mm, right=2mm, top=1mm, bottom=1mm, boxrule=0.8pt,
-      height=\dimexpr\pagegoal-\pagetotal-1.0cm\relax]
-      {\small\headingfont\color{black!60}Notes}
-    \end{tcolorbox}%
-  \fi}
-\@for\abenv:=workedexbox,wedobox,idobox,youdobox,readingbox,keybox,countrybox,abovebox,infobox,scaffold,skillbox,yr7box,expheader,keepext\do{%
-  \AddToHook{env/\abenv/after}{\global\abboxlasttrue}}
-\makeatother
 
 \begin{document}
 \pdfbookmark[1]{Cover}{cover}
@@ -607,7 +572,7 @@ environment over time \;\textbullet\; moderate temperature
 \end{center}
 
 \noindent\textbf{My top four, most important first --- and why:}
-\answerbox{3.5cm}
+\answerbox{5.0cm}
 \end{wedobox}
 
 
@@ -707,7 +672,6 @@ More than 5,500 exoplanets confirmed (2024). Detection methods:
 In Wurundjeri tradition, the creator being Bunjil the Wedge-tailed Eagle flew into the sky after establishing Country and became the star Altair. His sons, the Bram-bram-bult, continue to observe from the sky. Aboriginal Australian cosmologies have always understood the sky as inhabited and relational --- a different, valid framework for the question of what exists beyond our world. Western astrobiology asks whether microbial life exists in Europa's ocean. Aboriginal cosmology asks a different kind of question: about origin, relationship, and meaning. Both are genuine human responses to the same remarkable sky.
 \end{countrybox}
 
-\notesfill
 \begin{idobox}{Worked example: Drake equation}
 \textit{Using the Drake equation with optimistic values: $R_* = 3$/yr, $f_p = 1$, $n_e = 0.1$, $f_l = 1$, $f_i = 0.1$, $f_c = 0.1$, $L = 10{,}000$ years. Estimate N (civilisations in the Milky Way).}
 
@@ -938,7 +902,7 @@ Diameter of the Milky Way & light-years & \\ \hline
 
 \noindent\textbf{Why would it be silly to give the Milky Way's diameter in
 kilometres?}
-\answerbox{4.5cm}
+\answerbox{5.0cm}
 \end{wedobox}
 
 
@@ -1078,7 +1042,7 @@ visible \;\textbullet\; X-ray
 Visible light is only a small part of the \vocab{electromagnetic spectrum}\label{voc:electromagnetic-spectrum} (EM spectrum). All EM waves travel at the speed of light ($3 \times 10^8$ m/s) but differ in wavelength and frequency.
 
 \begin{center}
-\begin{tfitbox}\begin{tabular}{@{}L{2.05cm}L{2.10cm}L{1.50cm}L{4.46cm}@{}}
+\begin{tfitbox}\begin{tabular}{@{}L{1.83cm}L{1.83cm}L{1.25cm}L{5.20cm}@{}}
 \toprule
 \textbf{Region} & \textbf{Wavelength} & \textbf{Energy} & \textbf{Astronomical use} \\
 \midrule
@@ -1174,64 +1138,54 @@ Research suggests Aboriginal oral traditions have preserved geographically accur
 \subsection*{Glossary}\label{sec:glossary}
 {\small Every key word in this booklet and the page it is introduced on.}\par\smallskip
 \renewcommand{\arraystretch}{1.3}
-\expandafter\ifx\csname ifnowh\endcsname\relax\expandafter\newif\csname ifnowh\endcsname\fi\providecommand{\hd}{\global\nowhtrue}
-\newcolumntype{G}{@{}>{}c<{\ifnowh\else\rule[-0.5\glrow]{0pt}{\glrow}\fi\global\nowhfalse}@{\hspace{\tabcolsep}}}
-\newcolumntype{Q}{|G>{\RaggedRight}m{38mm}|m{10mm}|m{\dimexpr\linewidth-48mm-6\tabcolsep-4\arrayrulewidth-1pt\relax}|}
-\newcommand{\glhead}{\hline\hd & \rule{0pt}{4mm}\headingfont\bfseries Word & \headingfont\bfseries Page & \headingfont\bfseries In my own words \\ \hline}
-\newlength\glrow \newlength\glA \newlength\glB \newlength\glH \newlength\glh \newcount\glk \newcount\glc \newcount\glt
-\setlength\glrow{0pt}\setbox0\hbox{\begin{tabular}{Q}\glhead\end{tabular}}\setlength\glH{\dimexpr\ht0+\dp0\relax}
-\penalty10000 \setlength\glA{\dimexpr\pagegoal-\pagetotal-\LTpre-\glH-1.5mm\relax}\setlength\glB{\dimexpr\textheight-\glH-1.5mm\relax}
-\def\gltry#1{\setlength\glh{\dimexpr#1/\glk-1sp\relax}\ifdim\glh>\glrow \glc=\glA \divide\glc by \glh \glt=\glB \divide\glt by \glh \multiply\glt by 5 \advance\glc by \glt \ifnum\glc<46 \else\setlength\glrow{\glh}\fi\fi}
-\glk=0 \loop\advance\glk by 1 \gltry\glA\gltry\glB\ifnum\glk<46 \repeat
-\addtolength\glrow{-\arrayrulewidth}
-\begin{longtable}{Q}
-\glhead \endhead
-  & Absorption lines & \pageref{voc:absorption-lines} & \\ \hline
-  & Angular size & \pageref{voc:angular-size} & \\ \hline
-  & Annular eclipse & \pageref{voc:annular-eclipse} & \\ \hline
-  & Auroras & \pageref{voc:auroras} & \\ \hline
-  & Biosignatures & \pageref{voc:biosignatures} & \\ \hline
-  & Carbon chemistry & \pageref{voc:carbon-chemistry} & \\ \hline
-  & Composition & \pageref{voc:composition} & \\ \hline
-  & Coronal mass ejections & \pageref{voc:coronal-mass-ejections} & \\ \hline
-  & Dynamo effect & \pageref{voc:dynamo-effect} & \\ \hline
-  & Electromagnetic spectrum & \pageref{voc:electromagnetic-spectrum} & \\ \hline
-  & Enceladus & \pageref{voc:enceladus} & \\ \hline
-  & Energy source & \pageref{voc:energy-source} & \\ \hline
-  & Europa & \pageref{voc:europa} & \\ \hline
-  & Extremophiles & \pageref{voc:extremophiles} & \\ \hline
-  & Free fall & \pageref{voc:free-fall} & \\ \hline
-  & Giant branch & \pageref{voc:giant-branch} & \\ \hline
-  & Giant Impact Hypothesis & \pageref{voc:giant-impact-hypothesis} & \\ \hline
-  & Habitable zone & \pageref{voc:habitable-zone} & \\ \hline
-  & Interferometry & \pageref{voc:interferometry} & \\ \hline
-  & Isotope & \pageref{voc:isotope} & \\ \hline
-  & Kessler syndrome & \pageref{voc:kessler-syndrome} & \\ \hline
-  & Kinetic energy & \pageref{voc:kinetic-energy} & \\ \hline
-  & Light-year & \pageref{voc:light-year} & \\ \hline
-  & Liquid water & \pageref{voc:liquid-water} & \\ \hline
-  & Magnetosphere & \pageref{voc:magnetosphere} & \\ \hline
-  & Main sequence & \pageref{voc:main-sequence} & \\ \hline
-  & Mars & \pageref{voc:mars} & \\ \hline
-  & Node & \pageref{voc:node} & \\ \hline
-  & Orbit & \pageref{voc:orbit} & \\ \hline
-  & Radial velocity & \pageref{voc:radial-velocity} & \\ \hline
-  & Radio telescopes & \pageref{voc:radio-telescopes} & \\ \hline
-  & Recession & \pageref{voc:recession} & \\ \hline
-  & Reflecting telescopes & \pageref{voc:reflecting-telescopes} & \\ \hline
-  & Refracting telescopes & \pageref{voc:refracting-telescopes} & \\ \hline
-  & Saros cycle & \pageref{voc:saros-cycle} & \\ \hline
-  & Solar wind & \pageref{voc:solar-wind} & \\ \hline
-  & Space telescopes & \pageref{voc:space-telescopes} & \\ \hline
-  & Space weather & \pageref{voc:space-weather} & \\ \hline
-  & Stable environment & \pageref{voc:stable-environment} & \\ \hline
-  & Temperature & \pageref{voc:temperature} & \\ \hline
-  & Tidal heating & \pageref{voc:tidal-heating} & \\ \hline
-  & Tragedy of the commons & \pageref{voc:tragedy-of-the-commons} & \\ \hline
-  & Transit method & \pageref{voc:transit-method} & \\ \hline
-  & Velocity & \pageref{voc:velocity} & \\ \hline
-  & Virtual telescope & \pageref{voc:virtual-telescope} & \\ \hline
-  & White dwarfs & \pageref{voc:white-dwarfs} & \\ \hline
+\begin{longtable}{|>{\RaggedRight}p{38mm}|p{10mm}|p{\dimexpr\linewidth-48mm-6\tabcolsep-4\arrayrulewidth-1pt\relax}|}
+\hline \rule{0pt}{4mm}\headingfont\bfseries Word & \headingfont\bfseries Page & \headingfont\bfseries In my own words \\ \hline \endhead
+  Absorption lines & \pageref{voc:absorption-lines} & \\ \hline
+  Angular size & \pageref{voc:angular-size} & \\ \hline
+  Annular eclipse & \pageref{voc:annular-eclipse} & \\ \hline
+  Auroras & \pageref{voc:auroras} & \\ \hline
+  Biosignatures & \pageref{voc:biosignatures} & \\ \hline
+  Carbon chemistry & \pageref{voc:carbon-chemistry} & \\ \hline
+  Composition & \pageref{voc:composition} & \\ \hline
+  Coronal mass ejections & \pageref{voc:coronal-mass-ejections} & \\ \hline
+  Dynamo effect & \pageref{voc:dynamo-effect} & \\ \hline
+  Electromagnetic spectrum & \pageref{voc:electromagnetic-spectrum} & \\ \hline
+  Enceladus & \pageref{voc:enceladus} & \\ \hline
+  Energy source & \pageref{voc:energy-source} & \\ \hline
+  Europa & \pageref{voc:europa} & \\ \hline
+  Extremophiles & \pageref{voc:extremophiles} & \\ \hline
+  Free fall & \pageref{voc:free-fall} & \\ \hline
+  Giant branch & \pageref{voc:giant-branch} & \\ \hline
+  Giant Impact Hypothesis & \pageref{voc:giant-impact-hypothesis} & \\ \hline
+  Habitable zone & \pageref{voc:habitable-zone} & \\ \hline
+  Interferometry & \pageref{voc:interferometry} & \\ \hline
+  Isotope & \pageref{voc:isotope} & \\ \hline
+  Kessler syndrome & \pageref{voc:kessler-syndrome} & \\ \hline
+  Kinetic energy & \pageref{voc:kinetic-energy} & \\ \hline
+  Light-year & \pageref{voc:light-year} & \\ \hline
+  Liquid water & \pageref{voc:liquid-water} & \\ \hline
+  Magnetosphere & \pageref{voc:magnetosphere} & \\ \hline
+  Main sequence & \pageref{voc:main-sequence} & \\ \hline
+  Mars & \pageref{voc:mars} & \\ \hline
+  Node & \pageref{voc:node} & \\ \hline
+  Orbit & \pageref{voc:orbit} & \\ \hline
+  Radial velocity & \pageref{voc:radial-velocity} & \\ \hline
+  Radio telescopes & \pageref{voc:radio-telescopes} & \\ \hline
+  Recession & \pageref{voc:recession} & \\ \hline
+  Reflecting telescopes & \pageref{voc:reflecting-telescopes} & \\ \hline
+  Refracting telescopes & \pageref{voc:refracting-telescopes} & \\ \hline
+  Saros cycle & \pageref{voc:saros-cycle} & \\ \hline
+  Solar wind & \pageref{voc:solar-wind} & \\ \hline
+  Space telescopes & \pageref{voc:space-telescopes} & \\ \hline
+  Space weather & \pageref{voc:space-weather} & \\ \hline
+  Stable environment & \pageref{voc:stable-environment} & \\ \hline
+  Temperature & \pageref{voc:temperature} & \\ \hline
+  Tidal heating & \pageref{voc:tidal-heating} & \\ \hline
+  Tragedy of the commons & \pageref{voc:tragedy-of-the-commons} & \\ \hline
+  Transit method & \pageref{voc:transit-method} & \\ \hline
+  Velocity & \pageref{voc:velocity} & \\ \hline
+  Virtual telescope & \pageref{voc:virtual-telescope} & \\ \hline
+  White dwarfs & \pageref{voc:white-dwarfs} & \\ \hline
 \end{longtable}
 \padtofour
 \end{document}

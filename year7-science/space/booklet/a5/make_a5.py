@@ -671,48 +671,5 @@ def main():
     print("wrote", os.path.basename(OUT_ADV))
 
 
-# ---- A5 formatting rules (Dec 2026) --------------------------------------------
-# Every book gets the keep-together rules (a question on the same page as its box,
-# a task with its table, I do and We do boxes never broken), a glossary with rows
-# about 1.8 cm on as many pages as that takes, and the page fixes listed here,
-# found by building each book and checking where everything fell (see a5_finish.py):
-#   vocab  - a key vocabulary table split after n rows, or its rows started lower, so
-#            it starts under its lesson opener
-#   fit    - a We do box taller than a page: its writing boxes start smaller by this much
-#   layout - (what, old text, new text): page breaks, Notes boxes and sizes, never wording
-FINISH = {
-    'Space_Lesson_Booklet_Yr7_A5': dict(fit=[
-        ('\\begin{wedobox}{Your turn}\nApply your knowledge — attempt all three, then we’ll reveal answers:', 3.3),
-        ('\\begin{wedobox}{Your turn: spring and neap tides}', 4.0),
-        ('\\begin{wedobox}{Entry task: order the planets}', 3.3),
-        ('\\begin{wedobox}{Entry task: why orbital speed makes debris so dangerous}', 4.1),
-    ],
-                                         layout=[
-        ('a Notes box in the 58 mm left on p.52 (the box after it does not fit there)',
-         '\\begin{wedobox}{Your turn --- Mission evaluation}',
-         '\\notesfill\n\\begin{wedobox}{Your turn --- Mission evaluation}'),
-    ]),
-    'Advanced_Space_Yr7_A5': dict(fit=[
-        ('\\begin{wedobox}{Entry task: what does life actually need?}', 1.5),
-        ('\\begin{wedobox}{Entry task: which unit fits which distance?}', 0.5),
-    ],
-                                   layout=[
-        ('the electromagnetic spectrum table: columns wide enough for Microwaves, Wavelength and Medium-low',
-         '\\begin{tabular}{@{}L{1.83cm}L{1.83cm}L{1.25cm}L{5.20cm}@{}}',
-         '\\begin{tabular}{@{}L{2.05cm}L{2.10cm}L{1.50cm}L{4.46cm}@{}}'),
-        ('a Notes box in the 47 mm left on p.28 (the box after it does not fit there)',
-         '\\begin{idobox}{Worked example: Drake equation}',
-         '\\notesfill\n\\begin{idobox}{Worked example: Drake equation}'),
-    ]),
-}
-
-
-def finish_books():
-    from a5_finish import finish
-    for name, fixes in FINISH.items():
-        finish(os.path.join(HERE, name + ".tex"), **fixes)
-
-
 if __name__ == "__main__":
     main()
-    finish_books()

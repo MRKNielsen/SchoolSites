@@ -274,7 +274,7 @@
   \stepcounter{pqnum}%
   \needspace{4\baselineskip}
   \vspace{5pt}
-  \noindent\textbf{\thepqnum.}\quad #1\abpar
+  \noindent\textbf{\thepqnum.}\quad #1\par
   \vspace{2pt}
   \answerbox{#2}
 }
@@ -302,7 +302,7 @@
   \stepcounter{rcnum}%
   \needspace{3\baselineskip}
   \vspace{4pt}
-  \noindent\textbf{C\thercnum.}\quad #1\abpar
+  \noindent\textbf{C\thercnum.}\quad #1\par
   \vspace{2pt}
   \linedbox{#2}
 }
@@ -350,7 +350,7 @@
 \renewcommand{\thefignum}{\thesection.\arabic{fignum}}
 \newcounter{expfignum}[section]
 \renewcommand{\theexpfignum}{E\thesection.\arabic{expfignum}}
-\newcommand{\figcap}[2][]{\abpar%
+\newcommand{\figcap}[2][]{%
   \begin{center}
     \refstepcounter{fignum}\label{fig:\thefignum}\if\relax\detokenize{#1}\relax\else\label{#1}\fi
     \small\itshape\color{DarkGrey} Figure \thefignum\ --- #2
@@ -558,7 +558,7 @@
 % (figures already centre themselves inside their \diag... macros)
 % ctab also registers write-in tables (S column) for page filling: the extra
 % height is per row, logged with the row count.
-\newenvironment{ctab}{\abpar\smallskip\begingroup\centering
+\newenvironment{ctab}{\par\smallskip\begingroup\centering
   \abnext\let\tbcur\abcur\global\wtrows0 }{\par
   \ifnum\wtrows>0 \edef\abtmp{\noexpand\write\abpos{\theabox\space\abgrp\space\noexpand\thepage\space\the\wtrows}}\abtmp\fi
   \endgroup\smallskip}
@@ -589,8 +589,7 @@
 \newcolumntype{Z}[1]{>{\Centering\arraybackslash}m{#1}}
 \def\tbcur{0pt}
 \newcount\wtrows
-\newcommand{\whbase}{1.5cm}
-\newcommand{\wh}{\global\advance\wtrows1 \rule[\dimexpr-\whbase/2-\tbcur/2\relax]{0pt}{\dimexpr\whbase+\tbcur\relax}}
+\newcommand{\wh}{\global\advance\wtrows1 \rule[\dimexpr-0.75cm-\tbcur/2\relax]{0pt}{\dimexpr1.5cm+\tbcur\relax}}
 % S = zero-width first column that makes every row of a write-in table
 % at least 1.5 cm tall with its text vertically centred. Start each data
 % row with "&"; start the header row with "\hd &" so it stays slim.
@@ -1020,7 +1019,7 @@
     boxed title style={colback=Ink, colframe=Ink, arc=0.8mm, boxrule=0pt,
                        left=1.6mm, right=1.8mm, top=0.6mm, bottom=0.6mm},
     fonttitle=\headingfont\bfseries\footnotesize, coltitle=white}}
-\renewtcolorbox{workedexbox}[1]{wbbase, breakable=false, colframe=Ink, boxrule=1pt,
+\renewtcolorbox{workedexbox}[1]{wbbase, breakable, colframe=Ink, boxrule=1pt,
   title={\icodots{1}\ I do \textbullet\ #1}}
 \renewenvironment{workedex}[1]
   {\refstepcounter{wenum}\label{we:\thewenum}\begin{workedexbox}{Worked example \thewenum\ --- #1}}
@@ -1062,12 +1061,12 @@
 % ── A5: every question full page width (stacked, never side by side) ───────
 \renewcommand{\taskpair}[4]{%
   \par\needspace{6\baselineskip}\vspace{2pt}%
-  \task #1\abpar\vspace{2pt}\answerbox{#2}%
+  \task #1\par\vspace{2pt}\answerbox{#2}%
   \par\needspace{6\baselineskip}%
-  \task #3\abpar\vspace{2pt}\answerbox{#4}\par\vspace{2pt}}
+  \task #3\par\vspace{2pt}\answerbox{#4}\par\vspace{2pt}}
 \renewcommand{\ptpair}[6]{%
-  \pt{#1}#2\abpar\answerbox{#3}%
-  \pt{#4}#5\abpar\answerbox{#6}}
+  \pt{#1}#2\par\answerbox{#3}%
+  \pt{#4}#5\par\answerbox{#6}}
 \renewcommand{\pqpair}[4]{%
   \needspace{4\baselineskip}\vspace{5pt}%
   \stepcounter{pqnum}\noindent\textbf{\thepqnum.}\quad #1\par\vspace{2pt}
@@ -1076,41 +1075,6 @@
   \stepcounter{pqnum}\noindent\textbf{\thepqnum.}\quad #3\par\vspace{2pt}
   \begin{tcolorbox}[enhanced,arc=2mm,colback=Paper,colframe=Line,left=2mm,right=2mm,
     top=1mm,bottom=1mm,boxrule=1pt,height=#4]\end{tcolorbox}}
-\makeatletter
-% ── Keep-together rules (A5 booklets, Dec 2026; added by a5_finish.py) ─────
-% \abpar ends the paragraph before a writing box or table without letting it
-% break across a page, and \abnb then forbids a page break before the box or
-% table - unless the last thing set was itself a box, a table or a framed box
-% (I do, We do, reading ...), so a question stays with its box and a task with
-% its table, but two boxes in a row may still part. Every box and table starts
-% with \abnext, so it gets both.
-\newif\ifabboxlast
-\AddToHook{para/begin}{\global\abboxlastfalse}
-\newcommand{\abnb}{\ifvmode\ifabboxlast\else\nobreak\fi\fi}
-\newcommand{\abpar}{\ifhmode\begingroup\interlinepenalty10000 \clubpenalty10000 \widowpenalty10000 \par\endgroup\fi\abnb}
-\let\abnextplain\abnext
-\renewcommand{\abnext}{\abpar\abnextplain\global\ablogpendingtrue}
-% A box logs its page for fill_a5.py from inside itself (it used to log just
-% after it, and a page break under the box could carry the log over).
-\newif\ifablogpending
-\let\ablogplain\ablog
-\tcbset{every box/.append style={before upper={\ifablogpending\global\ablogpendingfalse\ablogplain\fi}}}
-\renewcommand{\ablog}{\ifablogpending\global\ablogpendingfalse\ablogplain\fi\global\abboxlasttrue}
-\AddToHook{env/ctab/end}{\global\ablogpendingfalse}
-\AddToHook{env/ctab/after}{\global\abboxlasttrue}
-% Notes box: fills whatever is left of the page (if worth it)
-\providecommand{\notesfill}{\par
-  \ifdim\dimexpr\pagegoal-\pagetotal\relax>3.2cm
-    \vspace*{\fill}%
-    \begin{tcolorbox}[enhanced, breakable=false, arc=1.2mm, colback=white, colframe=black!45,
-      left=2mm, right=2mm, top=1mm, bottom=1mm, boxrule=0.8pt,
-      height=\dimexpr\pagegoal-\pagetotal-1.0cm\relax]
-      {\small\headingfont\color{black!60}Notes}
-    \end{tcolorbox}%
-  \fi}
-\@for\abenv:=workedexbox,wedobox,idobox,youdobox,readingbox,keybox,countrybox,abovebox,infobox,scaffold,skillbox,yr7box,expheader,keepext\do{%
-  \AddToHook{env/\abenv/after}{\global\abboxlasttrue}}
-\makeatother
 
 \begin{document}
 \pdfbookmark[1]{Cover}{cover}
@@ -1167,7 +1131,7 @@ Two lesson books. The experiments are in the \textbf{Experiment Booklet}. Finish
 \clearpage
 \markboth{Contents}{Contents}
 {\headingfont\bfseries\LARGE Contents}\par\vspace{1mm}\noindent\rule{\linewidth}{0.6pt}\par\vspace{2mm}
-\renewcommand{\arraystretch}{1.25}
+\renewcommand{\arraystretch}{1.45}
 \begin{tabular}{|C{1.1cm}|L{6.0cm}|C{2.4cm}|}
   \hline\thead{Lesson} & \thead{Title} & \thead{Page} \\ \hline
   1 & \hyperlink{lesson.1.1}{Pure Substances} & \hyperlink{lesson.1.1}{p.\ \pageref{sec:16}} \\ \hline
@@ -1275,11 +1239,10 @@ Explain why diagram B is a pure substance, even though each particle is made of 
 Every particle in B is \textbf{the same}: one blue atom joined to one red atom. There is only \textbf{one kind of particle}, so B is pure. (B is a compound; A is an element.)
 \end{workedex}
 
-\notesfill
 \begin{wedo}{Reading a particle diagram}
 Explain why diagram C is not a pure substance.
 \par\smallskip
-\begin{center}\pboxfig{\pkinds{A,AB,A,B,AB,A,B,AB}}{C}\abpar\end{center}
+\begin{center}\pboxfig{\pkinds{A,AB,A,B,AB,A,B,AB}}{C}\end{center}
 \answerbox{3.0cm}
 \end{wedo}
 
@@ -1303,7 +1266,9 @@ Pure lauric acid melts at 44\,\textdegree C. A sample from an old bottle melts g
 Work through every task. Remember: pure means one kind of particle.
 
 \needspace{14\baselineskip}
-\task Write \textbf{PURE} or \textbf{IMPURE} for each.\abpar\vspace{4pt}
+\task Write \textbf{PURE} or \textbf{IMPURE} for each.
+
+\vspace{4pt}
 \begin{ctab}
 \begin{tabular}{|SW{3.60cm}|Z{1.46cm}|W{3.60cm}|Z{1.46cm}|}
   \hd & \thead{Material} & \thead{Pure or impure?} & \thead{Material} & \thead{Pure or impure?} \\ \hline
@@ -1313,17 +1278,17 @@ Work through every task. Remember: pure means one kind of particle.
   & A 24-carat gold nugget & & Orange juice & \\ \hline
 \end{tabular}
 \end{ctab}
-\notesfill
 
 \needspace{12\baselineskip}
-\newpage
-\task For each diagram, write \textbf{pure} or \textbf{not pure}.\abpar\vspace{4pt}
+\task For each diagram, write \textbf{pure} or \textbf{not pure}.
+
+\vspace{4pt}
 \begin{center}
 \pboxfig{\pkinds{BB,BB,BB,BB,BB,BB,BB,BB}}{P}\hspace{6mm}%
 \pboxfig{\pkinds{B,B,C,B,C,B,C,B}}{Q}\hspace{6mm}%
 \pboxfig{\pkinds{BAB,BAB,BAB,BAB,BAB,BAB,BAB,BAB}}{R}\hspace{6mm}%
 \pboxfig{\pkinds{AA,BB,AA,BB,AA,BB,AA,BB}}{S}
-\abpar\end{center}
+\end{center}
 \begin{ctab}
 \begin{tabular}{|SZ{2.53cm}|Z{2.53cm}|Z{2.53cm}|Z{2.53cm}|}
   \hd & \thead{P} & \thead{Q} & \thead{R} & \thead{S} \\ \hline
@@ -1391,7 +1356,8 @@ Because the components of a mixture are not joined, each one keeps its own prope
 % ─── PART B ───────────────────────────────────────────────────────────────────
 \lessonpart{B}{Theory and examples}{Blue}\label{theory:17}
 
-\subsection{Uniform and Non-uniform Mixtures}\label{sub:17.1}\abpar
+\subsection{Uniform and Non-uniform Mixtures}\label{sub:17.1}
+
 \begin{ctab}
 \begin{tabular}{|L{2.39cm}|L{4.08cm}|L{4.08cm}|}
   \thead{} & \thead{Uniform mixture} & \thead{Non-uniform mixture} \\ \hline
@@ -1410,7 +1376,6 @@ Is a glass of orange cordial uniform or non-uniform? Is a glass of orange juice 
 \textbf{Juice with pulp:} you can see bits of pulp, and the bottom of the glass has more pulp than the top --- \textbf{non-uniform}.
 \end{workedex}
 
-\notesfill
 \begin{wedo}{Uniform or non-uniform?}
 Decide whether each mixture is uniform or non-uniform, and give a reason.
 \pt{a}A bowl of breakfast cereal with milk.
@@ -1440,7 +1405,7 @@ Both diagrams above contain blue and red atoms. Explain why the left one is a mi
 \begin{wedo}{Mixture or compound?}
 Is this diagram a mixture or a pure substance? Explain.
 \par\smallskip
-\begin{center}\pboxfig{\pkinds{AB,AB,BB,AB,BB,AB,BB,AB}}{}\abpar\end{center}
+\begin{center}\pboxfig{\pkinds{AB,AB,BB,AB,BB,AB,BB,AB}}{}\end{center}
 \answerbox{3.0cm}
 \end{wedo}
 
@@ -1464,7 +1429,9 @@ Sugar is mixed with sand. Give one property of each component that is different,
 Work through every task. Use the words \emph{component}, \emph{uniform} and \emph{non-uniform}.
 
 \needspace{14\baselineskip}
-\task Write \textbf{U} for uniform or \textbf{N} for non-uniform.\abpar\vspace{4pt}
+\task Write \textbf{U} for uniform or \textbf{N} for non-uniform.
+
+\vspace{4pt}
 \begin{ctab}
 \begin{tabular}{|SW{3.78cm}|Z{1.28cm}|W{3.78cm}|Z{1.28cm}|}
   \hd & \thead{Mixture} & \thead{U or N?} & \thead{Mixture} & \thead{U or N?} \\ \hline
@@ -1474,10 +1441,11 @@ Work through every task. Use the words \emph{component}, \emph{uniform} and \emp
   & Muddy water & & Black coffee & \\ \hline
 \end{tabular}
 \end{ctab}
-\notesfill
 
 \needspace{12\baselineskip}
-\task Name the components of each mixture.\abpar\vspace{4pt}
+\task Name the components of each mixture.
+
+\vspace{4pt}
 \begin{ctab}
 \begin{tabular}{|SW{2.96cm}|W{8.00cm}|}
   \hd & \thead{Mixture} & \thead{Components} \\ \hline
@@ -1550,7 +1518,7 @@ Finally, a good scientist does not just give an answer, but can \textbf{justify}
 \subsection{A Classification Flowchart}\label{sub:18.1}
 
 \begin{center}
-\begin{fitbox}\begin{tikzpicture}[scale=0.8, transform shape, font=\small, every node/.style={align=center},
+\begin{fitbox}\begin{tikzpicture}[font=\small, every node/.style={align=center},
   q/.style={draw=NavyBlue, fill=LightBlue, rounded corners, minimum width=4.2cm, minimum height=0.9cm},
   a/.style={draw=GoldDark, fill=GoldLight, rounded corners, minimum width=3.0cm, minimum height=0.8cm, font=\small\bfseries}]
   \node[q] (q1) at (0,0) {How many kinds of\\particle are there?};
@@ -1615,15 +1583,17 @@ Draw a particle diagram of a solid mixture of two metals. Include a key.
 Work through every task. Classify each diagram as pure or mixture, and as solid, liquid or gas.
 
 \needspace{20\baselineskip}
-\task Classify each diagram.\abpar\vspace{4pt}
+\task Classify each diagram.
+
+\vspace{4pt}
 \begin{center}
 \pboxfig{\pkinds{AA,AA,AA,AA,AA,AA,AA,AA}}{1}\hspace{5mm}%
 \pboxfig{\stateIn{liquid}{pD}}{2}\hspace{5mm}%
 \pboxfig{\pkinds{A,C,AB,A,C,AB,A,C}}{3}\hspace{5mm}%
 \pboxfig{\foreach \r in {0,...,4}{\foreach \c in {0,...,6}{\pgfmathtruncatemacro\k{mod(\r+\c,2)}\ifnum\k=0\node[pB] at (0.31+\c*0.33,0.2+\r*0.33) {};\else\node[pC] at (0.31+\c*0.33,0.2+\r*0.33) {};\fi}}}{4}
-\abpar\end{center}
-\begin{ctab}\renewcommand{\whbase}{1.1cm}
-\begin{tabular}{|SZ{1.65cm}|Z{2.82cm}|Z{2.82cm}|W{2.82cm}|}
+\end{center}
+\begin{ctab}
+\begin{tabular}{|SZ{1.09cm}|Z{3.01cm}|Z{3.01cm}|W{3.01cm}|}
   \hd & \thead{Diagram} & \thead{Pure or mixture?} & \thead{State} & \thead{Evidence} \\ \hline
   & \scaf{1} & \scaf{pure} & \scaf{gas} & \scaf{one kind of particle, far apart} \\ \hline
   & 2 & & & \\ \hline
@@ -1765,7 +1735,9 @@ Jug A holds 50\,mL of cordial mixed with 500\,mL of water. Jug B holds 50\,mL of
 Work through every task. Use the words \emph{solute}, \emph{solvent} and \emph{solution} correctly.
 
 \needspace{14\baselineskip}
-\task Name the solute and the solvent in each solution.\abpar\vspace{4pt}
+\task Name the solute and the solvent in each solution.
+
+\vspace{4pt}
 \begin{ctab}
 \begin{tabular}{|SW{3.71cm}|Z{3.41cm}|Z{3.41cm}|}
   \hd & \thead{Solution} & \thead{Solute} & \thead{Solvent} \\ \hline
@@ -1777,7 +1749,9 @@ Work through every task. Use the words \emph{solute}, \emph{solvent} and \emph{s
 \end{ctab}
 
 \needspace{12\baselineskip}
-\task Write \textbf{S} if the substance is soluble in water and \textbf{I} if it is insoluble.\abpar\vspace{4pt}
+\task Write \textbf{S} if the substance is soluble in water and \textbf{I} if it is insoluble.
+
+\vspace{4pt}
 \begin{ctab}
 \begin{tabular}{|SW{3.78cm}|Z{1.28cm}|W{3.78cm}|Z{1.28cm}|}
   \hd & \thead{Substance} & \thead{S or I?} & \thead{Substance} & \thead{S or I?} \\ \hline
@@ -1812,7 +1786,7 @@ Work through every task. Use the words \emph{solute}, \emph{solvent} and \emph{s
 \lessoncodes{VC2S8U06 \textbullet{} VC2S8I03}
 
 \vocabhead
-\begin{ctab}\renewcommand{\whbase}{1.4cm}
+\begin{ctab}
 \begin{tabular}{|SW{2.91cm}|W{8.05cm}|}
   \hd & \thead{Word} & \thead{Definition (copy from the slide)} \\ \hline
   & \scaf{\textbf{Separation technique}\label{voc:separation-technique}} & \scaf{A method for splitting a mixture into its parts using a property that differs between them.} \\ \hline
@@ -1852,7 +1826,8 @@ Some metals, especially iron, are attracted to a magnet. Recycling plants use hu
 % ─── PART B ───────────────────────────────────────────────────────────────────
 \lessonpart{B}{Theory and examples}{Blue}\label{theory:25}
 
-\subsection{Choosing a Technique From a Property}\label{sub:25.1}\abpar
+\subsection{Choosing a Technique From a Property}\label{sub:25.1}
+
 \begin{ctab}
 \begin{tabular}{|L{2.67cm}|L{3.79cm}|L{4.08cm}|}
   \thead{Technique} & \thead{Property it uses} & \thead{Example} \\ \hline
@@ -1873,7 +1848,6 @@ A mixture contains dried peas and rice. Choose a technique to separate them and 
 \textbf{Technique:} \textbf{sieving} with a mesh that the rice falls through but the peas cannot.
 \end{workedex}
 
-\notesfill
 \begin{wedo}{Choosing a technique}
 A mixture contains iron nails and wood shavings. Choose a technique to separate them, and name the property that differs.
 \answerbox{2.6cm}
@@ -1925,7 +1899,9 @@ A mixture contains small stones, sand and sugar. Describe the steps to get the s
 Work through every task. Name the property that differs before you choose a technique.
 
 \needspace{14\baselineskip}
-\task Choose a technique to separate each mixture, and name the property it uses.\abpar\vspace{4pt}
+\task Choose a technique to separate each mixture, and name the property it uses.
+
+\vspace{4pt}
 \begin{ctab}
 \begin{tabular}{|SW{3.42cm}|Z{2.99cm}|W{4.13cm}|}
   \hd & \thead{Mixture} & \thead{Technique} & \thead{Property that differs} \\ \hline
@@ -1957,48 +1933,38 @@ Work through every task. Name the property that differs before you choose a tech
 {\headingfont\bfseries\LARGE Glossary}\label{sec:glossary}\par\vspace{1mm}\noindent\rule{\linewidth}{0.6pt}\par
 {\small Every key word in this booklet and the page it is introduced on.}\par\smallskip
 \renewcommand{\arraystretch}{1.3}
-\expandafter\ifx\csname ifnowh\endcsname\relax\expandafter\newif\csname ifnowh\endcsname\fi\providecommand{\hd}{\global\nowhtrue}
-\newcolumntype{G}{@{}>{}c<{\ifnowh\else\rule[-0.5\glrow]{0pt}{\glrow}\fi\global\nowhfalse}@{\hspace{\tabcolsep}}}
-\newcolumntype{Q}{|G>{\RaggedRight}m{34mm}|m{9mm}|m{\dimexpr\linewidth-43mm-6\tabcolsep-4\arrayrulewidth-1pt\relax}|}
-\newcommand{\glhead}{\hline\hd & \rule{0pt}{4mm}\headingfont\bfseries Word & \headingfont\bfseries Page & \headingfont\bfseries In my own words \\ \hline}
-\newlength\glrow \newlength\glA \newlength\glB \newlength\glH \newlength\glh \newcount\glk \newcount\glc \newcount\glt
-\setlength\glrow{0pt}\setbox0\hbox{\begin{tabular}{Q}\glhead\end{tabular}}\setlength\glH{\dimexpr\ht0+\dp0\relax}
-\penalty10000 \setlength\glA{\dimexpr\pagegoal-\pagetotal-\LTpre-\glH-1.5mm\relax}\setlength\glB{\dimexpr\textheight-\glH-1.5mm\relax}
-\def\gltry#1{\setlength\glh{\dimexpr#1/\glk-1sp\relax}\ifdim\glh>\glrow \glc=\glA \divide\glc by \glh \glt=\glB \divide\glt by \glh \multiply\glt by 3 \advance\glc by \glt \ifnum\glc<30 \else\setlength\glrow{\glh}\fi\fi}
-\glk=0 \loop\advance\glk by 1 \gltry\glA\gltry\glB\ifnum\glk<30 \repeat
-\addtolength\glrow{-\arrayrulewidth}
-\begin{longtable}{Q}
-\glhead \endhead
-  & Classify & \pageref{voc:classify} & \\ \hline
-  & Component & \pageref{voc:component} & \\ \hline
-  & Compound & \pageref{voc:compound} & \\ \hline
-  & Criteria & \pageref{voc:criteria} & \\ \hline
-  & Decanting & \pageref{voc:decanting} & \\ \hline
-  & Dissolve & \pageref{voc:dissolve} & \\ \hline
-  & Element & \pageref{voc:element} & \\ \hline
-  & Filtrate & \pageref{voc:filtrate} & \\ \hline
-  & Filtration & \pageref{voc:filtration} & \\ \hline
-  & Flowchart & \pageref{voc:flowchart} & \\ \hline
-  & Impure & \pageref{voc:impure} & \\ \hline
-  & Insoluble & \pageref{voc:insoluble} & \\ \hline
-  & Justify & \pageref{voc:justify} & \\ \hline
-  & Key & \pageref{voc:key} & \\ \hline
-  & Mixture & \pageref{voc:mixture} & \\ \hline
-  & Molecule & \pageref{voc:molecule} & \\ \hline
-  & Non-uniform mixture & \pageref{voc:non-uniform-mixture} & \\ \hline
-  & Pure substance & \pageref{voc:pure-substance} & \\ \hline
-  & Represent & \pageref{voc:represent} & \\ \hline
-  & Residue & \pageref{voc:residue} & \\ \hline
-  & Sample & \pageref{voc:sample} & \\ \hline
-  & Separate & \pageref{voc:separate} & \\ \hline
-  & Separation technique & \pageref{voc:separation-technique} & \\ \hline
-  & Sieving & \pageref{voc:sieving} & \\ \hline
-  & Soluble & \pageref{voc:soluble} & \\ \hline
-  & Solute & \pageref{voc:solute} & \\ \hline
-  & Solution & \pageref{voc:solution} & \\ \hline
-  & Solvent & \pageref{voc:solvent} & \\ \hline
-  & Suspension & \pageref{voc:suspension} & \\ \hline
-  & Uniform mixture & \pageref{voc:uniform-mixture} & \\ \hline
+\begin{longtable}{|>{\RaggedRight}p{34mm}|p{9mm}|p{\dimexpr\linewidth-43mm-6\tabcolsep-4\arrayrulewidth-1pt\relax}|}
+\hline \rule{0pt}{4mm}\headingfont\bfseries Word & \headingfont\bfseries Page & \headingfont\bfseries In my own words \\ \hline \endhead
+  Classify & \pageref{voc:classify} & \\ \hline
+  Component & \pageref{voc:component} & \\ \hline
+  Compound & \pageref{voc:compound} & \\ \hline
+  Criteria & \pageref{voc:criteria} & \\ \hline
+  Decanting & \pageref{voc:decanting} & \\ \hline
+  Dissolve & \pageref{voc:dissolve} & \\ \hline
+  Element & \pageref{voc:element} & \\ \hline
+  Filtrate & \pageref{voc:filtrate} & \\ \hline
+  Filtration & \pageref{voc:filtration} & \\ \hline
+  Flowchart & \pageref{voc:flowchart} & \\ \hline
+  Impure & \pageref{voc:impure} & \\ \hline
+  Insoluble & \pageref{voc:insoluble} & \\ \hline
+  Justify & \pageref{voc:justify} & \\ \hline
+  Key & \pageref{voc:key} & \\ \hline
+  Mixture & \pageref{voc:mixture} & \\ \hline
+  Molecule & \pageref{voc:molecule} & \\ \hline
+  Non-uniform mixture & \pageref{voc:non-uniform-mixture} & \\ \hline
+  Pure substance & \pageref{voc:pure-substance} & \\ \hline
+  Represent & \pageref{voc:represent} & \\ \hline
+  Residue & \pageref{voc:residue} & \\ \hline
+  Sample & \pageref{voc:sample} & \\ \hline
+  Separate & \pageref{voc:separate} & \\ \hline
+  Separation technique & \pageref{voc:separation-technique} & \\ \hline
+  Sieving & \pageref{voc:sieving} & \\ \hline
+  Soluble & \pageref{voc:soluble} & \\ \hline
+  Solute & \pageref{voc:solute} & \\ \hline
+  Solution & \pageref{voc:solution} & \\ \hline
+  Solvent & \pageref{voc:solvent} & \\ \hline
+  Suspension & \pageref{voc:suspension} & \\ \hline
+  Uniform mixture & \pageref{voc:uniform-mixture} & \\ \hline
 \end{longtable}
 \padtofour
 \end{document}

@@ -27,7 +27,7 @@ Fourteen subject folders exist. Five carry content; nine are identical
 | year12-algorithmics | **Built** | `unit-4` (13 slide decks + 4 additional-topic decks, 9 marimo workbooks, hub, 7 problem sets, 7 revision PDFs, SAT brief, solutions) |
 | year12-specialist | **Built** | `term-3` (11 decks, hub, 5 problem sets, SAC revision) |
 | year10-mathematics | **Built** | `10methods-primer` (9 decks + hub) |
-| year11-methods | **Built, on debt** | `chapter-9` (7 decks), `chapter-10` (2), `chapter-11` (3) — all on the shared design system |
+| year11-methods | **Built, on debt** | `chapter-9` (7 decks), `chapter-11` (2 decks) — still inline styles |
 | year11-applied-computing | **In build** | Subject landing, Unit 1 + Unit 2 hubs, Unit 1 + Unit 2 outlines, PSM reference, the Unit 1 AOS 1 dataset, and **all 16 AOS 1 decks** (154 slides), **8 marimo workbooks** + check banks, **8 revision worksheets**, and the Unit 1 lesson booklet (topics 1–4 of 16). No assessments yet |
 | year7-mathematics | Stub | — |
 | year8-mathematics | Stub | — |
@@ -1877,30 +1877,8 @@ Recap slide to `.exit-slide`) are written down there.
   - [ ] Trebuchet investigation docx → worksheet pages *(can defer)*
   - [ ] Quiz + gated solutions *(can defer to a second pass)*
 
-- [x] **Port `year11-methods` chapter-9 and chapter-11 off inline
-      styles, and add chapter-10. M** *(done 2026-12-02 — George)*
-      **Chapter 9 landed 2026-12-02** — 9A–9G ported from the V3/V4 sources
-      (not the V1 copies first committed): shared head, MathJax for all
-      maths, `data-menu` slide-jump menu, teachtools, no inline styles, no
-      per-deck helper code (`assets/js/probgfx.js`). `deck.js` gained paged
-      steps (`data-part`) and diagram reveals (`data-reveal-svg`) for it.
-      **Chapters 10 and 11 landed the same day.** 11A (V3), 11C Part 1 and
-      Part 2 (V3) and the new `chapter-10` (10AB Counting Principles Prep
-      with the "WWE" warm-up, 10C V4) are ported the same way; the old V1
-      11C file was removed and the chapter-11 index has a card per part.
-      `deck.js` gained `data-fill-svg` (sticky layer) and `data-shown`;
-      deck.css gained `.pairgrid`/`.pc`. **Not published:** the
-      `10AB_…_No_WWE_Warmup` variant (17 slides, same deck minus the WWE
-      slide) — swap it in by re-running the port on that file if wanted.
-      Nine decks became thirteen; no inline-styled content is left.
-      **Chapters 2 and 3 added 2026-12-02** from `HTML Lessons` (2B, 2H;
-      3D–3L and Domain & Range — 12 decks): a different deck family (own
-      `Graph`/`G()` helper, hinge multiple choice, `.sk` answer sketches),
-      so `assets/js/graphlib.js` and a block of components in deck.css
-      (`.hopt`, `.qstate`, `.qgrid`, `.ansrow`, `svg.sk`, `.vocab`…); deck.js
-      now puts `.revealed` on a `.qcard` once its answer is up. The classroom
-      timer in the sources is dropped (teachtools has one). Each source's
-      older V1/V2 copies in the `SS` folders were not used.
+- [ ] **Port `year11-methods` chapter-9 and chapter-11 off inline
+      styles. M** *(in progress — Claude for Kodie, 2026-12-02)* Nine decks, the last inline-styled content in the repo.
       Both chapter indexes were already ported to `course.css`, so it's
       the decks only. Same recipe as Forces, plus: these are maths decks,
       so check every MathJax config block has the `startup.pageReady`

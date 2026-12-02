@@ -274,7 +274,7 @@
   \stepcounter{pqnum}%
   \needspace{4\baselineskip}
   \vspace{5pt}
-  \noindent\textbf{\thepqnum.}\quad #1\abpar
+  \noindent\textbf{\thepqnum.}\quad #1\par
   \vspace{2pt}
   \answerbox{#2}
 }
@@ -302,7 +302,7 @@
   \stepcounter{rcnum}%
   \needspace{3\baselineskip}
   \vspace{4pt}
-  \noindent\textbf{C\thercnum.}\quad #1\abpar
+  \noindent\textbf{C\thercnum.}\quad #1\par
   \vspace{2pt}
   \linedbox{#2}
 }
@@ -350,7 +350,7 @@
 \renewcommand{\thefignum}{\thesection.\arabic{fignum}}
 \newcounter{expfignum}[section]
 \renewcommand{\theexpfignum}{E\thesection.\arabic{expfignum}}
-\newcommand{\figcap}[2][]{\abpar%
+\newcommand{\figcap}[2][]{%
   \begin{center}
     \refstepcounter{fignum}\label{fig:\thefignum}\if\relax\detokenize{#1}\relax\else\label{#1}\fi
     \small\itshape\color{DarkGrey} Figure \thefignum\ --- #2
@@ -558,7 +558,7 @@
 % (figures already centre themselves inside their \diag... macros)
 % ctab also registers write-in tables (S column) for page filling: the extra
 % height is per row, logged with the row count.
-\newenvironment{ctab}{\abpar\smallskip\begingroup\centering
+\newenvironment{ctab}{\par\smallskip\begingroup\centering
   \abnext\let\tbcur\abcur\global\wtrows0 }{\par
   \ifnum\wtrows>0 \edef\abtmp{\noexpand\write\abpos{\theabox\space\abgrp\space\noexpand\thepage\space\the\wtrows}}\abtmp\fi
   \endgroup\smallskip}
@@ -589,8 +589,7 @@
 \newcolumntype{Z}[1]{>{\Centering\arraybackslash}m{#1}}
 \def\tbcur{0pt}
 \newcount\wtrows
-\newcommand{\whbase}{1.5cm}
-\newcommand{\wh}{\global\advance\wtrows1 \rule[\dimexpr-\whbase/2-\tbcur/2\relax]{0pt}{\dimexpr\whbase+\tbcur\relax}}
+\newcommand{\wh}{\global\advance\wtrows1 \rule[\dimexpr-0.75cm-\tbcur/2\relax]{0pt}{\dimexpr1.5cm+\tbcur\relax}}
 % S = zero-width first column that makes every row of a write-in table
 % at least 1.5 cm tall with its text vertically centred. Start each data
 % row with "&"; start the header row with "\hd &" so it stays slim.
@@ -1020,7 +1019,7 @@
     boxed title style={colback=Ink, colframe=Ink, arc=0.8mm, boxrule=0pt,
                        left=1.6mm, right=1.8mm, top=0.6mm, bottom=0.6mm},
     fonttitle=\headingfont\bfseries\footnotesize, coltitle=white}}
-\renewtcolorbox{workedexbox}[1]{wbbase, breakable=false, colframe=Ink, boxrule=1pt,
+\renewtcolorbox{workedexbox}[1]{wbbase, breakable, colframe=Ink, boxrule=1pt,
   title={\icodots{1}\ I do \textbullet\ #1}}
 \renewenvironment{workedex}[1]
   {\refstepcounter{wenum}\label{we:\thewenum}\begin{workedexbox}{Worked example \thewenum\ --- #1}}
@@ -1062,12 +1061,12 @@
 % ── A5: every question full page width (stacked, never side by side) ───────
 \renewcommand{\taskpair}[4]{%
   \par\needspace{6\baselineskip}\vspace{2pt}%
-  \task #1\abpar\vspace{2pt}\answerbox{#2}%
+  \task #1\par\vspace{2pt}\answerbox{#2}%
   \par\needspace{6\baselineskip}%
-  \task #3\abpar\vspace{2pt}\answerbox{#4}\par\vspace{2pt}}
+  \task #3\par\vspace{2pt}\answerbox{#4}\par\vspace{2pt}}
 \renewcommand{\ptpair}[6]{%
-  \pt{#1}#2\abpar\answerbox{#3}%
-  \pt{#4}#5\abpar\answerbox{#6}}
+  \pt{#1}#2\par\answerbox{#3}%
+  \pt{#4}#5\par\answerbox{#6}}
 \renewcommand{\pqpair}[4]{%
   \needspace{4\baselineskip}\vspace{5pt}%
   \stepcounter{pqnum}\noindent\textbf{\thepqnum.}\quad #1\par\vspace{2pt}
@@ -1076,41 +1075,6 @@
   \stepcounter{pqnum}\noindent\textbf{\thepqnum.}\quad #3\par\vspace{2pt}
   \begin{tcolorbox}[enhanced,arc=2mm,colback=Paper,colframe=Line,left=2mm,right=2mm,
     top=1mm,bottom=1mm,boxrule=1pt,height=#4]\end{tcolorbox}}
-\makeatletter
-% ── Keep-together rules (A5 booklets, Dec 2026; added by a5_finish.py) ─────
-% \abpar ends the paragraph before a writing box or table without letting it
-% break across a page, and \abnb then forbids a page break before the box or
-% table - unless the last thing set was itself a box, a table or a framed box
-% (I do, We do, reading ...), so a question stays with its box and a task with
-% its table, but two boxes in a row may still part. Every box and table starts
-% with \abnext, so it gets both.
-\newif\ifabboxlast
-\AddToHook{para/begin}{\global\abboxlastfalse}
-\newcommand{\abnb}{\ifvmode\ifabboxlast\else\nobreak\fi\fi}
-\newcommand{\abpar}{\ifhmode\begingroup\interlinepenalty10000 \clubpenalty10000 \widowpenalty10000 \par\endgroup\fi\abnb}
-\let\abnextplain\abnext
-\renewcommand{\abnext}{\abpar\abnextplain\global\ablogpendingtrue}
-% A box logs its page for fill_a5.py from inside itself (it used to log just
-% after it, and a page break under the box could carry the log over).
-\newif\ifablogpending
-\let\ablogplain\ablog
-\tcbset{every box/.append style={before upper={\ifablogpending\global\ablogpendingfalse\ablogplain\fi}}}
-\renewcommand{\ablog}{\ifablogpending\global\ablogpendingfalse\ablogplain\fi\global\abboxlasttrue}
-\AddToHook{env/ctab/end}{\global\ablogpendingfalse}
-\AddToHook{env/ctab/after}{\global\abboxlasttrue}
-% Notes box: fills whatever is left of the page (if worth it)
-\providecommand{\notesfill}{\par
-  \ifdim\dimexpr\pagegoal-\pagetotal\relax>3.2cm
-    \vspace*{\fill}%
-    \begin{tcolorbox}[enhanced, breakable=false, arc=1.2mm, colback=white, colframe=black!45,
-      left=2mm, right=2mm, top=1mm, bottom=1mm, boxrule=0.8pt,
-      height=\dimexpr\pagegoal-\pagetotal-1.0cm\relax]
-      {\small\headingfont\color{black!60}Notes}
-    \end{tcolorbox}%
-  \fi}
-\@for\abenv:=workedexbox,wedobox,idobox,youdobox,readingbox,keybox,countrybox,abovebox,infobox,scaffold,skillbox,yr7box,expheader,keepext\do{%
-  \AddToHook{env/\abenv/after}{\global\abboxlasttrue}}
-\makeatother
 
 \begin{document}
 \pdfbookmark[1]{Cover}{cover}
@@ -1253,7 +1217,7 @@ Hydrogen is a gas that burns explosively. Oxygen is a gas that makes things burn
 \pboxfig{\pkinds{BB,BB,BB,BB,BB,BB,BB,BB}}{P}\hspace{6mm}%
 \pboxfig{\pkinds{BAB,BAB,BAB,BAB,BAB,BAB,BAB,BAB}}{R}\hspace{6mm}%
 \pboxfig{\pkinds{AA,BB,AA,BB,AA,BB,AA,BB}}{S}
-\abpar\end{center}
+\end{center}
 \answerbox{2.0cm}
 \end{keepext}
 
@@ -1289,7 +1253,7 @@ Hydrogen is a gas that burns explosively. Oxygen is a gas that makes things burn
 \pboxfig{\pkinds{BB,BB,BB,BB,BB,BB,BB,BB}}{X}\hspace{6mm}%
 \pboxfig{\pkinds{BAB,BAB,BAB,BAB,BAB,BAB,BAB,BAB}}{Y}\hspace{6mm}%
 \pboxfig{\pkinds{BB,BAB,BB,BAB,BB,BAB,BB,BAB}}{Z}
-\abpar\end{center}
+\end{center}
 \begin{ctab}
 \begin{tabular}{|SZ{3.51cm}|Z{3.51cm}|Z{3.51cm}|}
   \hd & \thead{X} & \thead{Y} & \thead{Z} \\ \hline
@@ -1487,7 +1451,8 @@ Many real mixtures need several steps. A \textbf{sieve} sorts by particle size, 
 
 \lessonpart{B}{Theory and examples}{Blue}\label{theory:3}
 
-\subsection{Choosing a Method from a Property}\label{sub:a3.1}\abpar
+\subsection{Choosing a Method from a Property}\label{sub:a3.1}
+
 \begin{ctab}
 \begin{tabular}{|W{3.6cm}|W{6.6cm}|}
   \hline\thead{Property that differs} & \thead{Methods that use it} \\ \hline
@@ -1503,7 +1468,6 @@ Many real mixtures need several steps. A \textbf{sieve} sorts by particle size, 
 \textbf{1.} Draw a magnet through the dry mixture: the iron filings stick to it (magnetism). \textbf{2.} Stir the rest into water: the salt dissolves, the sand does not (solubility). \textbf{3.} Filter: the sand is the residue (particle size). \textbf{4.} Evaporate the filtrate: salt is left (boiling point).
 \end{workedex}
 
-\notesfill
 \begin{wedo}{Four ingredients}
 A mixture contains rice grains, sand, salt and iron filings. Plan the steps to separate all four, in order. For each step, name the property it uses.
 \answerbox{6cm}
@@ -1729,12 +1693,6 @@ Rock X has crystals several millimetres across; rock Y looks smooth, with crysta
   & \scaf{\textbf{Fractional distillation}\label{voc:fractional-distillation}} & \scaf{Separating a mixture of liquids with different boiling points, using a tall column, into parts called fractions.} \\ \hline
   & \textbf{Fraction}\label{voc:fraction} & \\ \hline
   & \textbf{Crude oil}\label{voc:crude-oil} & \\ \hline
-\end{tabular}
-\end{ctab}
-\newpage
-\begin{ctab}
-\begin{tabular}{|SW{3.4cm}|W{7.0cm}|}
-  \hline\hd & \thead{Word} & \thead{Definition (copy from the slide)} \\ \hline
   & \textbf{$R_f$ value}\label{voc:r-f-value} & \\ \hline
   & \textbf{Reverse osmosis}\label{voc:reverse-osmosis} & \\ \hline
 \end{tabular}
@@ -1822,43 +1780,33 @@ Ink from a forged cheque gave two spots, 1.5\,cm and 4.8\,cm from the start, wit
 {\headingfont\bfseries\LARGE Glossary}\label{sec:glossary}\par\vspace{1mm}\noindent\rule{\linewidth}{0.6pt}\par
 {\small Every key word in this booklet and the page it is introduced on.}\par\smallskip
 \renewcommand{\arraystretch}{1.3}
-\expandafter\ifx\csname ifnowh\endcsname\relax\expandafter\newif\csname ifnowh\endcsname\fi\providecommand{\hd}{\global\nowhtrue}
-\newcolumntype{G}{@{}>{}c<{\ifnowh\else\rule[-0.5\glrow]{0pt}{\glrow}\fi\global\nowhfalse}@{\hspace{\tabcolsep}}}
-\newcolumntype{Q}{|G>{\RaggedRight}m{34mm}|m{9mm}|m{\dimexpr\linewidth-43mm-6\tabcolsep-4\arrayrulewidth-1pt\relax}|}
-\newcommand{\glhead}{\hline\hd & \rule{0pt}{4mm}\headingfont\bfseries Word & \headingfont\bfseries Page & \headingfont\bfseries In my own words \\ \hline}
-\newlength\glrow \newlength\glA \newlength\glB \newlength\glH \newlength\glh \newcount\glk \newcount\glc \newcount\glt
-\setlength\glrow{0pt}\setbox0\hbox{\begin{tabular}{Q}\glhead\end{tabular}}\setlength\glH{\dimexpr\ht0+\dp0\relax}
-\penalty10000 \setlength\glA{\dimexpr\pagegoal-\pagetotal-\LTpre-\glH-1.5mm\relax}\setlength\glB{\dimexpr\textheight-\glH-1.5mm\relax}
-\def\gltry#1{\setlength\glh{\dimexpr#1/\glk-1sp\relax}\ifdim\glh>\glrow \glc=\glA \divide\glc by \glh \glt=\glB \divide\glt by \glh \multiply\glt by 2 \advance\glc by \glt \ifnum\glc<25 \else\setlength\glrow{\glh}\fi\fi}
-\glk=0 \loop\advance\glk by 1 \gltry\glA\gltry\glB\ifnum\glk<25 \repeat
-\addtolength\glrow{-\arrayrulewidth}
-\begin{longtable}{Q}
-\glhead \endhead
-  & $R_f$ value & \pageref{voc:r-f-value} & \\ \hline
-  & Atom & \pageref{voc:atom} & \\ \hline
-  & Centrifuge & \pageref{voc:centrifuge} & \\ \hline
-  & Chemical formula & \pageref{voc:chemical-formula} & \\ \hline
-  & Chemical symbol & \pageref{voc:chemical-symbol} & \\ \hline
-  & Concentration & \pageref{voc:concentration} & \\ \hline
-  & Crude oil & \pageref{voc:crude-oil} & \\ \hline
-  & Crystal lattice & \pageref{voc:crystal-lattice} & \\ \hline
-  & Dilute (verb) & \pageref{voc:dilute-verb} & \\ \hline
-  & Fixed ratio & \pageref{voc:fixed-ratio} & \\ \hline
-  & Flocculant & \pageref{voc:flocculant} & \\ \hline
-  & Fraction & \pageref{voc:fraction} & \\ \hline
-  & Fractional distillation & \pageref{voc:fractional-distillation} & \\ \hline
-  & Grams per litre (g/L) & \pageref{voc:grams-per-litre-g-l} & \\ \hline
-  & Impurity & \pageref{voc:impurity} & \\ \hline
-  & Parts per million (ppm) & \pageref{voc:parts-per-million-ppm} & \\ \hline
-  & Percentage by mass & \pageref{voc:percentage-by-mass} & \\ \hline
-  & Periodic table & \pageref{voc:periodic-table} & \\ \hline
-  & Rate of cooling & \pageref{voc:rate-of-cooling} & \\ \hline
-  & Recrystallisation & \pageref{voc:recrystallisation} & \\ \hline
-  & Reverse osmosis & \pageref{voc:reverse-osmosis} & \\ \hline
-  & Sediment & \pageref{voc:sediment} & \\ \hline
-  & Sedimentation & \pageref{voc:sedimentation} & \\ \hline
-  & Sieve & \pageref{voc:sieve} & \\ \hline
-  & Solubility curve & \pageref{voc:solubility-curve} & \\ \hline
+\begin{longtable}{|>{\RaggedRight}p{34mm}|p{9mm}|p{\dimexpr\linewidth-43mm-6\tabcolsep-4\arrayrulewidth-1pt\relax}|}
+\hline \rule{0pt}{4mm}\headingfont\bfseries Word & \headingfont\bfseries Page & \headingfont\bfseries In my own words \\ \hline \endhead
+  $R_f$ value & \pageref{voc:r-f-value} & \\ \hline
+  Atom & \pageref{voc:atom} & \\ \hline
+  Centrifuge & \pageref{voc:centrifuge} & \\ \hline
+  Chemical formula & \pageref{voc:chemical-formula} & \\ \hline
+  Chemical symbol & \pageref{voc:chemical-symbol} & \\ \hline
+  Concentration & \pageref{voc:concentration} & \\ \hline
+  Crude oil & \pageref{voc:crude-oil} & \\ \hline
+  Crystal lattice & \pageref{voc:crystal-lattice} & \\ \hline
+  Dilute (verb) & \pageref{voc:dilute-verb} & \\ \hline
+  Fixed ratio & \pageref{voc:fixed-ratio} & \\ \hline
+  Flocculant & \pageref{voc:flocculant} & \\ \hline
+  Fraction & \pageref{voc:fraction} & \\ \hline
+  Fractional distillation & \pageref{voc:fractional-distillation} & \\ \hline
+  Grams per litre (g/L) & \pageref{voc:grams-per-litre-g-l} & \\ \hline
+  Impurity & \pageref{voc:impurity} & \\ \hline
+  Parts per million (ppm) & \pageref{voc:parts-per-million-ppm} & \\ \hline
+  Percentage by mass & \pageref{voc:percentage-by-mass} & \\ \hline
+  Periodic table & \pageref{voc:periodic-table} & \\ \hline
+  Rate of cooling & \pageref{voc:rate-of-cooling} & \\ \hline
+  Recrystallisation & \pageref{voc:recrystallisation} & \\ \hline
+  Reverse osmosis & \pageref{voc:reverse-osmosis} & \\ \hline
+  Sediment & \pageref{voc:sediment} & \\ \hline
+  Sedimentation & \pageref{voc:sedimentation} & \\ \hline
+  Sieve & \pageref{voc:sieve} & \\ \hline
+  Solubility curve & \pageref{voc:solubility-curve} & \\ \hline
 \end{longtable}
 \padtofour
 \end{document}
