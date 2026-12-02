@@ -311,8 +311,8 @@ a.chip:hover, a.chip:focus-visible { opacity: 1; border-color: #fff; }
 .reveal-btn:hover { background: var(--line); }
 .reveal-btn.done { opacity: .25; cursor: default; }
 .steps { list-style: none; padding: 0; margin: 12px 0 0; }
-.steps li { margin-bottom: 10px; opacity: 0; transform: translateY(4px); transition: all .3s; }
-.steps li.shown { opacity: 1; transform: none; }
+.steps > li { margin-bottom: 10px; opacity: 0; transform: translateY(4px); transition: all .3s; }
+.steps > li.shown { opacity: 1; transform: none; }
 .stepno {
   display: inline-block; background: var(--ido); color: #fff; border-radius: 4px;
   font-size: 14px; font-weight: 700; padding: 1px 7px; margin-right: 8px; vertical-align: middle;
@@ -459,6 +459,43 @@ table.tbl.vocab td:nth-child(2) { font-style: italic; color: var(--muted); white
 .chooser.on .opt.correct { background: color-mix(in srgb, var(--pos) 13%, #fff); border-color: var(--pos); }
 .chooser.on .opt.correct b::after { content: " \2713"; color: var(--pos); }
 
+/* Multiple-choice (hinge / predict) options: letter and answer on one
+   line, answer in full ink — .opts.mc > .opt > b + span */
+.opts.mc { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.opts.mc .opt b { display: inline; margin-right: .4em; color: var(--accent-dark); }
+.opts.mc .opt span { display: inline; font-size: 1em; color: var(--ink); margin-top: 0; }
+
+/* Mode / region buttons that drive a diagram. Deliberately NOT .reveal-btn:
+   deck.js wires every .reveal-btn to a step list or an answer. */
+.btnrow { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.vbtn {
+  border: 1.5px solid var(--ink); background: var(--card); color: var(--ink);
+  padding: 8px 16px; border-radius: 999px; font-family: inherit;
+  font-size: 14.5px; font-weight: 600; cursor: pointer;
+}
+.vbtn:hover { background: var(--line); }
+
+/* Calculator syntax line (TI-Nspire CAS input): monospace, violet like
+   .box.cas so it reads as "type this" */
+.syn {
+  display: block; font-family: var(--font-mono); font-size: 16px; word-break: break-word;
+  background: color-mix(in srgb, var(--cas) 9%, var(--card));
+  border: 1.5px solid color-mix(in srgb, var(--cas) 40%, var(--card));
+  border-radius: var(--radius-sm); padding: 8px 12px; margin: 6px 0; color: var(--ink);
+}
+
+/* Probability-distribution table: highlighted cells for the outcomes an
+   event picks out. .hi-b = one event, .hi-ab = the overlap of two. The
+   .legend .sw swatches name the colours. */
+table.tbl td.hi-b  { background: color-mix(in srgb, var(--accent) 12%, var(--card)); color: var(--accent-dark); font-weight: 700; }
+table.tbl td.hi-ab { background: color-mix(in srgb, var(--accent-warm) 22%, var(--card)); color: var(--ink); font-weight: 700; }
+.pxc { display: inline-block; min-width: 3.4em; font-weight: 700; color: var(--accent-dark); }
+.legend .sw { display: inline-block; width: 13px; height: 13px; border-radius: 3px; vertical-align: -2px; }
+.legend .sw.hi-b  { background: color-mix(in srgb, var(--accent) 12%, var(--card)); border: 1px solid var(--accent); }
+.legend .sw.hi-ab { background: color-mix(in srgb, var(--accent-warm) 22%, var(--card)); border: 1px solid var(--accent-warm); }
+.legend .sw.hi-r  { background: color-mix(in srgb, var(--neg) 9%, var(--card)); border: 1px solid var(--neg); }
+.legend .sw { margin-right: 5px; }
+
 /* Part-by-part worked example */
 .parts { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
 .ptab {
@@ -524,6 +561,7 @@ table.tbl.exact tr:last-child td { border-bottom: 2px solid var(--accent-dark); 
 /* ---------- Graphs & figures ---------- */
 .graph-card { background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius-sm); padding: 12px 12px 6px; box-shadow: var(--shadow); }
 .graph-card svg { width: 100%; height: auto; display: block; }
+.graph-card mjx-container svg { width: auto; height: auto; display: inline-block; }   /* typeset maths keeps its own size */
 /* Squarish figures can overpower a column at full width. .narrow holds the
    card to 80%, .narrower to 65%, .half to 50%. Prefer these over a
    per-slide inline max-width.
@@ -554,6 +592,7 @@ table.tbl.exact tr:last-child td { border-bottom: 2px solid var(--accent-dark); 
 .dot.neg { background: var(--neg); }
 .dot.accent { background: var(--accent); }
 .dot.grey { background: var(--c-slate-300); }
+.dot.warm { background: var(--accent-warm); }
 
 /* Labels inside inline SVG figures. An SVG has no inherited font, so
    without this every diagram label falls back to the UA serif — which
@@ -597,6 +636,11 @@ table.tbl.exact tr:last-child td { border-bottom: 2px solid var(--accent-dark); 
    <g class="vanish">…</g> followed by <g class="frag">…</g> */
 svg .vanish { opacity: 1; transition: opacity .4s ease; }
 svg .vanish:has(~ .frag.on) { opacity: 0; }
+
+/* Diagram layer switched on by a step: <li data-reveal-svg="hl-B"> in a
+   .steps list adds .revealed to the element with that id (deck.js). */
+svg .gated { opacity: 0; transition: opacity .45s ease; }
+svg .gated.revealed { opacity: 1; }
 
 /* Diagram layer paired to a prose fragment in the other column, where
    document order can't give the right sequence. Opts out of deck.js's
@@ -665,6 +709,8 @@ input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
   .deck::after { display: none; }
   .qcard .a, .box > .a { display: block !important; }
   .steps li, .frag { opacity: 1 !important; visibility: visible !important; transform: none !important; }
+  .steps > li[data-part] { display: block !important; }
+  svg .gated { opacity: 1 !important; }
   .partpanel { display: block !important; }
   .teacher, .slidemenu, .menuclose { display: none; }
   .section-slide { background: #fff; color: var(--ink); }
@@ -684,3 +730,73 @@ input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
 .timer.up .t-time { color: #E0533F; }
 @keyframes timer-flash { 50% { background: #FDE3DF; } }
 @media print { .timer { display: none; } }
+
+/* ---- colour-paired cells (counting: ordered pair -> same unordered pair) ---- */
+.pairgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;font-weight:700;text-align:center;margin:6px 0}
+.pairgrid.c3{grid-template-columns:repeat(3,1fr)}
+.pc{border:1.5px solid var(--ido);border-radius:7px;padding:8px 0;background:color-mix(in srgb,var(--ido) 9%,var(--card))}
+.pc.pc-r{border-color:var(--neg);background:color-mix(in srgb,var(--neg) 10%,var(--card))}
+.pc.pc-a{border-color:var(--accent-warm);background:color-mix(in srgb,var(--accent-warm) 12%,var(--card))}
+
+/* ---- Year 11 Methods ch 2-3: question grids, multiple choice, sketches ---- */
+.qstate { font-size: 19.5px; color: var(--ink); font-weight: 600; margin: -2px 0 12px; line-height: 1.38; max-width: 1120px; }
+.qstate ol { margin-top: 5px; font-weight: 600; } .qstate ol li { margin-bottom: 0; line-height: 1.2; font-size: 18.5px; }
+.qstate .qtail { margin-top: 3px; font-weight: 600; }
+.cols .qstate { font-size: 18.5px; }
+.gq { font-size: 16.5px; color: var(--ink); margin: 2px 4px 8px; line-height: 1.35; font-weight: 600; }
+.qgrid.one { grid-template-columns: 1fr; } .qgrid.c3 { grid-template-columns: repeat(3, 1fr); } .qgrid.c4 { grid-template-columns: repeat(4, 1fr); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.mini { font-size: 14.5px; color: var(--muted); }
+.hopts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0 10px; }
+.hopt { position: relative; border: 1.5px solid var(--line); border-radius: 9px; padding: 9px 13px; transition: background .2s, border-color .2s, opacity .2s; }
+.qcard.revealed .hopt.ok { background: color-mix(in srgb, var(--pos) 14%, var(--card)); border-color: var(--pos); border-width: 3px; padding: 7px 11px; font-weight: 600; }
+.qcard.revealed .hopt.ok::after { content: "\2713  correct"; position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 14px; font-weight: 700; color: var(--pos); letter-spacing: .03em; }
+.qcard.revealed .hopt:not(.ok) { opacity: .5; }
+@media print { .qcard .hopt.ok { background: color-mix(in srgb, var(--pos) 14%, var(--card)) !important; border-color: var(--pos) !important; } .qcard .hopt.ok::after { content: "\2713  correct"; position: absolute; right: 12px; } }
+.ansrow { display: flex; gap: 14px; align-items: center; } .ansrow > div:first-child { flex: 1; min-width: 0; }
+.qgrid.c4 .ansrow, .three .ansrow { flex-direction: column; align-items: stretch; gap: 8px; }
+svg.sk { flex: none; width: 200px; height: auto; display: block; background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
+.qgrid.c4 svg.sk { width: 100%; max-width: 230px; margin: 0 auto; } .three svg.sk { margin: 0 auto; } .three .qcard .a svg.sk { width: 100%; max-width: 210px; margin: 8px auto 0; } .skbig svg.sk { width: 300px; }
+svg.sk .ax { stroke: var(--muted); stroke-width: 1.3; fill: none; }
+svg.sk .c1 { stroke: var(--accent); stroke-width: 2.5; fill: none; } svg.sk .c2 { stroke: var(--neg); stroke-width: 2.5; fill: none; }
+svg.sk .dsh { stroke: var(--accent-warm); stroke-width: 1.6; stroke-dasharray: 5 4; fill: none; }
+svg.sk .ang { stroke: var(--neg); stroke-width: 2; fill: none; }
+svg.sk .pt { fill: var(--neg); } svg.sk .pt2 { fill: var(--accent); } svg.sk .pto { fill: var(--card); stroke: var(--neg); stroke-width: 2.2; }
+svg.sk .dm { stroke: var(--pos); stroke-width: 5; fill: none; stroke-linecap: butt; } svg.sk .rg { stroke: var(--neg); stroke-width: 5; fill: none; stroke-linecap: butt; opacity: .85; }
+svg.sk text { font-family: var(--font-body); font-size: 14px; font-weight: 600; fill: var(--ink); }
+svg.sk text.a { fill: var(--accent-warm); } svg.sk text.r { fill: var(--neg); } svg.sk text.b { fill: var(--accent); }
+.vocab .vtitle { font-size: 14px; font-weight: 700; letter-spacing: .02em; color: var(--muted); margin-bottom: 6px; }
+.vocab .vrow { display: grid; grid-template-columns: 172px 1fr; gap: 12px; align-items: center; padding: 7px 0; border-top: 1px dashed var(--line); } .vocab .vrow:first-of-type { border-top: 0; }
+.vocab .vterm { font-family: 'Bitter', serif; font-weight: 800; font-size: 19px; letter-spacing: .04em; text-transform: uppercase; border-radius: 8px; padding: 6px 10px; text-align: center; color: var(--card); }
+.vocab .vterm small { display: block; font-family: var(--font-body); font-weight: 600; font-size: 14px; letter-spacing: 0; text-transform: none; opacity: .9; }
+.vocab .vdef { font-size: 17px; line-height: 1.4; } .vocab .vdef b { color: var(--ink); background: color-mix(in srgb, var(--accent-warm) 16%, var(--card)); padding: 0 3px; border-radius: 3px; }
+.vocab .dil .vterm, .vt.dil { background: var(--accent); } .vocab .ref .vterm, .vt.ref { background: var(--neg); } .vocab .tr .vterm, .vt.tr { background: var(--pos); }
+.vt { font-weight: 800; border-radius: 6px; padding: 0 7px; color: var(--card); font-family: 'Bitter', serif; letter-spacing: .02em; }
+.srcline { display: inline-block; background: color-mix(in srgb, var(--accent-warm) 12%, var(--card)); border: 1.5px solid color-mix(in srgb, var(--accent-warm) 55%, var(--card)); border-radius: 8px; padding: 5px 12px; font-size: 16px; margin-top: 2px; }
+table.wtab, table.cmp { border-collapse: collapse; margin: 6px 0; }
+table.wtab { font-family: var(--font-math); font-size: 17px; } table.cmp { width: 100%; font-size: 15.5px; }
+table.wtab th, table.wtab td, table.cmp th, table.cmp td { border: 1.5px solid var(--line); padding: 5px 12px; text-align: center; }
+table.cmp th, table.cmp td { text-align: left; vertical-align: top; padding: 7px 10px; }
+table.wtab th, table.cmp th { background: color-mix(in srgb, var(--accent) 9%, var(--card)); font-family: var(--font-body); font-size: 14.5px; }
+.steps.tight > li { font-size: 17.5px; margin-bottom: 8px; } .steps.mid > li { font-size: 18.5px; margin-bottom: 9px; }
+.steps .sm { font-size: 15px; color: var(--muted); display: block; margin-top: 2px; }
+.pen.purple { border-color: var(--cas); } .pen.green { border-color: var(--pos); } .pen.ink { border-color: var(--ink); } .pen.dash { border-top-style: dashed; }
+.dot.amber { background: var(--accent-warm); } .dot.open { background: var(--card); border: 2px solid var(--ink); }
+.cols.fit { flex: 0 0 auto; }
+.casrow { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; align-items: center; font-size: 15.5px; }
+.title-eq { font-size: clamp(20px, 3vw, 30px); margin: 8px 0 18px; font-family: var(--font-math); }
+.vocab:not(table) { border: 2px solid var(--line); border-radius: 12px; background: var(--card); padding: 10px 14px 8px; margin-bottom: 12px; }
+.c-red { color: var(--neg); } .c-blue { color: var(--accent); } .c-amber { color: var(--accent-warm); } .c-green { color: var(--pos); } .c-purple { color: var(--cas); } .c-muted { color: var(--muted); }
+.ansflex { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+svg.nl { width: 100%; max-width: 300px; display: block; margin: 6px 0 2px; }
+@media print { .glayer { opacity: 1 !important; } }
+/* standalone equal-column grids (2H three cases, 3x question rows): the cards share the row instead of each taking the full width */
+.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 12px; }
+.three > *, .two > *, .qgrid > * { min-width: 0; }
+@media (max-width: 900px) { .three, .two { grid-template-columns: 1fr; } }
+.slide.compact .box { padding: 12px 16px; margin-bottom: 10px; } .slide.compact .box li { margin-bottom: 4px; }
+.bp { font-size: 1.75em; font-weight: 300; line-height: 1; vertical-align: -.17em; font-family: var(--font-math); }
+.tx { font-family: var(--font-body); font-style: normal; }
+.rdc { border-top: 1.5px solid currentColor; padding: 1px 2px 0 1px; margin-left: -.5px; }
+/* a slide whose content grows as steps appear: pin it to the top instead of re-centring each time */
+.slide.top { justify-content: flex-start; }

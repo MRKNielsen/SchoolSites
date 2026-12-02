@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+    svg: { fontCache: 'global' },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] },
+    startup: { pageReady: () => MathJax.startup.defaultPageReady()
+      .then(() => window.dispatchEvent(new Event('resize'))) }
+  };
+</script>
+<script src="../../assets/vendor/mathjax/tex-svg.js" async></script>
+<title>11C (Part 2) — Least-n, Conditional &amp; Exam-style | Year 11 Mathematical Methods</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=Outfit:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/deck.css">
+<link rel="stylesheet" href="../../assets/css/workbook.css">
+<script src="../../assets/js/workbook.js"></script>
+<link rel="stylesheet" href="../../assets/css/teachtools.css">
+<link rel="stylesheet" href="../../assets/css/sitenav.css">
+<script src="../../assets/js/sitenav.js" defer></script>
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/icons/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<meta name="theme-color" content="#24576f">
+</head>
+<body class="deck-page theme-methods workbook wb-maths">
+<div class="progress"></div>
+<div class="lessontag">11C &middot; Part 2 of 2 &middot; Least-n, conditional &amp; exam-style</div>
+<a class="homebtn" href="index.html" title="Chapter 11 home">&#8962; Chapter 11</a>
+<main class="deck">
+
+<!-- 1 TITLE -->
+<section class="slide title-slide" data-menu="Title">
+<div class="eyebrow">Year 11 Mathematical Methods · Ch 11 · <b>Discrete Probability Distributions</b></div>
+<h1>11C (Part 2) · Least-n, conditional &amp; exam-style</h1>
+<div class="subtitle">Same formula, harder questions: working backwards for <span class="m">n</span>, combining with conditional probability, and symbolic reasoning</div>
+<div class="eqrow">
+<div class="eqbox">\(\text{Pr}(X=x)={}^{n}\text{C}_{x}p^{x}(1-p)^{n-x}\)</div>
+</div>
+<div class="graph-card half"><svg id="g-title" viewBox="0 0 720 240"></svg></div>
+<div class="head-meta">
+<span class="pill">🔢 Recall: n, p, x and the formula from Part 1</span>
+<span class="pill">🔎 Today: least n, conditional, symbolic</span>
+<span class="pill">📚 Ex 11C — Q12, 17, 21–23</span>
+</div>
+<p class="start-hint">Press <span class="key">→</span> or <span class="key">space</span> to begin</p>
+</section>
+<!-- 2 GOALS -->
+<section class="slide" data-menu="Learning intentions">
+<div class="eyebrow">Today · Where we're headed</div>
+<h2>Learning intentions</h2>
+<div class="cols even">
+<div class="box example">
+<span class="lbl">Learning intention</span>
+<ul>
+<li>Solve "<b>least value of <span class="m">n</span></b>" problems — working backwards from a target probability.</li>
+<li>Combine the binomial model with <b>conditional probability</b> (9F).</li>
+<li>Reason about a binomial situation <b>symbolically</b>, and explore how the distribution's shape changes.</li>
+</ul>
+</div>
+<div class="box example">
+<span class="lbl">Success criteria — I can…</span>
+<ul>
+<li>flip "at least" into a complement and set up an inequality in <span class="m">n</span>.</li>
+<li>solve that inequality numerically on CAS (there's no algebraic shortcut).</li>
+<li>recognise \(\text{Pr}(A\mid B)\) inside a binomial context and apply 9F's formula.</li>
+</ul>
+</div>
+</div>
+<details class="teacher">
+<summary>Teacher notes — ~65-minute pacing</summary>
+<div class="inner-d">
+<ul>
+<li><b>Retrieval (5 min):</b> recall the formula and a quick Pdf/Cdf choice from Part 1.</li>
+<li><b>Least n (18 min):</b> new I Do — the method on a one-term case — then Example 4 (two-term, by CAS) + quick check (by hand). Numeric, not algebraic, solving — let CAS carry that load.</li>
+<li><b>Conditional binomial (18 min):</b> new I Do — the method, a fresh context — then Example 5 + quick check. This leans on 9F — name it explicitly.</li>
+<li><b>Explore (8 min):</b> slider — peak near <span class="m">np</span>, symmetric only at <span class="m">p</span> = 0.5.</li>
+<li><b>Exam style (8 min):</b> Example 7, fully symbolic.</li>
+<li><b>Hinge + wrap (rest).</b> Answers to 3 d.p.</li>
+</ul>
+</div>
+</details>
+</section>
+<!-- 3 RETRIEVAL -->
+<section class="slide" data-menu="Before we build on it — is it still automatic?">
+<div class="eyebrow">Warm-up · Recall from Part 1</div>
+<h2>Before we build on it — is it still automatic?</h2>
+<p class="lede">If any of these feel shaky, that's worth 2 minutes now — everything today assumes they're solid.</p>
+<div class="qgrid">
+<div class="qcard"><div class="q">R1. Write the binomial formula for \(\text{Pr}(X=x)\) from memory.</div>
+<button class="reveal-btn" data-ans="">Show answer</button><div class="a">\(\text{Pr}(X=x)={}^{n}\text{C}_{x}p^{x}(1-p)^{n-x}\).</div></div>
+<div class="qcard"><div class="q">R2. \(n=10\), \(p=0.5\). Would you use binomPdf or binomCdf for \(\text{Pr}(X\ge 7)\)?</div>
+<button class="reveal-btn" data-ans="">Show answer</button><div class="a"><b>binomCdf</b> — it's a range, not a single value: binomCdf(10, 0.5, 7, 10).</div></div>
+<div class="qcard"><div class="q">R3. Write \(\text{Pr}(\text{at least one success})\) in terms of <span class="m">p</span> and <span class="m">n</span>, using the complement.</div>
+<button class="reveal-btn" data-ans="">Show answer</button><div class="a">\(1-\text{ Pr}(X=0)=1-(1-p)^{n}\). This is the key move for today's first example.</div></div>
+<div class="qcard"><div class="q">R4. (9F) Write \(\text{Pr}(A\mid B)\) as a fraction.</div>
+<button class="reveal-btn" data-ans="">Show answer</button><div class="a">\(\text{Pr}(A\mid B)=\dfrac{\text{Pr}(A\cap B)}{\text{Pr}(B)}\). Today's key move for Example 5.</div></div>
+</div>
+</section>
+<!-- 3b LEAST N: explanation + I Do -->
+<section class="slide" data-menu="I Do · Working backwards — finding the least n" id="s-leastn-ido">
+<div class="eyebrow">01 · Least number of trials</div>
+<h2><span class="phase-tag ido">I Do</span> Working backwards — finding the least <span class="m">n</span></h2>
+<div class="cols even">
+<div>
+<p>A spinner lands on red with probability 0.2. Find the least number of spins so that \(\text{Pr}(\text{at least one red})&gt;0.99\).</p>
+<button class="reveal-btn" data-steps="e4pre-steps">Reveal next step →</button>
+<ul class="steps" id="e4pre-steps">
+<li><span class="stepno">1</span><b>Find:</b> the least <span class="m">n</span> such that \(\text{Pr}(\text{at least one red})&gt;0.99\), given \(p=0.2\).</li>
+<li><span class="stepno">2</span>Flip it: \(\text{Pr}(X\ge 1)&gt;0.99\Leftrightarrow \text{ Pr}(X=0)&lt;0.01\).</li>
+<li><span class="stepno">3</span>Expand from the binomial formula: \(\begin{aligned}\text{Pr}(X=0) &amp;= {}^{n}\text{C}_{0}(0.2)^{0}(0.8)^{n} \\ &amp;= (0.8)^{n}\end{aligned}\) (only one term — just one way to get zero reds, so no roles to multiply).</li>
+<li><span class="stepno">4</span><span class="m">n</span> is stuck in the exponent — no algebraic solution. One way in: build a table and watch it cross 0.01:<br/>
+<table class="tbl">
+<tr><td><span class="m">n</span> = 19</td><td>(0.8)<sup>19</sup> ≈ 0.0144</td></tr>
+<tr><td><span class="m">n</span> = 20</td><td>(0.8)<sup>20</sup> ≈ 0.0115</td></tr>
+<tr><td><span class="m">n</span> = 21</td><td>(0.8)<sup>21</sup> ≈ <b>0.0092</b></td></tr>
+</table>
+</li>
+<li class="ans"><span class="stepno">5</span><b>Faster:</b> solve \((0.8)^{n}=0.01\) directly — <span class="syn">nSolve(0.8^n=0.01,n) → <span class="m">n</span>≈20.64</span> — decreasing, so round <b>up</b>: \(n=\mathbf{21}\) (matches the table: \(n=20\) still ≥ 0.01, \(n=21\) &lt; 0.01).</li>
+</ul>
+</div>
+<div>
+<div class="box defn"><span class="lbl">What these questions ask</span>
+<p>Given <span class="m">p</span> and a target probability, find the <b>smallest whole number</b> of trials <span class="m">n</span> that makes a condition on <span class="m">X</span> true. <span class="m">n</span> is the unknown — every binomial question so far has given you <span class="m">n</span>.</p>
+</div>
+<div class="box key"><span class="lbl">The method, in four steps</span>
+<ul>
+<li>Flip "at least" to its <b>complement</b> — far fewer terms to track as <span class="m">n</span> grows.</li>
+<li>Write that complement probability as an <b>expression in</b> <span class="m">n</span>.</li>
+<li>Turn the target into an <b>inequality</b> in <span class="m">n</span>.</li>
+<li>Solve <b>numerically</b>: solve the boundary equation directly on CAS with \(\text{nSolve}\) (fastest), or build a table if you want to see the trend. Either way, round to the next whole number in the direction the inequality needs — then check your neighbour to be sure.</li>
+</ul>
+</div>
+<div class="box flag"><span class="lbl">Why not just solve it algebraically?</span><p><span class="m">n</span> sits in the <b>exponent</b> — and once two or more terms are involved (like Example 4, next), it's a <b>coefficient</b> too. There's no clean way to isolate it, so a numeric search is the standard move.</p></div>
+</div>
+</div>
+</section>
+<!-- 4 EXAMPLE 4 least n -->
+<section class="slide" data-menu="We Do · Example 4" id="s-example4">
+<div class="eyebrow">02 · Least number of trials</div>
+<h2><span class="phase-tag wedo">We Do</span> Example 4</h2>
+<div class="cols even">
+<div>
+<p>The probability of winning a game is 0.25. What is the least number of games that must be played so that \(\text{Pr}(\text{win at least twice})&gt;0.9\)?</p>
+<button class="reveal-btn" data-steps="e4-steps">Reveal next step →</button>
+<ul class="steps" id="e4-steps">
+<li><span class="stepno">1</span><b>Find:</b> the least <span class="m">n</span> such that \(\text{Pr}(X\ge 2)&gt;0.9\), given \(p=0.25\).</li>
+<li><span class="stepno">2</span>Flip it: \(\text{Pr}(X\ge 2)&gt;0.9\Leftrightarrow \text{ Pr}(X&lt;2)&lt;0.1\) — that's the \(x=0\) and \(x=1\) terms.</li>
+<li><span class="stepno">3</span>Expand each term from the binomial formula, with \(p=0.25\):<br/>
+\(\begin{aligned}\text{Pr}(X=0) &amp;= {}^{n}\text{C}_{0}(0.25)^{0}(0.75)^{n} \\ &amp;= (0.75)^{n}\end{aligned}\)
+\(\begin{aligned}\text{Pr}(X=1) &amp;= {}^{n}\text{C}_{1}(0.25)^{1}(0.75)^{n-1} \\ &amp;= 0.25n(0.75)^{n-1}\end{aligned}\)
+          Add them: \(\text{Pr}(X&lt;2)=(0.75)^{n}+0.25n(0.75)^{n-1}\)
+</li>
+<li><span class="stepno">4</span>Two terms now, both with <span class="m">n</span> — still no algebraic shortcut. Solve directly on CAS: <span class="syn">nSolve(0.75^n+0.25·n·0.75^(n−1)=0.1,n,10,20) → <span class="m">n</span>≈14.1</span> decreasing, so round <b>up</b>: try \(n=15\).</li>
+<li class="ans"><span class="stepno">5</span>Check either side — <b><span class="m">n</span>=14:</b> \(\begin{aligned}\text{Pr}(X&lt;2) &amp;= (0.75)^{14}+14(0.25)(0.75)^{13} \\ &amp;= 0.0178+0.0833 \\ &amp;= 0.1011\end{aligned}\) too big, fails. <b><span class="m">n</span>=15:</b> \(\begin{aligned}\text{Pr}(X&lt;2) &amp;= (0.75)^{15}+15(0.25)(0.75)^{14} \\ &amp;= 0.0134+0.0669 \\ &amp;= 0.0803\end{aligned}\) &lt; 0.1, works → least \(n=\mathbf{15}\).</li>
+</ul>
+</div>
+<div>
+<div class="box key"><span class="lbl">Why flip to the complement?</span><p>"At least twice" covers \(x=2,3,4,\ldots\) — infinitely many terms as <span class="m">n</span> grows. Its complement, \(x=0\) or \(1\), is always just two terms. Flip whenever "at least" meets an unknown <span class="m">n</span>.</p></div>
+<div class="box flag"><span class="lbl">Why CAS, not algebra?</span><p><span class="m">n</span> appears both as an <b>exponent</b> and as a <b>coefficient</b> — there's no algebraic way to isolate it. nSolve finds a numeric root instead; bounding the search (here, between 10 and 20) keeps it on the sensible one rather than a stray root far away.</p></div>
+</div>
+</div>
+</section>
+<!-- 5 QUICK CHECK least n -->
+<section class="slide" data-menu="You Do · A simpler least-n, by hand">
+<div class="eyebrow">03 · Quick check</div>
+<h2><span class="phase-tag youdo">You Do</span> A simpler least-n, by hand</h2>
+<div class="qcard">
+<div class="q">How many times must a fair coin be tossed so that \(\text{Pr}(\text{at least one head})&gt;0.95\)?</div>
+<button class="reveal-btn" data-ans="">Show solution</button>
+<div class="a">
+<b>Find:</b> the least <span class="m">n</span> such that \(\text{Pr}(\text{at least one head})&gt;0.95\), given \(p=0.5\).<br/><br/>
+<b>Flip it:</b> \(\text{Pr}(X\ge 1)&gt;0.95\Leftrightarrow \text{ Pr}(X=0)&lt;0.05\). Only one complement term here (<span class="m">x</span> = 0), so no algebra needed — just try values of <span class="m">n</span> by hand:<br/><br/>
+\((0.5)^{1}=0.5\), \((0.5)^{2}=0.25\), \((0.5)^{3}=0.125\), \((0.5)^{4}=0.0625\), \((0.5)^{5}=0.03125\)<br/><br/>
+\((0.5)^{4}=0.0625\) is still ≥ 0.05, but \((0.5)^{5}=0.03125&lt;0.05\) — so least \(n=\mathbf{5}\).<br/><br/>
+<span>Cross-check on CAS: <span class="syn">nSolve(0.5^n=0.05,n) → <span class="m">n</span> ≈ 4.32</span> — decreasing, so round up to \(n=5\). Same answer either way.</span>
+</div>
+</div>
+</section>
+<!-- 5b CONDITIONAL: explanation + I Do -->
+<section class="slide" data-menu="I Do · When X itself is the condition">
+<div class="eyebrow">04 · Conditional probability, binomial-style</div>
+<h2><span class="phase-tag ido">I Do</span> When <span class="m">X</span> itself is the condition</h2>
+<div class="cols even">
+<div>
+<p>A factory machine produces a defective item with probability 0.1. In a sample of 6 items, find the probability that <b>exactly 1</b> is defective, <b>given</b> at least 1 is defective.</p>
+<button class="reveal-btn" data-steps="e5pre-steps">Reveal next step →</button>
+<ul class="steps" id="e5pre-steps">
+<li><span class="stepno">1</span><b>Find:</b> \(\text{Pr}(\text{exactly }1\text{ defective }\mid \text{ at least }1\text{ defective})\), given \(n=6\), \(p=0.1\).</li>
+<li><span class="stepno">2</span><b>Define X.</b> Let <span class="m">X</span> = number of defective items: binomial, \(n=6\), \(p=0.1\). <span class="m">A</span> = "exactly 1", <span class="m">B</span> = "at least 1".</li>
+<li><span class="stepno">3</span>Exactly 1 already means at least 1, so \(A\cap B=A\) — the numerator is just \(\text{Pr}(X=1)\).</li>
+<li><span class="stepno">4</span>\(\begin{aligned}\text{Pr}(X=1) &amp;= {}^{6}\text{C}_{1}(0.1)^{1}(0.9)^{5} \\ &amp;= 6\times 0.1\times 0.59049 \\ &amp;= 0.3543\end{aligned}\)</li>
+<li><span class="stepno">5</span>\(\begin{aligned}\text{Pr}(X\ge 1) &amp;= 1-(0.9)^{6} \\ &amp;= 1-0.5314 \\ &amp;= 0.4686\end{aligned}\)</li>
+<li class="ans"><span class="stepno">6</span>\(\text{Pr}(X=1\mid X\ge 1)=\dfrac{0.3543}{0.4686}\approx \mathbf{0.756}\).</li>
+</ul>
+</div>
+<div>
+<div class="box defn"><span class="lbl">What these questions ask</span>
+<p>9F's conditional formula, with a <b>binomial</b> doing the counting on both the top and bottom: restrict to "at least this many" successes, then ask about a more specific count within that restriction.</p>
+</div>
+<div class="box key"><span class="lbl">The method, in steps</span>
+<ul>
+<li>Define <span class="m">X</span>, then write <span class="m">A</span> (what's asked) and <span class="m">B</span> (the given condition) in terms of <span class="m">X</span>.</li>
+<li>Check whether <span class="m">A</span> <b>implies</b> <span class="m">B</span> — if so, \(A\cap B=A\), and the numerator is just \(\text{Pr}(A)\).</li>
+<li>Compute <span class="m">Pr(A)</span> and <span class="m">Pr(B)</span> separately with the binomial formula (and the complement, if "at least" is involved).</li>
+<li>Divide: \(\text{Pr}(A\mid B)=\text{ Pr}(A)\div \text{ Pr}(B)\).</li>
+</ul>
+</div>
+<div class="box flag"><span class="lbl">Nothing new about the conditional part</span><p>It's still 9F's \(\text{Pr}(A\mid B)=\dfrac{\text{Pr}(A\cap B)}{\text{Pr}(B)}\). The only new skill is using the binomial formula to get the two probabilities that feed into it.</p></div>
+</div>
+</div>
+</section>
+<!-- 6 EXAMPLE 5 conditional -->
+<section class="slide" data-menu="We Do · Example 5" id="s-example5">
+<div class="eyebrow">05 · Conditional probability, binomial-style</div>
+<h2><span class="phase-tag wedo">We Do</span> Example 5</h2>
+<div class="cols even">
+<div>
+<p>An archer scores a maximum with probability 0.4. Out of five shots, find the probability of exactly three maximums, <b>given</b> she scores at least one.</p>
+<button class="reveal-btn" data-steps="e5-steps">Reveal next step →</button>
+<ul class="steps" id="e5-steps">
+<li><span class="stepno">1</span><b>Find:</b> \(\text{Pr}(\text{exactly }3\mid \text{ at least }1)\), given \(n=5\), \(p=0.4\).</li>
+<li><span class="stepno">2</span>\(\begin{aligned}\text{Pr}(X=3) &amp;= {}^{5}\text{C}_{3}(0.4)^{3}(0.6)^{2} \\ &amp;= 10\times 0.064\times 0.36 \\ &amp;= 0.2304\end{aligned}\), where \({}^{5}\text{C}_{3}=10\), \((0.4)^{3}=0.064\), \((0.6)^{2}=0.36\).</li>
+<li><span class="stepno">3</span>9F: \(\begin{aligned}\text{Pr}(X=3\mid X&gt;0) &amp;= \dfrac{\text{Pr}(X=3)}{\text{Pr}(X&gt;0)}\end{aligned}\) (X = 3 already implies X &gt; 0, so the intersection is just \(\text{Pr}(X=3)\) — no extra work for the numerator).</li>
+<li><span class="stepno">4</span>\(\begin{aligned}\text{Pr}(X&gt;0) &amp;= 1-(0.6)^{5} \\ &amp;= 1-0.07776 \\ &amp;= 0.92224\end{aligned}\)</li>
+<li class="ans"><span class="stepno">5</span>\(\dfrac{0.2304}{0.92224}=0.2498\ldots \approx \mathbf{0.250}\).</li>
+</ul>
+</div>
+<div>
+<div class="box defn"><span class="lbl">Recall — 9F</span><p>\(\text{Pr}(A\mid B)=\dfrac{\text{Pr}(A\cap B)}{\text{Pr}(B)}\) — restrict to the world where <span class="m">B</span> happened, then ask about <span class="m">A</span>.</p></div>
+<div class="box key"><span class="lbl">Spotting <span class="m">A</span> ∩ <span class="m">B</span></span><p>Here \(A\) = "exactly 3" and \(B\) = "at least 1". Since scoring exactly 3 already means scoring at least 1, \(A\cap B=A\) — the numerator is just \(\text{Pr}(X=3)\), no extra work.</p></div>
+</div>
+</div>
+</section>
+<!-- 7 QUICK CHECK conditional -->
+<section class="slide" data-menu="You Do · One more conditional binomial">
+<div class="eyebrow">06 · Quick check</div>
+<h2><span class="phase-tag youdo">You Do</span> One more conditional binomial</h2>
+<div class="qcard">
+<div class="q">A biased coin lands heads with probability 0.3. It is tossed 4 times. Find \(\text{Pr}(\text{exactly }2\text{ heads }\mid \text{ at least }1\text{ head})\).</div>
+<button class="reveal-btn" data-ans="">Show solution</button>
+<div class="a"><b>Find:</b> \(\text{Pr}(\text{exactly }2\mid \text{ at least }1)\), given \(n=4\), \(p=0.3\).<br/><br/>\(\text{Pr}(X=2)={}^{4}\text{C}_{2}(0.3)^{2}(0.7)^{2}=0.2646\). \(\text{Pr}(X\ge 1)=1-(0.7)^{4}=0.7599\). \(\dfrac{0.2646}{0.7599}\approx \mathbf{0.348}\).</div>
+</div>
+</section>
+<!-- 8 EXPLORE -->
+<section class="slide" data-menu="The whole distribution — slide n and p">
+<div class="eyebrow">07 · Explore</div>
+<h2>🔎 The whole distribution — slide n and p</h2>
+<p class="lede"><b>Predict first:</b> for \(n=10\), \(p=0.3\), where will the peak be? What happens to the shape as <span class="m">p</span> → 0.5?</p>
+<div class="cols">
+<div class="graph-card">
+<svg id="g-binom" viewBox="0 0 720 340"></svg>
+</div>
+<div>
+<div class="ctrl">
+<label>number of trials <span class="m">n</span> <output id="bn-n-out">10</output></label>
+<input aria-label="n" id="bn-n" max="20" min="1" step="1" type="range" value="10"/>
+<label>success probability <span class="m">p</span> <output id="bn-p-out">0.30</output></label>
+<input aria-label="p" id="bn-p" max="0.95" min="0.05" step="0.05" type="range" value="0.3"/>
+<table class="tbl">
+<tr><td>most likely <span class="m">x</span></td><td id="bn-mode">—</td></tr>
+<tr><td>Pr at the peak</td><td id="bn-peak">—</td></tr>
+</table>
+<p>Peak sits near \(np\); the shape is symmetric when \(p=0.5\), skewed otherwise. (This mirrors Ex 11C Q17–18's CAS plots.)</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 9 EXAM STYLE -->
+<section class="slide" data-menu="We Do · Example 7 — exam style" id="s-example7">
+<div class="eyebrow">08 · Exam style · Binomial, symbolically</div>
+<h2><span class="phase-tag wedo">We Do</span> Example 7 — exam style</h2>
+<p class="lede">Modelled on VCAA 2023 Exam 2, Section A, Q8 (1 mark, multiple choice) — the original gave five expressions to choose from; presented here as a full derivation so the algebra is visible.</p>
+<div class="cols even">
+<div>
+<p>A box contains <span class="m">g</span> green balls and <span class="m">r</span> red balls, where \(g\ne r\). A ball is selected at random, its colour noted, then <b>replaced</b>. This is repeated <b>8</b> times. Find the probability that a green ball is selected <b>at least once</b>.</p>
+</div>
+<div>
+<button class="reveal-btn" data-steps="e7-steps">Reveal next step →</button>
+<ul class="steps" id="e7-steps">
+<li><span class="stepno">1</span><b>Find:</b> an expression for \(\text{Pr}(\text{at least one green ball})\) in 8 selections, in terms of <span class="m">g</span> and <span class="m">r</span>.</li>
+<li><span class="stepno">2</span><b>Define X.</b> Replacement keeps <span class="m">p</span> constant → binomial. Let <span class="m">X</span> = number of green balls in 8 selections: \(n=8\) trials, \(p=\dfrac{g}{g+r}\).</li>
+<li><span class="stepno">3</span><b>"At least once" → complement:</b> \(\text{Pr}(X\ge 1)=1-\text{ Pr}(X=0)\).</li>
+<li><span class="stepno">4</span>\(\text{Pr}(X=0)\) means all 8 selections are red. Substitute \(x=0\): \(\begin{aligned}\text{Pr}(X=0) &amp;= {}^{8}\text{C}_{0}p^{0}(1-p)^{8} \\ &amp;= (1-p)^{8} \\ &amp;= \dfrac{r}{g+r}^{8}\end{aligned}\) (<sup>8</sup>C<sub>0</sub> and <span class="m">p</span><sup>0</sup> both collapse to 1; then \(1-p=\dfrac{r}{g+r}\)).</li>
+<li class="ans"><span class="stepno">5</span>\(\begin{aligned}\text{Pr}(X\ge 1) &amp;= 1-\dfrac{r}{g+r}^{8}\end{aligned}\)</li>
+</ul>
+<div class="box key"><span class="lbl">Keep the roles separate</span><p>The formula's <span class="m">n</span> is always the <b>number of trials</b> (here, 8). The story's own counts — <span class="m">g</span> green, <span class="m">r</span> red — only ever appear inside <span class="m">p</span>. Naming them differently from <span class="m">n</span> from the start avoids a mix-up later.</p></div>
+</div>
+</div>
+</section>
+<!-- 10 HINGE -->
+<section class="slide" data-menu="Check · Hinge question — everyone shows an answer">
+<div class="eyebrow">Check · <b>Mini-whiteboards</b></div>
+<h2><span class="phase-tag wedo">Check</span> Hinge question — everyone shows an answer</h2>
+<div class="box try"><span class="lbl">Whiteboards</span>On your whiteboard write <b>A</b>, <b>B</b>, <b>C</b> or <b>D</b>. On the count of three, <b>hold it up</b> — everyone answers at once.</div>
+<div class="qcard">
+<div class="q">To find the least <span class="m">n</span> such that \(\text{Pr}(X\ge 1)&gt;0.99\) for \(p=0.1\), which inequality should you solve?</div>
+<div class="opts mc">
+<div class="opt"><b>A</b><span>\((0.9)^{n}&gt;0.99\)</span></div>
+<div class="opt"><b>B</b><span>\((0.9)^{n}&lt;0.01\)</span></div>
+<div class="opt"><b>C</b><span>\((0.1)^{n}&lt;0.01\)</span></div>
+<div class="opt"><b>D</b><span>\(n(0.1)(0.9)^{n-1}&lt;0.01\)</span></div>
+</div>
+<button class="reveal-btn" data-ans="">Show answer</button>
+<div class="a"><b>Answer: B.</b> \(\text{Pr}(X\ge 1)=1-(1-p)^{n}=1-(0.9)^{n}&gt;0.99\Leftrightarrow (0.9)^{n}&lt;0.01\). <b>A</b> forgot to flip the inequality after complementing; <b>C</b> used the wrong base (<span class="m">p</span> instead of <span class="m">1−p</span>); <b>D</b> is the \(x=1\) term, relevant to an "at least two" problem, not "at least one".</div>
+</div>
+</section>
+<!-- 11 SUMMARY -->
+<section class="slide" data-menu="Least-n, conditional &amp; symbolic — what to remember">
+<div class="eyebrow">09 · Summary — Part 2</div>
+<h2>Least-n, conditional &amp; symbolic — what to remember</h2>
+<div class="cols even">
+<div class="box example"><span class="lbl">Least n</span>
+<ul>
+<li>"At least" + unknown <span class="m">n</span> → flip to the complement first.</li>
+<li><span class="m">n</span> appears as both exponent and coefficient → solve numerically, not algebraically.</li>
+</ul>
+</div>
+<div class="box key"><span class="lbl">Conditional binomial</span>
+<ul>
+<li>It's still 9F: \(\text{Pr}(A\mid B)=\text{ Pr}(A\cap B)/\text{ Pr}(B)\).</li>
+<li>Check whether <span class="m">A</span> already implies <span class="m">B</span> — if so, \(A\cap B=A\) and there's no extra work.</li>
+</ul>
+</div>
+</div>
+<div class="box flag"><span class="lbl">Symbolic questions</span><p>Same four conditions, same formula — just keep the story's own labels (like <span class="m">g</span> and <span class="m">r</span>) separate from the formula's <span class="m">n</span>, <span class="m">p</span>, <span class="m">x</span>.</p></div>
+</section>
+<!-- 12 INDEPENDENT -->
+<section class="slide" data-menu="You Do · Exercise 11C — Part 2 set">
+<div class="eyebrow">10 · Independent practice</div>
+<h2><span class="phase-tag youdo">You Do</span> Exercise 11C — Part 2 set</h2>
+<div class="cols even">
+<div class="box example"><span class="lbl">Set work</span>
+<p><b>Exercise 11C</b> — Q12, 17, 21–23</p>
+<p><b>Required (minimum):</b> Q12, 21, 22. Probabilities to 3 d.p.; define <span class="m">X</span>, <span class="m">n</span>, <span class="m">p</span> in every answer.</p>
+</div>
+<div class="box example"><span class="lbl">What each builds</span>
+<ul>
+<li><b>Q12</b> small n by hand, exact/4 d.p. (same muscle as Part 1's Example 3).</li>
+<li><b>Q17</b> plotting the distribution (the explorer, on CAS).</li>
+<li><b>Q21–23</b> least <span class="m">n</span> and conditional binomial (Examples 4, 5).</li>
+</ul>
+</div>
+</div>
+<div class="box flag"><span class="lbl">Quick reference</span><div class="head-meta"><span class="pill">at least once: \(1-(1-p)^{n}\)</span> <span class="pill">least <span class="m">n</span>: flip, then solve numerically</span> <span class="pill">conditional: Pr(A∩B)/Pr(B)</span></div></div>
+</section>
+<!-- 13 EXIT -->
+<section class="slide exit-slide" data-menu="Exit ticket">
+<div class="exit-wrap">
+<h2>🎟 Exit ticket (optional)</h2>
+<p class="lede">Last 5 minutes — this wraps 11C.</p>
+<ol>
+<li>\(p=0.2\), \(n=3\). Find Pr(at least one success).</li>
+<li>Write (but don't solve) the inequality you'd use to find the least <span class="m">n</span> so that \(\text{Pr}(\text{at least one success})&gt;0.995\) when \(p=0.15\).</li>
+<li>In your own words, when does a conditional binomial question simplify because \(A\cap B=A\)?</li>
+</ol>
+<p class="note">Key: 1) \(1-(0.8)^{3}=0.488\)   2) \((0.85)^{n}&lt;0.005\)   3) when the event in the numerator is a subset of the event you're conditioning on.   Next: chapter reviews → Hurdle 10C 11AC.</p>
+</div>
+</section>
+
+</main>
+
+<div class="keyhint"><span class="key">&rarr;</span> reveals then advances &middot; <span class="key">&larr;</span> back &middot; <span class="key">M</span> slide menu &middot; <span class="key">F</span> fullscreen &middot; tools on the right edge</div>
+<div class="chrome">
+  <button class="navbtn" data-nav="prev" aria-label="Previous slide">&larr;</button>
+  <span class="counter">1 / 15</span>
+  <button class="navbtn" data-nav="next" aria-label="Next slide">&rarr;</button>
+  <button class="navbtn menubtn" aria-label="Slide menu">&#9776;</button>
+</div>
+<div class="slidemenu" hidden>
+  <button class="menuclose" aria-label="Close menu">&times;</button>
+  <h2>11C · Part 2 of 2 · Least-n, conditional &amp; exam-style &mdash; slide overview</h2>
+  <div class="menugrid"></div>
+</div>
+
+<script src="../../assets/js/probgfx.js"></script>
+<script>
+/* ===== 11C deck-specific graphics ===== */
+const MUT='var(--muted)';
+function nCr(n,r){ if(r<0||r>n)return 0; r=Math.min(r,n-r); let v=1; for(let i=0;i<r;i++){v=v*(n-i)/(i+1);} return Math.round(v); }
+function txtX(svg,x,y,s,size,color,bold,anchor,serif){
+  const t=el('text',{x:x,y:y,'font-size':size||15,'text-anchor':anchor||'start',
+    fill:color||INK,'font-weight':bold?700:400,'font-family':serif?"Georgia,serif":"'Source Sans 3',sans-serif"},svg);
+  t.textContent=s; return t;
+}
+function drawBinomBars(svg,n,p,opts){
+  opts=opts||{};
+  const base=opts.base||280, ox=opts.ox||70, avail=opts.avail||580, maxH=opts.maxH||230;
+  const probs=[]; let pm=0, mode=0;
+  for(let x=0;x<=n;x++){ const pr=nCr(n,x)*Math.pow(p,x)*Math.pow(1-p,n-x); probs.push(pr); if(pr>pm){pm=pr;mode=x;} }
+  const bw=Math.min(56,avail/(n+1)-8), scale=maxH/pm;
+  probs.forEach((pr,x)=>{
+    const cx=ox+(x+0.5)*(avail/(n+1));
+    const h=Math.max(1.5,pr*scale);
+    el('rect',{x:cx-bw/2,y:base-h,width:bw,height:h,fill:x===mode?'var(--neg)':'var(--accent)',rx:3},svg);
+    if(n<=12||x%2===0) txtX(svg,cx,base+18,String(x),Math.min(14,Math.max(11,20-n*0.5)),MUT,x===mode,'middle');
+    if(pr*scale>16&&n<=10) txtX(svg,cx,base-h-6,pr.toFixed(pr<0.01?3:2),Math.max(11,14-n*0.25),INK,false,'middle');
+  });
+  return {mode:mode,peak:pm,probs:probs};
+}
+
+/* title: binomial bars n=7 p=0.4 */
+(function(){
+  const svg=document.getElementById('g-title');
+  drawBinomBars(svg,7,0.4,{base:190,maxH:150,ox:80,avail:480});
+  txtX(svg,320,222,'X = rainy days in a week, n = 7, p = 0.4',14.5,MUT,false,'middle');
+  txtX(svg,600,100,'peak near np',15,'var(--accent-warm)',true,'middle');
+})();
+
+/* explorer */
+(function(){
+  const svg=document.getElementById('g-binom');
+  const S=id=>document.getElementById(id);
+  function build(){
+    svg.innerHTML='';
+    const n=+S('bn-n').value, p=+S('bn-p').value;
+    const r=drawBinomBars(svg,n,p,{base:290,maxH:240,ox:70,avail:580});
+    txtX(svg,360,326,'x = number of successes, n = '+n+', p = '+p.toFixed(2),14.5,MUT,false,'middle');
+    S('bn-n-out').textContent=n;
+    S('bn-p-out').textContent=p.toFixed(2);
+    S('bn-mode').textContent=r.mode+'  (np = '+(n*p).toFixed(1)+')';
+    S('bn-peak').textContent=r.peak.toFixed(3);
+  }
+  S('bn-n').addEventListener('input',build);
+  S('bn-p').addEventListener('input',build);
+  build();
+})();
+</script>
+<script src="../../assets/js/deck.js" defer></script>
+<script src="../../assets/js/teachtools.js" defer></script>
+</body>
+</html>

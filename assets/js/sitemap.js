@@ -10,7 +10,7 @@
      p = PDF
    ============================================================ */
 window.SITEMAP = {
- "generated": "2026-12-01",
+ "generated": "2026-12-02",
  "tree": [
   {
    "t": "Home",
@@ -1057,6 +1057,94 @@ window.SITEMAP = {
      "t": "Mathematical Methods",
      "c": [
       {
+       "t": "Chapter 2 · Linear Relationships",
+       "h": "year11-methods/chapter-2/index.html",
+       "u": 1,
+       "c": [
+        {
+         "t": "Lessons",
+         "g": 1,
+         "c": [
+          {
+           "t": "2B — Gradient and the angle of slope",
+           "h": "year11-methods/chapter-2/2B_Gradient_of_a_Straight_Line_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "2H — Simultaneous linear equations",
+           "h": "year11-methods/chapter-2/2H_Simultaneous_Linear_Equations_Slides.html",
+           "k": "methods"
+          }
+         ]
+        }
+       ],
+       "k": "methods"
+      },
+      {
+       "t": "Chapter 3 · Quadratics",
+       "h": "year11-methods/chapter-3/index.html",
+       "u": 1,
+       "c": [
+        {
+         "t": "Lessons",
+         "g": 1,
+         "c": [
+          {
+           "t": "3D — Graphing quadratics",
+           "h": "year11-methods/chapter-3/3D_Graphing_Quadratics_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "3E — Completing the square and turning points",
+           "h": "year11-methods/chapter-3/3E_Completing_the_Square_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "3F — Graphing quadratics in polynomial form",
+           "h": "year11-methods/chapter-3/3F_Graphing_Quadratics_in_Polynomial_Form_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "3G — Solving quadratic inequalities",
+           "h": "year11-methods/chapter-3/3G_Solving_Quadratic_Inequalities_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "3H — The general quadratic formula",
+           "h": "year11-methods/chapter-3/3H_The_General_Quadratic_Formula_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "3I — The discriminant",
+           "h": "year11-methods/chapter-3/3I_The_Discriminant_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "3J — Solving simultaneous linear and quadratic equations",
+           "h": "year11-methods/chapter-3/3J_Simultaneous_Linear_and_Quadratic_Equations_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "3K — Families of quadratic polynomial functions",
+           "h": "year11-methods/chapter-3/3K_Families_of_Quadratic_Functions_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "3L — Quadratic models",
+           "h": "year11-methods/chapter-3/3L_Quadratic_Models_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "Domain & range — Interval notation and restricted graphs",
+           "h": "year11-methods/chapter-3/Domain_and_Range_Slides.html",
+           "k": "methods"
+          }
+         ]
+        }
+       ],
+       "k": "methods"
+      },
+      {
        "t": "Chapter 9 · Probability",
        "h": "year11-methods/chapter-9/index.html",
        "u": 1,
@@ -1067,31 +1155,62 @@ window.SITEMAP = {
          "c": [
           {
            "t": "9A — Sample Spaces and Probability",
-           "h": "year11-methods/chapter-9/9A_Sample_Spaces_and_Probability_Slides.html"
+           "h": "year11-methods/chapter-9/9A_Sample_Spaces_and_Probability_Slides.html",
+           "k": "methods"
           },
           {
            "t": "9B — Estimating Probabilities",
-           "h": "year11-methods/chapter-9/9B_Estimating_Probabilities_Slides.html"
+           "h": "year11-methods/chapter-9/9B_Estimating_Probabilities_Slides.html",
+           "k": "methods"
           },
           {
            "t": "9C — Multi-stage Experiments",
-           "h": "year11-methods/chapter-9/9C_Multi_Stage_Experiments_Slides.html"
+           "h": "year11-methods/chapter-9/9C_Multi_Stage_Experiments_Slides.html",
+           "k": "methods"
           },
           {
            "t": "9D — Combining Events",
-           "h": "year11-methods/chapter-9/9D_Combining_Events_Slides.html"
+           "h": "year11-methods/chapter-9/9D_Combining_Events_Slides.html",
+           "k": "methods"
           },
           {
            "t": "9E — Probability Tables",
-           "h": "year11-methods/chapter-9/9E_Probability_Tables_Slides.html"
+           "h": "year11-methods/chapter-9/9E_Probability_Tables_Slides.html",
+           "k": "methods"
           },
           {
            "t": "9F — Conditional Probability",
-           "h": "year11-methods/chapter-9/9F_Conditional_Probability_Slides.html"
+           "h": "year11-methods/chapter-9/9F_Conditional_Probability_Slides.html",
+           "k": "methods"
           },
           {
            "t": "9G — Independent Events",
-           "h": "year11-methods/chapter-9/9G_Independent_Events_Slides.html"
+           "h": "year11-methods/chapter-9/9G_Independent_Events_Slides.html",
+           "k": "methods"
+          }
+         ]
+        }
+       ],
+       "k": "methods"
+      },
+      {
+       "t": "Chapter 10 · Counting Methods",
+       "h": "year11-methods/chapter-10/index.html",
+       "u": 1,
+       "c": [
+        {
+         "t": "Lessons",
+         "g": 1,
+         "c": [
+          {
+           "t": "10A–10B — Counting Principles & Arrangements",
+           "h": "year11-methods/chapter-10/10AB_Counting_Principles_Prep_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "10C — Selections",
+           "h": "year11-methods/chapter-10/10C_Selections_Slides.html",
+           "k": "methods"
           }
          ]
         }
@@ -1109,11 +1228,18 @@ window.SITEMAP = {
          "c": [
           {
            "t": "11A — Discrete Random Variables",
-           "h": "year11-methods/chapter-11/11A_Discrete_Random_Variables_Slides.html"
+           "h": "year11-methods/chapter-11/11A_Discrete_Random_Variables_Slides.html",
+           "k": "methods"
           },
           {
-           "t": "11C — The Binomial Distribution",
-           "h": "year11-methods/chapter-11/11C_Binomial_Distribution_Slides.html"
+           "t": "11C (Part 1) — Recognising & Calculating",
+           "h": "year11-methods/chapter-11/11C_Binomial_Distribution_Part1_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "11C (Part 2) — Least-n, Conditional & Exam-style",
+           "h": "year11-methods/chapter-11/11C_Binomial_Distribution_Part2_Slides.html",
+           "k": "methods"
           }
          ]
         }
