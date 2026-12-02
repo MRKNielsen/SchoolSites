@@ -22,6 +22,12 @@ const CHECK = process.argv.includes("--check");
 const course = JSON.parse(fs.readFileSync(DATA, "utf8"));
 const OUT = path.join(ROOT, course.out);
 
+/* Display label for a topic. A topic may carry an explicit "label"
+   (e.g. "Orientation"); those sit outside the Topic 1..N numbering so
+   adding one never renumbers the topics that follow. */
+const TOPIC_NUMS = (() => { let n = 0; return course.topics.map(tp => tp.label ? null : ++n); })();
+const labelOf = i => course.topics[i].label || ("Topic " + TOPIC_NUMS[i]);
+
 /* ---------- helpers ---------- */
 const esc = s => String(s)
   .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -113,7 +119,7 @@ function homePage() {
     const meta = [tp.chapters, tp.weeks.length + (tp.weeks.length === 1 ? " week" : " weeks")]
       .concat(tp.assessed ? [tp.assessed] : []).join(" · ");
     return `    <a class="topic" href="${tp.slug}.html">
-      <span class="tp-eyebrow">Topic ${i + 1} · Unit ${tp.unit} · ${esc(weeksLabel(tp.weeks))}</span>
+      <span class="tp-eyebrow">${esc(labelOf(i))}${tp.unit ? " · Unit " + esc(tp.unit) : ""} · ${esc(weeksLabel(tp.weeks))}</span>
       <span class="tp-title">${esc(tp.title)}</span>
       <span class="tp-meta">${esc(meta)}</span>
     </a>`;
@@ -164,18 +170,18 @@ ${items}
 function topicPage(tp, i) {
   const prev = course.topics[i - 1], next = course.topics[i + 1];
   const pager = [
-    prev ? `    <a class="ch-open" href="${prev.slug}.html">&larr; Topic ${i}: ${esc(prev.title)}</a>`
+    prev ? `    <a class="ch-open" href="${prev.slug}.html">&larr; ${esc(labelOf(i - 1))}: ${esc(prev.title)}</a>`
          : `    <a class="ch-open" href="./">&larr; Course home</a>`,
-    next ? `    <a class="ch-open" href="${next.slug}.html">Topic ${i + 2}: ${esc(next.title)} &rarr;</a>`
+    next ? `    <a class="ch-open" href="${next.slug}.html">${esc(labelOf(i + 1))}: ${esc(next.title)} &rarr;</a>`
          : `    <a class="ch-open" href="./">Course home &rarr;</a>`
   ].join("\n");
-  const sub = ["Specialist " + course.year, "Unit " + tp.unit, weeksLabel(tp.weeks), tp.chapters].join(" · ");
+  const sub = ["Specialist " + course.year, tp.unit ? "Unit " + tp.unit : null, weeksLabel(tp.weeks), tp.chapters].filter(Boolean).join(" · ");
 
-  return head(`Topic ${i + 1} · ${tp.title} | Specialist Maths ${course.year}`) + `
+  return head(`${labelOf(i)} · ${tp.title} | Specialist Maths ${course.year}`) + `
 <header class="hub-head">
   <div class="head-row">
     <div>
-      <h1>Topic ${i + 1} — ${esc(tp.title)}</h1>
+      <h1>${esc(labelOf(i))} — ${esc(tp.title)}</h1>
       <p>${esc(sub)}</p>
     </div>
     <a href="./" class="backlink">&#8592; All topics</a>
@@ -199,7 +205,7 @@ ${tp.weeks.map(weekHTML).join("\n")}
 ${pager}
   </nav>
 </main>
-` + foot(`Topic ${i + 1} · ${tp.title} · ${course.footer}`);
+` + foot(`${labelOf(i)} · ${tp.title} · ${course.footer}`);
 }
 
 /* ---------- write / check ---------- */
