@@ -83,9 +83,10 @@ const head = title => `<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${esc(title)}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Bitter:wght@500;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/css/tokens.css">
 <link rel="stylesheet" href="../../assets/css/hub.css">
+<link rel="stylesheet" href="../../assets/css/workbook.css">
 <link rel="stylesheet" href="../../assets/css/sitenav.css">
 <script src="../../assets/js/sitenav.js" defer></script>
 <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
@@ -94,7 +95,7 @@ const head = title => `<!DOCTYPE html>
 <link rel="manifest" href="../../site.webmanifest">
 <meta name="theme-color" content="#24576f">
 </head>
-<body class="hub-page ${esc(course.theme)}">
+<body class="hub-page ${esc(course.theme)} workbook ${esc(course.workbook || 'wb-specialist')}">
 `;
 
 const foot = text => `

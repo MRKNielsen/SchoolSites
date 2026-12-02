@@ -1878,12 +1878,24 @@ Recap slide to `.exit-slide`) are written down there.
   - [ ] Quiz + gated solutions *(can defer to a second pass)*
 
 - [ ] **Port `year11-methods` chapter-9 and chapter-11 off inline
-      styles. M** Nine decks, the last inline-styled content in the repo.
+      styles. M** *(in progress — Claude for Kodie, 2026-12-02)* Nine decks, the last inline-styled content in the repo.
       Both chapter indexes were already ported to `course.css`, so it's
       the decks only. Same recipe as Forces, plus: these are maths decks,
       so check every MathJax config block has the `startup.pageReady`
       hook and that no deck carries its own copy of `tex-svg.js` instead
       of the vendored one.
+      *Scoped 2026-12-02:* none of the nine load MathJax at all — maths is
+      CSS markup (~1,040 `.m`, ~780 `.mu`, 174 numeric `.fr` fractions,
+      which become `\dfrac`). Each carries ~12 KB of inline CSS, ~14 KB of
+      its own nav JS (`go()`, `data-ans` / `data-step-list` /
+      `data-ans-panel` reveals) plus a runtime `Graph` class that draws
+      the SVG figures and slider widgets (`.ctrl`), and 22–34 inline
+      `style=` attributes. Most classes exist in deck.css; no canonical
+      equivalent yet for `.tip`, `.defbox`/`.dlab`, `.qchip`, `.qparts`,
+      `.facts`, `.rd`, `.slim`, `.qrefrow`, `.note-key`, `.mbanner`,
+      `.title-wave` — map to `.box.hint`, `.box.defn` etc. where the role
+      matches rather than adding components. Once ported, remove
+      sitenav.js's `go()` fallback (see CLAUDE.md, in-lesson search).
 
 - [ ] **Handwriting Tasks → worksheets. M**
       20 docx literacy tasks. Nine map onto bio-ecosystems topics
