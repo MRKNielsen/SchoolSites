@@ -120,6 +120,10 @@
     rec.btn.textContent = done ? "Reset \u21ba" : rec.label;
   }
   function syncAnsBtn(a) {
+    // a question card whose answer is up carries .revealed (multiple-choice
+    // cards use it to ring the right option)
+    const card = a.closest(".qcard");
+    if (card) card.classList.toggle("revealed", a.classList.contains("shown"));
     const rec = ansBtns.get(a);
     if (rec) rec.btn.textContent = a.classList.contains("shown") ? "Hide \u2715" : rec.label;
   }

@@ -158,6 +158,16 @@ Optional modules — link only when a deck uses them:
   scheme with **no hex literals in the deck** — don't add any. These
   helpers were copied byte-for-byte into all nine decks before; fix a bug
   once, here.
+- `assets/js/graphlib.js` — the coordinate-plane helpers for the Year 11
+  Methods decks in `year11-methods/chapter-2` and `chapter-3`: `Graph`
+  (axes, grid, `.curve .seg .arrow .point .label .angle .poly .area`), the
+  declarative `G(svgId, listId, axesOpts, layers)` builder, `stageSync()`
+  (a layer with `s:N` appears once N steps are showing — it follows
+  `data-shown`, which deck.js keeps on every `.steps` list) and the palette
+  as token references. A classic script linked straight before the deck's
+  own `<script>`, which holds only that lesson's graphs. **Don't load it
+  with `probgfx.js`** — both define `Graph`; probgfx is the smaller class
+  the probability chapters use. Same no-hex rule as probgfx.
 - `deck.js` also supports two optional behaviours on a `.steps` list:
   `<li data-part="a">` groups steps into parts (once a part has started,
   the other parts' steps are hidden, so each part of a worked example gets

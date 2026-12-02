@@ -1893,6 +1893,14 @@ Recap slide to `.exit-slide`) are written down there.
       `10AB_…_No_WWE_Warmup` variant (17 slides, same deck minus the WWE
       slide) — swap it in by re-running the port on that file if wanted.
       Nine decks became thirteen; no inline-styled content is left.
+      **Chapters 2 and 3 added 2026-12-02** from `HTML Lessons` (2B, 2H;
+      3D–3L and Domain & Range — 12 decks): a different deck family (own
+      `Graph`/`G()` helper, hinge multiple choice, `.sk` answer sketches),
+      so `assets/js/graphlib.js` and a block of components in deck.css
+      (`.hopt`, `.qstate`, `.qgrid`, `.ansrow`, `svg.sk`, `.vocab`…); deck.js
+      now puts `.revealed` on a `.qcard` once its answer is up. The classroom
+      timer in the sources is dropped (teachtools has one). Each source's
+      older V1/V2 copies in the `SS` folders were not used.
       Both chapter indexes were already ported to `course.css`, so it's
       the decks only. Same recipe as Forces, plus: these are maths decks,
       so check every MathJax config block has the `startup.pageReady`
