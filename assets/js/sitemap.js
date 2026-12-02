@@ -1067,7 +1067,8 @@ window.SITEMAP = {
          "c": [
           {
            "t": "9A — Sample Spaces and Probability",
-           "h": "year11-methods/chapter-9/9A_Sample_Spaces_and_Probability_Slides.html"
+           "h": "year11-methods/chapter-9/9A_Sample_Spaces_and_Probability_Slides.html",
+           "k": "methods"
           },
           {
            "t": "9B — Estimating Probabilities",

@@ -1878,7 +1878,10 @@ Recap slide to `.exit-slide`) are written down there.
   - [ ] Quiz + gated solutions *(can defer to a second pass)*
 
 - [ ] **Port `year11-methods` chapter-9 and chapter-11 off inline
-      styles. M** Nine decks, the last inline-styled content in the repo.
+      styles. M** *(in progress — George, 2026-12-02: pilot 9A first, then
+      the other eight; maths to MathJax, shared helpers in
+      `assets/js/probgfx.js`, slide-jump menu + teachtools)* Nine decks,
+      the last inline-styled content in the repo.
       Both chapter indexes were already ported to `course.css`, so it's
       the decks only. Same recipe as Forces, plus: these are maths decks,
       so check every MathJax config block has the `startup.pageReady`

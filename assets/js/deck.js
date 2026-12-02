@@ -14,6 +14,8 @@
    - "R" key does the same reveal without any chance of advancing
    - A "deck:goto" event ({detail: {slide: index}}) jumps to a slide;
      the nav drawer's in-lesson search uses it
+   - Optional on .steps lists: li[data-part] paged steps and
+     li[data-reveal-svg] diagram-layer reveals (see syncStepExtras)
    ============================================================ */
 (function () {
   "use strict";
@@ -73,7 +75,30 @@
     const left = s.querySelector(".frag:not(.on)");
     s.querySelectorAll(".reveal-btn[data-frag]").forEach(b => b.classList.toggle("done", !left));
   }
+  /* Two optional behaviours on a .steps list, both driven by what is
+     currently .shown, so buttons, arrow keys and the reset on leaving a
+     slide all agree:
+       - paged steps: <li data-part="x"> items are grouped by part; once a
+         part has started, items of the other parts are hidden, so each
+         part of a worked example gets the whole slide to itself.
+       - <li data-reveal-svg="id"> toggles .revealed on the SVG element
+         with that id while the step is shown (see svg .gated in deck.css). */
+  function syncStepExtras(list) {
+    const items = Array.from(list.querySelectorAll(":scope > li"));
+    if (items.some(li => li.dataset.part)) {
+      let hi = -1;
+      items.forEach((li, i) => { if (li.classList.contains("shown")) hi = i; });
+      const part = hi >= 0 ? items[hi].dataset.part : null;
+      items.forEach(li => { li.style.display = (part === null || li.dataset.part === part) ? "" : "none"; });
+    }
+    items.forEach(li => {
+      if (!li.dataset.revealSvg) return;
+      const t = document.getElementById(li.dataset.revealSvg);
+      if (t) t.classList.toggle("revealed", li.classList.contains("shown"));
+    });
+  }
   function syncStepBtn(list) {
+    if (list) syncStepExtras(list);
     const rec = list && stepBtns.get(list);
     if (!rec) return;
     const done = list.querySelector(":scope > li") && !list.querySelector(":scope > li:not(.shown)");

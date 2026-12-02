@@ -459,6 +459,41 @@ table.tbl.vocab td:nth-child(2) { font-style: italic; color: var(--muted); white
 .chooser.on .opt.correct { background: color-mix(in srgb, var(--pos) 13%, #fff); border-color: var(--pos); }
 .chooser.on .opt.correct b::after { content: " \2713"; color: var(--pos); }
 
+/* Multiple-choice (hinge / predict) options: letter and answer on one
+   line, answer in full ink — .opts.mc > .opt > b + span */
+.opts.mc { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.opts.mc .opt b { display: inline; margin-right: .4em; color: var(--accent-dark); }
+.opts.mc .opt span { display: inline; font-size: 1em; color: var(--ink); margin-top: 0; }
+
+/* Mode / region buttons that drive a diagram. Deliberately NOT .reveal-btn:
+   deck.js wires every .reveal-btn to a step list or an answer. */
+.btnrow { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.vbtn {
+  border: 1.5px solid var(--ink); background: var(--card); color: var(--ink);
+  padding: 8px 16px; border-radius: 999px; font-family: inherit;
+  font-size: 14.5px; font-weight: 600; cursor: pointer;
+}
+.vbtn:hover { background: var(--line); }
+
+/* Calculator syntax line (TI-Nspire CAS input): monospace, violet like
+   .box.cas so it reads as "type this" */
+.syn {
+  display: block; font-family: var(--font-mono); font-size: 16px; word-break: break-word;
+  background: color-mix(in srgb, var(--cas) 9%, var(--card));
+  border: 1.5px solid color-mix(in srgb, var(--cas) 40%, var(--card));
+  border-radius: var(--radius-sm); padding: 8px 12px; margin: 6px 0; color: var(--ink);
+}
+
+/* Probability-distribution table: highlighted cells for the outcomes an
+   event picks out. .hi-b = one event, .hi-ab = the overlap of two. The
+   .legend .sw swatches name the colours. */
+table.tbl td.hi-b  { background: color-mix(in srgb, var(--accent) 12%, var(--card)); color: var(--accent-dark); font-weight: 700; }
+table.tbl td.hi-ab { background: color-mix(in srgb, var(--accent-warm) 22%, var(--card)); color: var(--ink); font-weight: 700; }
+.pxc { display: inline-block; min-width: 3.4em; font-weight: 700; color: var(--accent-dark); }
+.legend .sw { display: inline-block; width: 13px; height: 13px; border-radius: 3px; vertical-align: -2px; }
+.legend .sw.hi-b  { background: color-mix(in srgb, var(--accent) 12%, var(--card)); border: 1px solid var(--accent); }
+.legend .sw.hi-ab { background: color-mix(in srgb, var(--accent-warm) 22%, var(--card)); border: 1px solid var(--accent-warm); }
+
 /* Part-by-part worked example */
 .parts { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
 .ptab {
@@ -598,6 +633,11 @@ table.tbl.exact tr:last-child td { border-bottom: 2px solid var(--accent-dark); 
 svg .vanish { opacity: 1; transition: opacity .4s ease; }
 svg .vanish:has(~ .frag.on) { opacity: 0; }
 
+/* Diagram layer switched on by a step: <li data-reveal-svg="hl-B"> in a
+   .steps list adds .revealed to the element with that id (deck.js). */
+svg .gated { opacity: 0; transition: opacity .45s ease; }
+svg .gated.revealed { opacity: 1; }
+
 /* Diagram layer paired to a prose fragment in the other column, where
    document order can't give the right sequence. Opts out of deck.js's
    frag count; a tiny per-deck script mirrors .on across from the prose. */
@@ -665,6 +705,8 @@ input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
   .deck::after { display: none; }
   .qcard .a, .box > .a { display: block !important; }
   .steps li, .frag { opacity: 1 !important; visibility: visible !important; transform: none !important; }
+  .steps > li[data-part] { display: block !important; }
+  svg .gated { opacity: 1 !important; }
   .partpanel { display: block !important; }
   .teacher, .slidemenu, .menuclose { display: none; }
   .section-slide { background: #fff; color: var(--ink); }

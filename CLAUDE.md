@@ -145,6 +145,26 @@ Optional modules — link only when a deck uses them:
   fulcrum and is left out, as in the experiment. Labels and dimensions
   are drawn level at the tipped positions. Colours come from tokens;
   controls are hidden in print. Live in `styleguide/deck-demo.html`.
+- `assets/js/probgfx.js` — the SVG helpers the Year 11 Methods probability
+  decks (`year11-methods/chapter-9`, `chapter-11`) share: `el()`, `fmt()`,
+  `Graph` (axes, grid, curves), `rightAngle()` and the palette constants
+  (`BLUE`, `RED`, `AMBER`, `INK`, …). A **classic script, not deferred** —
+  link it straight before the deck's own `<script>`, which draws that
+  deck's diagrams into empty `<svg id="…" viewBox="…">` elements. The
+  palette values are token references (`var(--accent)`), and `el()` moves
+  any `fill`/`stroke`/`stop-color`/`font-family` whose value is `var()` or
+  `color-mix()` into the element's `style`, because a presentation
+  attribute can't hold one. So diagrams follow the theme and the dark
+  scheme with **no hex literals in the deck** — don't add any. These
+  helpers were copied byte-for-byte into all nine decks before; fix a bug
+  once, here.
+- `deck.js` also supports two optional behaviours on a `.steps` list:
+  `<li data-part="a">` groups steps into parts (once a part has started,
+  the other parts' steps are hidden, so each part of a worked example gets
+  the whole slide), and `<li data-reveal-svg="id">` toggles `.revealed` on
+  the SVG element with that id while the step is shown (`svg .gated` in
+  deck.css fades it in). Both read the DOM, so the button, the arrow keys
+  and the reset on leaving a slide agree.
 - Slide-jump menu — add `<button class="navbtn menubtn">` inside
   `.chrome` plus a `.slidemenu` overlay containing `.menugrid`, and give
   each slide a `data-menu="…"` title. deck.js builds the contents grid
