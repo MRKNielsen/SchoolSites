@@ -425,8 +425,8 @@ other without going back through the index.
     orbit / season / binomial / lever widgets (their text is generated and
     changes as they move). Opt anything else out with `data-nosearch`.
   - The jump is a `deck:goto` event (`detail: {slide: <0-based
-    index>}`) that deck.js answers with `preventDefault()`. The nine
-    legacy year11-methods decks have no listener, so sitenav.js falls
+    index>}`) that deck.js answers with `preventDefault()`. The legacy
+    year11-methods `chapter-11` decks have no listener, so sitenav.js falls
     back to their global `go()` — remove that fallback when they're
     ported.
 - **Site-wide search.** The same box searches the text of every page,
@@ -1479,8 +1479,11 @@ unnumbered "Part B" heading so `\subsection` numbering just continues
 (2.1…2.5) rather than being demoted, which would have pushed a
 `\subsubsection` down to `\paragraph` and broken its styling.
 
-Still on inline styles: year11-methods ch9/11. When touching one, port it
-to the shared assets rather than extending its inline styles.
+Still on inline styles: year11-methods `chapter-11` (11A, 11C). Chapter 9
+was ported in Dec 2026 and is the reference for the rest: `9F` shows paged
+steps and diagram reveals, `9D` the region buttons, `9E` the sliders. When
+touching a chapter-11 deck, port it to the shared assets rather than
+extending its inline styles.
 
 **A slide *export* is a different job from a unit-local deck.** Year 7
 Space's `revision1.html` came in with 688 inline `style=` attributes, 53

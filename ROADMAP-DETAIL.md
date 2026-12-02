@@ -1878,9 +1878,19 @@ Recap slide to `.exit-slide`) are written down there.
   - [ ] Quiz + gated solutions *(can defer to a second pass)*
 
 - [ ] **Port `year11-methods` chapter-9 and chapter-11 off inline
-      styles. M** *(in progress — George, 2026-12-02: pilot 9A first, then
-      the other eight; maths to MathJax, shared helpers in
-      `assets/js/probgfx.js`, slide-jump menu + teachtools)* Nine decks,
+      styles. M** *(in progress — George, started 2026-12-02)*
+      **Chapter 9 landed 2026-12-02** — 9A–9G ported from the V3/V4 sources
+      (not the V1 copies first committed): shared head, MathJax for all
+      maths, `data-menu` slide-jump menu, teachtools, no inline styles, no
+      per-deck helper code (`assets/js/probgfx.js`). `deck.js` gained paged
+      steps (`data-part`) and diagram reveals (`data-reveal-svg`) for it.
+      **Still to do:** `chapter-11` (11A, and 11C which is now two files,
+      `Part1` + `Part2`, so its chapter index needs a second card; 11A also
+      has deck-specific table-reveal code that reads `list.dataset.shown`,
+      which the shared `deck.js` does not set); then `chapter-10` is new in
+      the source folder (10AB Counting Principles Prep — two variants, one
+      with the "WWE" warm-up — and 10C Selections V4) and needs its own
+      folder and index. Tick this item when `chapter-11` lands. Nine decks,
       the last inline-styled content in the repo.
       Both chapter indexes were already ported to `course.css`, so it's
       the decks only. Same recipe as Forces, plus: these are maths decks,

@@ -10,7 +10,7 @@
      p = PDF
    ============================================================ */
 window.SITEMAP = {
- "generated": "2026-12-01",
+ "generated": "2026-12-02",
  "tree": [
   {
    "t": "Home",
@@ -1072,27 +1072,33 @@ window.SITEMAP = {
           },
           {
            "t": "9B — Estimating Probabilities",
-           "h": "year11-methods/chapter-9/9B_Estimating_Probabilities_Slides.html"
+           "h": "year11-methods/chapter-9/9B_Estimating_Probabilities_Slides.html",
+           "k": "methods"
           },
           {
            "t": "9C — Multi-stage Experiments",
-           "h": "year11-methods/chapter-9/9C_Multi_Stage_Experiments_Slides.html"
+           "h": "year11-methods/chapter-9/9C_Multi_Stage_Experiments_Slides.html",
+           "k": "methods"
           },
           {
            "t": "9D — Combining Events",
-           "h": "year11-methods/chapter-9/9D_Combining_Events_Slides.html"
+           "h": "year11-methods/chapter-9/9D_Combining_Events_Slides.html",
+           "k": "methods"
           },
           {
            "t": "9E — Probability Tables",
-           "h": "year11-methods/chapter-9/9E_Probability_Tables_Slides.html"
+           "h": "year11-methods/chapter-9/9E_Probability_Tables_Slides.html",
+           "k": "methods"
           },
           {
            "t": "9F — Conditional Probability",
-           "h": "year11-methods/chapter-9/9F_Conditional_Probability_Slides.html"
+           "h": "year11-methods/chapter-9/9F_Conditional_Probability_Slides.html",
+           "k": "methods"
           },
           {
            "t": "9G — Independent Events",
-           "h": "year11-methods/chapter-9/9G_Independent_Events_Slides.html"
+           "h": "year11-methods/chapter-9/9G_Independent_Events_Slides.html",
+           "k": "methods"
           }
          ]
         }
