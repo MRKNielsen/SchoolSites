@@ -276,18 +276,18 @@ window.RUBRIC = {
           "d": "Plots data and draws a smooth curve of best fit, recognising when a pattern is a curve."
         },
         {
-          "q": "Q8 odd result, Q9",
-          "d": "Leaves the odd result out of the line of best fit and reads a prediction from it."
+          "q": "Q8 flattens, Q9",
+          "d": "Recognises that the curve flattens as the mass increases, and reads a prediction from it."
         }
       ],
       "can": [
         "describe how one variable changed as another changed, quoting numbers from a table",
         "plot data and draw a smooth curve of best fit",
-        "use a line of best fit, drawn without the odd result, to make a prediction"
+        "recognise that a curve flattens out, and use it to make a prediction"
       ],
       "next": [
         "plot the data on a grid and draw a smooth line of best fit rather than joining the dots",
-        "leave odd results out of the line of best fit, and use the line to read off a prediction",
+        "recognise when a curve is levelling off, and use it to read off a prediction",
         "explain why a prediction outside the tested range is less reliable than one inside it"
       ],
       "weight": 11
@@ -408,7 +408,7 @@ window.RUBRIC = {
       "q": "Q3",
       "sub": "a",
       "part": "A",
-      "label": "Lightest counterweight and its mean range, from the booklet",
+      "label": "Own group's counterweight and mean range",
       "strand": "s4",
       "band": 1,
       "max": 1
@@ -418,7 +418,7 @@ window.RUBRIC = {
       "q": "Q3",
       "sub": "b",
       "part": "A",
-      "label": "Heaviest counterweight and its mean range, from the booklet",
+      "label": "Class means for the 200 g and 1200 g counterweights, from the booklet",
       "strand": "s4",
       "band": 1,
       "max": 1
@@ -428,7 +428,7 @@ window.RUBRIC = {
       "q": "Q3",
       "sub": "c",
       "part": "A",
-      "label": "Describes the pattern in their own results",
+      "label": "Describes the pattern in the class results",
       "strand": "s4",
       "band": 1,
       "max": 1
@@ -568,7 +568,7 @@ window.RUBRIC = {
       "q": "Q8",
       "sub": "odd",
       "part": "B",
-      "label": "Leaves the odd result out of the line",
+      "label": "The curve flattens as the mass increases",
       "strand": "s4",
       "band": 3,
       "max": 1
@@ -628,7 +628,7 @@ window.RUBRIC = {
       "q": "Q11",
       "sub": "",
       "part": "B",
-      "label": "Explains why a heavier beanbag lands shorter",
+      "label": "Explains why a heavier clay ball lands shorter",
       "strand": "s1",
       "band": 3,
       "max": 3
@@ -648,7 +648,7 @@ window.RUBRIC = {
       "q": "Q12",
       "sub": "b",
       "part": "C",
-      "label": "Kinetic energy of the beanbag",
+      "label": "Kinetic energy of the clay ball",
       "strand": "s3",
       "band": 4,
       "max": 1
@@ -668,7 +668,7 @@ window.RUBRIC = {
       "q": "Q13",
       "sub": "a",
       "part": "C",
-      "label": "Kinetic energy of the light beanbag",
+      "label": "Kinetic energy of the light clay ball",
       "strand": "s1",
       "band": 4,
       "max": 1
@@ -678,7 +678,7 @@ window.RUBRIC = {
       "q": "Q13",
       "sub": "b",
       "part": "C",
-      "label": "Kinetic energy of the heavy beanbag",
+      "label": "Kinetic energy of the heavy clay ball",
       "strand": "s1",
       "band": 4,
       "max": 1
