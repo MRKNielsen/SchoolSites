@@ -10,7 +10,7 @@
      p = PDF
    ============================================================ */
 window.SITEMAP = {
- "generated": "2026-12-02",
+ "generated": "2026-12-03",
  "tree": [
   {
    "t": "Home",
@@ -1519,6 +1519,231 @@ window.SITEMAP = {
          "t": "Lessons",
          "g": 1,
          "c": [
+          {
+           "t": "3A — The reciprocal circular functions",
+           "h": "year12-specialist/2027/slides/c3a.html",
+           "k": "specialist"
+          },
+          {
+           "t": "3B — Compound and double angle formulas",
+           "h": "year12-specialist/2027/slides/c3b.html",
+           "k": "specialist"
+          },
+          {
+           "t": "3C — The inverse circular functions",
+           "h": "year12-specialist/2027/slides/c3c.html",
+           "k": "specialist"
+          },
+          {
+           "t": "3D — Solution of equations",
+           "h": "year12-specialist/2027/slides/c3d.html",
+           "k": "specialist"
+          },
+          {
+           "t": "3E — Sums and products of sines and cosines",
+           "h": "year12-specialist/2027/slides/c3e.html",
+           "k": "specialist"
+          },
+          {
+           "t": "8A — Differentiation",
+           "h": "year12-specialist/2027/slides/d8a.html",
+           "k": "specialist"
+          },
+          {
+           "t": "8B–C — Inverse functions and their derivatives",
+           "h": "year12-specialist/2027/slides/d8bc.html",
+           "k": "specialist"
+          },
+          {
+           "t": "8D–E — Second derivatives and points of inflection",
+           "h": "year12-specialist/2027/slides/d8de.html",
+           "k": "specialist"
+          },
+          {
+           "t": "8F — Related rates and parametric curves",
+           "h": "year12-specialist/2027/slides/d8f.html",
+           "k": "specialist"
+          },
+          {
+           "t": "8G — Rational functions",
+           "h": "year12-specialist/2027/slides/d8g.html",
+           "k": "specialist"
+          },
+          {
+           "t": "8H–I — Implicit differentiation",
+           "h": "year12-specialist/2027/slides/d8hi.html",
+           "k": "specialist"
+          },
+          {
+           "t": "11A — Introduction to differential equations",
+           "h": "year12-specialist/2027/slides/e11a.html",
+           "k": "specialist"
+          },
+          {
+           "t": "11B — DEs involving a function of the independent variable",
+           "h": "year12-specialist/2027/slides/e11b.html",
+           "k": "specialist"
+          },
+          {
+           "t": "11C — DEs involving a function of the dependent variable",
+           "h": "year12-specialist/2027/slides/e11c.html",
+           "k": "specialist"
+          },
+          {
+           "t": "11D — Applications of differential equations",
+           "h": "year12-specialist/2027/slides/e11d.html",
+           "k": "specialist"
+          },
+          {
+           "t": "11E — The logistic differential equation",
+           "h": "year12-specialist/2027/slides/e11e.html",
+           "k": "specialist"
+          },
+          {
+           "t": "11F — Separation of variables",
+           "h": "year12-specialist/2027/slides/e11f.html",
+           "k": "specialist"
+          },
+          {
+           "t": "11G — DEs with related rates",
+           "h": "year12-specialist/2027/slides/e11g.html",
+           "k": "specialist"
+          },
+          {
+           "t": "11H — Using a definite integral to solve a DE",
+           "h": "year12-specialist/2027/slides/e11h.html",
+           "k": "specialist"
+          },
+          {
+           "t": "11I — Euler's method",
+           "h": "year12-specialist/2027/slides/e11i.html",
+           "k": "specialist"
+          },
+          {
+           "t": "11J — Slope fields",
+           "h": "year12-specialist/2027/slides/e11j.html",
+           "k": "specialist"
+          },
+          {
+           "t": "Chapter 11 — Review",
+           "h": "year12-specialist/2027/slides/e11r.html",
+           "k": "specialist"
+          },
+          {
+           "t": "9A — Antidifferentiation",
+           "h": "year12-specialist/2027/slides/i9a.html",
+           "k": "specialist"
+          },
+          {
+           "t": "9B — Antiderivatives of inverse circular functions",
+           "h": "year12-specialist/2027/slides/i9b.html",
+           "k": "specialist"
+          },
+          {
+           "t": "9C — Integration by substitution",
+           "h": "year12-specialist/2027/slides/i9c.html",
+           "k": "specialist"
+          },
+          {
+           "t": "9D — Definite integrals by substitution",
+           "h": "year12-specialist/2027/slides/i9d.html",
+           "k": "specialist"
+          },
+          {
+           "t": "9E — Trigonometric identities for integration",
+           "h": "year12-specialist/2027/slides/i9e.html",
+           "k": "specialist"
+          },
+          {
+           "t": "9F — Further substitution",
+           "h": "year12-specialist/2027/slides/i9f.html",
+           "k": "specialist"
+          },
+          {
+           "t": "9G — Partial fractions",
+           "h": "year12-specialist/2027/slides/i9g.html",
+           "k": "specialist"
+          },
+          {
+           "t": "9H — Integration by parts",
+           "h": "year12-specialist/2027/slides/i9h.html",
+           "k": "specialist"
+          },
+          {
+           "t": "9I — Choosing a technique",
+           "h": "year12-specialist/2027/slides/i9i.html",
+           "k": "specialist"
+          },
+          {
+           "t": "Chapter 9 — Review",
+           "h": "year12-specialist/2027/slides/i9r.html",
+           "k": "specialist"
+          },
+          {
+           "t": "10A — The fundamental theorem of calculus",
+           "h": "year12-specialist/2027/slides/i10a.html",
+           "k": "specialist"
+          },
+          {
+           "t": "10B — Area between two curves",
+           "h": "year12-specialist/2027/slides/i10b.html",
+           "k": "specialist"
+          },
+          {
+           "t": "10C — Integration using CAS",
+           "h": "year12-specialist/2027/slides/i10c.html",
+           "k": "specialist"
+          },
+          {
+           "t": "10D — Volumes of solids of revolution",
+           "h": "year12-specialist/2027/slides/i10d.html",
+           "k": "specialist"
+          },
+          {
+           "t": "10E — Lengths of curves",
+           "h": "year12-specialist/2027/slides/i10e.html",
+           "k": "specialist"
+          },
+          {
+           "t": "10F — Areas of surfaces of revolution",
+           "h": "year12-specialist/2027/slides/i10f.html",
+           "k": "specialist"
+          },
+          {
+           "t": "Chapter 10 — Review",
+           "h": "year12-specialist/2027/slides/i10r.html",
+           "k": "specialist"
+          },
+          {
+           "t": "12A — Position, velocity and acceleration",
+           "h": "year12-specialist/2027/slides/k12a.html",
+           "k": "specialist"
+          },
+          {
+           "t": "12B — Constant acceleration",
+           "h": "year12-specialist/2027/slides/k12b.html",
+           "k": "specialist"
+          },
+          {
+           "t": "12C — Velocity–time graphs",
+           "h": "year12-specialist/2027/slides/k12c.html",
+           "k": "specialist"
+          },
+          {
+           "t": "12D — Differential equations: v = f(x) and a = f(v)",
+           "h": "year12-specialist/2027/slides/k12d.html",
+           "k": "specialist"
+          },
+          {
+           "t": "12E — Other expressions for acceleration",
+           "h": "year12-specialist/2027/slides/k12e.html",
+           "k": "specialist"
+          },
+          {
+           "t": "Chapter 12 — Review",
+           "h": "year12-specialist/2027/slides/k12r.html",
+           "k": "specialist"
+          },
           {
            "t": "Orientation — Course, assessment and holiday homework",
            "h": "year12-specialist/2027/slides/orientation.html",

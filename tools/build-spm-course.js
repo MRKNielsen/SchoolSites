@@ -20,6 +20,16 @@ const DATA = path.join(ROOT, "year12-specialist", "2027", "course.json");
 const CHECK = process.argv.includes("--check");
 
 const course = JSON.parse(fs.readFileSync(DATA, "utf8"));
+
+/* Milestones print in date order whatever order course.json lists them in,
+   so moving a SAC never leaves the timeline out of sequence. Undated
+   (TBC) milestones go last, in file order. */
+function byDate(list) {
+  return list.map((m, i) => ({ m, i })).sort((a, b) => {
+    if (!a.m.date || !b.m.date) return (a.m.date ? 0 : 1) - (b.m.date ? 0 : 1) || a.i - b.i;
+    return a.m.date < b.m.date ? -1 : a.m.date > b.m.date ? 1 : a.i - b.i;
+  }).map(x => x.m);
+}
 const OUT = path.join(ROOT, course.out);
 
 /* Display label for a topic. A topic may carry an explicit "label"
@@ -136,7 +146,7 @@ function homePage() {
     <a href="${esc(course.back.href)}" class="backlink">${esc(course.back.label)}</a>
   </div>
   <div class="timeline" id="timeline">
-${course.milestones.map(milestoneHTML).join("\n")}
+${byDate(course.milestones).map(milestoneHTML).join("\n")}
   </div>
 </header>
 

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>11I — Euler's method</title>
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+    svg: { fontCache: 'global' },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] },
+    startup: { pageReady: () => MathJax.startup.defaultPageReady()
+      .then(() => window.dispatchEvent(new Event('resize'))) }
+  };
+</script>
+<script src="../../../assets/vendor/mathjax/tex-svg.js" async></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=Outfit:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../../assets/css/deck.css">
+<link rel="stylesheet" href="../../../assets/css/workbook.css">
+<script src="../../../assets/js/workbook.js"></script>
+<link rel="stylesheet" href="../../../assets/css/teachtools.css">
+<link rel="stylesheet" href="../../../assets/css/sitenav.css">
+<script src="../../../assets/js/sitenav.js" defer></script>
+<link rel="icon" href="../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../assets/icons/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../../../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../../../site.webmanifest">
+<meta name="theme-color" content="#24576f">
+</head>
+<body class="deck-page theme-specialist workbook wb-specialist">
+<div class="progress"></div>
+<div class="lessontag">11I · Euler's method</div>
+<main class="deck">
+<section class="slide section-slide">
+  <h1>Euler's method</h1>
+  <p>Stepping along tangent lines</p>
+  <p class="slide-foot">VCE Specialist Mathematics 3&amp;4 · Term 3, 2027</p>
+  <span class="chip">Chapter 11 · Section 11I</span>
+</section>
+<section class="slide" data-topic="11I · Goals">
+  <h2>By the end of this section you can…</h2>
+  <ul class="goals"><li>understand <b>why</b> Euler's method works, as a tangent-line approximation;</li><li>apply \(y_{n+1} = y_n + h\,f(x_n, y_n)\) step by step;</li><li>organise the working in a <b>table</b> to approximate \(y\) at a target \(x\);</li><li>compare with the exact value, and discuss <b>error</b> and <b>step size</b>.</li></ul>
+  <p class="small"><b>Success criteria:</b> I can carry out Euler's method by hand with step size \(h\), lay it out in a table, and explain whether my approximation is an over- or underestimate.<br>Textbook: Cambridge Specialist Mathematics 3&amp;4, Section 11I</p>
+</section>
+<section class="slide" data-topic="11I · The idea">
+  <h2>The idea behind Euler's method</h2>
+<div class="cols">
+<div>
+<p>We often can't solve \(\dfrac{dy}{dx} = f(x, y)\) exactly, but the DE always gives the <b>slope</b> at any point. From a known point \((x_0, y_0)\):</p>
+<ol><li>The DE gives the slope there: \(m = f(x_0, y_0)\).</li><li><b>Follow the tangent line</b> for one small step \(h\).</li><li>That lands on a new point — repeat from there.</li></ol>
+<p>\(y(x_0 + h) \approx y_0 + h\,f(x_0, y_0)\): rise \(=\) slope \(\times\) run.</p>
+<div class="box hint"><span class="lbl">Walking analogy</span><p>At each step, check the slope under your feet, take a small step that way, then check again.</p></div>
+</div>
+<div><div class="graph-card"><svg viewBox="0 0 360 280" role="img" aria-label="The curve y = 2e to the x minus x minus 1 and three Euler steps of width 0.1 starting at 0, 1, falling just below the curve" style="color:var(--ink)"><defs><clipPath id="f11i1-clip"><rect x="34" y="18" width="310" height="232"/></clipPath></defs>
+<line x1="34" y1="250.0" x2="344" y2="250.0" stroke="currentColor" stroke-width="1.4" opacity=".75"/>
+<line x1="54.7" y1="18" x2="54.7" y2="250" stroke="currentColor" stroke-width="1.4" opacity=".75"/>
+<text x="348" y="255.0" fill="currentColor" font-size="15" font-style="italic">x</text>
+<text x="60.7" y="22" fill="currentColor" font-size="15" font-style="italic">y</text>
+<line x1="123.6" y1="246.0" x2="123.6" y2="254.0" stroke="currentColor" stroke-width="1.4" opacity=".75"/>
+<text x="123.6" y="269.0" fill="currentColor" font-size="13" text-anchor="middle">0.1</text>
+<line x1="192.4" y1="246.0" x2="192.4" y2="254.0" stroke="currentColor" stroke-width="1.4" opacity=".75"/>
+<text x="192.4" y="269.0" fill="currentColor" font-size="13" text-anchor="middle">0.2</text>
+<line x1="261.3" y1="246.0" x2="261.3" y2="254.0" stroke="currentColor" stroke-width="1.4" opacity=".75"/>
+<text x="261.3" y="269.0" fill="currentColor" font-size="13" text-anchor="middle">0.3</text>
+<line x1="50.7" y1="230.7" x2="58.7" y2="230.7" stroke="currentColor" stroke-width="1.4" opacity=".75"/>
+<text x="47.7" y="235.2" fill="currentColor" font-size="13" text-anchor="end">1</text>
+<line x1="50.7" y1="153.3" x2="58.7" y2="153.3" stroke="currentColor" stroke-width="1.4" opacity=".75"/>
+<text x="47.7" y="157.8" fill="currentColor" font-size="13" text-anchor="end">1.2</text>
+<line x1="50.7" y1="76.0" x2="58.7" y2="76.0" stroke="currentColor" stroke-width="1.4" opacity=".75"/>
+<text x="47.7" y="80.5" fill="currentColor" font-size="13" text-anchor="end">1.4</text>
+<path d="M54.7 230.7 L55.4 230.3 L56.1 229.9 L56.8 229.4 L57.6 229.0 L58.3 228.6 L59.0 228.2 L59.7 227.8 L60.5 227.4 L61.2 227.0 L61.9 226.6 L62.6 226.1 L63.3 225.7 L64.1 225.3 L64.8 224.9 L65.5 224.5 L66.2 224.1 L67.0 223.6 L67.7 223.2 L68.4 222.8 L69.1 222.4 L69.9 222.0 L70.6 221.5 L71.3 221.1 L72.0 220.7 L72.8 220.2 L73.5 219.8 L74.2 219.4 L74.9 219.0 L75.6 218.5 L76.4 218.1 L77.1 217.7 L77.8 217.2 L78.5 216.8 L79.3 216.4 L80.0 215.9 L80.7 215.5 L81.4 215.1 L82.2 214.6 L82.9 214.2 L83.6 213.7 L84.3 213.3 L85.0 212.9 L85.8 212.4 L86.5 212.0 L87.2 211.5 L87.9 211.1 L88.7 210.6 L89.4 210.2 L90.1 209.7 L90.8 209.3 L91.6 208.8 L92.3 208.4 L93.0 207.9 L93.7 207.5 L94.5 207.0 L95.2 206.6 L95.9 206.1 L96.6 205.7 L97.3 205.2 L98.1 204.7 L98.8 204.3 L99.5 203.8 L100.2 203.4 L101.0 202.9 L101.7 202.4 L102.4 202.0 L103.1 201.5 L103.9 201.0 L104.6 200.6 L105.3 200.1 L106.0 199.6 L106.7 199.2 L107.5 198.7 L108.2 198.2 L108.9 197.8 L109.6 197.3 L110.4 196.8 L111.1 196.3 L111.8 195.9 L112.5 195.4 L113.3 194.9 L114.0 194.4 L114.7 193.9 L115.4 193.5 L116.2 193.0 L116.9 192.5 L117.6 192.0 L118.3 191.5 L119.0 191.0 L119.8 190.6 L120.5 190.1 L121.2 189.6 L121.9 189.1 L122.7 188.6 L123.4 188.1 L124.1 187.6 L124.8 187.1 L125.6 186.6 L126.3 186.1 L127.0 185.7 L127.7 185.2 L128.4 184.7 L129.2 184.2 L129.9 183.7 L130.6 183.2 L131.3 182.7 L132.1 182.2 L132.8 181.7 L133.5 181.1 L134.2 180.6 L135.0 180.1 L135.7 179.6 L136.4 179.1 L137.1 178.6 L137.9 178.1 L138.6 177.6 L139.3 177.1 L140.0 176.6 L140.7 176.1 L141.5 175.5 L142.2 175.0 L142.9 174.5 L143.6 174.0 L144.4 173.5 L145.1 173.0 L145.8 172.4 L146.5 171.9 L147.3 171.4 L148.0 170.9 L148.7 170.3 L149.4 169.8 L150.1 169.3 L150.9 168.8 L151.6 168.2 L152.3 167.7 L153.0 167.2 L153.8 166.6 L154.5 166.1 L155.2 165.6 L155.9 165.0 L156.7 164.5 L157.4 164.0 L158.1 163.4 L158.8 162.9 L159.6 162.4 L160.3 161.8 L161.0 161.3 L161.7 160.7 L162.4 160.2 L163.2 159.7 L163.9 159.1 L164.6 158.6 L165.3 158.0 L166.1 157.5 L166.8 156.9 L167.5 156.4 L168.2 155.8 L169.0 155.3 L169.7 154.7 L170.4 154.2 L171.1 153.6 L171.8 153.0 L172.6 152.5 L173.3 151.9 L174.0 151.4 L174.7 150.8 L175.5 150.2 L176.2 149.7 L176.9 149.1 L177.6 148.6 L178.4 148.0 L179.1 147.4 L179.8 146.9 L180.5 146.3 L181.2 145.7 L182.0 145.2 L182.7 144.6 L183.4 144.0 L184.1 143.4 L184.9 142.9 L185.6 142.3 L186.3 141.7 L187.0 141.1 L187.8 140.6 L188.5 140.0 L189.2 139.4 L189.9 138.8 L190.7 138.2 L191.4 137.6 L192.1 137.1 L192.8 136.5 L193.5 135.9 L194.3 135.3 L195.0 134.7 L195.7 134.1 L196.4 133.5 L197.2 132.9 L197.9 132.3 L198.6 131.8 L199.3 131.2 L200.1 130.6 L200.8 130.0 L201.5 129.4 L202.2 128.8 L203.0 128.2 L203.7 127.6 L204.4 127.0 L205.1 126.4 L205.8 125.8 L206.6 125.1 L207.3 124.5 L208.0 123.9 L208.7 123.3 L209.5 122.7 L210.2 122.1 L210.9 121.5 L211.6 120.9 L212.4 120.3 L213.1 119.6 L213.8 119.0 L214.5 118.4 L215.2 117.8 L216.0 117.2 L216.7 116.6 L217.4 115.9 L218.1 115.3 L218.9 114.7 L219.6 114.1 L220.3 113.4 L221.0 112.8 L221.8 112.2 L222.5 111.5 L223.2 110.9 L223.9 110.3 L224.7 109.7 L225.4 109.0 L226.1 108.4 L226.8 107.7 L227.5 107.1 L228.3 106.5 L229.0 105.8 L229.7 105.2 L230.4 104.6 L231.2 103.9 L231.9 103.3 L232.6 102.6 L233.3 102.0 L234.1 101.3 L234.8 100.7 L235.5 100.0 L236.2 99.4 L236.9 98.7 L237.7 98.1 L238.4 97.4 L239.1 96.8 L239.8 96.1 L240.6 95.5 L241.3 94.8 L242.0 94.1 L242.7 93.5 L243.5 92.8 L244.2 92.2 L244.9 91.5 L245.6 90.8 L246.4 90.2 L247.1 89.5 L247.8 88.8 L248.5 88.2 L249.2 87.5 L250.0 86.8 L250.7 86.1 L251.4 85.5 L252.1 84.8 L252.9 84.1 L253.6 83.4 L254.3 82.8 L255.0 82.1 L255.8 81.4 L256.5 80.7 L257.2 80.0 L257.9 79.3 L258.6 78.7 L259.4 78.0 L260.1 77.3 L260.8 76.6 L261.5 75.9 L262.3 75.2 L263.0 74.5 L263.7 73.8 L264.4 73.1 L265.2 72.4 L265.9 71.7 L266.6 71.1 L267.3 70.4 L268.1 69.7 L268.8 69.0 L269.5 68.2 L270.2 67.5 L270.9 66.8 L271.7 66.1 L272.4 65.4 L273.1 64.7 L273.8 64.0 L274.6 63.3 L275.3 62.6 L276.0 61.9 L276.7 61.2 L277.5 60.4 L278.2 59.7 L278.9 59.0 L279.6 58.3 L280.3 57.6 L281.1 56.8 L281.8 56.1 L282.5 55.4 L283.2 54.7 L284.0 53.9 L284.7 53.2 L285.4 52.5 L286.1 51.8 L286.9 51.0 L287.6 50.3 L288.3 49.6 L289.0 48.8 L289.8 48.1 L290.5 47.4 L291.2 46.6 L291.9 45.9 L292.6 45.1 L293.4 44.4 L294.1 43.7 L294.8 42.9 L295.5 42.2 L296.3 41.4 L297.0 40.7 L297.7 39.9 L298.4 39.2 L299.2 38.4 L299.9 37.7 L300.6 36.9 L301.3 36.2 L302.0 35.4 L302.8 34.7 L303.5 33.9 L304.2 33.1 L304.9 32.4 L305.7 31.6 L306.4 30.8 L307.1 30.1 L307.8 29.3 L308.6 28.5 L309.3 27.8 L310.0 27.0 L310.7 26.2 L311.4 25.5 L312.2 24.7 L312.9 23.9 L313.6 23.1 L314.3 22.4 L315.1 21.6 L315.8 20.8 L316.5 20.0 L317.2 19.2 L318.0 18.5 L318.7 17.7 L319.4 16.9 L320.1 16.1 L320.9 15.3 L321.6 14.5 L322.3 13.7 L323.0 12.9 L323.7 12.1 L324.5 11.4 L325.2 10.6 L325.9 9.8 L326.6 9.0 L327.4 8.2 L328.1 7.4 L328.8 6.6 L329.5 5.8 L330.3 5.0 L331.0 4.1 L331.7 3.3 L332.4 2.5 L333.2 1.7 L333.9 0.9 L334.6 0.1 L335.3 -0.7 L336.0 -1.5 L336.8 -2.3 L337.5 -3.2 L338.2 -4.0 L338.9 -4.8 L339.7 -5.6 L340.4 -6.5 L341.1 -7.3 L341.8 -8.1 L342.6 -8.9 L343.3 -9.8 L344.0 -10.6" style="stroke:var(--accent);fill:none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" clip-path="url(#f11i1-clip)"/>
+<text x="137.3" y="68.3" style="fill:var(--accent);paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round" font-size="14" text-anchor="start" font-weight="700">true curve</text>
+<g class="frag" id="g11i1">
+<polyline points="54.7,230.7 123.6,192.0 192.4,145.6 261.3,90.7" fill="none" style="stroke:var(--wb-fill-rust)" stroke-width="2.4" stroke-linejoin="round"/><circle cx="54.7" cy="230.7" r="4" style="fill:var(--wb-fill-rust)"/><circle cx="123.6" cy="192.0" r="4" style="fill:var(--wb-fill-rust)"/><circle cx="192.4" cy="145.6" r="4" style="fill:var(--wb-fill-rust)"/><circle cx="261.3" cy="90.7" r="4" style="fill:var(--wb-fill-rust)"/>
+<text x="261.3" y="114.7" style="fill:var(--wb-fill-rust);paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round" font-size="14" text-anchor="start" font-weight="700">Euler</text>
+</g>
+</svg></div><p class="figcap">Each step follows a tangent of width \(h\); press &#8594; for the Euler path</p></div>
+</div><details class="teacher"><summary>Teacher notes</summary><div class="inner-d">Link to 11H: \(y(x + h) \approx y(x) + h\,y'(x)\) is the tangent line.<br>Because the curve bends away from each tangent, the estimate drifts — which motivates the accuracy discussion later.</div></details>
+</section>
+<section class="slide" data-topic="11I · I do">
+  <h2><span class="phase-tag ido">I do</span> Euler's method</h2>
+<div class="box key"><span class="lbl">Euler's method</span><p>For \(\dfrac{dy}{dx} = f(x, y)\), \(y(x_0) = y_0\), step \(h\): \(x_{n+1} = x_n + h\), \(y_{n+1} = y_n + h\,f(x_n, y_n)\)</p></div>
+<div class="box example"><span class="lbl">Example 1</span><p>Approximate \(y(0.3)\) for \(\dfrac{dy}{dx} = x + y\), \(y(0) = 1\), with \(h = 0.1\).</p></div>
+<ol class="steps" id="st1">
+<li><span class="stepno">1</span> <table class="tbl filled"><thead><tr><th>\(n\)</th><th>\(x_n\)</th><th>\(y_n\)</th><th>\(f = x_n + y_n\)</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0.1</td><td>1.1</td><td>1.2</td></tr><tr><td>2</td><td>0.2</td><td>1.22</td><td>1.42</td></tr><tr><td>3</td><td>0.3</td><td>1.362</td><td>—</td></tr></tbody></table></li>
+<li class="ans"><span class="stepno">✓</span> \(y(0.3) \approx 1.362\). Exact: \(y = 2e^x - x - 1\), so \(y(0.3) \approx 1.400\)</li>
+</ol>
+<button class="reveal-btn" data-target="#st1">Show working</button><details class="teacher"><summary>Teacher notes</summary><div class="inner-d">The error comes from using the tangent at each step instead of the curve.<br>Smaller \(h\) is more accurate but takes more steps.</div></details>
+</section>
+<section class="slide" data-topic="11I · One step in detail">
+  <h2>One step in detail</h2>
+<p>The first step of the previous example: \(\dfrac{dy}{dx} = x + y\), \(y(0) = 1\), \(h = 0.1\).</p>
+<div class="cols even">
+<div><ol><li><b>Read the current point:</b> \(x_0 = 0\), \(y_0 = 1\).</li>
+<li><b>Slope from the DE:</b> \(f(x_0, y_0) = 0 + 1 = 1\).</li>
+<li><b>Step forward:</b> \(y_1 = 1 + (0.1)(1) = 1.1\); \(x_1 = 0.1\).</li>
+<li><b>Repeat:</b> \(f(x_1, y_1) = 0.1 + 1.1 = 1.2\), so \(y_2 = 1.1 + (0.1)(1.2) = 1.22\).</li></ol></div>
+<div><div class="box hint"><span class="lbl">Watch out</span><p>Always use the slope at the <b>start</b> of the step, \(f(x_n, y_n)\) — not \(f(x_{n+1}, y_{n+1})\). The new \(y\) isn't known yet.</p></div></div>
+</div><details class="teacher"><summary>Teacher notes</summary><div class="inner-d">Doing one step slowly, naming each quantity, fixes the most common error: using the slope at the point not yet computed.<br>\(x\) advances by a fixed \(h\) every time, regardless of \(f\).</div></details>
+</section>
+<section class="slide" data-topic="11I · I do">
+  <h2><span class="phase-tag ido">I do</span> A non-linear DE</h2>
+<div class="box example"><span class="lbl">Example 2</span><p>Approximate \(y(0.3)\) for \(\dfrac{dy}{dx} = x - y^2\), \(y(0) = 1\), with \(h = 0.1\).</p></div>
+<ol class="steps" id="st2">
+<li><span class="stepno">1</span> <table class="tbl filled"><thead><tr><th>\(n\)</th><th>\(x_n\)</th><th>\(y_n\)</th><th>\(f = x_n - y_n^2\)</th><th>\(y_{n+1}\)</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>1</td><td>\(-1\)</td><td>0.9</td></tr><tr><td>1</td><td>0.1</td><td>0.9</td><td>\(-0.71\)</td><td>0.829</td></tr><tr><td>2</td><td>0.2</td><td>0.829</td><td>\(-0.487\)</td><td>0.780</td></tr></tbody></table></li>
+<li class="ans"><span class="stepno">✓</span> \(y(0.3) \approx 0.780\) (to 3 decimal places)</li>
+</ol>
+<button class="reveal-btn" data-target="#st2">Show working</button><details class="teacher"><summary>Teacher notes</summary><div class="inner-d">This DE has no elementary solution, so Euler (or CAS) is the practical route.<br>Recompute \(y_n^2\) on every row — a squaring slip carries through every later step.</div></details>
+</section>
+<section class="slide" data-topic="11I · I do">
+  <h2><span class="phase-tag ido">I do</span> Step size and error</h2>
+<div class="cols">
+<div>
+<div class="box example"><span class="lbl">Example 3</span><p>Approximate \(y(1)\) for \(\dfrac{dy}{dx} = -2y\), \(y(0) = 1\), with \(h = 0.25\). The exact solution is \(y = e^{-2x}\).</p></div>
+<ol class="steps" id="st3">
+<li data-fill-svg="g11i2"><span class="stepno">1</span> <table class="tbl filled"><thead><tr><th>\(n\)</th><th>\(x_n\)</th><th>\(y_n\)</th><th>\(f = -2y_n\)</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>1</td><td>\(-2\)</td></tr><tr><td>1</td><td>0.25</td><td>0.5</td><td>\(-1\)</td></tr><tr><td>2</td><td>0.5</td><td>0.25</td><td>\(-0.5\)</td></tr><tr><td>3</td><td>0.75</td><td>0.125</td><td>\(-0.25\)</td></tr><tr><td>4</td><td>1</td><td>0.0625</td><td>—</td></tr></tbody></table></li>
+<li><span class="stepno">2</span> Euler: \(0.0625\). Exact: \(e^{-2} \approx 0.1353\). The error is about 54%.</li>
+<li><span class="stepno">3</span> The curve is concave up, so each tangent step falls below it, and with a large \(h\) the error compounds.</li>
+</ol>
+<button class="reveal-btn" data-target="#st3">Show working</button>
+</div>
+<div>
+<div class="graph-card"><svg viewBox="0 0 330 290" role="img" aria-label="The curve y = e to the minus 2x and Euler's approximation with step 0.25, which falls well below it" style="color:var(--ink)"><defs><clipPath id="f11i2-clip"><rect x="34" y="18" width="280" height="242"/></clipPath></defs>
+<line x1="34" y1="247.7" x2="314" y2="247.7" stroke="currentColor" stroke-width="1.4" opacity=".75"/>
+<line x1="47.9" y1="18" x2="47.9" y2="260" stroke="currentColor" stroke-width="1.4" opacity=".75"/>
+<text x="318" y="252.7" fill="currentColor" font-size="15" font-style="italic">x</text>
+<text x="53.9" y="22" fill="currentColor" font-size="15" font-style="italic">y</text>
+<line x1="105.7" y1="243.7" x2="105.7" y2="251.7" stroke="currentColor" stroke-width="1.4" opacity=".75"/>
+<text x="105.7" y="266.7" fill="currentColor" font-size="13" text-anchor="middle">0.25</text>
+<line x1="163.6" y1="243.7" x2="163.6" y2="251.7" stroke="currentColor" stroke-width="1.4" opacity=".75"/>
+<text x="163.6" y="266.7" fill="currentColor" font-size="13" text-anchor="middle">0.5</text>
+<line x1="221.4" y1="243.7" x2="221.4" y2="251.7" stroke="currentColor" stroke-width="1.4" opacity=".75"/>
+<text x="221.4" y="266.7" fill="currentColor" font-size="13" text-anchor="middle">0.75</text>
+<line x1="279.3" y1="243.7" x2="279.3" y2="251.7" stroke="currentColor" stroke-width="1.4" opacity=".75"/>
+<text x="279.3" y="266.7" fill="currentColor" font-size="13" text-anchor="middle">1</text>
+<line x1="43.9" y1="145.2" x2="51.9" y2="145.2" stroke="currentColor" stroke-width="1.4" opacity=".75"/>
+<text x="40.9" y="149.7" fill="currentColor" font-size="13" text-anchor="end">0.5</text>
+<line x1="43.9" y1="42.6" x2="51.9" y2="42.6" stroke="currentColor" stroke-width="1.4" opacity=".75"/>
+<text x="40.9" y="47.1" fill="currentColor" font-size="13" text-anchor="end">1</text>
+<path d="M47.9 42.6 L48.5 43.7 L49.2 44.9 L49.8 46.0 L50.4 47.1 L51.1 48.2 L51.7 49.3 L52.3 50.4 L53.0 51.4 L53.6 52.5 L54.2 53.6 L54.9 54.6 L55.5 55.7 L56.2 56.8 L56.8 57.8 L57.4 58.9 L58.1 59.9 L58.7 60.9 L59.3 61.9 L60.0 63.0 L60.6 64.0 L61.2 65.0 L61.9 66.0 L62.5 67.0 L63.2 68.0 L63.8 69.0 L64.4 69.9 L65.1 70.9 L65.7 71.9 L66.3 72.8 L67.0 73.8 L67.6 74.8 L68.2 75.7 L68.9 76.7 L69.5 77.6 L70.2 78.5 L70.8 79.4 L71.4 80.4 L72.1 81.3 L72.7 82.2 L73.3 83.1 L74.0 84.0 L74.6 84.9 L75.2 85.8 L75.9 86.7 L76.5 87.6 L77.2 88.5 L77.8 89.3 L78.4 90.2 L79.1 91.1 L79.7 91.9 L80.3 92.8 L81.0 93.6 L81.6 94.5 L82.2 95.3 L82.9 96.1 L83.5 97.0 L84.2 97.8 L84.8 98.6 L85.4 99.4 L86.1 100.3 L86.7 101.1 L87.3 101.9 L88.0 102.7 L88.6 103.5 L89.2 104.3 L89.9 105.0 L90.5 105.8 L91.2 106.6 L91.8 107.4 L92.4 108.1 L93.1 108.9 L93.7 109.7 L94.3 110.4 L95.0 111.2 L95.6 111.9 L96.2 112.7 L96.9 113.4 L97.5 114.2 L98.2 114.9 L98.8 115.6 L99.4 116.3 L100.1 117.1 L100.7 117.8 L101.3 118.5 L102.0 119.2 L102.6 119.9 L103.2 120.6 L103.9 121.3 L104.5 122.0 L105.2 122.7 L105.8 123.4 L106.4 124.0 L107.1 124.7 L107.7 125.4 L108.3 126.1 L109.0 126.7 L109.6 127.4 L110.2 128.1 L110.9 128.7 L111.5 129.4 L112.2 130.0 L112.8 130.7 L113.4 131.3 L114.1 131.9 L114.7 132.6 L115.3 133.2 L116.0 133.8 L116.6 134.5 L117.2 135.1 L117.9 135.7 L118.5 136.3 L119.2 136.9 L119.8 137.5 L120.4 138.1 L121.1 138.7 L121.7 139.3 L122.3 139.9 L123.0 140.5 L123.6 141.1 L124.2 141.7 L124.9 142.3 L125.5 142.9 L126.2 143.4 L126.8 144.0 L127.4 144.6 L128.1 145.1 L128.7 145.7 L129.3 146.3 L130.0 146.8 L130.6 147.4 L131.2 147.9 L131.9 148.5 L132.5 149.0 L133.2 149.6 L133.8 150.1 L134.4 150.6 L135.1 151.2 L135.7 151.7 L136.3 152.2 L137.0 152.7 L137.6 153.3 L138.2 153.8 L138.9 154.3 L139.5 154.8 L140.2 155.3 L140.8 155.8 L141.4 156.3 L142.1 156.8 L142.7 157.3 L143.3 157.8 L144.0 158.3 L144.6 158.8 L145.2 159.3 L145.9 159.8 L146.5 160.3 L147.2 160.7 L147.8 161.2 L148.4 161.7 L149.1 162.2 L149.7 162.6 L150.3 163.1 L151.0 163.6 L151.6 164.0 L152.2 164.5 L152.9 164.9 L153.5 165.4 L154.2 165.8 L154.8 166.3 L155.4 166.7 L156.1 167.2 L156.7 167.6 L157.3 168.1 L158.0 168.5 L158.6 168.9 L159.2 169.4 L159.9 169.8 L160.5 170.2 L161.2 170.6 L161.8 171.1 L162.4 171.5 L163.1 171.9 L163.7 172.3 L164.3 172.7 L165.0 173.1 L165.6 173.6 L166.2 174.0 L166.9 174.4 L167.5 174.8 L168.2 175.2 L168.8 175.6 L169.4 176.0 L170.1 176.4 L170.7 176.7 L171.3 177.1 L172.0 177.5 L172.6 177.9 L173.2 178.3 L173.9 178.7 L174.5 179.1 L175.2 179.4 L175.8 179.8 L176.4 180.2 L177.1 180.5 L177.7 180.9 L178.3 181.3 L179.0 181.6 L179.6 182.0 L180.2 182.4 L180.9 182.7 L181.5 183.1 L182.2 183.4 L182.8 183.8 L183.4 184.1 L184.1 184.5 L184.7 184.8 L185.3 185.2 L186.0 185.5 L186.6 185.9 L187.2 186.2 L187.9 186.5 L188.5 186.9 L189.2 187.2 L189.8 187.5 L190.4 187.9 L191.1 188.2 L191.7 188.5 L192.3 188.8 L193.0 189.2 L193.6 189.5 L194.2 189.8 L194.9 190.1 L195.5 190.4 L196.2 190.8 L196.8 191.1 L197.4 191.4 L198.1 191.7 L198.7 192.0 L199.3 192.3 L200.0 192.6 L200.6 192.9 L201.2 193.2 L201.9 193.5 L202.5 193.8 L203.2 194.1 L203.8 194.4 L204.4 194.7 L205.1 195.0 L205.7 195.3 L206.3 195.6 L207.0 195.8 L207.6 196.1 L208.2 196.4 L208.9 196.7 L209.5 197.0 L210.2 197.2 L210.8 197.5 L211.4 197.8 L212.1 198.1 L212.7 198.3 L213.3 198.6 L214.0 198.9 L214.6 199.2 L215.2 199.4 L215.9 199.7 L216.5 199.9 L217.2 200.2 L217.8 200.5 L218.4 200.7 L219.1 201.0 L219.7 201.2 L220.3 201.5 L221.0 201.8 L221.6 202.0 L222.2 202.3 L222.9 202.5 L223.5 202.8 L224.2 203.0 L224.8 203.2 L225.4 203.5 L226.1 203.7 L226.7 204.0 L227.3 204.2 L228.0 204.4 L228.6 204.7 L229.2 204.9 L229.9 205.2 L230.5 205.4 L231.2 205.6 L231.8 205.9 L232.4 206.1 L233.1 206.3 L233.7 206.5 L234.3 206.8 L235.0 207.0 L235.6 207.2 L236.2 207.4 L236.9 207.7 L237.5 207.9 L238.2 208.1 L238.8 208.3 L239.4 208.5 L240.1 208.7 L240.7 209.0 L241.3 209.2 L242.0 209.4 L242.6 209.6 L243.2 209.8 L243.9 210.0 L244.5 210.2 L245.2 210.4 L245.8 210.6 L246.4 210.8 L247.1 211.0 L247.7 211.2 L248.3 211.4 L249.0 211.6 L249.6 211.8 L250.2 212.0 L250.9 212.2 L251.5 212.4 L252.2 212.6 L252.8 212.8 L253.4 213.0 L254.1 213.2 L254.7 213.4 L255.3 213.6 L256.0 213.7 L256.6 213.9 L257.2 214.1 L257.9 214.3 L258.5 214.5 L259.2 214.7 L259.8 214.8 L260.4 215.0 L261.1 215.2 L261.7 215.4 L262.3 215.6 L263.0 215.7 L263.6 215.9 L264.2 216.1 L264.9 216.3 L265.5 216.4 L266.2 216.6 L266.8 216.8 L267.4 216.9 L268.1 217.1 L268.7 217.3 L269.3 217.4 L270.0 217.6 L270.6 217.8 L271.2 217.9 L271.9 218.1 L272.5 218.3 L273.2 218.4 L273.8 218.6 L274.4 218.7 L275.1 218.9 L275.7 219.1 L276.3 219.2 L277.0 219.4 L277.6 219.5 L278.2 219.7 L278.9 219.8 L279.5 220.0 L280.2 220.1 L280.8 220.3 L281.4 220.4 L282.1 220.6 L282.7 220.7 L283.3 220.9 L284.0 221.0 L284.6 221.2 L285.2 221.3 L285.9 221.5 L286.5 221.6 L287.2 221.8 L287.8 221.9 L288.4 222.0 L289.1 222.2 L289.7 222.3 L290.3 222.5 L291.0 222.6 L291.6 222.7 L292.2 222.9 L292.9 223.0 L293.5 223.2 L294.2 223.3 L294.8 223.4 L295.4 223.6 L296.1 223.7 L296.7 223.8 L297.3 223.9 L298.0 224.1 L298.6 224.2 L299.2 224.3 L299.9 224.5 L300.5 224.6 L301.2 224.7 L301.8 224.8 L302.4 225.0" style="stroke:var(--accent);fill:none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" clip-path="url(#f11i2-clip)"/>
+<text x="145.1" y="141.1" style="fill:var(--accent);paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round" font-size="14" text-anchor="start" font-weight="700">exact</text>
+<g class="gated" id="g11i2">
+<polyline points="47.9,42.6 105.7,145.2 163.6,196.4 221.4,222.1 279.3,234.9" fill="none" style="stroke:var(--wb-fill-rust)" stroke-width="2.4" stroke-linejoin="round"/><circle cx="47.9" cy="42.6" r="4" style="fill:var(--wb-fill-rust)"/><circle cx="105.7" cy="145.2" r="4" style="fill:var(--wb-fill-rust)"/><circle cx="163.6" cy="196.4" r="4" style="fill:var(--wb-fill-rust)"/><circle cx="221.4" cy="222.1" r="4" style="fill:var(--wb-fill-rust)"/><circle cx="279.3" cy="234.9" r="4" style="fill:var(--wb-fill-rust)"/>
+<text x="163.6" y="227.2" style="fill:var(--wb-fill-rust);paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round" font-size="14" text-anchor="start" font-weight="700">Euler</text>
+</g>
+</svg></div>
+</div>
+</div><details class="teacher"><summary>Teacher notes</summary><div class="inner-d">A deliberately coarse step. Redo with \(h = 0.1\) (\(y(1) \approx 0.107\)) and \(h = 0.05\) to watch the estimate climb towards 0.1353: the error is roughly proportional to \(h\).</div></details>
+</section>
+<section class="slide" data-topic="11I · Accuracy">
+  <h2>Accuracy of Euler's method</h2>
+<div class="cols even">
+<div><p>Euler always follows the <b>tangent</b> at each step, so:</p><ul>
+<li>if the solution is <b>concave up</b> (\(y'' \gt 0\)), Euler <b>underestimates</b>;</li>
+<li>if it is <b>concave down</b> (\(y'' \lt 0\)), Euler <b>overestimates</b>;</li>
+<li>a smaller step \(h\) gives a smaller error.</li></ul></div>
+<div><p><b>Limitations</b></p><ul><li>Error builds up over many steps.</li><li>It copes badly when the solution changes rapidly.</li></ul></div>
+</div><details class="teacher"><summary>Teacher notes</summary><div class="inner-d">Discussion: what happens with \(h = 0.01\) versus \(h = 0.5\)?</div></details>
+</section>
+<section class="slide" data-topic="11I · You do">
+  <h2><span class="phase-tag youdo">You do</span> Practice</h2>
+<div><ol class="practice" start="1"><li>Use Euler's method with \(h = 0.1\) to approximate \(y(0.3)\) for \(\dfrac{dy}{dx} = 2x - y\), \(y(0) = 1\).</li><li>Use Euler's method with \(h = 0.2\) to approximate \(y(0.6)\) for \(\dfrac{dy}{dx} = x^2 + y^2\), \(y(0) = 0\).</li><li>The exact solution in Q1 is \(y = 2x - 2 + 3e^{-x}\). Find \(y(0.3)\) exactly, and the percentage error of your estimate.</li></ol></div>
+<div class="box key"><span class="lbl">Also practise</span><p>Textbook Exercise 11I: Questions 1, 4, 5</p></div>
+<details class="teacher"><summary>Answers</summary><div class="inner-d"><ol start="1"><li>\(y_1 = 0.9\); \(f(0.1, 0.9) = -0.7\), \(y_2 = 0.83\); \(f(0.2, 0.83) = -0.43\), \(y_3 = 0.787\)</li><li>\(y_1 = 0\); \(f(0.2, 0) = 0.04\), \(y_2 = 0.008\); \(f(0.4, 0.008) = 0.160064\), \(y_3 \approx 0.0400\)</li><li>\(y(0.3) = 3e^{-0.3} - 1.4 \approx 0.8225\); error \(\approx \tfrac{0.8225 - 0.787}{0.8225} \approx 4.3\%\) (an underestimate)</li></ol></div></details>
+</section>
+<section class="slide exit-slide">
+  <div class="exit-wrap">
+    <p class="eyebrow">Exit ticket</p>
+    <h1>Before you go</h1>
+    <ol><li>Write the Euler step formula for \(y_{n+1}\).</li><li>Which slope does each step use: the start or the end of the step?</li><li>Will Euler over- or underestimate a concave-down solution?</li></ol>
+  </div>
+</section>
+</main>
+<a class="homebtn" href="../t06-differential-equations.html" title="Back to the topic page">&#8962; Home</a>
+<div class="keyhint"><span class="key">&#8594;</span> reveals then advances · <span class="key">&#8592;</span> back · <span class="key">F</span> fullscreen · tools on the right edge</div>
+<div class="chrome">
+  <button class="navbtn" data-nav="prev" aria-label="Previous slide">&#8592;</button>
+  <span class="counter"></span>
+  <button class="navbtn" data-nav="next" aria-label="Next slide">&#8594;</button>
+</div>
+
+<script src="../../../assets/js/deck.js" defer></script>
+<script src="../../../assets/js/teachtools.js" defer></script>
+</body>
+</html>
