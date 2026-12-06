@@ -1,0 +1,121 @@
+/* ============================================================
+   particlesim.css — THE PARTICLE BOX (optional module)
+   Pairs with assets/js/particlesim.js. Link both only on pages that
+   use the component. Zero dependencies.
+
+     <div class="particlesim"></div>
+
+   particlesim.js builds the container of particles, the thermometer,
+   the temperature–time graph, the readings strip and the controls
+   inside that div. Built for the projector first: big buttons, big
+   readout, no keyboard shortcuts of its own (the deck owns the keys).
+   Every colour comes from tokens.css. The particles take one flat
+   cover colour per substance and keep it in every state — a particle
+   does not change when it melts or boils.
+   ============================================================ */
+
+.particlesim {
+  display: flex; flex-direction: column; gap: 1vh;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 1.2vh 1vw;
+  --ps-part: var(--wb-fill-teal, #3d9aa1);
+  --ps-red: var(--wb-fill-rust, #c8502a);
+}
+
+/* ---------- Readout ---------- */
+.ps-readout {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px;
+  font-family: var(--font-body); font-size: clamp(15px, 1.5vw, 20px); color: var(--ink);
+}
+.ps-readout b { font-variant-numeric: tabular-nums; }
+.ps-stat { white-space: nowrap; }
+.ps-state {
+  display: inline-block; padding: 3px 14px; border-radius: 999px;
+  font-weight: 700; border: 1.5px solid var(--accent); color: var(--accent-dark);
+  background: var(--paper);
+}
+.ps-state.is-change { border-color: var(--ps-red); color: var(--ps-red); }
+.ps-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Scene and graph ---------- */
+.ps-stage { display: grid; grid-template-columns: 1fr 1.1fr; gap: 1vw; align-items: center; }
+.ps-layout-scene .ps-stage, .ps-nograph .ps-stage { grid-template-columns: 1fr; }
+.ps-scene, .ps-graphsvg { display: block; width: 100%; height: auto; max-height: 44vh; }
+.ps-nograph .ps-scene { max-height: 50vh; }
+.ps-graph[hidden] { display: none; }
+
+.ps-inside   { fill: var(--paper); }
+.ps-wall     { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linejoin: round; }
+.ps-lid      { stroke: var(--ink); stroke-width: 6; stroke-linecap: round; }
+.ps-p        { fill: var(--ps-part); stroke: var(--ink); stroke-width: 1.4; }
+.ps-small    { font-family: var(--font-body); font-size: 15px; font-style: italic; fill: var(--ink-soft); text-anchor: middle; }
+
+.ps-flame        { opacity: 0; transition: opacity .3s ease; }
+.ps-flame.is-on  { opacity: 1; }
+.ps-flame-out    { fill: #7FB2E5; fill-opacity: .6; stroke: #2E6FE0; stroke-width: 2; }
+.ps-flame-in     { fill: #2E6FE0; }
+.ps-loss         { opacity: 0; transition: opacity .3s ease; }
+.ps-loss.is-on   { opacity: .85; }
+.ps-wave         { fill: none; stroke: var(--ps-red); stroke-width: 2.4; stroke-linecap: round; }
+.ps-wavehead     { fill: var(--ps-red); }
+
+.ps-tube     { fill: var(--paper); stroke: var(--ink); stroke-width: 3; }
+.ps-mercury  { fill: var(--ps-red); }
+.ps-bulb     { fill: var(--ps-red); stroke: var(--ink); stroke-width: 3; }
+.ps-tick     { stroke: var(--ink); stroke-width: 1.3; }
+.ps-tick.is-major { stroke-width: 2.2; }
+.ps-ticklab  { font-family: var(--font-body); font-size: 17px; fill: var(--ink); }
+
+.ps-grid     { stroke: var(--line); stroke-width: 1; }
+.ps-axis     { fill: none; stroke: var(--ink); stroke-width: 2; }
+.ps-axlab    { font-family: var(--font-body); font-size: 15px; fill: var(--ink-soft); text-anchor: middle; }
+.ps-axlab.is-y { text-anchor: end; }
+.ps-axtitle  { font-family: var(--font-body); font-size: 16px; font-weight: 600; fill: var(--ink); text-anchor: middle; }
+.ps-curve    { fill: none; stroke: var(--ink-faint); stroke-width: 2; stroke-linejoin: round; }
+.ps-cross    { fill: none; stroke: var(--accent-dark); stroke-width: 2.6; stroke-linecap: round; }
+.ps-mark     { stroke: var(--ps-red); stroke-width: 1.6; stroke-dasharray: 6 5; }
+.ps-marklab  { font-family: var(--font-body); font-size: 14px; font-weight: 700; fill: var(--ps-red); text-anchor: end; }
+
+/* ---------- Readings strip ---------- */
+.ps-table { overflow-x: auto; max-width: 100%; }
+.ps-table table { border-collapse: collapse; font-family: var(--font-body); font-size: clamp(14px, 1.3vw, 17px); font-variant-numeric: tabular-nums; }
+.ps-table th, .ps-table td {
+  border: 1px solid var(--line); padding: 3px 9px; height: 1.9em; text-align: center; min-width: 2.6em; color: var(--ink);
+}
+.ps-table th { font-weight: 600; background: var(--paper); }
+.ps-table .ps-head { text-align: left; white-space: nowrap; font-weight: 700; background: var(--paper); position: sticky; left: 0; }
+
+/* ---------- Controls ---------- */
+.ps-controls { display: flex; flex-direction: column; gap: 8px; }
+.ps-row { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; }
+.ps-row:empty { display: none; }
+.ps-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.ps-group[hidden] { display: none; }
+.ps-lab { font-family: var(--font-body); font-size: 15px; font-weight: 600; color: var(--ink); margin-right: 2px; }
+
+.ps-btn {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(0.78rem, 1.15vw, 0.95rem);
+  color: var(--accent-dark); background: transparent;
+  border: 1.5px solid var(--accent); border-radius: 100px;
+  padding: 0.38em 1em; cursor: pointer;
+  transition: background .15s ease, color .15s ease;
+}
+.ps-btn:hover, .ps-btn[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.ps-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ps-btn.is-heat { color: var(--ps-red); border-color: var(--ps-red); }
+.ps-btn.is-heat:hover, .ps-btn.is-heat[aria-pressed="true"] { background: var(--ps-red); color: #fff; }
+.ps-btn.is-run { min-width: 7.2em; }
+
+@media (max-width: 760px) {
+  .ps-stage { grid-template-columns: 1fr; }
+  .ps-scene, .ps-graphsvg { max-height: none; }
+}
+
+/* Printing: keep the picture and the graph, drop the furniture. */
+@media print {
+  .particlesim { break-inside: avoid; }
+  .ps-controls { display: none; }
+}

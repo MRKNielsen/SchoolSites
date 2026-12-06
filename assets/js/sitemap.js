@@ -10,7 +10,7 @@
      p = PDF
    ============================================================ */
 window.SITEMAP = {
- "generated": "2026-12-03",
+ "generated": "2026-12-05",
  "tree": [
   {
    "t": "Home",
@@ -359,13 +359,88 @@ window.SITEMAP = {
            "k": "science"
           },
           {
-           "t": "Lesson 5 — Particles Are Always Moving",
+           "t": "Lesson 5 — Changes of State",
            "h": "year7-science/particle-model/deck5.html",
            "k": "science"
           },
           {
-           "t": "Lesson 6 — The Limits of the Model",
+           "t": "Lesson 6 — Experiment 2: A Cooling Curve",
            "h": "year7-science/particle-model/deck6.html",
+           "k": "science"
+          },
+          {
+           "t": "Lesson 7 — Expansion, Contraction and Diffusion",
+           "h": "year7-science/particle-model/deck7.html",
+           "k": "science"
+          },
+          {
+           "t": "Lesson 8 — Density",
+           "h": "year7-science/particle-model/deck8.html",
+           "k": "science"
+          },
+          {
+           "t": "Lesson 9 — Experiment 3: Density by Displacement",
+           "h": "year7-science/particle-model/deck9.html",
+           "k": "science"
+          }
+         ]
+        },
+        {
+         "t": "Resources",
+         "g": 1,
+         "c": [
+          {
+           "t": "The Particle Box",
+           "h": "year7-science/particle-model/particle-box.html",
+           "k": "science"
+          },
+          {
+           "t": "Unit Plan",
+           "h": "year7-science/particle-model/planner.html",
+           "k": "science"
+          }
+         ]
+        }
+       ],
+       "k": "science"
+      },
+      {
+       "t": "Science Skills and Safety",
+       "h": "year7-science/science-skills/index.html",
+       "u": 1,
+       "c": [
+        {
+         "t": "Lessons",
+         "g": 1,
+         "c": [
+          {
+           "t": "Lesson 1",
+           "h": "year7-science/science-skills/deck1.html",
+           "k": "science"
+          },
+          {
+           "t": "Lesson 2 — Experiment 1: Exploring the Lab",
+           "h": "year7-science/science-skills/deck2.html",
+           "k": "science"
+          },
+          {
+           "t": "Lesson 3 — Experiment 2: Measuring Mass and Volume",
+           "h": "year7-science/science-skills/deck3.html",
+           "k": "science"
+          },
+          {
+           "t": "Lesson 4 — The Scientific Method",
+           "h": "year7-science/science-skills/deck4.html",
+           "k": "science"
+          },
+          {
+           "t": "Lesson 5 — Safety",
+           "h": "year7-science/science-skills/deck5.html",
+           "k": "science"
+          },
+          {
+           "t": "Lesson 6 — Experiment 3: Measuring Temperature and Time",
+           "h": "year7-science/science-skills/deck6.html",
            "k": "science"
           }
          ]
@@ -376,7 +451,7 @@ window.SITEMAP = {
          "c": [
           {
            "t": "Unit Plan",
-           "h": "year7-science/particle-model/planner.html",
+           "h": "year7-science/science-skills/planner.html",
            "k": "science"
           }
          ]

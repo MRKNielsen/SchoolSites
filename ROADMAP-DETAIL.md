@@ -42,6 +42,49 @@ Fourteen subject folders exist. Five carry content; nine are identical
 Totals: 74 decks, 22 worksheets, 3 hubs, 2 quizzes, 1 profile page,
 8 gated pages.
 
+### Interactives 2027 — Year 7 Science first (planned 5 Dec 2026)
+
+Kodie's goal for 2027: more interactives and simulations. His calls:
+**Year 7 Science first**; each one lives **both in the decks and on its
+own student page** (`simpage.css`); the priorities are **virtual labs
+that give data** and **see-the-invisible visualisers**. Students rarely
+have their own devices in class, so every one is built **projector
+first** — big controls, driven from the deck while the class calls out
+readings into the booklet; the student page is for trolley lessons,
+absent students and homework. Same rules as the existing widgets: inline
+SVG + vanilla JS, no libraries, tokens for colour, controls hidden in
+print, no keyboard shortcuts (the deck owns the keys). Build each one
+with the unit's 2027 decks where those decks are still to be written.
+
+- [x] **Particle box** — `particlesim.js` (5 Dec 2026). States, changes
+      of state, heating and cooling curves with real plateaus; water,
+      lauric acid (Experiment 2's cooling curve) and candle wax (a
+      mixture). In Particle Model decks 4, 5 and 6 and
+      `particle-model/particle-box.html`.
+- [ ] **Diffusion** — a drop of dye in hot and in cold water side by
+      side, with a timer; data: time to spread against temperature.
+      Particle Model Lesson 7. **M**
+- [ ] **Density lab** — the Science Skills balance and displacement
+      cylinder: weigh an object, drop it in, read the volume, calculate
+      the density, test float or sink. Particle Model Lesson 8. **M**
+- [ ] **Water cycle in a bag** — a Sun slider drives evaporation and
+      condensation. Water Cycle + Resources. **S**
+- [ ] **Solubility against temperature** — add salt until no more
+      dissolves at a chosen temperature; builds the solubility curve
+      before the lab and the rock-salt EPI. Separation. **M**
+- [ ] **Chromatography** — inks separate up the paper; measure how far
+      each travels. Separation. **M**
+- [ ] **Quadrat sampling** — random quadrats on a field; estimate the
+      population and compare with the true count. Ecosystems. **M**
+- [ ] **Food web knock-out** — remove a species, watch the others'
+      populations shift. Ecosystems. **M**
+- [ ] **Forces and motion** — add force arrows, see the net force, watch
+      the object speed up or slow down. Forces. **M**
+- [ ] **Projectile range** — angle and speed against range, into the
+      trebuchet investigation. Forces. **M**
+- [ ] A Year 7 page listing every interactive once there are three or
+      more (not before — no placeholder pages).
+
 ### Landed — Year 7 Science workbook covers (4 Nov 2026)
 
 `year7-science/index.html` now shows each unit as an illustrated workbook
@@ -50,7 +93,7 @@ CLAUDE.md) instead of a `.feature` row. Covers are Kodie's own generated
 art, 1024×1536 plus a 480w copy, in `year7-science/covers/`. Linked:
 bio-ecosystems, Space, Forces. Waiting in the folder, not linked:
 `particle-model.jpg` (link it with the unit — see the Particle Model item
-in Tier 1) and `science-skills.jpg` (no unit yet).
+in Tier 1) and `science-skills.jpg` (linked 5 Dec 2026 with the unit).
 
 - [x] **Separation Technologies and Techniques cover** — in `covers/` as
       `separation.jpg` + `separation-480.jpg`, with `water-resources.jpg`
@@ -163,12 +206,43 @@ Still to do *(Kodie, 2026-11-24)*:
 - [ ] Assessments, kept out of the public repo: Particle Model CAT, Water
       Cycle + Resources topic test, Separation CAT (Test), rock-salt EPI
       booklet. **L**
-- [ ] **Website pass** (one pass, deferred by Kodie): unit pages for S.S.S,
+- [ ] **Website pass** (one pass, deferred by Kodie): unit pages for
       Water Cycle + Resources and Separation (covers are in `covers/`);
-      the A5 switch on the Particle Model page, decks' booklet views and page
-      numbers; Particle decks 5–6 still use the old A4 numbering, as do the
-      unit plan's booklet links; S.S.S, WC+R and Separation decks; sitemap.
+      WC+R and Separation decks; sitemap. (The Particle Model A5 switch is
+      done — see below.)
       **L**
+  - [x] **Particle Model done (5 Dec 2026).** Nine 2027 decks, one per
+        lesson (3, 6 and 9 are the experiment-booklet practicals; Lesson 4
+        merges the old decks 4 and 5; the old deck 6, Limits of the Model,
+        is Advanced Topic 2 now and its deck is gone). Booklet views read
+        `booklet/a5/book1-pages/`, `book2-pages/` and `booklet/exp-pages/`
+        (`tools/booklet_images.py --out`); each deck's Going further names
+        its Advanced topic. Unit page rebuilt for 9 lessons over 3 weeks,
+        tabs for Lesson Books 1–2 and the Experiment booklet; its page
+        numbers are plain text (two A5 books, so no `data-label`).
+        `questions.js` re-keyed to the 2027 lessons (old 5 merged into 4,
+        old 6 dropped except three questions, new banks for 5–9). Planner:
+        deck links and A5 page ranges fixed; the optional extras now point
+        at Advanced Topics 2 and 5. Not touched: the A4 master
+        `Particle_Model_Lesson_Booklet_Yr7.pdf` and `booklet/pages/` are no
+        longer linked from anything; symbols l5, l6, l8, l11, l12 and l14
+        are unused (the 2027 lessons reuse l1–l4, l7, l9, l10, l13, l15).
+  - [x] **S.S.S done (5 Dec 2026).** `year7-science/science-skills/`: unit
+        page on the shelf (first cover, `wb-skills` = navy), decks 1–6 (one
+        per lesson; 2, 3 and 6 are the experiment-booklet practicals),
+        `questions.js` (deck 0 is Lesson 1's warm-up; deck 5's bank is also
+        the 10-question safety quiz at the end of Lesson 5), lesson symbols
+        from `tools/skills_symbols.py` (site only — the booklet keeps
+        `booklet/art/sym.tex`), and the unit plan moved from
+        `tools/planner-data/` to `science-skills/planner-data.json` so it
+        gets `planner.html`. Booklet views: lesson decks use
+        `booklet/a5/pages/`, practical decks `booklet/pages/` (experiment
+        booklet); page numbers are plain text, checked against the committed
+        PDFs (the `.aux` files are older and put a few boxes a page early).
+        No Part D / Year 8 slides: each lesson deck ends by pointing at its
+        Advanced Science Skills topic instead. Still open for S.S.S: lesson
+        worksheets for L1, L4, L5, and a recorded (not in-deck) safety quiz
+        if the faculty wants marks kept.
 
 ### Landed — Forces catch-up summary: deck + workbook (22 Nov 2026)
 

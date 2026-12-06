@@ -145,6 +145,45 @@ Optional modules — link only when a deck uses them:
   fulcrum and is left out, as in the experiment. Labels and dimensions
   are drawn level at the tipped positions. Colours come from tokens;
   controls are hidden in print. Live in `styleguide/deck-demo.html`.
+- `assets/css/particlesim.css` + `assets/js/particlesim.js` — the
+  particle box, first of the 2027 Year 7 interactives (see "Interactives
+  2027" in ROADMAP-DETAIL.md). Markup is one line,
+  `<div class="particlesim"></div>`; the JS builds a sealed container of
+  48 particles, a thermometer, a temperature–time graph, a strip of
+  minute-by-minute readings and the controls (Heat it / Let it cool /
+  Start–Pause / Reset, speed, substance, amount ×1/×2, freezer for
+  water, *Stop each minute*, *Show numbers*, graph, melting-point marks).
+  Attributes: `data-substance` / `data-substances` (`water`, `lauric`,
+  `wax`), `data-start` (°C), `data-mode="heat|cool"`,
+  `data-layout="scene"` (box and thermometer only — use it beside a
+  column of questions), `data-controls="simple"` (one row — use it in
+  decks), `data-numbers="off"`, `data-graph="off"`, `data-stop="on"`.
+  **The temperature comes from an energy model, not from the
+  particles**: energy H in "°C of liquid", with a plateau of `Lf` at the
+  melting point and `Lv` at the boiling point, and
+  `dH/dt = (P·heating − k·m^(2/3)·(T − surroundings)) / m`. Water uses
+  real ratios (ice and steam 0.5, Lf 80, Lv 540) and heats at the rate
+  of Experiment 2's Task 2.1 data; lauric acid's latent heat is set so
+  its cooling curve matches the booklet's example class (65 °C, a
+  plateau at 44 °C from about 4 to 9 minutes, ≈ 30 °C at 13 minutes);
+  candle wax is a mixture that melts over 46–64 °C, so its curve slopes
+  gently instead of going flat. The particles only *show* the fractions
+  the model gives. **Their rules are the booklet's and must not be
+  "improved"**: one size and one colour in every state (a particle never
+  changes when it melts or boils), solid = a regular touching pattern
+  that vibrates, liquid = touching but jumbled, gas = far apart and fast,
+  hotter = faster in every state, and they keep moving while the clock
+  is paused. Melting takes the least-surrounded solid particles first;
+  freezing fills the pattern from the bottom; a liquid's speed is capped
+  so it slides but never flies. The animation runs only while the widget
+  is on screen (IntersectionObserver), and it has **no keyboard
+  shortcuts of its own** — the deck owns the keys. Its student copy is
+  `year7-science/particle-model/particle-box.html`, on the
+  `assets/css/simpage.css` page type (one interactive per page, with
+  "Things to try" cards that point at the lessons). Live in
+  `styleguide/deck-demo.html`; used in Particle Model decks 4, 5 (a
+  heating curve for water) and 6 (Experiment 2's cooling curve: lauric
+  acid, `data-stop="on"`).
 - `assets/js/probgfx.js` — the SVG helpers the Year 11 Methods probability
   decks (`year11-methods/chapter-9`, `chapter-10`, `chapter-11`) share: `el()`, `fmt()`,
   `Graph` (axes, grid, curves), `rightAngle()` and the palette constants
@@ -189,7 +228,8 @@ Other page types: `assets/css/course.css` (unit landing),
 `assets/css/hub.css` (term/unit hub), `assets/css/solutions.css`
 (answer-key pages), `assets/css/worksheet.css` (printable student
 worksheets), `assets/css/profile.css` (species / case-study reference
-pages), `assets/css/planner.css` (staff unit-planning documents — one
+pages), `assets/css/simpage.css` (one interactive on its own student
+page), `assets/css/planner.css` (staff unit-planning documents — one
 wide table, prints A4 landscape), `assets/css/rubric.css` (the rubric
 marker, with `assets/js/rubric.js` — see "Rubric marker"),
 `assets/css/site.css` (plain index pages).
@@ -198,7 +238,7 @@ marker, with `assets/js/rubric.js` — see "Rubric marker"),
 Year 7 Science workbook look (cream paper with grain, charcoal in dark
 mode, Outfit headings, cover-art palette). Link it after the page's own
 stylesheet, load Outfit in the fonts link, and add `workbook` plus a unit
-accent (`wb-eco`, `wb-space`, `wb-forces`, `wb-particle`) to `<body>`.
+accent (`wb-eco`, `wb-space`, `wb-forces`, `wb-particle`, `wb-skills`) to `<body>`.
 Its tokens are the `body.workbook` blocks at the end of tokens.css. It
 covers course pages so far; decks, booklets and worksheets follow (see
 "Year 7 Science workbook redesign" in ROADMAP-DETAIL.md). Year 7 Science
@@ -270,7 +310,8 @@ has `workbook` plus a colour class on `<body>`, the Outfit font in its
 Google Fonts link, and workbook.css + workbook.js straight before the
 sitenav stylesheet (so after deck.css, quiz.css and any widget CSS):
 `<body class="deck-page theme-space workbook wb-space">`. Colour classes:
-Year 7 units `wb-eco` / `wb-space` / `wb-forces` / `wb-particle`; Year 10
+Year 7 units `wb-eco` / `wb-space` / `wb-forces` / `wb-particle` /
+`wb-skills` (Science Skills, navy); Year 10
 primer and Methods `wb-maths` (navy), Specialist `wb-specialist` (green),
 Algorithmics `wb-algorithmics` (rust), Applied Computing `wb-computing`
 (teal). A new subject gets a class in tokens.css from the same cover
