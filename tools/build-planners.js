@@ -7,9 +7,10 @@
      node tools/build-planners.js --docx <dir>    (also write the Word copies into <dir>)
 
    Units with a site folder keep their data in year7-science/<unit>/planner-data.json
-   and get planner.html. Units with no site folder yet (S.S.S, Water Cycle +
-   Resources, Separation Techniques) keep it in tools/planner-data/<unit>.json and
-   are Word-only; "linkBase" points their relative links at another unit's folder.
+   and get planner.html. A unit with no site folder yet keeps it in
+   tools/planner-data/<unit>.json and is Word-only; "linkBase" points its
+   relative links at another unit's folder. (None at present: Separation
+   moved to year7-science/separation in Dec 2026.)
 
    ONE SOURCE, TWO COPIES
    Each unit's plan lives in  year7-science/<unit>/planner-data.json.

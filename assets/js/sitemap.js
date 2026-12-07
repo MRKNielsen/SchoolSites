@@ -10,7 +10,7 @@
      p = PDF
    ============================================================ */
 window.SITEMAP = {
- "generated": "2026-12-05",
+ "generated": "2026-12-07",
  "tree": [
   {
    "t": "Home",
@@ -22,7 +22,52 @@ window.SITEMAP = {
    "c": [
     {
      "t": "Mathematics",
-     "c": [],
+     "c": [
+      {
+       "t": "1A — Place Value in Ancient Number Systems | Year 7 Whole Numbers",
+       "h": "year7-mathematics/whole-numbers/1a-place-value-ancient-number-systems.html"
+      },
+      {
+       "t": "1B — Place Value in Hindu-Arabic Numbers | Year 7 Whole Numbers",
+       "h": "year7-mathematics/whole-numbers/1b-place-value-hindu-arabic-numbers.html"
+      },
+      {
+       "t": "1C — Adding and Subtracting Positive Integers | Year 7 Whole Numbers",
+       "h": "year7-mathematics/whole-numbers/1c-adding-subtracting-positive-integers.html"
+      },
+      {
+       "t": "1D — Algorithms for Adding and Subtracting | Year 7 Whole Numbers",
+       "h": "year7-mathematics/whole-numbers/1d-algorithms-adding-subtracting.html"
+      },
+      {
+       "t": "1E — Multiplying Small Positive Integers | Year 7 Whole Numbers",
+       "h": "year7-mathematics/whole-numbers/1e-multiplying-small-positive-integers.html"
+      },
+      {
+       "t": "1F — Multiplying Large Positive Integers | Year 7 Whole Numbers",
+       "h": "year7-mathematics/whole-numbers/1f-multiplying-large-positive-integers.html"
+      },
+      {
+       "t": "1G — Dividing Positive Integers | Year 7 Whole Numbers",
+       "h": "year7-mathematics/whole-numbers/1g-dividing-positive-integers.html"
+      },
+      {
+       "t": "1H — Estimating and Rounding Positive Integers | Year 7 Whole Numbers",
+       "h": "year7-mathematics/whole-numbers/1h-estimating-rounding-positive-integers.html"
+      },
+      {
+       "t": "1I — Order of Operations with Positive Integers | Year 7 Whole Numbers",
+       "h": "year7-mathematics/whole-numbers/1i-order-of-operations.html"
+      },
+      {
+       "t": "AL1 — Above Level 1 - Laws of Arithmetic & Mental Strategies | Year 7 Whole Numbers",
+       "h": "year7-mathematics/whole-numbers/al1-laws-of-arithmetic.html"
+      },
+      {
+       "t": "AL2 — Above Level 2 - Problem Solving & Modelling | Year 7 Whole Numbers",
+       "h": "year7-mathematics/whole-numbers/al2-problem-solving-modelling.html"
+      }
+     ],
      "h": "year7-mathematics/index.html",
      "k": "maths"
     },
@@ -460,6 +505,131 @@ window.SITEMAP = {
        "k": "science"
       },
       {
+       "t": "Separation Technologies and Techniques",
+       "h": "year7-science/separation/index.html",
+       "u": 1,
+       "c": [
+        {
+         "t": "Lessons",
+         "g": 1,
+         "c": [
+          {
+           "t": "Lesson 1 — Pure Substances",
+           "h": "year7-science/separation/deck1.html",
+           "k": "science"
+          },
+          {
+           "t": "Lesson 2 — Mixtures",
+           "h": "year7-science/separation/deck2.html",
+           "k": "science"
+          },
+          {
+           "t": "Lesson 3 — Experiment 1: Solubility",
+           "h": "year7-science/separation/deck3.html",
+           "k": "science"
+          },
+          {
+           "t": "Lesson 4 — Classifying With Particle Diagrams",
+           "h": "year7-science/separation/deck4.html",
+           "k": "science"
+          },
+          {
+           "t": "Lesson 5 — Solute, Solvent and Solution",
+           "h": "year7-science/separation/deck5.html",
+           "k": "science"
+          },
+          {
+           "t": "Lesson 6 — Experiment 2: Surface Area and Dissolving",
+           "h": "year7-science/separation/deck6.html",
+           "k": "science"
+          },
+          {
+           "t": "Lesson 7 — Decanting, Filtration and Magnetic Separation",
+           "h": "year7-science/separation/deck7.html",
+           "k": "science"
+          },
+          {
+           "t": "Lesson 8 — Evaporation and Crystallisation",
+           "h": "year7-science/separation/deck8.html",
+           "k": "science"
+          },
+          {
+           "t": "Lesson 9 — Experiment 3: Fast and Slow Evaporation",
+           "h": "year7-science/separation/deck9.html",
+           "k": "science"
+          },
+          {
+           "t": "Lesson 10 — Solubility and Saturation",
+           "h": "year7-science/separation/deck10.html",
+           "k": "science"
+          },
+          {
+           "t": "Lesson 11 — Experiment 4: Rates of Evaporation",
+           "h": "year7-science/separation/deck11.html",
+           "k": "science"
+          },
+          {
+           "t": "Lesson 12 — Solubility Curves",
+           "h": "year7-science/separation/deck12.html",
+           "k": "science"
+          },
+          {
+           "t": "Lesson 13 — Experiment 5: Solubility and Temperature",
+           "h": "year7-science/separation/deck13.html",
+           "k": "science"
+          },
+          {
+           "t": "Lesson 14 — Experiment 6: Growing Copper Sulfate Crystals",
+           "h": "year7-science/separation/deck14.html",
+           "k": "science"
+          },
+          {
+           "t": "Lesson 15 — Experiment 7: Filtration",
+           "h": "year7-science/separation/deck15.html",
+           "k": "science"
+          },
+          {
+           "t": "Lesson 16 — Distillation and Chromatography",
+           "h": "year7-science/separation/deck16.html",
+           "k": "science"
+          },
+          {
+           "t": "Lesson 17 — Experiment 8: Distillation",
+           "h": "year7-science/separation/deck17.html",
+           "k": "science"
+          },
+          {
+           "t": "Lesson 18 — Experiment 9: The Great Green Mix Up",
+           "h": "year7-science/separation/deck18.html",
+           "k": "science"
+          }
+         ]
+        },
+        {
+         "t": "Resources",
+         "g": 1,
+         "c": [
+          {
+           "t": "Chromatography Lab",
+           "h": "year7-science/separation/chromatography-lab.html",
+           "k": "science"
+          },
+          {
+           "t": "Unit Plan · Separation Techniques — Mixtures and Solutions",
+           "h": "year7-science/separation/planner.html",
+           "k": "science"
+          },
+          {
+           "t": "Solubility Lab",
+           "h": "year7-science/separation/solubility-lab.html",
+           "k": "science"
+          }
+         ]
+        }
+       ],
+       "k": "science"
+      },
+      {
        "t": "Space",
        "h": "year7-science/space/index.html",
        "u": 1,
@@ -634,6 +804,66 @@ window.SITEMAP = {
         }
        ],
        "k": "space"
+      },
+      {
+       "t": "Water Cycle and Resources",
+       "h": "year7-science/water-resources/index.html",
+       "u": 1,
+       "c": [
+        {
+         "t": "Lessons",
+         "g": 1,
+         "c": [
+          {
+           "t": "Lesson 1 — What is the Water Cycle?",
+           "h": "year7-science/water-resources/deck1.html",
+           "k": "science"
+          },
+          {
+           "t": "Lesson 2 — Experiment 1: Water Cycle in a Bag",
+           "h": "year7-science/water-resources/deck2.html",
+           "k": "science"
+          },
+          {
+           "t": "Lesson 3 — Resources",
+           "h": "year7-science/water-resources/deck3.html",
+           "k": "science"
+          },
+          {
+           "t": "Lesson 4 — Renewability and Sustainability",
+           "h": "year7-science/water-resources/deck4.html",
+           "k": "science"
+          },
+          {
+           "t": "Lesson 5 — Energy and Renewable Energy",
+           "h": "year7-science/water-resources/deck5.html",
+           "k": "science"
+          },
+          {
+           "t": "Lesson 6 — Experiment 2: Household Energy Audit",
+           "h": "year7-science/water-resources/deck6.html",
+           "k": "science"
+          }
+         ]
+        },
+        {
+         "t": "Resources",
+         "g": 1,
+         "c": [
+          {
+           "t": "Unit Plan · The Water Cycle and Earth’s Resources",
+           "h": "year7-science/water-resources/planner.html",
+           "k": "science"
+          },
+          {
+           "t": "The Water Cycle in a Bag",
+           "h": "year7-science/water-resources/water-bag.html",
+           "k": "science"
+          }
+         ]
+        }
+       ],
+       "k": "science"
       }
      ],
      "h": "year7-science/index.html",

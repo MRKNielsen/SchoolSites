@@ -184,6 +184,73 @@ Optional modules — link only when a deck uses them:
   `styleguide/deck-demo.html`; used in Particle Model decks 4, 5 (a
   heating curve for water) and 6 (Experiment 2's cooling curve: lauric
   acid, `data-stop="on"`).
+- `assets/css/watercycle.css` + `assets/js/watercycle.js` — the water
+  cycle in a bag (2027 Year 7 interactive, Water Cycle and Resources).
+  Markup is one line, `<div class="wcbag"></div>`; the JS builds two
+  sealed bags of blue water (one taped to a sunny window, one in a dark
+  cupboard, as in Experiment 1), a clock and the controls (Start–Pause,
+  Reset, Slow/Fast, a Sunshine slider, *Stop at 9 am each day*, *Show
+  water vapour*, *Label the water cycle*). Attributes: `data-bags="sunny"`
+  (one bag), `data-controls="simple"` (one row — use it in decks),
+  `data-sun` (0–100), `data-stop="off"`, `data-labels="on"`. The clock
+  starts at 9 am on Day 0 and runs through days and nights; sunshine
+  follows the day (none 8 pm–6 am, peak at 1 pm) times the slider. **The
+  model:** sunshine warms the water more than the plastic at the top, and
+  the mL moved per hour is `K·(sat(Twater) − sat(Ttop))` with
+  `sat(T) = e^(0.068(T − 20))` (≈ 7% more vapour per °C), about 0.15 mL/h
+  in full sun; the cupboard bag gets a 0.1 °C difference only, so it fogs
+  very slowly. Condensed water becomes droplets near the top (fast
+  condensation starts new ones, slow condensation grows the few there);
+  touching droplets merge; one bigger than 6.5 px runs down, sweeping
+  others, back into the water. **Keep these true to the experiment**: the
+  droplets are clear (the colouring stays behind — Task 1.6) and the
+  water at the bottom hardly changes all week (Task 1.7). Same loop rules
+  as the particle box (on-screen only, no keyboard shortcuts). Student
+  copy: `year7-science/water-resources/water-bag.html` (simpage.css).
+  Live in `styleguide/deck-demo.html`; used in Water Cycle and Resources
+  decks 1 (one bag, labels on) and 2 (both bags).
+- `assets/css/solubility.css` + `assets/js/solubility.js` — the
+  solubility lab (2027 Year 7 interactive, Separation). Markup is one
+  line, `<div class="solsim"></div>`; the JS builds a beaker of 100 g of
+  water on a hotplate, a thermometer, a solubility graph and the controls
+  (*+1 g / +5 g / +20 g*, *Cool −10 °C*, *Heat +10 °C*, *Record a point*,
+  *Reset*; the full set adds the substance buttons, *Graph*, *Show the
+  curve*, *Clear points*). Attributes: `data-substance` (`kno3` | `nacl` |
+  `kcl`), `data-substances="kno3,nacl"` (the buttons offered),
+  `data-temp` (0–100), `data-controls="simple"`, `data-graph="off"`,
+  `data-curve="on"`. **The data** are the published solubilities per
+  100 g of water that the Separation slides and booklets use (potassium
+  nitrate 13, 32, 64, 110, 169, 246 g at 0–100 °C; salt 36–39 g; potassium
+  chloride 28–56 g), joined by a Catmull-Rom curve — so it reads 46 g at
+  30 °C and 85 g at 50 °C for potassium nitrate, and the potassium nitrate
+  and chloride curves cross near 23 °C, as the lessons say. Added solid
+  dissolves up to the saturated amount; the rest sits on the bottom, and
+  cooling below saturation brings crystals back out. *Record a point*
+  only plots once the solution is saturated and has settled. Same loop
+  rules as the particle box. Student copy:
+  `year7-science/separation/solubility-lab.html`. Live in
+  `styleguide/deck-demo.html`; used in Separation decks 10 (simple, salt
+  and potassium nitrate, no graph), 12 and 13.
+- `assets/css/chromatography.css` + `assets/js/chromatography.js` —
+  paper chromatography (2027 Year 7 interactive, Separation). Markup is
+  one line, `<div class="chromsim"></div>`; the JS builds a paper strip
+  in a beaker of water, ink spots on a pencil start line, a readout and
+  the controls (Start–Pause, Reset, the ink sets; the full set adds the
+  two mistakes and *Mark the solvent front* / *Show distances*).
+  Attributes: `data-set` (`black` | `green` | `forgery`),
+  `data-sets="black,green"`, `data-controls="simple"`. **The sets are
+  the booklet's**: black ink = yellow, red and violet (Worked Example
+  16.2), green ink = yellow low and blue high (We do 16.2), and the forged
+  note beside pens A, B and C, where the note matches C (Task 16.5). Each
+  dye moves a fixed fraction (its Rf) of the distance the solvent front
+  has travelled past the start line, so keep any new set's Rf values
+  matching the slides. The mistakes: *Start line in pen* (the line runs)
+  and *Spot below the solvent* (the ink dissolves into the beaker).
+  *Show distances* adds mm and, for one or two lanes, Rf values
+  (Advanced Topic 5). Dyes overlap with `mix-blend-mode: multiply`, so a
+  spot looks dark until it separates. Student copy:
+  `year7-science/separation/chromatography-lab.html`. Live in
+  `styleguide/deck-demo.html`; used in Separation deck 16.
 - `assets/js/probgfx.js` — the SVG helpers the Year 11 Methods probability
   decks (`year11-methods/chapter-9`, `chapter-10`, `chapter-11`) share: `el()`, `fmt()`,
   `Graph` (axes, grid, curves), `rightAngle()` and the palette constants
@@ -238,7 +305,8 @@ marker, with `assets/js/rubric.js` — see "Rubric marker"),
 Year 7 Science workbook look (cream paper with grain, charcoal in dark
 mode, Outfit headings, cover-art palette). Link it after the page's own
 stylesheet, load Outfit in the fonts link, and add `workbook` plus a unit
-accent (`wb-eco`, `wb-space`, `wb-forces`, `wb-particle`, `wb-skills`) to `<body>`.
+accent (`wb-eco`, `wb-space`, `wb-forces`, `wb-particle`, `wb-skills`,
+`wb-water`, `wb-sep`) to `<body>`.
 Its tokens are the `body.workbook` blocks at the end of tokens.css. It
 covers course pages so far; decks, booklets and worksheets follow (see
 "Year 7 Science workbook redesign" in ROADMAP-DETAIL.md). Year 7 Science
@@ -311,7 +379,8 @@ Google Fonts link, and workbook.css + workbook.js straight before the
 sitenav stylesheet (so after deck.css, quiz.css and any widget CSS):
 `<body class="deck-page theme-space workbook wb-space">`. Colour classes:
 Year 7 units `wb-eco` / `wb-space` / `wb-forces` / `wb-particle` /
-`wb-skills` (Science Skills, navy); Year 10
+`wb-skills` (Science Skills, navy) / `wb-water` (Water Cycle and
+Resources, navy) / `wb-sep` (Separation, green); Year 10
 primer and Methods `wb-maths` (navy), Specialist `wb-specialist` (green),
 Algorithmics `wb-algorithmics` (rust), Applied Computing `wb-computing`
 (teal). A new subject gets a class in tokens.css from the same cover

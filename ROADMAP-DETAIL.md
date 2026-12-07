@@ -67,13 +67,20 @@ with the unit's 2027 decks where those decks are still to be written.
 - [ ] **Density lab** — the Science Skills balance and displacement
       cylinder: weigh an object, drop it in, read the volume, calculate
       the density, test float or sink. Particle Model Lesson 8. **M**
-- [ ] **Water cycle in a bag** — a Sun slider drives evaporation and
-      condensation. Water Cycle + Resources. **S**
-- [ ] **Solubility against temperature** — add salt until no more
-      dissolves at a chosen temperature; builds the solubility curve
-      before the lab and the rock-salt EPI. Separation. **M**
-- [ ] **Chromatography** — inks separate up the paper; measure how far
-      each travels. Separation. **M**
+- [x] **Water cycle in a bag** — `watercycle.js` (7 Dec 2026). A bag on
+      a sunny window and one in a cupboard, run through days and nights
+      with a Sunshine slider; clear droplets form, merge and run back
+      down, and it stops at 9 am each day for observations. In Water Cycle
+      and Resources decks 1 and 2 and `water-resources/water-bag.html`.
+- [x] **Solubility against temperature** — `solubility.js` (8 Dec 2026).
+      Add potassium nitrate, salt or potassium chloride to 100 g of water,
+      heat and cool it, and record each saturated point to build the
+      curve. In Separation decks 10, 12 and 13 and
+      `separation/solubility-lab.html`.
+- [x] **Chromatography** — `chromatography.js` (8 Dec 2026). Black ink,
+      green ink and the forged note run up the paper, with two mistakes to
+      switch on and distances/Rf for above level. In Separation deck 16
+      and `separation/chromatography-lab.html`.
 - [ ] **Quadrat sampling** — random quadrats on a field; estimate the
       population and compare with the true count. Ecosystems. **M**
 - [ ] **Food web knock-out** — remove a species, watch the others'
@@ -206,11 +213,40 @@ Still to do *(Kodie, 2026-11-24)*:
 - [ ] Assessments, kept out of the public repo: Particle Model CAT, Water
       Cycle + Resources topic test, Separation CAT (Test), rock-salt EPI
       booklet. **L**
-- [ ] **Website pass** (one pass, deferred by Kodie): unit pages for
-      Water Cycle + Resources and Separation (covers are in `covers/`);
-      WC+R and Separation decks; sitemap. (The Particle Model A5 switch is
-      done — see below.)
-      **L**
+- [x] **Website pass** (one pass, deferred by Kodie): Particle Model,
+      Water Cycle + Resources and Separation, and the sitemap. **L**
+  - [x] **Separation done (8 Dec 2026).** `year7-science/separation/`:
+        unit page on the shelf (cover linked, `wb-sep` = green; the empty
+        Coming soon row is gone), 18 decks, one per lesson (3, 6, 9, 11,
+        13, 14, 15, 17 and 18 are Experiments 1–9 from the experiment
+        booklet; 14 is the stretch lab), `questions.js` (deck 0 is Lesson
+        1's warm-up on particles and states from the Particle Model), lesson
+        symbols from `tools/separation_symbols.py` (the nine theory lessons
+        follow `booklet/art/sym.tex`), booklet views from
+        `booklet/a5/book1-pages/`, `book2-pages/` and `booklet/pages/`, and
+        each lesson deck's Going further names its Advanced topic. Page
+        numbers on the unit page are plain text (two A5 books). The unit
+        plan moved from `tools/planner-data/separation-techniques.json` to
+        `separation/planner-data.json` (slug `separation`, no `linkBase`),
+        with deck links and its A5 page ranges fixed; it now builds
+        `planner.html`. `tools/planner-data/` is empty. Still placeholders
+        in the plan: the RiskAssess links, the test paper and the rock-salt
+        EPI booklet. Two new interactives with student pages: the
+        solubility lab and the chromatography lab.
+  - [x] **Water Cycle + Resources done (7 Dec 2026).**
+        `year7-science/water-resources/`: unit page on the shelf (cover
+        linked, `wb-water` = navy), decks 1–6 (one per lesson; 2 and 6 are
+        the experiment-booklet practicals), `questions.js` (deck 0 is
+        Lesson 1's warm-up on changes of state from the Particle Model),
+        lesson symbols from `tools/water_symbols.py`, booklet views from
+        `booklet/a5/pages/` and `booklet/pages/`, and each lesson deck's
+        Going further names its Advanced topic. The unit plan moved from
+        `tools/planner-data/water-cycle-resources.json` to
+        `water-resources/planner-data.json` (slug `water-resources`, no
+        `linkBase`), with deck links and its A5 page ranges fixed; it now
+        builds `planner.html`. Still placeholders in the plan: the two
+        RiskAssess links and the topic test paper. `wb-sep` (green) is in
+        tokens.css ready for Separation.
   - [x] **Particle Model done (5 Dec 2026).** Nine 2027 decks, one per
         lesson (3, 6 and 9 are the experiment-booklet practicals; Lesson 4
         merges the old decks 4 and 5; the old deck 6, Limits of the Model,

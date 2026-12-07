@@ -1,0 +1,92 @@
+/* ============================================================
+   solubility.css — SOLUBILITY AGAINST TEMPERATURE (optional module)
+   Pairs with assets/js/solubility.js. Link both only on pages that
+   use the component. Zero dependencies.
+
+     <div class="solsim"></div>
+
+   solubility.js builds a beaker of 100 g of water on a hotplate, a
+   thermometer, a solubility graph, a readout and the controls inside
+   that div. Built for the projector first: big buttons, big readout,
+   no keyboard shortcuts of its own. Colours come from tokens.css.
+   ============================================================ */
+
+.solsim {
+  display: flex; flex-direction: column; gap: 1vh;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 1.2vh 1vw;
+  --sol-red: var(--wb-fill-rust, #c8502a);
+  --sol-blue: #6f9fd8;
+}
+
+.sol-readout {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px;
+  font-family: var(--font-body); font-size: clamp(15px, 1.5vw, 20px); color: var(--ink);
+}
+.sol-stat { white-space: nowrap; }
+.sol-stat b { font-variant-numeric: tabular-nums; }
+.sol-state {
+  display: inline-block; padding: 3px 14px; border-radius: 999px;
+  font-weight: 700; border: 1.5px solid var(--accent); color: var(--accent-dark); background: var(--paper);
+}
+.sol-state.is-sat  { border-color: var(--sol-red); color: var(--sol-red); }
+.sol-state.is-note { border-color: var(--ink-soft); color: var(--ink); font-weight: 600; }
+
+.sol-stage { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 1vw; align-items: center; }
+.sol-nograph .sol-stage { grid-template-columns: minmax(0, 420px); justify-content: center; }
+.sol-scene, .sol-graphsvg { display: block; width: 100%; height: auto; max-height: 44vh; }
+.sol-graph[hidden] { display: none; }
+
+.sol-glass   { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linejoin: round; }
+.sol-water   { fill: #d9ebf8; }
+.sol-surface { stroke: var(--ink-soft); stroke-width: 1.6; }
+.sol-bath    { fill: #e6f2fb; stroke: #9cc3e4; stroke-width: 2; stroke-dasharray: 6 5; transition: opacity .4s ease; }
+.sol-plate   { fill: var(--ink-soft); }
+.sol-glow    { fill: var(--sol-red); transition: opacity .3s ease; }
+.sol-grain   { fill: #ffffff; stroke: var(--ink-soft); stroke-width: 0.9; }
+.sol-p       { fill: var(--sol-red); fill-opacity: .55; }
+.sol-small   { font-family: var(--font-body); font-size: 15px; font-style: italic; fill: var(--ink-soft); text-anchor: middle; }
+.sol-tube    { fill: var(--paper); stroke: var(--ink); stroke-width: 2.6; }
+.sol-merc    { fill: var(--sol-red); }
+.sol-bulb    { fill: var(--sol-red); stroke: var(--ink); stroke-width: 2.6; }
+.sol-tick    { stroke: var(--ink); stroke-width: 1.4; }
+.sol-ticklab { font-family: var(--font-body); font-size: 14px; fill: var(--ink); text-anchor: end; }
+
+.sol-grid    { stroke: var(--line); stroke-width: 1; }
+.sol-axis    { fill: none; stroke: var(--ink); stroke-width: 2; }
+.sol-axlab   { font-family: var(--font-body); font-size: 13px; fill: var(--ink-soft); text-anchor: middle; }
+.sol-axlab.is-y { text-anchor: end; }
+.sol-axtitle { font-family: var(--font-body); font-size: 14px; font-weight: 600; fill: var(--ink); text-anchor: middle; }
+.sol-curve   { fill: none; stroke: var(--ink-faint); stroke-width: 2.4; }
+.sol-cross   { fill: none; stroke: var(--accent-dark); stroke-width: 2.6; stroke-linecap: round; }
+.sol-now     { stroke: var(--sol-red); stroke-width: 1.4; stroke-dasharray: 5 5; }
+.sol-dot     { fill: var(--sol-red); }
+
+.sol-controls { display: flex; flex-direction: column; gap: 8px; }
+.sol-row { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; }
+.sol-row:empty { display: none; }
+.sol-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.sol-lab { font-family: var(--font-body); font-size: 15px; font-weight: 600; color: var(--ink); margin-right: 2px; }
+.sol-btn {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(0.78rem, 1.15vw, 0.95rem);
+  color: var(--accent-dark); background: transparent;
+  border: 1.5px solid var(--accent); border-radius: 100px;
+  padding: 0.38em 1em; cursor: pointer;
+  transition: background .15s ease, color .15s ease;
+}
+.sol-btn:hover, .sol-btn[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.sol-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sol-btn.is-heat { color: var(--sol-red); border-color: var(--sol-red); }
+.sol-btn.is-heat:hover { background: var(--sol-red); color: #fff; }
+
+@media (max-width: 760px) {
+  .sol-stage { grid-template-columns: 1fr; }
+  .sol-scene, .sol-graphsvg { max-height: none; }
+}
+@media print {
+  .solsim { break-inside: avoid; }
+  .sol-controls { display: none; }
+}
