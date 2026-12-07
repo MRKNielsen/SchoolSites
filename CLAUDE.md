@@ -292,6 +292,16 @@ Optional modules — link only when a deck uses them:
   (I do | We do paired, ruled down the middle), `.qgrid.compact` (the
   daily quick-fire 8) and `.graph-card.calc-card` (a `.colcalc` on a
   figure plate). Hinge questions use the existing `.hopts`/`.hopt.ok`.
+  **Written algorithms** (short/long multiplication, short division) are
+  `svg.algo` diagrams generated with their step text by
+  `tools/algo_figs.py` — never hand-typed, so the working and the words
+  can't disagree. Carried digits sit small in red above the next column
+  (division: beside the next digit); in long multiplication the ones-row
+  carries are crossed out when the tens row starts (`data-done`), and
+  the placeholder 0 is its own step. Long multiplication pages its steps
+  by row with `li[data-part]`. A worked example sits in `.algo-split`
+  (diagram beside steps) so both stay on a 768px-high screen; We Do
+  answers carry a finished `svg.algo.sm`.
 - `deck.js` also supports two optional behaviours on a `.steps` list:
   `<li data-part="a">` groups steps into parts (once a part has started,
   the other parts' steps are hidden, so each part of a worked example gets

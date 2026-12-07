@@ -13,9 +13,10 @@
       scheme. Colours go in style="", because a presentation attribute
       can't hold var().
 
-   2. Column calculations: <div class="colcalc" data-steps-for="#ex1">
-      with answer digits in .gstage[data-stage=N]. Stage N shows once N
-      steps of that list are showing. Reads the data-shown count deck.js
+   2. Written working that builds with its step list: a .colcalc, or an
+      svg.algo (drawn by the Whole Numbers build), carrying
+      data-steps-for="#ex1", with marks in .gstage[data-stage=N]. Stage N
+      shows once N steps of that list are showing. Reads the data-shown count deck.js
       keeps on every .steps list, so the button, the arrow keys and the
       reset on leaving a slide all agree.
 
@@ -161,14 +162,25 @@
     catch (e) { console.warn('numfig:', el.dataset.kind, e); }
   });
 
-  /* ---- Column calculations follow their step list ---- */
-  document.querySelectorAll('.colcalc[data-steps-for]').forEach(function (calc) {
-    var list = document.querySelector(calc.dataset.stepsFor);
+  /* ---- Written working follows its step list ----
+     .colcalc[data-steps-for] (HTML) and svg.algo[data-steps-for] (the
+     written-algorithm diagrams). A .gstage[data-stage=N] mark shows once N
+     steps are showing and is .now while step N is the newest; data-hl=M
+     also makes it .now at step M (the whole answer lights up on the last
+     step); data-done=M marks it .done from step M (a carry crossed out). */
+  document.querySelectorAll('.colcalc[data-steps-for], svg.algo[data-steps-for]').forEach(function (fig) {
+    var list = document.querySelector(fig.getAttribute('data-steps-for'));
     if (!list) return;
-    var stages = calc.querySelectorAll('.gstage');
+    var stages = fig.querySelectorAll('.gstage');
+    function num(el, a) { return parseInt(el.getAttribute(a), 10); }
     function sync() {
       var n = parseInt(list.getAttribute('data-shown') || '0', 10) || 0;
-      stages.forEach(function (g) { g.classList.toggle('on', parseInt(g.dataset.stage, 10) <= n); });
+      stages.forEach(function (g) {
+        var st = num(g, 'data-stage');
+        g.classList.toggle('on', st <= n);
+        g.classList.toggle('now', n > 0 && (st === n || num(g, 'data-hl') === n));
+        g.classList.toggle('done', g.hasAttribute('data-done') && n >= num(g, 'data-done'));
+      });
     }
     new MutationObserver(sync).observe(list, { attributes: true, attributeFilter: ['data-shown'] });
     sync();
