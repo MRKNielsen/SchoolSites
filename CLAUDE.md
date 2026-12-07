@@ -274,6 +274,24 @@ Optional modules — link only when a deck uses them:
   own `<script>`, which holds only that lesson's graphs. **Don't load it
   with `probgfx.js`** — both define `Graph`; probgfx is the smaller class
   the probability chapters use. Same no-hex rule as probgfx.
+- `assets/js/numfig.js` — number figures for the Year 7 Mathematics
+  decks (`year7-mathematics/whole-numbers`). Link it after deck.js,
+  `defer`. It draws `<div class="numfig" data-kind="numberline|numsys"
+  data-fig='{…}'>` as SVG — a number line with labelled marks, or a
+  number in Egyptian, Babylonian or Roman numerals — and a mark's `c` is
+  a **token name** (`accent`, `warm`, `neg`, `pos`, `ink`), never a hex.
+  Close marks have their labels lifted a row so they never overprint. It
+  also drives `.colcalc` vertical written calculations: answer digits are
+  `.gstage[data-stage=N]` and appear once N steps of the list named by
+  `data-steps-for="#id"` are showing (it watches deck.js's `data-shown`,
+  so buttons, arrow keys and the reset on leaving a slide agree; hidden
+  with `visibility`, so columns never shift). No keyboard shortcuts.
+  The Year 7 Maths routine components live at the end of deck.css:
+  `.phase-tag.warm` (Numeracy / Warm-up / Check), `.cue` (one-line
+  class-routine instruction, e.g. mini-whiteboards), `.cols.split`
+  (I do | We do paired, ruled down the middle), `.qgrid.compact` (the
+  daily quick-fire 8) and `.graph-card.calc-card` (a `.colcalc` on a
+  figure plate). Hinge questions use the existing `.hopts`/`.hopt.ok`.
 - `deck.js` also supports two optional behaviours on a `.steps` list:
   `<li data-part="a">` groups steps into parts (once a part has started,
   the other parts' steps are hidden, so each part of a worked example gets
@@ -1603,6 +1621,18 @@ booklet merges the same way: the second partner's `\section` becomes an
 unnumbered "Part B" heading so `\subsection` numbering just continues
 (2.1…2.5) rather than being demoted, which would have pushed a
 `\subsubsection` down to `\paragraph` and broken its styling.
+
+**Year 7 Mathematics Whole Numbers** (Dec 2026) came from single-file
+V1 lessons (own nav script, ~9 KB `<style>`, ~50 inline styles each).
+The one-off converter (`port_wn.py`, outside the repo) asserts no
+visible text is lost, no `style=`/hex is left and every class exists in
+the shared CSS. **The V1 generator has a bug**: Summary-slide lists were
+emitted one `<li>` per *character* (a string iterated as a list); the
+characters join back into the intended `<li>` markup. The OneDrive
+Number Patterns lessons have it too — repair it when porting them.
+Answer ids it generates start with a letter (`ans-1c-1`): an id that
+starts with a digit is not a valid CSS selector, and deck.js's
+`querySelector` throws on it and stops wiring the rest of the deck.
 
 Nothing is left on inline styles: year11-methods chapters 9, 10 and 11 were
 ported in Dec 2026 and are the reference for maths decks with diagrams: `9F`
