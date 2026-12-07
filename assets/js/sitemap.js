@@ -33,58 +33,48 @@ window.SITEMAP = {
          "g": 1,
          "c": [
           {
-           "t": "1A — Place Value in Ancient Number Systems | Year 7 Whole Numbers",
-           "h": "year7-mathematics/whole-numbers/1a-place-value-ancient-number-systems.html",
+           "t": "1C — Adding and Subtracting Positive Integers",
+           "h": "year7-mathematics/whole-numbers/1C_Adding_and_Subtracting_Positive_Integers_Slides.html",
            "k": "maths"
           },
           {
-           "t": "1B — Place Value in Hindu-Arabic Numbers | Year 7 Whole Numbers",
-           "h": "year7-mathematics/whole-numbers/1b-place-value-hindu-arabic-numbers.html",
+           "t": "1D — Algorithms for Adding and Subtracting",
+           "h": "year7-mathematics/whole-numbers/1D_Algorithms_for_Adding_and_Subtracting_Slides.html",
            "k": "maths"
           },
           {
-           "t": "1C — Adding and Subtracting Positive Integers | Year 7 Whole Numbers",
-           "h": "year7-mathematics/whole-numbers/1c-adding-subtracting-positive-integers.html",
+           "t": "1E — Multiplying Small Positive Integers",
+           "h": "year7-mathematics/whole-numbers/1E_Multiplying_Small_Positive_Integers_Slides.html",
            "k": "maths"
           },
           {
-           "t": "1D — Algorithms for Adding and Subtracting | Year 7 Whole Numbers",
-           "h": "year7-mathematics/whole-numbers/1d-algorithms-adding-subtracting.html",
+           "t": "1F — Multiplying Large Positive Integers",
+           "h": "year7-mathematics/whole-numbers/1F_Multiplying_Large_Positive_Integers_Slides.html",
            "k": "maths"
           },
           {
-           "t": "1E — Multiplying Small Positive Integers | Year 7 Whole Numbers",
-           "h": "year7-mathematics/whole-numbers/1e-multiplying-small-positive-integers.html",
+           "t": "1G — Dividing Positive Integers",
+           "h": "year7-mathematics/whole-numbers/1G_Dividing_Positive_Integers_Slides.html",
            "k": "maths"
           },
           {
-           "t": "1F — Multiplying Large Positive Integers | Year 7 Whole Numbers",
-           "h": "year7-mathematics/whole-numbers/1f-multiplying-large-integers.html",
+           "t": "1H — Estimating and Rounding Positive Integers",
+           "h": "year7-mathematics/whole-numbers/1H_Estimating_and_Rounding_Positive_Integers_Slides.html",
            "k": "maths"
           },
           {
-           "t": "1G — Dividing Positive Integers | Year 7 Whole Numbers",
-           "h": "year7-mathematics/whole-numbers/1g-dividing-positive-integers.html",
+           "t": "1I — Order of Operations with Positive Integers",
+           "h": "year7-mathematics/whole-numbers/1I_Order_of_Operations_with_Positive_Integers_Slides.html",
            "k": "maths"
           },
           {
-           "t": "1H — Estimating and Rounding Positive Integers | Year 7 Whole Numbers",
-           "h": "year7-mathematics/whole-numbers/1h-estimating-rounding-positive-integers.html",
+           "t": "AL1 — Laws of Arithmetic & Mental Strategies",
+           "h": "year7-mathematics/whole-numbers/AL1_Laws_of_Arithmetic_Slides.html",
            "k": "maths"
           },
           {
-           "t": "1I — Order of Operations with Positive Integers | Year 7 Whole Numbers",
-           "h": "year7-mathematics/whole-numbers/1i-order-of-operations.html",
-           "k": "maths"
-          },
-          {
-           "t": "AL1 — Above Level 1 - Laws of Arithmetic & Mental Strategies | Year 7 Whole Numbers",
-           "h": "year7-mathematics/whole-numbers/al1-laws-of-arithmetic.html",
-           "k": "maths"
-          },
-          {
-           "t": "AL2 — Above Level 2 - Problem Solving & Modelling | Year 7 Whole Numbers",
-           "h": "year7-mathematics/whole-numbers/al2-problem-solving-modelling.html",
+           "t": "AL2 — Problem Solving & Modelling",
+           "h": "year7-mathematics/whole-numbers/AL2_Problem_Solving_and_Modelling_Slides.html",
            "k": "maths"
           }
          ]

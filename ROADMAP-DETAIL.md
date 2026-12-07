@@ -29,7 +29,7 @@ Fourteen subject folders exist. Five carry content; nine are identical
 | year10-mathematics | **Built** | `10methods-primer` (9 decks + hub) |
 | year11-methods | **Built, on debt** | `chapter-9` (7 decks), `chapter-10` (2), `chapter-11` (3) — all on the shared design system |
 | year11-applied-computing | **In build** | Subject landing, Unit 1 + Unit 2 hubs, Unit 1 + Unit 2 outlines, PSM reference, the Unit 1 AOS 1 dataset, and **all 16 AOS 1 decks** (154 slides), **8 marimo workbooks** + check banks, **8 revision worksheets**, and the Unit 1 lesson booklet (topics 1–4 of 16). No assessments yet |
-| year7-mathematics | **In build** | `whole-numbers` (11 decks: 1A–1I + 2 above-level) |
+| year7-mathematics | **In build** | `whole-numbers` (9 decks: 1C–1I + 2 above-level; 1A and 1B taken down 8 Dec 2026 at George’s request) |
 | year8-mathematics | Stub | — |
 | year9-mathematics | Stub | — |
 | year10-algorithmics | **In build** — 6 unit plans, all 6 A5 lesson booklets, Unit 1 Lesson 1 deck | Intro to Algorithms & CS (2027), Kodie |
