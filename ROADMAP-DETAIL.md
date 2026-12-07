@@ -29,7 +29,7 @@ Fourteen subject folders exist. Five carry content; nine are identical
 | year10-mathematics | **Built** | `10methods-primer` (9 decks + hub) |
 | year11-methods | **Built, on debt** | `chapter-9` (7 decks), `chapter-10` (2), `chapter-11` (3) — all on the shared design system |
 | year11-applied-computing | **In build** | Subject landing, Unit 1 + Unit 2 hubs, Unit 1 + Unit 2 outlines, PSM reference, the Unit 1 AOS 1 dataset, and **all 16 AOS 1 decks** (154 slides), **8 marimo workbooks** + check banks, **8 revision worksheets**, and the Unit 1 lesson booklet (topics 1–4 of 16). No assessments yet |
-| year7-mathematics | Stub | — |
+| year7-mathematics | **In build** | `whole-numbers` (11 decks: 1A–1I + 2 above-level) |
 | year8-mathematics | Stub | — |
 | year9-mathematics | Stub | — |
 | year10-algorithmics | **In build** — 6 unit plans, all 6 A5 lesson booklets, Unit 1 Lesson 1 deck | Intro to Algorithms & CS (2027), Kodie |
@@ -1999,6 +1999,22 @@ Recap slide to `.exit-slide`) are written down there.
       Caring for Country), six onto a future mixtures unit, three onto
       forces. Do them in unit batches as each unit lands, not as one
       20-file push. Note task 20 (Caring for Country) uses `.fnbox`.
+
+- [x] **Port Year 7 Mathematics Whole Numbers (Ch 1) → `year7-mathematics/whole-numbers`. M**
+      *(done 2026-12-08 — George)* 11 decks (1A–1I + AL1, AL2, 143
+      slides) from the OneDrive `Year 7/Maths/HTML Lessons/Whole Numbers`
+      V1 files, onto the shared system with `theme-maths` + `wb-maths`,
+      teachtools and the slide menu. Unit index (`.deck-card` + `.dc-num`,
+      Lessons / Above level groups), subject index card, root Year 7 card
+      un-hidden. New shared pieces: `assets/js/numfig.js` and the Year 7
+      Maths block at the end of deck.css (see CLAUDE.md). Repaired the
+      V1 per-character Summary lists in 10 of 11 decks. Also fixed
+      `.pill-ext` under the workbook layer (white on cream — it was
+      unreadable on Space decks 4 and 10 and Forces deck 11 too).
+  - [ ] Next units from the same OneDrive folder: Number Patterns (has
+        the same per-character list bug), Directed Numbers, Algebra,
+        Equations, Geometry, Measurement, Probability, Statistics. **M each**
+  - [ ] Add a `.numfig` / `.colcalc` slide to `styleguide/deck-demo.html`. **S**
 
 ### Tier 3 — LaTeX → HTML conversions (several sessions each)
 
