@@ -29,7 +29,7 @@ Fourteen subject folders exist. Five carry content; nine are identical
 | year10-mathematics | **Built** | `10methods-primer` (9 decks + hub) |
 | year11-methods | **Built, on debt** | `chapter-9` (7 decks), `chapter-10` (2), `chapter-11` (3) — all on the shared design system |
 | year11-applied-computing | **In build** | Subject landing, Unit 1 + Unit 2 hubs, Unit 1 + Unit 2 outlines, PSM reference, the Unit 1 AOS 1 dataset, and **all 16 AOS 1 decks** (154 slides), **8 marimo workbooks** + check banks, **8 revision worksheets**, and the Unit 1 lesson booklet (topics 1–4 of 16). No assessments yet |
-| year7-mathematics | **In build** | `whole-numbers` (9 decks: 1C–1I + 2 above-level; 1A and 1B taken down 8 Dec 2026 at George’s request) |
+| year7-mathematics | **In build** | `whole-numbers` (9 decks: 1C–1I + 2 above-level; 1A and 1B taken down 8 Dec 2026 at George’s request) · `number-patterns` (12 decks: 2A–2J + 2 above-level; 2K left out) |
 | year8-mathematics | Stub | — |
 | year9-mathematics | Stub | — |
 | year10-algorithmics | **In build** — 6 unit plans, all 6 A5 lesson booklets, Unit 1 Lesson 1 deck | Intro to Algorithms & CS (2027), Kodie |
@@ -2073,9 +2073,18 @@ Recap slide to `.exit-slide`) are written down there.
       V1 per-character Summary lists in 10 of 11 decks. Also fixed
       `.pill-ext` under the workbook layer (white on cream — it was
       unreadable on Space decks 4 and 10 and Forces deck 11 too).
-  - [ ] Next units from the same OneDrive folder: Number Patterns (has
-        the same per-character list bug), Directed Numbers, Algebra,
-        Equations, Geometry, Measurement, Probability, Statistics. **M each**
+  - [x] **Number Patterns (Ch 2) → `year7-mathematics/number-patterns`**
+        *(done 2026-12-08 — George)* 12 decks (2A–2J + AL1, AL2, 156
+        slides); 2K (Cartesian plane) left out at George's request. Same
+        converter, now generalised and kept in `tools/y7-maths-port/` for the next units, blind
+        answers from the start, per-character Summary lists repaired.
+        numfig.js gained the unit's seven figure kinds (factor rainbow,
+        hops, dot array, rectangle, factor/multiple line, sequence, factor
+        tree), and any element with `data-steps-for` now fills in with its
+        steps (2J's input/output table). 2G's square roots are MathJax.
+  - [ ] Next units from the same OneDrive folder: Directed Numbers,
+        Algebra, Equations, Geometry, Measurement, Probability,
+        Statistics. **M each**
   - [ ] Add a `.numfig` / `.colcalc` slide to `styleguide/deck-demo.html`. **S**
 
 ### Tier 3 — LaTeX → HTML conversions (several sessions each)

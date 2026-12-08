@@ -583,6 +583,9 @@ other without going back through the index.
   title genuinely can't carry the label, add an entry to
   `LABEL_OVERRIDES` / `UNIT_OVERRIDES` / `FILE_LABEL_RULES` in
   `tools/build-sitemap.js`.
+- Units inside a subject sort alphabetically unless `UNIT_ORDER` in
+  `tools/build-sitemap.js` gives them a number (Year 7 Maths uses it for
+  textbook chapter order — add each new unit there).
 - Files are bucketed into **Lessons / Worksheets / Workbooks /
   Resources** by filename (`deck*.html`, `*_Slides.html` and anything in
   `slides/` are lessons; `worksheet*.html` are worksheets). A new naming

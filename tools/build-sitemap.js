@@ -82,6 +82,15 @@ const LABEL_OVERRIDES = {
   "tools/page-builder.html": "Page builder (slides & worksheets)",
   "tools/rubric-marker.html": "Rubric marker (open any rubric)",
   "tools/rubric-builder.html": "Rubric builder (write a rubric)",
+  /* its title is the unit's own name, which stripContext would remove */
+  "year7-mathematics/number-patterns/2H_Number_Patterns_Slides.html": "2H — Number Patterns",
+};
+
+/* Units sort alphabetically unless listed here: lower numbers first.
+   Year 7 Maths follows the textbook's chapter order. */
+const UNIT_ORDER = {
+  "year7-mathematics/whole-numbers": 1,
+  "year7-mathematics/number-patterns": 2,
 };
 
 /* Unit folder names → the label used for the unit itself. Derived from
@@ -300,7 +309,7 @@ for (const yr of [...byYear.keys()].sort((a, b) => a - b)) {
       all.filter(r => r.startsWith(dir + "/") && r.endsWith("/index.html"))
          .map(r => r.slice(0, r.lastIndexOf("/")))
          .filter(d => d !== dir)
-    )].sort(natcmp);
+    )].sort((a, b) => ((UNIT_ORDER[a] || 999) - (UNIT_ORDER[b] || 999)) || natcmp(a, b));
 
     for (const ud of unitDirs) {
       const uIndex = ud + "/index.html";

@@ -81,6 +81,80 @@ window.SITEMAP = {
         }
        ],
        "k": "maths"
+      },
+      {
+       "t": "Number Patterns",
+       "h": "year7-mathematics/number-patterns/index.html",
+       "u": 1,
+       "c": [
+        {
+         "t": "Lessons",
+         "g": 1,
+         "c": [
+          {
+           "t": "2A — Factors and Multiples",
+           "h": "year7-mathematics/number-patterns/2A_Factors_and_Multiples_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "2B — Highest Common Factor and Lowest Common Multiple",
+           "h": "year7-mathematics/number-patterns/2B_HCF_and_LCM_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "2C — Divisibility Tests",
+           "h": "year7-mathematics/number-patterns/2C_Divisibility_Tests_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "2D — Prime Numbers",
+           "h": "year7-mathematics/number-patterns/2D_Prime_Numbers_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "2E — Using Indices",
+           "h": "year7-mathematics/number-patterns/2E_Using_Indices_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "2F — Prime Decomposition",
+           "h": "year7-mathematics/number-patterns/2F_Prime_Decomposition_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "2G — Squares and Square Roots",
+           "h": "year7-mathematics/number-patterns/2G_Squares_and_Square_Roots_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "2H — Number Patterns",
+           "h": "year7-mathematics/number-patterns/2H_Number_Patterns_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "2I — Spatial Patterns",
+           "h": "year7-mathematics/number-patterns/2I_Spatial_Patterns_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "2J — Tables and Rules",
+           "h": "year7-mathematics/number-patterns/2J_Tables_and_Rules_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "AL1 — Index Laws",
+           "h": "year7-mathematics/number-patterns/AL1_Index_Laws_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "AL2 — Special Number Patterns",
+           "h": "year7-mathematics/number-patterns/AL2_Special_Number_Patterns_Slides.html",
+           "k": "maths"
+          }
+         ]
+        }
+       ],
+       "k": "maths"
       }
      ],
      "h": "year7-mathematics/index.html",

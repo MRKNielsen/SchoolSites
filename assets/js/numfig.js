@@ -8,6 +8,17 @@
                      marks?:[{at, label?, c?}]}
         numsys      {sys:"egyptian"|"babylonian"|"roman", n, s?, h?, fs?,
                      showval?:false}
+        frainbow    {factors:[…], cap?}   factor pairs as nested arcs
+        hops        {step, count, cap?}   multiples as hops on a line
+        farray      {rows, cols}          dot array
+        frect       {rows, cols}          rectangle: sides, then area
+        frel        {n}                   factors <= n <= multiples
+        seq         {terms:[…], label}    terms joined by +d / ×r arrows
+        ftree       {tree:{v, children}}  factor tree, primes ringed
+      Add "staged": true and data-steps-for="#steps" to build the figure
+      part by part with its steps.
+      data-w="220" draws the figure 220px wide (in a .graph-card.fit, the
+      plate shrinks to it); without it the figure fills its plate.
       A mark's c is a token name — "accent", "warm" (accent-warm), "neg",
       "pos", "ink" — never a hex, so figures follow the theme and the dark
       scheme. Colours go in style="", because a presentation attribute
@@ -154,21 +165,144 @@
     return svg(W, H, P.join(''));
   }
 
-  var KINDS = { numsys: numsys, numberline: numberline };
+
+  /* ---- Number Patterns figures (Year 7 Ch 2) ----
+     "staged": true puts each part in a .gstage group (data-stage = its
+     step), revealed with the step list named by data-steps-for. */
+  var POS = 'var(--pos)';
+  var ACC_TINT = 'color-mix(in srgb, var(--accent) 13%, var(--card))';
+  var POS_TINT = 'color-mix(in srgb, var(--pos) 13%, var(--card))';
+  function stg(c, n, inner) { return c.staged ? '<g class="gstage" data-stage="' + n + '">' + inner + '</g>' : inner; }
+  function circ(x, y, r, fill, stroke, w) {
+    return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '"' + (w ? ' stroke-width="' + w + '"' : '') +
+      ' style="fill:' + fill + (stroke ? ';stroke:' + stroke : '') + '"/>';
+  }
+  function arcp(d, stroke, w) { return '<path d="' + d + '" stroke-width="' + w + '" style="fill:none;stroke:' + stroke + '"/>'; }
+
+  /* factor rainbow: factors in order, each factor pair joined by an arc */
+  function frainbow(c) {
+    var f = c.factors, x0 = 28, gap = (f.length > 1) ? Math.min(60, 360 / (f.length - 1)) : 60;
+    var W = x0 * 2 + (f.length - 1) * gap, H = 134, y = 90, P = [];
+    var xs = f.map(function (_, i) { return x0 + i * gap; });
+    var pairs = Math.floor(f.length / 2), maxH = 78, stepH = pairs > 1 ? (54 / (pairs - 1)) : 0;
+    function dot(k) { return circ(xs[k], y, 3.5, INK) + t(xs[k], y + 19, f[k], { w: 1, fs: 15 }); }
+    function arc(p) {
+      var xi = xs[p], xj = xs[f.length - 1 - p], rx = (xj - xi) / 2, ry = maxH - p * stepH;
+      return arcp('M' + xi + ' ' + y + ' A' + rx.toFixed(1) + ' ' + ry.toFixed(1) + ' 0 0 1 ' + xj + ' ' + y, TOK.accent, 2);
+    }
+    for (var p = 0; p < pairs; p++) P.push(stg(c, p + 1, arc(p) + dot(p) + dot(f.length - 1 - p)));
+    if (f.length % 2 === 1) P.push(stg(c, pairs + 1, circ(xs[pairs], y - 13, 8, 'none', TOK.accent, 2) + dot(pairs)));
+    if (c.cap) P.push(t(W / 2, H - 5, c.cap, { fs: 12, c: MUT }));
+    return svg(W, H, P.join(''));
+  }
+  /* multiples as equal hops along a number line */
+  function hops(c) {
+    var step = c.step, count = c.count, max = c.max || step * count, W = c.w || 440, H = 90, x0 = 30, x1 = W - 30, y = 58, P = [];
+    function mx(v) { return x0 + v / max * (x1 - x0); }
+    P.push(line(x0, y, x1, y, 2));
+    P.push(line(x0, y - 5, x0, y + 5, 1.5) + t(x0, y + 20, 0, { fs: 13, c: MUT }));
+    for (var k = 1; k <= count; k++) {
+      var a = mx((k - 1) * step), b = mx(k * step), rx = (b - a) / 2;
+      P.push(stg(c, k, arcp('M' + a + ' ' + y + ' A' + rx.toFixed(1) + ' 20 0 0 1 ' + b + ' ' + y, TOK.accent, 2) +
+        line(b, y - 5, b, y + 5, 1.5) + t(b, y + 20, k * step, { fs: 13, c: TOK.accent, w: 1 })));
+    }
+    if (c.cap) P.push(t(W / 2, 14, c.cap, { fs: 12, c: MUT }));
+    return svg(W, H, P.join(''));
+  }
+  /* rows × cols dot array */
+  function farray(c) {
+    var r = c.rows, cc = c.cols, gap = c.gap || 18, rad = c.rad || 5, ox = 22, oy = 20;
+    var W = ox * 2 + (cc - 1) * gap, H = oy + (r - 1) * gap + 30, P = [];
+    for (var i = 0; i < r; i++) {
+      var row = '';
+      for (var j = 0; j < cc; j++) row += circ(ox + j * gap, oy + i * gap, rad, TOK.accent);
+      P.push(stg(c, i + 1, row));
+    }
+    P.push(t(W / 2, H - 8, r + ' &times; ' + cc + ' = ' + (r * cc), { w: 1, fs: 14 }));
+    return svg(W, H, P.join(''));
+  }
+  /* a rectangle as a product: sides, then the area */
+  function frect(c) {
+    var a = c.rows, b = c.cols, W = 260, H = 170, x = 74, y = 28, w = 150, h = 100, P = [];
+    P.push('<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" stroke-width="2" style="fill:' + ACC_TINT + ';stroke:' + TOK.accent + '"/>');
+    var dims = t(x + w / 2, y - 8, c.cols, { w: 1, fs: 15 }) + t(x - 16, y + h / 2 + 5, c.rows, { w: 1, fs: 15 });
+    var area = t(x + w / 2, y + h / 2 + 7, (a * b), { w: 1, fs: 22, c: TOK.accent }) + t(W / 2, H - 10, a + ' &times; ' + b + ' = ' + (a * b), { fs: 14, c: MUT });
+    if (c.staged) { P.push(stg(c, 1, dims)); P.push(stg(c, 2, area)); } else P.push(dims + area);
+    return svg(W, H, P.join(''));
+  }
+  /* factors sit at or below n, multiples at or above it */
+  function frel(c) {
+    var N = c.n, W = 440, H = 96, y = 46, cx = W / 2, P = [];
+    var arrow = function (d) { return '<path d="' + d + '" stroke-width="1.6" style="fill:none;stroke:' + INK + '"/>'; };
+    P.push(line(30, y, W - 30, y, 2));
+    P.push(circ(cx, y, 6, TOK.accent) + t(cx, y - 13, N, { w: 1, fs: 17 }));
+    var left = arrow('M30 ' + y + ' l11 -5 M30 ' + y + ' l11 5') + t((30 + cx) / 2, y + 23, 'factors &le; ' + N, { fs: 13, c: MUT });
+    var right = arrow('M' + (W - 30) + ' ' + y + ' l-11 -5 M' + (W - 30) + ' ' + y + ' l-11 5') + t((cx + W - 30) / 2, y + 23, 'multiples &ge; ' + N, { fs: 13, c: MUT });
+    if (c.staged) { P.push(stg(c, 1, left)); P.push(stg(c, 2, right)); } else P.push(left + right);
+    return svg(W, H, P.join(''));
+  }
+  /* a sequence: boxed terms joined by labelled arrows */
+  var seqN = 0;
+  function seq(c) {
+    var tm = c.terms, bw = 48, gap = 34, x0 = 10, y = 42, P = [], W = x0 * 2 + tm.length * bw + (tm.length - 1) * gap, H = 94;
+    var id = 'nf-ar' + (seqN++);
+    var defs = '<defs><marker id="' + id + '" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" style="fill:' + MUT + '"/></marker></defs>';
+    var xs = []; for (var i = 0; i < tm.length; i++) xs.push(x0 + i * (bw + gap));
+    for (i = 0; i < tm.length; i++) {
+      var g = '<rect x="' + xs[i] + '" y="' + (y - 18) + '" width="' + bw + '" height="36" rx="7" stroke-width="1.6" style="fill:' + ACC_TINT + ';stroke:' + TOK.accent + '"/>' + t(xs[i] + bw / 2, y + 6, tm[i], { w: 1, fs: 16 });
+      if (i > 0) {
+        var ax = xs[i - 1] + bw, bx = xs[i];
+        g = '<path d="M' + ax + ' ' + y + ' L' + (bx - 7) + ' ' + y + '" stroke-width="1.6" marker-end="url(#' + id + ')" style="stroke:' + MUT + '"/>' + t((ax + bx) / 2, y - 13, (c.label || ''), { fs: 12, c: MUT }) + g;
+      }
+      P.push(stg(c, i + 1, g));
+    }
+    if (c.cap) P.push(t(W / 2, H - 6, c.cap, { fs: 12, c: MUT }));
+    return svg(W, H, defs + P.join(''));
+  }
+  /* factor tree: primes ringed in green; staged by depth */
+  function ftree(c) {
+    var root = c.tree, levelH = 66, slotW = 46, padX = 24, padY = 22, slot = 0;
+    function setx(n) { if (n.children && n.children.length) { n.children.forEach(setx); n._x = (n.children[0]._x + n.children[n.children.length - 1]._x) / 2; } else n._x = slot++; }
+    function setd(n, d) { n._d = d; var m = d; (n.children || []).forEach(function (ch) { m = Math.max(m, setd(ch, d + 1)); }); return m; }
+    setx(root); var maxd = setd(root, 0), maxslot = Math.max(1, slot);
+    var W = padX * 2 + 40 + (maxslot - 1) * slotW, H = padY * 2 + maxd * levelH + 24;
+    function px(n) { return padX + 20 + n._x * slotW; }
+    function py(n) { return padY + 18 + n._d * levelH; }
+    function node(n) {
+      if (!(n.children && n.children.length)) return circ(px(n), py(n), 16, POS_TINT, POS, 2.4) + t(px(n), py(n) + 6, n.v, { w: 1, fs: 16 });
+      return t(px(n), py(n) + 6, n.v, { w: 1, fs: 19 });
+    }
+    var P = [node(root)];
+    (function walk(n) {
+      (n.children || []).forEach(function (ch) {
+        P.push(stg(c, ch._d, '<line x1="' + px(n) + '" y1="' + (py(n) + 13) + '" x2="' + px(ch) + '" y2="' + (py(ch) - 13) + '" stroke-width="3" stroke-linecap="round" style="stroke:' + POS + '"/>' + node(ch)));
+        walk(ch);
+      });
+    })(root);
+    if (c.cap) P.push(t(W / 2, H - 4, c.cap, { fs: 12, c: MUT }));
+    return svg(W, H, P.join(''));
+  }
+
+  var KINDS = { numsys: numsys, numberline: numberline, frainbow: frainbow, hops: hops,
+                farray: farray, frect: frect, frel: frel, seq: seq, ftree: ftree };
   document.querySelectorAll('.numfig[data-kind]').forEach(function (el) {
     var fn = KINDS[el.dataset.kind];
     if (!fn) return;
-    try { el.innerHTML = fn(JSON.parse(el.dataset.fig || '{}')); }
+    try {
+      el.innerHTML = fn(JSON.parse(el.dataset.fig || '{}'));
+      /* data-w: draw at this width (px) instead of filling the plate */
+      if (el.dataset.w) { var sv = el.firstElementChild; sv.style.width = el.dataset.w + 'px'; sv.style.maxWidth = '100%'; }
+    }
     catch (e) { console.warn('numfig:', el.dataset.kind, e); }
   });
 
   /* ---- Written working follows its step list ----
-     .colcalc[data-steps-for] (HTML) and svg.algo[data-steps-for] (the
-     written-algorithm diagrams). A .gstage[data-stage=N] mark shows once N
+     Any element with data-steps-for: .colcalc, svg.algo (the written
+     algorithms), a staged .numfig, or a table whose cells fill in. A .gstage[data-stage=N] mark shows once N
      steps are showing and is .now while step N is the newest; data-hl=M
      also makes it .now at step M (the whole answer lights up on the last
      step); data-done=M marks it .done from step M (a carry crossed out). */
-  document.querySelectorAll('.colcalc[data-steps-for], svg.algo[data-steps-for]').forEach(function (fig) {
+  document.querySelectorAll('[data-steps-for]').forEach(function (fig) {
     var list = document.querySelector(fig.getAttribute('data-steps-for'));
     if (!list) return;
     var stages = fig.querySelectorAll('.gstage');
