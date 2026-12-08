@@ -333,6 +333,12 @@ Optional modules — link only when a deck uses them:
   by row with `li[data-part]`. A worked example sits in `.algo-split`
   (diagram beside steps) so both stay on a 768px-high screen; We Do
   answers carry a finished `svg.algo.sm`.
+  **Year 7 Maths student workbook** (`year7-mathematics/booklet/`,
+  page `year7-mathematics/workbook.html`) is generated from the decks by
+  `tools/y7-maths-port/workbook/` — see its README. After changing a Whole
+  Numbers or Number Patterns deck, rebuild the workbook too, or the book and
+  the slides stop matching (they are meant to say exactly the same thing).
+  The teacher copy (red answers) is gitignored, like every teacher booklet.
   **Revealing answers in Year 7 Maths: blind answers** (George's call,
   8 Dec 2026 — the default for every Year 7 Maths deck, existing and new).
   `<main class="deck answers-blind">`: each `.qcard .a` / `.box > .a` is

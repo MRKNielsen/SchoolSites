@@ -155,6 +155,11 @@ window.SITEMAP = {
         }
        ],
        "k": "maths"
+      },
+      {
+       "t": "Whole Numbers & Number Patterns workbook",
+       "h": "year7-mathematics/workbook.html",
+       "k": "maths"
       }
      ],
      "h": "year7-mathematics/index.html",
