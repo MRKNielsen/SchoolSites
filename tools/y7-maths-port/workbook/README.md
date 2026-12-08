@@ -10,14 +10,23 @@ Per lesson, in order: 1 Numeracy practice (slide 2) · 2 Warm-up (slide 4) ·
 I Do pair (slides 5–8: the worked example in full, then the We Do questions
 with working space) · 6 Problem solving (slide 10, the You Do questions, with
 working space) · 7 Textbook practice (slide 11). After each unit a two-page
-review (exit tickets, slide 13; hinge questions, slide 9); at the end a CAT
-review of both units.
+review (three exit-ticket questions and one hinge question per lesson); at the
+end a CAT review of both units.
 
-**The CAT review is the one part not taken from the slides.** Its questions
-are new — three per lesson, different from the lesson's own problem-solving
-questions — and live in `cat_review.py`, with every answer's key value
-worked out again in its `CHECKS`; importing it asserts them, so a wrong answer
-stops the build. Edit questions there, and add a check for any new answer.
+**The reviews are the parts not taken from the slides.** Students have already
+done the slides' exit tickets, hinge questions and You Do questions in class,
+so the reviews use new questions on the same skills:
+
+- unit reviews — `review_questions.py` (`EXIT`, `HINGE`)
+- CAT review — `cat_review.py` (three problem-solving questions per lesson)
+
+Each file works out every answer's key value again in its `CHECKS`; importing
+it asserts them, so a wrong answer stops the build. Edit questions there, and
+add a check for any new answer. Then run
+`python3 tools/y7-maths-port/workbook/check_repeats.py` from the repo root: it
+lists slide text that holds the same numbers as a review question. Most hits
+are coincidences; change a question only when a slide really asks the same
+thing (Dec 2026: every review question was checked this way).
 
 ## Rebuild
 

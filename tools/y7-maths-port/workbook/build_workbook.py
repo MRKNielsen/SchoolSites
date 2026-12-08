@@ -7,8 +7,8 @@ says exactly what the slides say. Per lesson:
   3 Lesson intentions  (slide 3)      4 Key idea           (slide 12, summary)
   5 I Do / We Do       (slides 5-8)   6 Problem solving    (slide 10, You Do)
   7 Textbook practice  (slide 11)
-then a two-page review after each unit (exit tickets, slide 13, and hinge
-questions, slide 9) and a CAT review of both units: new problem-solving
+then a two-page review after each unit (new exit-ticket and hinge questions
+in review_questions.py, not the slides' own) and a CAT review of both units: new problem-solving
 questions, three per lesson, in cat_review.py (answers checked at build time).
 
 Figures are the decks' own, exported by export_figs.py as figs/<code>-f<k>.png
@@ -240,20 +240,24 @@ def lesson(path, num, of, unit, figs_log):
 
 # ---------------------------------------------------------------- reviews
 def unit_review(unit, chap, lessons):
-    L = [r'\reviewopener{%s review}{%s}{Exit-ticket questions and hinge questions from every lesson in the unit.}' % (unit, chap)]
+    """new exit-ticket and hinge questions (review_questions.py), not the slides' own"""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from review_questions import EXIT, HINGE      # importing it runs the answer checks
+    L = [r'\reviewopener{%s review}{%s}{New exit-ticket and hinge questions on every lesson in the unit.}' % (unit, chap)]
     L.append(r'\reviewpart{A}{Exit-ticket questions}')
     L.append(r'\begin{exitgrid}')
     for d in lessons:
         L.append(r'\exithead{%s}{%s}' % (d['code'], d['title']))
-        for i, (q, a) in enumerate(d['exit'], 1):
+        for i, (q, a) in enumerate(EXIT[d['code']], 1):
             L.append(r'\exitq{%d}{%s}{%s}' % (i, q, a))
     L.append(r'\end{exitgrid}')
     L.append(r'\reviewpart{B}{Hinge questions \textmd{— circle one letter}}')
     L.append(r'\begin{hingegrid}')
     for d in lessons:
-        h = d['hinge']
-        opts = ''.join(r'\hopt{%s}{%s}{%s}' % (l, t, '1' if ok else '0') for l, t, ok in h['opts'])
-        L.append(r'\hinge{%s}{%s}{%s}{%s}' % (d['code'], h['q'], opts, h['a']))
+        q, opts, a = HINGE[d['code']]
+        ok = 'ABCD'[[o[1] for o in opts].index(1)]
+        o = ''.join(r'\hopt{\textbf{%s}}{%s}{%d}' % (l, t, c) for l, (t, c) in zip('ABCD', opts))
+        L.append(r'\hinge{%s}{%s}{%s}{\textbf{Answer: %s.} %s}' % (d['code'], q, o, ok, a))
     L.append(r'\end{hingegrid}')
     return '\n'.join(L)
 

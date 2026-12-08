@@ -960,13 +960,14 @@ Three components exist for index pages specifically:
   exist yet (title set as type). When a unit goes live, move it up into
   the main grid as an `<a>`.
   **Year 7 Mathematics** (`year7-mathematics/index.html`, Dec 2026) has the
-  same shelf: all ten units in course order (2026 course outline), live ones
+  same shelf: all eleven units in course order (Decimals and Percentages has no art yet: `.cover-blank`) (2026 course outline), live ones
   as `<a>` with a `Unit` chip, the rest `.is-soon` with a **"Coming soon"**
   chip (George's wording) and the term/chapter as the description. Its cover
   art has **no title printed on it**, so each `<img>` sits in a `.cover-art`
   wrapper with a `.cover-label` (kicker + title, the `.cover-blank` type) set
-  over the art's blank top band. Whole Numbers has no art yet and uses
-  `.cover-blank`. Covers live in `year7-mathematics/covers/` (1024w JPEG +
+  over the art's blank top band. Whole Numbers' art (added Dec 2026) has no blank
+  band, so its wrapper is `.cover-art.on-art`: the title sits on a paper
+  label instead. Ask for new covers with an empty top band. Covers live in `year7-mathematics/covers/` (1024w JPEG +
   480w copy, converted from George's PNGs). On a narrow card (two to a row on
   a phone) the chip drops under the description — an `@container` rule in
   course.css, for every shelf.
