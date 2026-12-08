@@ -5,9 +5,11 @@ Every word, number and answer comes from the decks on the site, so the book
 says exactly what the slides say. Per lesson:
   1 Numeracy practice  (slide 2)      2 Warm-up            (slide 4)
   3 Lesson intentions  (slide 3)      4 Key idea           (slide 12, summary)
-  5 I Do / We Do       (slides 5-8)   6 Textbook practice  (slide 11)
+  5 I Do / We Do       (slides 5-8)   6 Problem solving    (slide 10, You Do)
+  7 Textbook practice  (slide 11)
 then a two-page review after each unit (exit tickets, slide 13, and hinge
-questions, slide 9) and a CAT review of both units (You Do problems, slide 10).
+questions, slide 9) and a CAT review of both units: new problem-solving
+questions, three per lesson, in cat_review.py (answers checked at build time).
 
 Figures are the decks' own, exported by export_figs.py as figs/<code>-f<k>.png
 in the same order this script meets them (a .graph-card, or an svg.algo set
@@ -203,8 +205,20 @@ def lesson(path, num, of, unit, figs_log):
             w(r'\tip{%s}{%s}' % (lbl(tb), body(tb)))
     assert figs.k == figs_log.get(code, figs.k), (code, figs.k)
 
-    # 6 textbook practice (slide 11)
-    w(r'\wbpart{6}{Textbook practice}{%s}' % T(S[10].select_one('.lede')))
+    # 6 problem solving (slide 10: the You Do questions, worked solutions as answers)
+    yd = S[9]
+    ydq = [T(li) for li in yd.select('.box.try ol > li')]
+    yda = split_numbered(yd.select_one('.box.answer .a'), len(ydq))
+    ydall = T(yd.select_one('.box.answer .a'))
+    w(r'\Needspace{15\baselineskip}')   # heading + first question and its space
+    w(r'\wbpart{6}{Problem solving}{%s}' % T(yd.h2.find_next_sibling('p')) if yd.h2.find_next_sibling('p') else r'\wbpart{6}{Problem solving}{Show your working.}')
+    for i, q in enumerate(ydq, 1):
+        a = yda[i - 1] if yda else (ydall if i == 1 else '')
+        w(r'\psq{%d}{%s}{%s}' % (i, q, a))
+
+    # 7 textbook practice (slide 11)
+    w(r'\Needspace{16\baselineskip}')   # heading + the whole table
+    w(r'\wbpart{7}{Textbook practice}{%s}' % T(S[10].select_one('.lede')))
     tb = S[10].select_one('.box')
     rows = []
     for tr in tb.select('tr'):
@@ -221,10 +235,6 @@ def lesson(path, num, of, unit, figs_log):
                  opts=[(T(o.b), T(o, skip=()).replace(T(o.b), '', 1).strip(), 'ok' in o.get('class', []))
                        for o in hq.select('.hopt')],
                  a=T(hq.select_one('.a')))
-    yd = S[9]
-    ydq = [T(li) for li in yd.select('.box.try ol > li')]
-    yda = split_numbered(yd.select_one('.box.answer .a'), len(ydq))
-    ydall = T(yd.select_one('.box.answer .a'))
     return '\n'.join(L), dict(code=code, title=title, exit=list(zip(exq, exa)), hinge=hinge,
                               youdo=ydq, youdo_a=yda, youdo_all=ydall), figs.k
 
@@ -248,13 +258,15 @@ def unit_review(unit, chap, lessons):
     return '\n'.join(L)
 
 def cat_review(units):
-    L = [r'\reviewopener{CAT review}{Whole Numbers \& Number Patterns}{The problem-solving questions from every lesson in both units. Show your working.}']
+    """new problem-solving questions (cat_review.py), not the lessons' own You Do ones"""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from cat_review import QUESTIONS          # importing it runs the answer checks
+    L = [r'\reviewopener{CAT review}{Whole Numbers \& Number Patterns}{New problem-solving questions on every lesson in both units. Show your working.}']
     for unit, chap, lessons in units:
         L.append(r'\reviewpart{}{%s}' % unit)
         for d in lessons:
             L.append(r'\catlesson{%s}{%s}' % (d['code'], d['title']))
-            for i, q in enumerate(d['youdo'], 1):
-                a = d['youdo_a'][i - 1] if d['youdo_a'] else (d['youdo_all'] if i == 1 else '')
+            for i, (q, a) in enumerate(QUESTIONS[d['code']], 1):
                 L.append(r'\catq{%d}{%s}{%s}' % (i, q, a))
     return '\n'.join(L)
 

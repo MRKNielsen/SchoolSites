@@ -8,9 +8,16 @@ the `.tex`; change the deck (or `workbook_preamble.tex`) and rebuild.
 Per lesson, in order: 1 Numeracy practice (slide 2) · 2 Warm-up (slide 4) ·
 3 Lesson intentions (slide 3) · 4 Key idea (slide 12, the summary) · 5 each
 I Do pair (slides 5–8: the worked example in full, then the We Do questions
-with working space) · 6 Textbook practice (slide 11). After each unit a
-two-page review (exit tickets, slide 13; hinge questions, slide 9); at the end
-a CAT review of both units (You Do problems, slide 10).
+with working space) · 6 Problem solving (slide 10, the You Do questions, with
+working space) · 7 Textbook practice (slide 11). After each unit a two-page
+review (exit tickets, slide 13; hinge questions, slide 9); at the end a CAT
+review of both units.
+
+**The CAT review is the one part not taken from the slides.** Its questions
+are new — three per lesson, different from the lesson's own problem-solving
+questions — and live in `cat_review.py`, with every answer's key value
+worked out again in its `CHECKS`; importing it asserts them, so a wrong answer
+stops the build. Edit questions there, and add a check for any new answer.
 
 ## Rebuild
 
@@ -27,6 +34,7 @@ xelatex Whole_Numbers_Number_Patterns_Workbook_Yr7_Teacher.tex  # ×3 (gitignore
 # 4. check every number on the slides is in the book
 python3 ../../tools/y7-maths-port/workbook/verify_numbers.py Whole_Numbers_Number_Patterns_Workbook_Yr7_Teacher.pdf <decks…>
 # 5. refresh the page numbers on year7-mathematics/workbook.html
+cd .. && python3 ../tools/y7-maths-port/workbook/build_workbook_page.py
 ```
 
 `verify_numbers.py` reports 9 numbers as missing: they are drawn inside figures
@@ -38,7 +46,7 @@ figure on 1G's pair slides), and the generator meets them in the same order —
 re-export them whenever a deck's I Do / We Do figures change.
 
 **TeX Live versions differ.** The committed PDF was built on TeX Live 2023
-(120 pages). TeX Live 2022 sets Number Patterns two pages tighter (118); the
+(127 pages). An older TeX Live (2022) can set a few pages tighter; the
 content is identical. If you rebuild on a different TeX Live, redo step 5.
 Worked examples are unbreakable boxes so neither version splits one.
 

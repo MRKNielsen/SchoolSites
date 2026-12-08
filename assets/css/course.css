@@ -204,6 +204,11 @@ body.course-page {
 .cover-card .cc-body { display: flex; align-items: flex-start; gap: 0.8em; }
 .cover-card .dc-desc { flex: 1 1 auto; min-width: 0; line-height: 1.4; }
 .cover-card .dc-kind { align-self: flex-start; }
+/* a narrow card (two to a row on a phone): the chip goes under the words
+   instead of squeezing them into a column one word wide */
+@container (max-width: 210px) {
+  .cover-card .cc-body { flex-direction: column; gap: 0.5em; }
+}
 @media (prefers-reduced-motion: reduce) {
   .cover-card img { transition: none; }
   .cover-card:hover img, .cover-card:focus-visible img { transform: none; }
@@ -239,6 +244,38 @@ body.course-page {
   text-wrap: balance;
 }
 .cover-blank .cb-sub { font-family: var(--font-display); font-size: 5.6cqw; }
+
+/* Cover art with no title printed on it (Year 7 Mathematics): the title is
+   set over the art's blank top band, in the same type as .cover-blank, so a
+   titled cover and a stand-in read alike. The image and its label move as
+   one on hover.
+     <span class="cover-art">
+       <img …>
+       <span class="cover-label" aria-hidden="true"><span class="cb-kicker">Year 7 Mathematics</span>
+         <span class="cb-title">Algebra</span></span>
+     </span>
+   The <img> alt still names the unit; the label is decoration for sighted
+   readers, so it is aria-hidden. */
+.cover-art { position: relative; display: block; transition: transform .18s ease; }
+.cover-art .cover-label {
+  position: absolute; top: 7cqw; left: 8cqw; right: 8cqw;
+  display: flex; flex-direction: column; gap: 1.5cqw;
+  color: var(--wb-cover-ink, #1f2a37); pointer-events: none;
+}
+.cover-art .cb-kicker { font-family: var(--font-display); font-size: 5cqw; }
+.cover-art .cb-title {
+  font-family: var(--font-display); font-weight: 600;
+  font-size: 10.5cqw; line-height: 1.05; letter-spacing: -0.01em; text-wrap: balance;
+}
+.cover-card:hover .cover-art,
+.cover-card:focus-visible .cover-art { transform: translateY(-5px) rotate(-0.6deg); }
+.cover-card:hover .cover-art img,
+.cover-card:focus-visible .cover-art img { transform: none; }
+.cover-card.is-soon .cover-art .cover-label { opacity: 0.85; }
+@media (prefers-reduced-motion: reduce) {
+  .cover-art { transition: none; }
+  .cover-card:hover .cover-art, .cover-card:focus-visible .cover-art { transform: none; }
+}
 
 /* ---------- Secondary section on a course page ---------- */
 .course-page .section-head {

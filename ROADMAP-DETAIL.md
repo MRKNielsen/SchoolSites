@@ -2083,9 +2083,10 @@ Recap slide to `.exit-slide`) are written down there.
         tree), and any element with `data-steps-for` now fills in with its
         steps (2J's input/output table). 2G's square roots are MathJax.
   - [x] **Student workbook, Whole Numbers + Number Patterns** *(done
-        2026-12-08 — George)* 120-page A4 PDF generated from the 17 site
-        decks (numeracy, warm-up, intentions, key idea, I Do/We Do, textbook
-        table per lesson; two 2-page unit reviews; CAT review), red teacher
+        2026-12-08 — George)* A4 PDF generated from the 17 site
+        decks (numeracy, warm-up, intentions, key idea, I Do/We Do, problem
+        solving, textbook table per lesson; two 2-page unit reviews; a CAT review of 51 new
+        problem-solving questions, answers checked at build), red teacher
         copy gitignored. `year7-mathematics/workbook.html`; tools and rebuild
         steps in `tools/y7-maths-port/workbook/`.
   - [ ] Next units from the same OneDrive folder: Directed Numbers,

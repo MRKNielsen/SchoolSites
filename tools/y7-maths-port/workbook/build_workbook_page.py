@@ -12,6 +12,7 @@ np=[]
 for f in sorted(glob.glob('number-patterns/2*_Slides.html')):
   t=re.search(r'<h1>(.*?)</h1>',open(f,encoding='utf-8').read()).group(1)
   np.append((os.path.basename(f)[:2],f,t))
+PAGES=re.search(r'Pages:\s+(\d+)',subprocess.run(['pdfinfo',PDF],capture_output=True,text=True).stdout).group(1)
 txt=subprocess.run(['pdftotext','-f','2','-l','2','-layout',PDF,'-'],capture_output=True,text=True).stdout
 toc={}
 for m in re.finditer(r'Lesson \d+\s*\S\s*(\w\w)\b.*?(\d+)\s*$',txt,re.M): toc[m.group(1)]=m.group(2)
@@ -32,14 +33,14 @@ page=head+f'''<body class="course-page theme-maths workbook wb-maths">
   <div class="meta-row">
     <span>17 lessons</span>
     <span>&middot;</span>
-    <span>120 pages, A4</span>
+    <span>{PAGES} pages, A4</span>
     <span>&middot;</span>
     <span>Two unit reviews + a CAT review</span>
   </div>
 </header>
 
 <h2 class="section-head">The workbook</h2>
-<p class="section-sub">Every lesson has six parts: numeracy practice, warm-up, lesson intentions, the key idea, I&nbsp;Do worked examples each followed by We&nbsp;Do questions with working space, and the textbook questions. Print double-sided for students to write into.</p>
+<p class="section-sub">Every lesson has seven parts: numeracy practice, warm-up, lesson intentions, the key idea, I&nbsp;Do worked examples each followed by We&nbsp;Do questions with working space, problem-solving questions, and the textbook questions. Print double-sided for students to write into.</p>
 
 <div class="pdf-frame">
   <object data="{PDF}" type="application/pdf">
@@ -77,25 +78,28 @@ page=head+f'''<body class="course-page theme-maths workbook wb-maths">
 '''
 open('workbook.html','w',encoding='utf-8',newline='\n').write(page)
 s=open('index.html',encoding='utf-8').read()
+if 'href="workbook.html"' in s: s = None
 o='''<div class="deck-grid">
 
   <a class="deck-card feature" href="whole-numbers/">'''
-assert s.count(o)==1
-s=s.replace(o,'''<div class="deck-grid">
+if s is not None:
+ assert s.count(o)==1
+ s=s.replace(o,'''<div class="deck-grid">
 
   <a class="deck-card feature" href="workbook.html">
     <div class="fi">&#128210;</div>
     <div class="fbody">
       <div class="dc-title">Student workbook &mdash; Whole Numbers &amp; Number Patterns</div>
-      <div class="dc-desc">120-page A4 workbook for Chapters 1 and 2, with unit reviews and a CAT review (PDF)</div>
+      <div class="dc-desc">A4 workbook for Chapters 1 and 2, with unit reviews and a CAT review (PDF)</div>
     </div>
     <div class="dc-kind">PDF</div>
   </a>
 
   <a class="deck-card feature" href="whole-numbers/">''')
-open('index.html','w',encoding='utf-8',newline='\n').write(s)
+ open('index.html','w',encoding='utf-8',newline='\n').write(s)
 for u in ('whole-numbers','number-patterns'):
   p=u+'/index.html'; s=open(p,encoding='utf-8').read()
+  if '../workbook.html' in s: continue
   o='<h2 class="section-head">Lessons</h2>'
   assert s.count(o)==1
   s=s.replace(o,'''<h2 class="section-head">Workbook</h2>
