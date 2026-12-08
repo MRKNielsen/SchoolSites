@@ -17,3 +17,15 @@ no step list. A new figure kind needs a renderer in `assets/js/numfig.js` first.
 diagrams from `tools/algo_figs.py`, the 1F/1G layout, renumbered pills).
 Re-running `--write` on it would undo that: don't, and use its JSON only as a
 record. Number Patterns had no hand edits as of 8 Dec 2026.
+
+**Fractions** (`fractions.json`, ported 8 Dec 2026, no hand edits yet): 14
+lessons and four textbook codes used twice (3B, 3E, 3F, 3G), so it sets
+`"key": "lesson"` — decks are named by George's lesson label (1, 2, …, 4i,
+4ii, …) — and `"renumber"` maps those labels to the pills' "Lesson N of 14".
+Files are `3B1_…`/`3B2_…` etc. so the nav sorts them in teaching order.
+The V1 Fractions files brought four new things the converter now handles:
+stacked `.frac` spans become MathJax `\(\dfrac{a}{b}\)`; the four figure kinds
+`fbar`, `fbars`, `fnl`, `fgrid` (renderers in `numfig.js`, drawn at their V1
+width via `data-w`); the "Compare: two models" slide (its loose reveal becomes
+a question card); and George's own "Textbook pages: Exercise 3A, pp. 147–149"
+line, which becomes the slide-11 start page (checked against the Ch 3 PDF).

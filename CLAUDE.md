@@ -960,7 +960,7 @@ Three components exist for index pages specifically:
   exist yet (title set as type). When a unit goes live, move it up into
   the main grid as an `<a>`.
   **Year 7 Mathematics** (`year7-mathematics/index.html`, Dec 2026) has the
-  same shelf: all eleven units in course order (Decimals and Percentages has no art yet: `.cover-blank`) (2026 course outline), live ones
+  same shelf: all eleven units in course order (live: Whole Numbers, Number Patterns, Fractions and Percentages → `year7-mathematics/fractions/`, 14 decks) (Decimals and Percentages has no art yet: `.cover-blank`) (2026 course outline), live ones
   as `<a>` with a `Unit` chip, the rest `.is-soon` with a **"Coming soon"**
   chip (George's wording) and the term/chapter as the description. Its cover
   art has **no title printed on it**, so each `<img>` sits in a `.cover-art`

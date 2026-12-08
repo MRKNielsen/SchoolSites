@@ -15,6 +15,10 @@
         frel        {n}                   factors <= n <= multiples
         seq         {terms:[…], label}    terms joined by +d / ×r arrows
         ftree       {tree:{v, children}}  factor tree, primes ringed
+        fbar        {n, k, label?}        bar in n equal parts, k shaded
+        fbars       {bars:[{name,n,k}]}   bars of equal length, one per row
+        fnl         {max, den, marks:[[a,b]]}  fraction number line
+        fgrid       {cols, rows, a, c, top?, left?}  area model for a product
       Add "staged": true and data-steps-for="#steps" to build the figure
       part by part with its steps.
       data-w="220" draws the figure 220px wide (in a .graph-card.fit, the
@@ -283,8 +287,86 @@
     return svg(W, H, P.join(''));
   }
 
+  /* ---- Fractions unit ---- */
+  /* a stacked fraction (or mixed numeral "1 3/4") centred on x, bar at ly */
+  function fr(x, ly, txt) {
+    var m = /^(\d+)\/(\d+)$/.exec(txt), mm = /^(\d+) (\d+)\/(\d+)$/.exec(txt);
+    if (mm) return t(x - 16, ly + 8, mm[1], { m: 1, fs: 22, w: 1, c: ACC }) + fr(x + 14, ly, mm[2] + '/' + mm[3]);
+    if (!m) return t(x, ly + 7, txt, { m: 1, fs: 19, w: 1, c: ACC });
+    var w = Math.max(m[1].length, m[2].length) * 11 + 8;
+    return t(x, ly - 5, m[1], { m: 1, fs: 19, w: 1, c: ACC }) + line(x - w / 2, ly, x + w / 2, ly, 2.2, ACC) +
+           t(x, ly + 19, m[2], { m: 1, fs: 19, w: 1, c: ACC });
+  }
+  function cell(x, y, w, h, on, sw) {
+    return '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + h.toFixed(1) +
+      '" stroke-width="' + (sw || 2) + '" style="fill:' + (on || 'var(--card)') + ';stroke:' + INK + '"/>';
+  }
+  /* fbar {n, k, label?, w?, h?}: a bar in n equal parts, k shaded */
+  function fbar(c) {
+    var W = c.w || 440, H = c.h || 64, pad = 10, bw = (W - 2 * pad) / c.n, P = [];
+    for (var i = 0; i < c.n; i++) P.push(cell(pad + i * bw, 8, bw, H - 8, i < (c.k || 0) ? TOK.accent : 0));
+    if (c.label) P.push(fr(W / 2, H + 26, c.label));
+    return svg(W, H + (c.label ? 54 : 14), P.join(''));
+  }
+  /* fbars {bars:[{name, n, k}], w?}: bars of the same length, one per row */
+  function fbars(c) {
+    var W = c.w || 460, x0 = 110, W2 = W - x0 - 12, y = 6, P = [];
+    c.bars.forEach(function (b) {
+      var bw = W2 / b.n;
+      if (b.name) P.push(fr(56, y + 15, b.name));
+      for (var i = 0; i < b.n; i++) P.push(cell(x0 + i * bw, y, bw, 32, i < b.k ? TOK.accent : 0));
+      y += 46;
+    });
+    return svg(W, y + 4, P.join(''));
+  }
+  /* fnl {max, den, marks:[[num, den]], w?}: number line from 0 to max in steps of 1/den */
+  function fnl(c) {
+    var W = c.w || 520, x0 = 34, x1 = W - 34, den = c.den, n = c.max * den, P = [];
+    function mx(k) { return x0 + k / n * (x1 - x0); }
+    /* marks closer than a label's width stack their labels in rows */
+    var marks = (c.marks || []).map(function (m) { return { m: m, x: mx(m[0] / m[1] * den), lv: 0 }; })
+      .sort(function (a, b) { return a.x - b.x; });
+    var top = 0;
+    marks.forEach(function (k, i) {
+      var used = {};
+      for (var j = 0; j < i; j++) if (k.x - marks[j].x < 34) used[marks[j].lv] = 1;
+      while (used[k.lv]) k.lv++;
+      top = Math.max(top, k.lv);
+    });
+    var y = 72 + top * 46;
+    P.push(line(x0, y, x1, y, 2.2));
+    for (var k = 0; k <= n; k++) {
+      var x = mx(k), whole = (k % den === 0);
+      P.push(line(x, y - (whole ? 10 : 6), x, y + (whole ? 10 : 6), whole ? 2 : 1.2));
+      if (whole) P.push(t(x, y + 34, '' + (k / den), { fs: 17, c: MUT }));
+      else if (den <= 6) P.push(fr(x, y + 26, k + '/' + den));
+    }
+    marks.forEach(function (k) {
+      var x = k.x, m = k.m;
+      P.push('<polygon points="' + x + ',' + (y - 6) + ' ' + (x - 6) + ',' + (y - 18) + ' ' + (x + 6) + ',' + (y - 18) + '" style="fill:' + TOK.accent + '"/>');
+      if (k.lv) P.push(line(x, y - 22, x, y - 22 - k.lv * 46 + 14, 1, MUT));
+      P.push(fr(x, y - 44 - k.lv * 46, m[0] + '/' + m[1]));
+    });
+    return svg(W, y + 54, P.join(''));
+  }
+  /* fgrid {cols, rows, a, c, top?, left?}: area model for a × b — first a
+     columns one way, first c rows the other, the overlap is the product */
+  function fgrid(c) {
+    var S = 200, cw = S / c.cols, ch = S / c.rows, ox = 60, oy = 50, P = [];
+    var BOTH = ACC, A = 'color-mix(in srgb, var(--accent) 40%, var(--card))',
+        C = 'color-mix(in srgb, var(--accent-warm) 45%, var(--card))';
+    for (var i = 0; i < c.cols; i++) for (var j = 0; j < c.rows; j++) {
+      var inA = i < c.a, inC = j < c.c;
+      P.push(cell(ox + i * cw, oy + j * ch, cw, ch, inA && inC ? BOTH : inA ? A : inC ? C : 0, 1));
+    }
+    if (c.top) P.push(fr(ox + S / 2, oy - 22, c.top));
+    if (c.left) P.push(fr(30, oy + S / 2, c.left));
+    return svg(280, oy + S + 12, P.join(''));
+  }
+
   var KINDS = { numsys: numsys, numberline: numberline, frainbow: frainbow, hops: hops,
-                farray: farray, frect: frect, frel: frel, seq: seq, ftree: ftree };
+                farray: farray, frect: frect, frel: frel, seq: seq, ftree: ftree,
+                fbar: fbar, fbars: fbars, fnl: fnl, fgrid: fgrid };
   document.querySelectorAll('.numfig[data-kind]').forEach(function (el) {
     var fn = KINDS[el.dataset.kind];
     if (!fn) return;

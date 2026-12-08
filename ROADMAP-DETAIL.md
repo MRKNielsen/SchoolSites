@@ -2089,6 +2089,11 @@ Recap slide to `.exit-slide`) are written down there.
         problem-solving questions, answers checked at build), red teacher
         copy gitignored. `year7-mathematics/workbook.html`; tools and rebuild
         steps in `tools/y7-maths-port/workbook/`.
+  - [x] **Fractions and Percentages (Ch 3) → `year7-mathematics/fractions`**
+        *(done 2026-12-08 — George)* 14 decks (3A–3J; 3B, 3E, 3F, 3G have
+        two lessons each, files 3B1/3B2 etc.), 185 slides, blind answers,
+        textbook start pages on slide 11. Stacked fractions are MathJax;
+        numfig.js gained fbar, fbars, fnl, fgrid. Not yet in a workbook.
   - [ ] Next units from the same OneDrive folder: Directed Numbers,
         Algebra, Equations, Geometry, Measurement, Probability,
         Statistics. **M each**

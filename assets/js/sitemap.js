@@ -157,6 +157,90 @@ window.SITEMAP = {
        "k": "maths"
       },
       {
+       "t": "Fractions and Percentages",
+       "h": "year7-mathematics/fractions/index.html",
+       "u": 1,
+       "c": [
+        {
+         "t": "Lessons",
+         "g": 1,
+         "c": [
+          {
+           "t": "3A — Introduction to Fractions | Fractions",
+           "h": "year7-mathematics/fractions/3A_Introduction_to_Fractions_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "3B — Simplifying Fractions | Fractions",
+           "h": "year7-mathematics/fractions/3B1_Simplifying_Fractions_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "3B — Equivalent Fractions | Fractions",
+           "h": "year7-mathematics/fractions/3B2_Equivalent_Fractions_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "3C — Mixed Numerals and Improper Fractions | Fractions",
+           "h": "year7-mathematics/fractions/3C_Mixed_Numerals_and_Improper_Fractions_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "3D — Ordering Fractions | Fractions",
+           "h": "year7-mathematics/fractions/3D_Ordering_Fractions_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "3E — Adding Fractions with the Same Denominator | Fractions",
+           "h": "year7-mathematics/fractions/3E1_Adding_Fractions_with_the_Same_Denominator_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "3E — Adding Fractions in Context | Fractions",
+           "h": "year7-mathematics/fractions/3E2_Adding_Fractions_in_Context_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "3F — Adding Fractions with Different Denominators | Fractions",
+           "h": "year7-mathematics/fractions/3F1_Adding_Fractions_with_Different_Denominators_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "3F — Subtracting Fractions | Fractions",
+           "h": "year7-mathematics/fractions/3F2_Subtracting_Fractions_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "3G — Multiplying Fractions | Fractions",
+           "h": "year7-mathematics/fractions/3G1_Multiplying_Fractions_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "3G — Multiplying Mixed Numerals and Amounts | Fractions",
+           "h": "year7-mathematics/fractions/3G2_Multiplying_Mixed_Numerals_and_Amounts_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "3H — Dividing Fractions | Fractions",
+           "h": "year7-mathematics/fractions/3H_Dividing_Fractions_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "3I — Fractions and Percentages | Fractions",
+           "h": "year7-mathematics/fractions/3I_Fractions_and_Percentages_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "3J — Finding a Percentage of a Number | Fractions",
+           "h": "year7-mathematics/fractions/3J_Finding_a_Percentage_of_a_Number_Slides.html",
+           "k": "maths"
+          }
+         ]
+        }
+       ],
+       "k": "maths"
+      },
+      {
        "t": "Whole Numbers & Number Patterns workbook",
        "h": "year7-mathematics/workbook.html",
        "k": "maths"

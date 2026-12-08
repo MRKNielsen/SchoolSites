@@ -46,6 +46,13 @@ def h3_to_lbl(inner):
         return None, inner
     return m.group(1).strip(), inner[m.end():]
 
+# natural width of the Fractions figures (their V1 drawing width): drawn at
+# this size (data-w) instead of filling a wide plate
+NAT_W = {'fbar': 440, 'fbars': 460, 'fnl': 520, 'fgrid': 280}
+def nat_w(kind, j):
+    mw = re.search(r'"w":\s*(\d+)', j)
+    return int(mw.group(1)) if mw else NAT_W.get(kind)
+
 def fig_json(j):
     j = html.unescape(j) if False else j
     def r(m):
@@ -59,6 +66,27 @@ def convert_body(b, code):
     b = re.sub(r'&radic;\((\d+)<sup>2</sup> \+ (\d+)<sup>2</sup>\)', r'\\(\\sqrt{\1^2 + \2^2}\\)', b)
     b = b.replace('&radic;area', r'\(\sqrt{\text{area}}\)')
     b = re.sub(r'&radic;(\d+)', r'\\(\\sqrt{\1}\\)', b)
+
+    # ---- Fractions unit (V1 files from Dec 2026) ----
+    # stacked .frac spans -> MathJax (the site's one maths engine)
+    b = re.sub(r'<span class="frac"><span class="n">(.*?)</span><span class="d">(.*?)</span></span>',
+               r'\\(\\dfrac{\1}{\2}\\)', b)
+    # "Compare two models" slide: plain label above each figure; the loose
+    # reveal becomes a question card so the answer sits blind under it
+    b = re.sub(r'<div class="lbl" style="margin-bottom:6px">(.*?)</div>', r'<span class="lbl">\1</span>', b)
+    b = re.sub(r'<button class="reveal-btn" data-ans>(Which model helps most\?)</button>\s*<div class="a">(.*?)</div>',
+               r'<div class="qcard"><div class="q">\1</div><button class="reveal-btn">Show answer</button><div class="a">\2</div></div>', b, flags=re.S)
+    # textbook pages line -> the site's slide-11 wording (start page in the lede and label)
+    mp = re.search(r'\s*<p class="tbpages"[^>]*>.*?Exercise (\w+), pp\. (\d+)&ndash;(\d+)</b></p>', b, re.S)
+    if mp:
+        ex, p0, p1 = mp.groups()
+        b = b[:mp.start()] + b[mp.end():]
+        b = b.replace('<p class="lede">Work through Exercise&nbsp;%s at your level' % ex,
+                      '<p class="lede">Exercise&nbsp;%s starts on <b>page&nbsp;%s</b> (pp.&nbsp;%s&ndash;%s). Work through it at your level' % (ex, p0, p0, p1), 1)
+        b = b.replace('Cambridge textbook &mdash; Exercise %s</h3>' % ex, 'Cambridge textbook &mdash; Exercise %s &middot; page %s</h3>' % (ex, p0), 1)
+    # a figure set straight into a column (not in a .diagram): its own plate
+    b = re.sub(r'(<span class="lbl">[^<]*</span>)<div class="fig" data-kind="(\w+)" data-fig=\'(.*?)\'></div>',
+               lambda m: '%s<div class="numfig" data-kind="%s" data-w="%d" data-fig=\'%s\'></div>' % (m.group(1), m.group(2), nat_w(m.group(2), m.group(3)), fig_json(m.group(3))), b)
 
     # ---- figures / diagrams (before notes: some diagrams wrap a note) ----
     def diagram(m, inner):
@@ -102,6 +130,8 @@ def convert_body(b, code):
         raise ValueError('unknown diagram in %s: %s' % (code, inner[:200]))
     b = sub_divs(b, r'<div class="diagram"[^>]*>', diagram)
     b = b.replace('<table class="dtab"', '<table class="tbl filled"')
+    b = re.sub(r'<div class="fig" data-kind="(\w+)" data-fig=\'(.*?)\'></div>',
+               lambda m: '<div class="graph-card fit"><div class="numfig" data-kind="%s" data-w="%d" data-fig=\'%s\'></div></div>' % (m.group(1), nat_w(m.group(1), m.group(2)), fig_json(m.group(2))), b)
 
     # ---- hinge question: options -> .hopts/.hopt, ring the right one ----
     def hinge(m, inner):
@@ -217,7 +247,8 @@ def convert_body(b, code):
     b = re.sub(r'<div class="figcap">(.*?)</div>', r'<p class="figcap">\1</p>', b, flags=re.S)
     b = b.replace('<button class="reveal-btn" data-ans>', '<button class="reveal-btn">')
     b = re.sub(r'data-steps="(\w+)"', r'data-target="#\1"', b)
-    b = re.sub(r'<span class="pill">Lesson (\d+) of \d+</span>', lambda m: '<span class="pill">Lesson %s of %d</span>' % (m.group(1), CFG['of']), b)
+    # "renumber" maps George's lesson labels (e.g. 4i, 4ii) to the site's 1..N
+    b = re.sub(r'<span class="pill">Lesson (\w+)(?: of \d+)?</span>', lambda m: '<span class="pill">Lesson %s of %d</span>' % (CFG.get('renumber', {}).get(m.group(1), m.group(1)), CFG['of']), b)
     b = b.replace('<span class="pill">Above level</span>', '<span class="pill pill-ext">Above level</span>')
     # exit slide heading as in the template; drop the typed emoji
     b = re.sub(r'(<div class="exit-wrap">.*?)<h2>(?:&#127919;\s*)?(.*?)</h2>', r'\1<h1>\2</h1>', b, flags=re.S)
@@ -246,7 +277,13 @@ def visible_words(h):
     h = h.replace(r'\(\sqrt{\text{area}}\)', '&radic;area')
     h = re.sub(r'\\\(\\sqrt\{(\d+)\^2 \+ (\d+)\^2\}\\\)', r'&radic;(\1<sup>2</sup> + \2<sup>2</sup>)', h)
     h = re.sub(r'\\\(\\sqrt\{(\d+)\}\\\)', r'&radic;\1', h)
-    h = re.sub(r'Lesson (\d+) of \d+', r'Lesson \1 of N', h)
+    h = re.sub(r'\\\(\\dfrac\{(.*?)\}\{(.*?)\}\\\)', r' \1 \2 ', h)
+    h = re.sub(r'<span class="frac"><span class="n">(.*?)</span><span class="d">(.*?)</span></span>', r' \1 \2 ', h)
+    h = re.sub(r'Exercise&nbsp;(\w+) starts on <b>page&nbsp;\d+</b> \(pp\.&nbsp;(\d+)&ndash;(\d+)\)\. Work through it', r'Textbook pages: Exercise \1, pp. \2&ndash;\3 Work through Exercise&nbsp;\1', h)
+    h = re.sub(r"(Exercise \w+) &middot; page \d+<", r"\1<", h)
+    h = re.sub(r'<p class="tbpages"[^>]*>', ' ', h)
+    h = re.sub(r'Lesson (\w+) of \d+', r'Lesson # of N', h)
+    h = re.sub(r'(<span class="pill">)Lesson (\w+)</span>', r'\1Lesson # of N</span>', h)
     h = re.sub(r'<[^>]+>', ' ', h)
     h = html.unescape(h)
     h = re.sub(r'[\U0001F300-\U0001FAFF]', ' ', h)
@@ -268,6 +305,9 @@ def build(src_path):
     s = open(src_path, encoding='utf-8').read()
     fn = os.path.basename(src_path)
     m = re.search(r'\((\w+)\) - V\d', fn); code = m.group(1)
+    # "key": "lesson" — a unit where two lessons share a textbook code (Fractions:
+    # 3B, 3E, 3F, 3G twice) names its decks by George's lesson label instead
+    key = re.search(r'Lesson (\w+) - ', fn).group(1) if CFG.get('key') == 'lesson' else code
     title = re.search(r'<title>(.*?)</title>', s).group(1)
     title = title.replace('| Year 7 ' + UNIT, '| ' + UNIT)
     title = re.sub(r'^(AL\d) &mdash; Above Level \d - ', r'\1 &mdash; ', title)   # suffix = the unit's nav label, so the tree strips it
@@ -333,7 +373,7 @@ def build(src_path):
     probs = []
     if re.search(r'\sstyle="', main): probs.append('inline style left: ' + str(re.findall(r'<[^>]*\sstyle="[^"]*"[^>]*>', main)[:3]))
     if re.search(r'(?<!&)#[0-9A-Fa-f]{6}\b', main): probs.append('hex left: ' + str(re.findall(r'.{30}(?<!&)#[0-9A-Fa-f]{6}', main)[:3]))
-    for bad in ('<div class="note', 'data-ans>', 'data-ans ', 'sbs', 'posed', 'diagram', 'class="fig"', 'wb-banner', 'data-sync', 'class="calc"', 'dtab', 'tbx', '<li>&lt;'):
+    for bad in ('<div class="note', 'data-ans>', 'data-ans ', 'sbs', 'posed', 'class="diagram', 'class="fig"', 'wb-banner', 'data-sync', 'class="calc"', 'dtab', 'tbx', '<li>&lt;'):
         if bad in main: probs.append('leftover ' + bad)
     if main.count('<section') != main.count('</section>'): probs.append('section count mismatch')
     # every reveal-btn wired: qcard ancestor, data-answer or data-target
@@ -355,7 +395,7 @@ def build(src_path):
     lost = src_words - out_words
     if lost: probs.append('TEXT LOST: ' + str(dict(lost)))
     gained = out_words - src_words
-    return code, out, nslides, probs, gained
+    return key, out, nslides, probs, gained
 
 CSS = open(os.path.join(OUT, '../../assets/css/tokens.css'), encoding='utf-8').read() + open(os.path.join(OUT, '../../assets/css/deck.css'), encoding='utf-8').read() + open(os.path.join(OUT, '../../assets/css/workbook.css'), encoding='utf-8').read()
 results = {}
