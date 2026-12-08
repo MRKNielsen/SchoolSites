@@ -19,13 +19,35 @@ Answers sit in the student copy as \\ans{...}, which prints nothing; the teacher
 wrapper defines \\teacheranswers first, and every answer prints in red inside
 the space a student writes in.
 
-  python3 build_workbook.py OUT.tex FIGDIR UNIT_SPEC [UNIT_SPEC ...]
+  python3 build_workbook.py OUT.tex FIGDIR [--book "Title"] [--questions NAME] UNIT_SPEC [UNIT_SPEC ...]
   UNIT_SPEC = "Unit name|Chapter n|deck.html,deck.html,..."
+  --book       the book's title (cover, running head); default "Whole Numbers & Number Patterns"
+  --questions  NAME: review and CAT questions from questions_NAME.py (EXIT, HINGE,
+               QUESTIONS); default review_questions.py + cat_review.py (the first book)
+
+Slides are found by place, not number, so decks may carry extra slides: title,
+numeracy, intentions, warm-up, then every teaching slide up to the hinge (an
+I Do | We Do pair, or a single "Compare" / "Build" slide), then hinge, problem
+solving, textbook, summary, exit ticket as the last five.
 """
 import re, sys, os, html
 from bs4 import BeautifulSoup, NavigableString, Tag
 
-OUT, FIGDIR, SPECS = sys.argv[1], sys.argv[2], sys.argv[3:]
+args = sys.argv[1:]
+def opt(name, default):
+    if name in args:
+        i = args.index(name); v = args[i + 1]; del args[i:i + 2]; return v
+    return default
+BOOK = opt('--book', 'Whole Numbers & Number Patterns')
+QNAME = opt('--questions', None)
+OUT, FIGDIR, SPECS = args[0], args[1], args[2:]
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+if QNAME:
+    _q = __import__('questions_' + QNAME)            # importing it runs the answer checks
+    EXIT, HINGE, CATQ = _q.EXIT, _q.HINGE, _q.QUESTIONS
+else:
+    from review_questions import EXIT, HINGE
+    from cat_review import QUESTIONS as CATQ
 
 # ---------------------------------------------------------------- HTML -> LaTeX
 SPECIAL = {'&': r'\&', '%': r'\%', '$': r'\$', '#': r'\#', '_': r'\_', '{': r'\{', '}': r'\}',
@@ -129,10 +151,39 @@ def steps_tex(ul):
         items.append(r'\step{%s}{%s}' % (esc(n), T(li)))
     return '\\begin{steplist}\n' + '\n'.join(items) + '\n\\end{steplist}\n'
 
+def single_slide(s, figs, w):
+    """a teaching slide that isn't an I Do | We Do pair (Fractions' "Compare: two
+    models" and "Build: concrete → pictorial → abstract"): its boxes and figures
+    in a box titled by the slide's tag, then any question card as a We Do"""
+    tag = s.select_one('h2 .phase-tag')
+    w(r'\begin{ido}[%s]' % (T(tag).upper() if tag else 'I DO'))
+    qs = []
+    def walk(el):
+        for ch in el.find_all(recursive=False):
+            c = ch.get('class', [])
+            if 'qcard' in c: qs.append(ch)
+            elif 'box' in c and 'question' in c: w(r'\example{%s}{%s}' % (lbl(ch), body(ch)))
+            elif 'box' in c: w(r'\method{%s}{%s}' % (lbl(ch), body(ch)))
+            elif 'graph-card' in c:
+                cap = ch.find('span', class_='lbl', recursive=False)
+                if cap: w(r'{\centering\small\headfont\bfseries\color{Muted}%s\par}' % T(cap))
+                w(figs.next(fig_width(ch)))
+            elif ch.name == 'div': walk(ch)
+    walk(s)
+    w(r'\end{ido}')
+    if qs:
+        w(r'\begin{wedo}')
+        for q in qs:
+            a = q.select_one('.a')
+            w(r'\wedoq{%s}{%s}{%s}' % (T(q.select_one('.q')), answer_tex(a, figs), '5.6cm' if has_figure(a) else '3.1cm'))
+        w(r'\end{wedo}')
+
 def lesson(path, num, of, unit, figs_log):
     soup = BeautifulSoup(open(path, encoding='utf-8').read(), 'html.parser')
     S = soup.select('main > section')
-    assert len(S) == 13, path
+    assert len(S) >= 13, path
+    # by place: the last five are hinge, problem solving, textbook, summary, exit
+    HING, YD, TB, SUMM, EXITS = S[-5], S[-4], S[-3], S[-2], S[-1]
     code = re.match(r'(\w+?)_', os.path.basename(path)).group(1)
     figs = Figs(code)
     title = T(S[0].h1); sub = T(S[0].select_one('.subtitle'))
@@ -164,18 +215,20 @@ def lesson(path, num, of, unit, figs_log):
     w(r'\intentions{%s}{%s}{%s}{%s}' % (lbl(b[0]), body(b[0]), lbl(b[1]), body(b[1])))
 
     # 4 key idea (slide 12: the whole idea on one page)
-    w(r'\wbpart{4}{Key idea}{%s}' % T(S[11].h2))
-    sb = S[11].select('.cols .box')
+    w(r'\wbpart{4}{Key idea}{%s}' % T(SUMM.h2))
+    sb = SUMM.select('.cols .box')
     w(r'\keyidea{%s}{%s}{%s}{%s}' % (lbl(sb[0]), body(sb[0]), lbl(sb[1]), body(sb[1])))
-    for tb in S[11].find_all('div', class_='box', recursive=False):
+    for tb in SUMM.find_all('div', class_='box', recursive=False):
         w(r'\trap{%s}{%s}' % (lbl(tb), body(tb)))
 
     # 5 I Do / We Do (slides 5-8)
     w(r'\wbpart{5}{I Do, then We Do}{}')
-    for si in range(4, 8):
-        s = S[si]
-        eb = T(s.select_one('.eyebrow')); h = T(s.h2)
+    for s in S[4:-5]:
+        eb = T(s.select_one('.eyebrow')); h = T(s.h2, skip=('phase-tag',))
         w(r'\pairhead{%s}{%s}' % (eb, h))
+        if not s.select_one('.cols.split'):
+            single_slide(s, figs, w)
+            continue
         ido, wedo = s.select_one('.cols.split').find_all('div', recursive=False)
         w(r'\begin{ido}')
         for el in ido.find_all(recursive=False):
@@ -206,7 +259,7 @@ def lesson(path, num, of, unit, figs_log):
     assert figs.k == figs_log.get(code, figs.k), (code, figs.k)
 
     # 6 problem solving (slide 10: the You Do questions, worked solutions as answers)
-    yd = S[9]
+    yd = YD
     ydq = [T(li) for li in yd.select('.box.try ol > li')]
     yda = split_numbered(yd.select_one('.box.answer .a'), len(ydq))
     ydall = T(yd.select_one('.box.answer .a'))
@@ -218,8 +271,8 @@ def lesson(path, num, of, unit, figs_log):
 
     # 7 textbook practice (slide 11)
     w(r'\Needspace{16\baselineskip}')   # heading + the whole table
-    w(r'\wbpart{7}{You Do}{%s}' % T(S[10].select_one('.lede')))
-    tb = S[10].select_one('.box')
+    w(r'\wbpart{7}{You Do}{%s}' % T(TB.select_one('.lede')))
+    tb = TB.select_one('.box')
     rows = []
     for tr in tb.select('tr'):
         cells = [T(c) for c in tr.find_all(['th', 'td'])]
@@ -227,10 +280,10 @@ def lesson(path, num, of, unit, figs_log):
     w(r'\textbooktable{%s}{%s}{%s}' % (lbl(tb), ' \\\\ '.join(rows[1:]), T(tb.select_one('.mini'))))
 
     # for the reviews
-    ex = S[12]
+    ex = EXITS
     exq = [T(li) for li in ex.select('.exit-wrap > ol > li')]
     exa = split_numbered(ex.select_one('.a'), len(exq)) or [''] * len(exq)
-    hq = S[8].select_one('.qcard')
+    hq = HING.select_one('.qcard')
     hinge = dict(q=T(hq.select_one('.q')),
                  opts=[(T(o.b), T(o, skip=()).replace(T(o.b), '', 1).strip(), 'ok' in o.get('class', []))
                        for o in hq.select('.hopt')],
@@ -239,39 +292,41 @@ def lesson(path, num, of, unit, figs_log):
                               youdo=ydq, youdo_a=yda, youdo_all=ydall), figs.k
 
 # ---------------------------------------------------------------- reviews
+def P(s):
+    """question-module text is LaTeX, but a bare % ("40%") would start a comment"""
+    return re.sub(r'(?<!\\)%', r'\\%', s)
+
 def unit_review(unit, chap, lessons):
-    """new exit-ticket and hinge questions (review_questions.py), not the slides' own"""
-    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    from review_questions import EXIT, HINGE      # importing it runs the answer checks
+    """new exit-ticket and hinge questions (EXIT, HINGE), not the slides' own"""
     L = [r'\reviewopener{%s review}{%s}{New exit-ticket and hinge questions on every lesson in the unit.}' % (unit, chap)]
     L.append(r'\reviewpart{A}{Exit-ticket questions}')
     L.append(r'\begin{exitgrid}')
     for d in lessons:
         L.append(r'\exithead{%s}{%s}' % (d['code'], d['title']))
         for i, (q, a) in enumerate(EXIT[d['code']], 1):
-            L.append(r'\exitq{%d}{%s}{%s}' % (i, q, a))
+            L.append(r'\exitq{%d}{%s}{%s}' % (i, P(q), P(a)))
     L.append(r'\end{exitgrid}')
     L.append(r'\reviewpart{B}{Hinge questions \textmd{— circle one letter}}')
     L.append(r'\begin{hingegrid}')
     for d in lessons:
         q, opts, a = HINGE[d['code']]
         ok = 'ABCD'[[o[1] for o in opts].index(1)]
-        o = ''.join(r'\hopt{\textbf{%s}}{%s}{%d}' % (l, t, c) for l, (t, c) in zip('ABCD', opts))
-        L.append(r'\hinge{%s}{%s}{%s}{\textbf{Answer: %s.} %s}' % (d['code'], q, o, ok, a))
+        # a stacked fraction is taller than a line: give its row room (a tall strut)
+        tall = lambda t: (r'\rule[-2.4ex]{0pt}{6ex}' if r'\dfrac' in t else '') + t
+        o = ''.join(r'\hopt{\textbf{%s}}{%s}{%d}' % (l, tall(P(t)), c) for l, (t, c) in zip('ABCD', opts))
+        L.append(r'\hinge{%s}{%s}{%s}{\textbf{Answer: %s.} %s}' % (d['code'], P(q), o, ok, P(a)))
     L.append(r'\end{hingegrid}')
     return '\n'.join(L)
 
 def cat_review(units):
-    """new problem-solving questions (cat_review.py), not the lessons' own You Do ones"""
-    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    from cat_review import QUESTIONS          # importing it runs the answer checks
-    L = [r'\reviewopener{CAT review}{Whole Numbers \& Number Patterns}{New problem-solving questions on every lesson in both units. Show your working.}']
+    """new problem-solving questions (CATQ), not the lessons' own You Do ones"""
+    L = [r'\reviewopener{CAT review}{%s}{New problem-solving questions on every lesson%s. Show your working.}' % (esc(BOOK), ' in both units' if len(units) > 1 else '')]
     for unit, chap, lessons in units:
         L.append(r'\reviewpart{}{%s}' % unit)
         for d in lessons:
             L.append(r'\catlesson{%s}{%s}' % (d['code'], d['title']))
-            for i, (q, a) in enumerate(QUESTIONS[d['code']], 1):
-                L.append(r'\catq{%d}{%s}{%s}' % (i, q, a))
+            for i, (q, a) in enumerate(CATQ[d['code']], 1):
+                L.append(r'\catq{%d}{%s}{%s}' % (i, P(q), P(a)))
     return '\n'.join(L)
 
 # ---------------------------------------------------------------- main
@@ -293,5 +348,6 @@ body_parts.append(cat_review(units))
 
 pre = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'workbook_preamble.tex'), encoding='utf-8').read()
 open(OUT, 'w', encoding='utf-8', newline='\n').write(
-    pre + '\n\\begin{document}\n\\coverpage\n\\tableofcontents\n' + '\n'.join(body_parts) + '\n\\end{document}\n')
+    pre.replace('%%BOOK%%', esc(BOOK)).replace('%%COVERTITLE%%', esc(BOOK).replace(' \\& ', '\\par \\& '))
+    + '\n\\begin{document}\n\\coverpage\n\\tableofcontents\n' + '\n'.join(body_parts) + '\n\\end{document}\n')
 print('wrote', OUT)

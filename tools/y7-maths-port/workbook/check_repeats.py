@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Flag review questions that may repeat something on the slides.
 
-  python3 tools/y7-maths-port/workbook/check_repeats.py      (from the repo root)
+  python3 tools/y7-maths-port/workbook/check_repeats.py [--questions NAME]   (from the repo root)
 
 For every question in review_questions.py (unit reviews) and cat_review.py
 (CAT review) it lists slide text blocks, in any Year 7 maths deck, that contain
@@ -13,7 +13,7 @@ question only when the slide really asks the same thing.
 import re, sys, glob, importlib.util
 from bs4 import BeautifulSoup
 import os
-ROOT=sys.argv[1] if len(sys.argv)>1 else '.'
+ROOT=sys.argv[1] if len(sys.argv)>1 and not sys.argv[1].startswith('--') else '.'
 HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE)
 def norm(t):
     t=re.sub(r'\\textsuperscript\{(\d+)\}',r'^\1',t)
@@ -32,8 +32,12 @@ for f in sorted(glob.glob(ROOT+'/year7-mathematics/*/*_Slides.html')):
         txt=el.get_text(' ')+' '+' '.join(str(v) for k,v in el.attrs.items() if k.startswith('data-'))
         bl.append((el.name, ' '.join(txt.split())))
     blocks[code]=bl
-from review_questions import EXIT, HINGE
-from cat_review import QUESTIONS
+if '--questions' in sys.argv:          # a later book: questions_NAME.py holds all three
+    _q = __import__('questions_' + sys.argv[sys.argv.index('--questions') + 1])
+    EXIT, HINGE, QUESTIONS = _q.EXIT, _q.HINGE, _q.QUESTIONS
+else:
+    from review_questions import EXIT, HINGE
+    from cat_review import QUESTIONS
 Q={}
 for k,v in EXIT.items(): Q['review '+k]=list(v)+[(HINGE[k][0],'')]
 for k,v in QUESTIONS.items(): Q['CAT '+k]=list(v)

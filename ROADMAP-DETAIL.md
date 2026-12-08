@@ -2147,10 +2147,22 @@ Recap slide to `.exit-slide`) are written down there.
         *(done 2026-12-08 — George)* 14 decks (3A–3J; 3B, 3E, 3F, 3G have
         two lessons each, files 3B1/3B2 etc.), 185 slides, blind answers,
         textbook start pages on slide 11. Stacked fractions are MathJax;
-        numfig.js gained fbar, fbars, fnl, fgrid. Not yet in a workbook.
+        numfig.js gained fbar, fbars, fnl, fgrid. Workbook: see below.
+  - [x] **Statistics and Data (Ch 8) → `year7-mathematics/statistics`**
+        *(done 2026-12-09 — George)* 8 decks (8A–8F + AL1, AL2), 104
+        slides, blind answers, textbook start pages. numfig.js gained dtype,
+        dotplot, bars, linegraph, sector, divbar; stem-and-leaf tables are
+        `table.tbl.stemleaf`. Workbook: see below.
+  - [x] **Workbooks: Statistics and Data, Fractions and Percentages**
+        *(done 2026-12-09 — George)* A4, one per unit (46 and 109 pages),
+        same seven parts per lesson, a unit review and a CAT review of new
+        questions (`questions_statistics.py`, `questions_fractions.py`,
+        answers checked at build, checked against the slides for repeats).
+        Generator now finds slides by place and takes `--book` /
+        `--questions`; pages `statistics/workbook.html`,
+        `fractions/workbook.html`. Teacher copies gitignored.
   - [ ] Next units from the same OneDrive folder: Directed Numbers,
-        Algebra, Equations, Geometry, Measurement, Probability,
-        Statistics. **M each**
+        Algebra, Equations, Geometry, Measurement, Probability. **M each**
   - [ ] Add a `.numfig` / `.colcalc` slide to `styleguide/deck-demo.html`. **S**
 
 ### Tier 3 — LaTeX → HTML conversions (several sessions each)

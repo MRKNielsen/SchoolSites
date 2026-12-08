@@ -157,6 +157,71 @@ window.SITEMAP = {
        "k": "maths"
       },
       {
+       "t": "Statistics and Data",
+       "h": "year7-mathematics/statistics/index.html",
+       "u": 1,
+       "c": [
+        {
+         "t": "Lessons",
+         "g": 1,
+         "c": [
+          {
+           "t": "8A — Collecting and Classifying Data",
+           "h": "year7-mathematics/statistics/8A_Collecting_and_Classifying_Data_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "8B — Summarising Data Numerically",
+           "h": "year7-mathematics/statistics/8B_Summarising_Data_Numerically_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "8C — Column Graphs and Dot Plots",
+           "h": "year7-mathematics/statistics/8C_Column_Graphs_and_Dot_Plots_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "8D — Line Graphs",
+           "h": "year7-mathematics/statistics/8D_Line_Graphs_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "8E — Stem-and-Leaf Plots",
+           "h": "year7-mathematics/statistics/8E_Stem_and_Leaf_Plots_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "8F — Sector Graphs and Divided Bar Graphs",
+           "h": "year7-mathematics/statistics/8F_Sector_Graphs_and_Divided_Bar_Graphs_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "AL1 — Samples, Populations and Bias",
+           "h": "year7-mathematics/statistics/AL1_Samples_Populations_and_Bias_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "AL2 — Comparing Data Sets",
+           "h": "year7-mathematics/statistics/AL2_Comparing_Data_Sets_Slides.html",
+           "k": "maths"
+          }
+         ]
+        },
+        {
+         "t": "Resources",
+         "g": 1,
+         "c": [
+          {
+           "t": "Statistics and Data workbook",
+           "h": "year7-mathematics/statistics/workbook.html",
+           "k": "maths"
+          }
+         ]
+        }
+       ],
+       "k": "maths"
+      },
+      {
        "t": "Fractions and Percentages",
        "h": "year7-mathematics/fractions/index.html",
        "u": 1,
@@ -233,6 +298,17 @@ window.SITEMAP = {
           {
            "t": "3J — Finding a Percentage of a Number | Fractions",
            "h": "year7-mathematics/fractions/3J_Finding_a_Percentage_of_a_Number_Slides.html",
+           "k": "maths"
+          }
+         ]
+        },
+        {
+         "t": "Resources",
+         "g": 1,
+         "c": [
+          {
+           "t": "Fractions and Percentages workbook",
+           "h": "year7-mathematics/fractions/workbook.html",
            "k": "maths"
           }
          ]

@@ -1,7 +1,7 @@
 """Every number the workbook takes from the slides must appear in the teacher PDF.
-Per lesson: numbers from slides 2-13 (not the title, hinge/exit/You Do go to the
-reviews) minus figure text, buttons and teacher notes, searched in that
-lesson's pages plus the review pages."""
+Per lesson: numbers from every slide but the title, the hinge and the exit
+ticket (the reviews have their own new questions), minus figure text, buttons
+and teacher notes, searched in that lesson's pages."""
 import re, sys, glob, subprocess
 from bs4 import BeautifulSoup
 pdf = sys.argv[1]; decks = sys.argv[2:]
@@ -18,14 +18,14 @@ for d in decks:
     S = soup.select('main > section')
     mine = squash(''.join(p for p in pages if (' · %s' % code) in p.split('\n')[0] or ('Lesson' in p.split('\n')[0] and code in p.split('\n')[0])))
     missing = []
-    for si in range(1, 13):
+    for si in range(1, len(S)):
+        if si in (len(S) - 5, len(S) - 1): continue     # hinge, exit ticket
         for sup in S[si].find_all('sup'):
             sup.replace_with(sup.get_text())
         txt = S[si].get_text(' ')
         for num in re.findall(r'\d[\d   ]*\d|\d', txt):
             k = squash(num)
-            hay = reviews if si in (8, 9, 12) else mine
-            if k not in hay and k not in mine:
+            if k not in mine:
                 missing.append((si + 1, num))
     bad += len(missing)
     print(code, 'OK' if not missing else 'MISSING %s' % missing[:8])

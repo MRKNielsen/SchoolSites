@@ -91,7 +91,8 @@ const LABEL_OVERRIDES = {
 const UNIT_ORDER = {
   "year7-mathematics/whole-numbers": 1,
   "year7-mathematics/number-patterns": 2,
-  "year7-mathematics/fractions": 3,
+  "year7-mathematics/statistics": 3,
+  "year7-mathematics/fractions": 4,
 };
 
 /* Unit folder names → the label used for the unit itself. Derived from

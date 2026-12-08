@@ -88,6 +88,21 @@ def convert_body(b, code):
     b = re.sub(r'(<span class="lbl">[^<]*</span>)<div class="fig" data-kind="(\w+)" data-fig=\'(.*?)\'></div>',
                lambda m: '%s<div class="numfig" data-kind="%s" data-w="%d" data-fig=\'%s\'></div>' % (m.group(1), m.group(2), nat_w(m.group(2), m.group(3)), fig_json(m.group(3))), b)
 
+    # ---- Statistics unit: a hand-built divided bar -> numfig divbar ----
+    def divbar(m):
+        parts = re.findall(r'<div style="width:(\d+)%;background:#\w+;[^"]*">(.*?)<br>(\d+)%</div>', m.group(1))
+        js = json.dumps({'parts': [{'label': html.unescape(l), 'pct': int(p)} for w, l, p in parts]}, ensure_ascii=False)
+        return '<div class="diagram" style="max-width:%spx"><div class="fig" data-kind="divbar" data-fig=\'%s\'></div>' % (m.group(0).split('max-width:')[1].split('px')[0], js)
+    b = re.sub(r'<div class="diagram" style="max-width:\d+px"><div style="display:flex;border-radius:8px;overflow:hidden;border:1.5px solid var\(--line\)">((?:<div style="width:\d+%;[^"]*">.*?</div>)+)</div>', divbar, b)
+
+    # ---- Statistics unit: stem-and-leaf tables (George's inline styles -> classes) ----
+    b = b.replace('<table class="dtab" style="font-family:\'STIX Two Text\',Georgia,serif;margin:0 auto">', '<table class="dtab stemleaf">')
+    b = b.replace('<td style="text-align:center;border-right:2.5px solid var(--accent);font-weight:700">', '<td class="stem">')
+    b = b.replace('<td style="text-align:left;letter-spacing:4px;padding-left:10px">', '<td class="leaf">')
+    b = b.replace('<td style="text-align:left;letter-spacing:4px">', '<td class="leaf">')
+    b = b.replace('<td style="text-align:right;letter-spacing:4px">', '<td class="leaf back">')
+    b = b.replace('<td style="font-weight:700">', '<td class="stem mid">')
+
     # ---- figures / diagrams (before notes: some diagrams wrap a note) ----
     def diagram(m, inner):
         attrs = m.group(0)
@@ -121,7 +136,7 @@ def convert_body(b, code):
         if mn:
             return '<div class="box key"><p>%s</p>%s</div>' % (mn.group(1).strip(),
                    '<p class="note">%s</p>' % cap if cap else '')
-        mt = re.match(r'\s*(<table class="dtab">.*</table>)\s*$', inner, re.S)
+        mt = re.match(r'\s*(<table class="dtab(?: stemleaf)?">.*</table>)\s*$', inner, re.S)
         if mt:
             tb = re.sub(r'\s*style="display:none"', '', mt.group(1))
             if sync:
@@ -129,6 +144,7 @@ def convert_body(b, code):
             return '<div class="graph-card">%s%s</div>' % (tb, capp)
         raise ValueError('unknown diagram in %s: %s' % (code, inner[:200]))
     b = sub_divs(b, r'<div class="diagram"[^>]*>', diagram)
+    b = b.replace('<table class="dtab stemleaf"', '<table class="tbl stemleaf"')
     b = b.replace('<table class="dtab"', '<table class="tbl filled"')
     b = re.sub(r'<div class="fig" data-kind="(\w+)" data-fig=\'(.*?)\'></div>',
                lambda m: '<div class="graph-card fit"><div class="numfig" data-kind="%s" data-w="%d" data-fig=\'%s\'></div></div>' % (m.group(1), nat_w(m.group(1), m.group(2)), fig_json(m.group(2))), b)
@@ -226,7 +242,7 @@ def convert_body(b, code):
 
     # ---- daily numeracy two-column quick-fire ----
     b = b.replace('<div class="cols even" style="align-items:start;gap:26px">', '<div class="cols even">')
-    b = re.sub(r'<h3 style="font-size:16px;color:var\(--(?:teal|rose|blue|green|violet)-dark\);[^"]*">', '<h3 class="c-blue">', b)
+    b = re.sub(r'<h3 style="font-size:16px;color:var\(--(?:teal|rose|blue|green|violet|orange)-dark\);[^"]*">', '<h3 class="c-blue">', b)
     b = re.sub(r'<h3 style="font-size:16px;color:var\(--amber\);[^"]*">', '<h3 class="c-amber">', b)
     b = b.replace('<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">', '<div class="qgrid compact">')
     b = b.replace('<div class="qcard" style="padding:11px 14px">', '<div class="qcard">')
@@ -282,6 +298,7 @@ def visible_words(h):
     h = re.sub(r'Exercise&nbsp;(\w+) starts on <b>page&nbsp;\d+</b> \(pp\.&nbsp;(\d+)&ndash;(\d+)\)\. Work through it', r'Textbook pages: Exercise \1, pp. \2&ndash;\3 Work through Exercise&nbsp;\1', h)
     h = re.sub(r"(Exercise \w+) &middot; page \d+<", r"\1<", h)
     h = re.sub(r'<p class="tbpages"[^>]*>', ' ', h)
+    h = re.sub(r'<div class="numfig" data-kind="divbar"[^>]*data-fig=\'(.*?)\'', lambda m: ' '.join('%s %d%%' % (p['label'], p['pct']) for p in json.loads(m.group(1))['parts']) + ' <x', h)
     h = re.sub(r'Lesson (\w+) of \d+', r'Lesson # of N', h)
     h = re.sub(r'(<span class="pill">)Lesson (\w+)</span>', r'\1Lesson # of N</span>', h)
     h = re.sub(r'<[^>]+>', ' ', h)
@@ -309,7 +326,8 @@ def build(src_path):
     # 3B, 3E, 3F, 3G twice) names its decks by George's lesson label instead
     key = re.search(r'Lesson (\w+) - ', fn).group(1) if CFG.get('key') == 'lesson' else code
     title = re.search(r'<title>(.*?)</title>', s).group(1)
-    title = title.replace('| Year 7 ' + UNIT, '| ' + UNIT)
+    # src_unit: the unit's name in George's titles when the site spells it differently
+    title = title.replace('| Year 7 ' + CFG.get('src_unit', UNIT), '| ' + UNIT)
     title = re.sub(r'^(AL\d) &mdash; Above Level \d - ', r'\1 &mdash; ', title)   # suffix = the unit's nav label, so the tree strips it
     lessontag = re.search(r'<div class="lessontag">(.*?)</div>', s).group(1)
     d0 = s.index('<div class="deck" id="deck">')
