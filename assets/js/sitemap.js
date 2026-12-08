@@ -558,8 +558,18 @@ window.SITEMAP = {
          "g": 1,
          "c": [
           {
+           "t": "Forces and Motion Lab",
+           "h": "year7-science/forces/forces-lab.html",
+           "k": "science"
+          },
+          {
            "t": "Unit Plan",
            "h": "year7-science/forces/planner.html",
+           "k": "science"
+          },
+          {
+           "t": "Projectile Lab",
+           "h": "year7-science/forces/projectile-lab.html",
            "k": "science"
           },
           {
@@ -852,17 +862,17 @@ window.SITEMAP = {
          "g": 1,
          "c": [
           {
-           "t": "Lesson 1 — Earth, Moon & Sun",
+           "t": "Lesson 1 — Earth, Moon and Sun",
            "h": "year7-science/space/deck1.html",
            "k": "space"
           },
           {
-           "t": "Lesson 2 — Day, Night & Seasons",
+           "t": "Lesson 2 — Day, Night and Seasons",
            "h": "year7-science/space/deck2.html",
            "k": "space"
           },
           {
-           "t": "Lesson 3 — The Moon — Phases & Tides",
+           "t": "Lesson 3 — The Moon: Phases and Tides",
            "h": "year7-science/space/deck3.html",
            "k": "space"
           },
@@ -877,12 +887,12 @@ window.SITEMAP = {
            "k": "space"
           },
           {
-           "t": "Lesson 6 — Space Technology & Sustainability",
+           "t": "Lesson 6 — Space Technology and Sustainability",
            "h": "year7-science/space/deck6.html",
            "k": "space"
           },
           {
-           "t": "Lesson 7 — Aboriginal & Torres Strait Islander Astronomy",
+           "t": "Lesson 7 — Aboriginal and Torres Strait Islander Astronomy",
            "h": "year7-science/space/deck7.html",
            "k": "space"
           },
@@ -892,12 +902,12 @@ window.SITEMAP = {
            "k": "space"
           },
           {
-           "t": "Lesson 9 — Gravity & Orbits",
+           "t": "Lesson 9 — Gravity and Orbits",
            "h": "year7-science/space/deck9.html",
            "k": "space"
           },
           {
-           "t": "Lesson 10 — Stars, Galaxies & Starlight",
+           "t": "Lesson 10 — Stars and Galaxies",
            "h": "year7-science/space/deck10.html",
            "k": "space"
           }
@@ -963,6 +973,16 @@ window.SITEMAP = {
          "t": "Resources",
          "g": 1,
          "c": [
+          {
+           "t": "Experiment 1 — The Angle of Sunlight",
+           "h": "year7-science/space/exp1.html",
+           "k": "space"
+          },
+          {
+           "t": "Experiment 2 — Impact Craters",
+           "h": "year7-science/space/exp2.html",
+           "k": "space"
+          },
           {
            "t": "Unit Plan",
            "h": "year7-science/space/planner.html",
@@ -1127,6 +1147,36 @@ window.SITEMAP = {
           {
            "t": "Lesson 1 · Welcome to Outpost Kepler",
            "h": "year10-algorithmics/secure-systems/deck1.html",
+           "k": "algorithmics"
+          },
+          {
+           "t": "Lesson 2 · Secret messages",
+           "h": "year10-algorithmics/secure-systems/deck2.html",
+           "k": "algorithmics"
+          },
+          {
+           "t": "Lesson 3 · Breaking codes",
+           "h": "year10-algorithmics/secure-systems/deck3.html",
+           "k": "algorithmics"
+          },
+          {
+           "t": "Lesson 4 · Passwords and hashing",
+           "h": "year10-algorithmics/secure-systems/deck4.html",
+           "k": "algorithmics"
+          },
+          {
+           "t": "Lesson 5 · Sharing secrets without meeting",
+           "h": "year10-algorithmics/secure-systems/deck5.html",
+           "k": "algorithmics"
+          },
+          {
+           "t": "Lesson 6 · How data moves",
+           "h": "year10-algorithmics/secure-systems/deck6.html",
+           "k": "algorithmics"
+          },
+          {
+           "t": "Lesson 7 · Threat modelling the outpost",
+           "h": "year10-algorithmics/secure-systems/deck7.html",
            "k": "algorithmics"
           }
          ]

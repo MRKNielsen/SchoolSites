@@ -90,10 +90,14 @@ with the unit's 2027 decks where those decks are still to be written.
       species or hold it at 20% with a disease and watch the web settle;
       a second web brings in rabbits and foxes. In Ecosystems decks 6 and
       9 and `bio-ecosystems/food-web-lab.html`.
-- [ ] **Forces and motion** — add force arrows, see the net force, watch
-      the object speed up or slow down. Forces. **M**
-- [ ] **Projectile range** — angle and speed against range, into the
-      trebuchet investigation. Forces. **M**
+- [x] **Forces and motion** — `forcesim.js` (8 Dec 2026). A cart with a
+      push from each side, friction and three masses; the net force,
+      acceleration and a speed–time graph. In Forces decks 2, 4 and 5
+      and `forces/forces-lab.html`.
+- [x] **Projectile range** — `projsim.js` (8 Dec 2026). Angle, speed and
+      launch height against range, paths to scale, a table of launches,
+      and air resistance for the trebuchet's "theory against reality".
+      In Forces decks 12 and 14 and `forces/projectile-lab.html`.
 - [ ] A Year 7 page listing every interactive once there are three or
       more (not before — no placeholder pages).
 
@@ -143,7 +147,7 @@ booklet's lesson set matches the plan's theory lessons one for one.
 | Water Cycle + Resources | `water-resources/booklet/` — Exp 1 Water Cycle in a Bag (L2), Exp 2 Household Energy Audit (L6), 28 pp | `water-resources/booklet/a5/` — L1, 3, 4, 5, 48 pp |
 | Separation | `separation/booklet/` — Exps 1–9 in teaching order, "Separation techniques at a glance", 78 pp | `separation/booklet/a5/` — Book 1 L1, 2, 4, 5, 7 (72 pp); Book 2 L8, 10, 12, 16 (56 pp) |
 | Ecosystems | `bio-ecosystems/booklet/Ecosystems_Experiment_Booklet_Yr7` — Exps 1–5: Is Yeast Alive? (L1), Key the Schoolyard (L4), Quadrat Survey (L5), Beaks and Food (L8), Rabbit and Fox Model (L9), 49 pp | `bio-ecosystems/booklet/a5/` — Book 1 L1–4 (44 pp), Book 2 L5–8 (40 pp), Book 3 L9–11 (32 pp); written fresh in the 2027 lesson shape (`eco-lessons-1/2/3.tex`) from the A4 unit booklet's content |
-| Space | `space/booklet/Space_Experiment_Booklet_Yr7` — Exp 1 Angle of Sunlight (L2), Exp 2 Impact Craters (L5), 27 pp | `space/booklet/a5/` — core book L1–7 (76 pp), above-level book L8–10 (40 pp), generated from the A4 master by the Section 1 trial's rules |
+| Space | `space/booklet/Space_Experiment_Booklet_Yr7` — Exp 1 Angle of Sunlight (L2), Exp 2 Impact Craters (L5), 27 pp | `space/booklet/a5/` — Book 1 L1–4 (56 pp), Book 2 L5–7 (44 pp); **Advanced Space** Topics 1–6 (72 pp; Topics 3–5 = Lessons 8–10, Topic 6 Light from Space has no deck); written fresh in the 2027 lesson shape (`space-lessons-1/2.tex`, `adv-space.tex`, 8 Dec 2026) |
 | Forces | `forces/booklet/Forces_Experiment_Booklet_Yr7` — Exp 1 Everyday Forces (L3), Exp 2 Friction and Mass (L6), Exp 3 Bounce Efficiency (L8), Exp 4 Mechanical Advantage (L10), Exp 5 Measuring g (L13), 63 pp; every answer slot keeps its A4 key (`forces-diagrams.tex`) | `forces/booklet/a5/` — at level: Book 1 L1, 2, 4, 5 (76 pp), Book 2 L7, 9, 12 (52 pp); **Advanced Forces** Book 1 Topics 1–4 (56 pp), Book 2 Topics 5–7 (56 pp). Pilot of the at-level / Advanced split (25 Nov) |
 
 - The Particle Model and Separation A5 books are **generated** from the A4
@@ -284,7 +288,7 @@ Still to do *(Kodie, 2026-11-24)*:
         Advanced Science Skills topic instead. Still open for S.S.S: lesson
         worksheets for L1, L4, L5, and a recorded (not in-deck) safety quiz
         if the faculty wants marks kept.
-- [ ] **2027 decks for Ecosystems, Forces and Space**, in teaching order,
+- [x] **2027 decks for Ecosystems, Forces and Space**, in teaching order,
       on the A5 lesson books and the experiment booklets. **L**
   - [x] **Ecosystems done (8 Dec 2026).** `year7-science/bio-ecosystems/`:
         decks 1–11 rebuilt on Lesson Books 1–3 (`booklet/a5/book1-pages/`,
@@ -303,8 +307,58 @@ Still to do *(Kodie, 2026-11-24)*:
         experiment decks quiz their lesson). Two new interactives with
         student pages: the food web lab and the quadrat lab. Not touched:
         the A4 `booklet/pages/` images are no longer used by any deck.
-  - [ ] Forces.
-  - [ ] Space.
+  - [x] **Forces done (8 Dec 2026).** `year7-science/forces/`: lesson
+        decks 1, 2, 4, 5 now on Lesson Book 1 (`booklet/a5/book1-pages/`)
+        and 7, 9, 12 on Book 2 (`book2-pages/`); each "Above level" Part D
+        slide became one Going further slide naming its Advanced Forces
+        topic and page. Decks 11 and 14 are Advanced Forces 2 Topics 6
+        and 7 (`booklet/a5/adv2-pages/`), labels renumbered 11.x → 6.x and
+        14.x → 7.x (old Extensions 11.14–11.19 = Tasks 6.21–6.26; Extension
+        14.11 = Task 7.18). Lab decks 3, 6, 8, 10, 13 rebuilt on the experiment
+        booklet (`booklet/exp-pages/`, Experiments 1–5, Tasks n.1…), keeping
+        the old figures, the lever sim and the worked examples. Deck 15
+        (trebuchet planning) only had its week changed. Two new
+        interactives with student pages: forces and motion, and
+        projectile range. Unit page in 2027 weeks; planner page ranges,
+        book split and deck links fixed. Not used any more by a deck: the
+        A4 `booklet/pages/` images. Not touched: the `-1.pdf` copies of the
+        A5 books (they add Notes pages).
+  - [x] **Space done (8 Dec 2026).** `year7-science/space/`: decks 1–7
+        now on the at-level Lesson Book (`booklet/a5/book-pages/`), and
+        the above-level decks 8–10 on Advanced Space Topics 3–5
+        (`booklet/a5/adv-pages/`, old sections 8.x–10.x = 3.x–5.x). The
+        Year 8 slides became one Going further slide naming its Advanced
+        Space topic in decks 1, 3, 4, 5 and 6 (retitled "Going further" in
+        the rest), and "Your turn" slides are We do. Two experiment decks
+        on the experiment booklet (`booklet/exp-pages/`): `exp1.html` The
+        Angle of Sunlight with Lesson 2, `exp2.html` Impact Craters with
+        Lesson 5, symbols `e1`, `e2` from `tools/space_symbols.py`. Unit
+        page in 2027 weeks (T4 W6–8; Lesson 4 under Optional, the 2026
+        booklet and worksheets under "From the 2026 unit"); planner now
+        names the real books (it pointed at a Book 1 and Book 2 that were
+        replaced), with their page ranges, Going further rows and the
+        experiment decks.
+  - [x] **Space rewritten in the 2027 shape (8 Dec 2026, Kodie: "Rewrite
+        please").** Two at-level books on the shared A5 pipeline
+        (`make_a5.py`, `a5-style.tex`, `a5_levels.py`, `fill_a5.py`,
+        `a5_finish.py`): Book 1 Lessons 1–4 (56 pp), Book 2 Lessons 5–7
+        (44 pp), each lesson vocabulary · A reading · B worked examples
+        each with a We do · C practice · D above level. Lessons 6 and 10
+        trimmed to one period (Kodie's call): Lesson 6's mission history
+        stays in its reading, collision energy and mission evaluation are
+        Advanced Space Topic 2; Lesson 10 is stars and galaxies, and its
+        telescopes/spectrum half is Advanced Space Topic 6 (no deck).
+        Advanced Space now 6 topics, 72 pp. Decks 1–10 regenerated from
+        `gen/sp_deck*.py` on the new books (page images `book1-pages`,
+        `book2-pages`, `adv-pages`), checked at 1280 × 720 and 1366 × 768
+        with nothing over. Unit page, planner and print list on the two
+        books. The single `Space_Lesson_Booklet_Yr7_A5.*` is superseded.
+        Facts corrected on the way: Kulin calendar has seven seasons;
+        Parkes relayed most (not the first) of the Moon-walk pictures;
+        Barak did not assist Stanbridge; Wajarri Yamaji. The Emu in the
+        Sky screenshot (unknown source) was dropped. The 2026 answer key
+        and worksheets are unchanged; the new books' answers are on the
+        decks' answer slides only.
 
 ### Landed — Forces catch-up summary: deck + workbook (22 Nov 2026)
 

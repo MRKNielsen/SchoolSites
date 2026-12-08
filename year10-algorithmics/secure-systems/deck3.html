@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 3 &middot; Breaking codes | Unit 1 &middot; Secure Systems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=Outfit:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/deck.css">
+<link rel="stylesheet" href="../../assets/css/cipherwheel.css">
+<link rel="stylesheet" href="../../assets/css/workbook.css">
+<script src="../../assets/js/workbook.js"></script>
+<link rel="stylesheet" href="../../assets/css/sitenav.css">
+<script src="../../assets/js/sitenav.js" defer></script>
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/icons/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<meta name="theme-color" content="#24576f">
+</head>
+<body class="deck-page theme-algorithmics workbook wb-algorithmics">
+
+<div class="progress"></div>
+<div class="lessontag">Unit 1 &middot; Lesson 3</div>
+<a class="homebtn" href="index.html">&#8962; Unit home</a>
+
+<main class="deck" data-booklet="booklet/Secure_Systems_Booklet_Yr10.tex" data-booklet-pages="booklet/pages/">
+
+  <section class="slide title-slide active" data-menu="Title">
+    <p class="eyebrow">Intro to Algorithms &amp; Computer Science <b>&middot;</b> Unit 1</p>
+    <h1>Breaking codes</h1>
+    <p class="subtitle">Frequency analysis, and a cipher that resists it.</p>
+    <div class="head-meta">
+      <span class="pill">Brute force and key space</span>
+      <span class="pill">Frequency analysis</span>
+      <span class="pill">The Vigen&egrave;re cipher</span>
+    </div>
+    <p class="slide-foot">Unit 1 &middot; Secure Systems &middot; Outpost Kepler, Mission 1</p>
+    <p class="start-hint">Press <span class="key">&rarr;</span> to begin.</p>
+    <img class="title-cover" src="../covers/secure-systems-480.jpg" alt="">
+  </section>
+
+  <section class="slide" data-menu="Starter — try every key">
+    <p class="eyebrow">Starter</p>
+    <h2>Try every key</h2>
+    <div class="cols">
+      <div>
+        <p>Last lesson ended with a question: if you don't know the key, how do you read a Caesar message? Turn the wheel and decrypt <b>WKH</b>, one key at a time.</p>
+        <ol class="steps" id="d3brute">
+          <li><span class="stepno">1</span> Key 1: <b>VJG</b> &mdash; no</li>
+          <li><span class="stepno">2</span> Key 2: <b>UIF</b> &mdash; no</li>
+          <li><span class="stepno">3</span> Key 3: <b>THE</b> &mdash; that's English</li>
+        </ol>
+        <button class="reveal-btn" data-target="#d3brute">Try the next key</button>
+        <div class="box key frag">
+          <span class="lbl">Brute force</span>
+          <p>Trying every key works because a Caesar cipher only has <b>25</b>. A computer tries them all before you can blink.</p>
+        </div>
+      </div>
+      <div>
+        <div class="cipherwheel" data-key="1"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-menu="Learning intentions">
+    <p class="eyebrow">Today</p>
+    <h2>Learning intentions and success criteria</h2>
+    <div class="cols">
+      <div>
+        <div class="box key">
+          <span class="lbl">We are learning to</span>
+          <ul>
+            <li>use letter frequencies to break a Caesar cipher without the key</li>
+            <li>explain why a Vigen&egrave;re cipher resists simple frequency analysis</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="box defn">
+          <span class="lbl">I can</span>
+          <ul>
+            <li>crack a Caesar message using letter frequencies and encrypt a word with a Vigen&egrave;re key</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-menu="Key vocabulary">
+    <p class="eyebrow">Part A &middot; copy into your booklet</p>
+    <h2>Key vocabulary</h2>
+    <p>Copy each meaning into your key vocabulary table. The first is done for you in the booklet.</p>
+    <ol class="steps" id="d3vocab">
+      <li><span class="stepno">1</span> <b>Brute force</b> &mdash; trying every possible key until one works.</li>
+      <li><span class="stepno">2</span> <b>Key space</b> &mdash; the number of different keys a cipher could use.</li>
+      <li><span class="stepno">3</span> <b>Frequency analysis</b> &mdash; breaking a cipher by counting how often each letter appears.</li>
+      <li><span class="stepno">4</span> <b>Vigen&egrave;re cipher</b> &mdash; a cipher that uses a keyword, so the shift changes from letter to letter.</li>
+      <li><span class="stepno">5</span> <b>Keyword</b> &mdash; a word whose letters give the shifts in a Vigen&egrave;re cipher.</li>
+    </ol>
+    <button class="reveal-btn" data-target="#d3vocab">Show the next word</button>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="vocab:3">25</span> &middot; Part A</span></button>
+  </section>
+
+  <section class="slide" data-menu="Letters are not equally common">
+    <p class="eyebrow">Part B &middot; key knowledge</p>
+    <h2>Letters are not equally common</h2>
+    <p>In English some letters turn up far more than others. The six most common, as a percentage of all letters:</p>
+    <table class="tbl">
+      <tbody>
+        <tr><th>Letter</th><td><b>E</b></td><td>T</td><td>A</td><td>O</td><td>I</td><td>N</td></tr>
+        <tr><th>%</th><td><b>12.7</b></td><td>9.1</td><td>8.2</td><td>7.5</td><td>7.0</td><td>6.7</td></tr>
+      </tbody>
+    </table>
+    <div class="box question frag">
+      <span class="lbl">Think</span>
+      <p>A Caesar cipher moves <b>every</b> E to the same letter. So what will the most common letter in a ciphertext probably be?</p>
+      <button class="reveal-btn" data-answer="#d3think">Show answer</button>
+      <div class="a" id="d3think"><span class="lbl-a">Answer</span>E in disguise &mdash; or T or A. The counts survive the shift; only the letters change.</div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="sub:3.1">27</span> &middot; §3.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="Frequency analysis">
+    <p class="eyebrow">Part B &middot; key knowledge</p>
+    <h2>Frequency analysis</h2>
+    <ol>
+      <li><b>Count</b> every letter in the ciphertext.</li>
+      <li><b>Guess</b> that the most common one stands for E.</li>
+      <li>The distance between them is the <b>key</b>.</li>
+      <li><b>Check</b> by decrypting a few words. Not English? Try T, then A.</li>
+    </ol>
+    <div class="box hint">
+      <span class="lbl">Short messages mislead</span>
+      <p>Frequencies are averages over a lot of text. In a sentence or two, E might not come first &mdash; so be ready for a second or third guess.</p>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="sub:3.2">27</span> &middot; §3.2</span></button>
+  </section>
+
+  <section class="slide" data-menu="I do — crack by frequency">
+    <p class="eyebrow">Part C &middot; worked example</p>
+    <h2><span class="phase-tag ido">I do</span> Crack it by counting</h2>
+    <p class="result">WKH VWRUP LV FRPLQJ WR WKH EDVH</p>
+    <div class="cols">
+      <div>
+        <div class="graph-card">
+          <svg viewBox="0 0 660 250" role="img" aria-label="Letter counts in the intercepted message: W 4; H, R and V 3; K, L and P 2; the rest 1 or 0">
+<line x1="34" y1="200" x2="614" y2="200" stroke-width="1" style="stroke:var(--line)"/>
+<text x="26" y="205" text-anchor="end" font-size="14" style="fill:var(--wb-cover-ink)">0</text>
+<line x1="34" y1="162" x2="614" y2="162" stroke-width="1" style="stroke:var(--line)"/>
+<text x="26" y="167" text-anchor="end" font-size="14" style="fill:var(--wb-cover-ink)">1</text>
+<line x1="34" y1="124" x2="614" y2="124" stroke-width="1" style="stroke:var(--line)"/>
+<text x="26" y="129" text-anchor="end" font-size="14" style="fill:var(--wb-cover-ink)">2</text>
+<line x1="34" y1="86" x2="614" y2="86" stroke-width="1" style="stroke:var(--line)"/>
+<text x="26" y="91" text-anchor="end" font-size="14" style="fill:var(--wb-cover-ink)">3</text>
+<line x1="34" y1="48" x2="614" y2="48" stroke-width="1" style="stroke:var(--line)"/>
+<text x="26" y="53" text-anchor="end" font-size="14" style="fill:var(--wb-cover-ink)">4</text>
+<text x="48.5" y="220" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--wb-cover-ink)">A</text>
+<text x="70.5" y="220" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--wb-cover-ink)">B</text>
+<text x="92.5" y="220" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--wb-cover-ink)">C</text>
+<rect x="106" y="162" width="17" height="38" style="fill:var(--wb-fill-teal)"/>
+<text x="114.5" y="220" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--wb-cover-ink)">D</text>
+<rect x="128" y="162" width="17" height="38" style="fill:var(--wb-fill-teal)"/>
+<text x="136.5" y="220" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--wb-cover-ink)">E</text>
+<rect x="150" y="162" width="17" height="38" style="fill:var(--wb-fill-teal)"/>
+<text x="158.5" y="220" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--wb-cover-ink)">F</text>
+<text x="180.5" y="220" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--wb-cover-ink)">G</text>
+<rect x="194" y="86" width="17" height="114" style="fill:var(--wb-fill-teal)"/>
+<text x="202.5" y="220" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--wb-cover-ink)">H</text>
+<text x="224.5" y="220" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--wb-cover-ink)">I</text>
+<rect x="238" y="162" width="17" height="38" style="fill:var(--wb-fill-teal)"/>
+<text x="246.5" y="220" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--wb-cover-ink)">J</text>
+<rect x="260" y="124" width="17" height="76" style="fill:var(--wb-fill-teal)"/>
+<text x="268.5" y="220" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--wb-cover-ink)">K</text>
+<rect x="282" y="124" width="17" height="76" style="fill:var(--wb-fill-teal)"/>
+<text x="290.5" y="220" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--wb-cover-ink)">L</text>
+<text x="312.5" y="220" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--wb-cover-ink)">M</text>
+<text x="334.5" y="220" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--wb-cover-ink)">N</text>
+<text x="356.5" y="220" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--wb-cover-ink)">O</text>
+<rect x="370" y="124" width="17" height="76" style="fill:var(--wb-fill-teal)"/>
+<text x="378.5" y="220" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--wb-cover-ink)">P</text>
+<rect x="392" y="162" width="17" height="38" style="fill:var(--wb-fill-teal)"/>
+<text x="400.5" y="220" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--wb-cover-ink)">Q</text>
+<rect x="414" y="86" width="17" height="114" style="fill:var(--wb-fill-teal)"/>
+<text x="422.5" y="220" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--wb-cover-ink)">R</text>
+<text x="444.5" y="220" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--wb-cover-ink)">S</text>
+<text x="466.5" y="220" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--wb-cover-ink)">T</text>
+<rect x="480" y="162" width="17" height="38" style="fill:var(--wb-fill-teal)"/>
+<text x="488.5" y="220" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--wb-cover-ink)">U</text>
+<rect x="502" y="86" width="17" height="114" style="fill:var(--wb-fill-teal)"/>
+<text x="510.5" y="220" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--wb-cover-ink)">V</text>
+<rect x="524" y="48" width="17" height="152" style="fill:var(--wb-fill-rust)"/>
+<text x="532.5" y="220" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--wb-cover-ink)">W</text>
+<text x="554.5" y="220" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--wb-cover-ink)">X</text>
+<text x="576.5" y="220" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--wb-cover-ink)">Y</text>
+<text x="598.5" y="220" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--wb-cover-ink)">Z</text>
+<line x1="34" y1="200" x2="614" y2="200" stroke-width="2" style="stroke:var(--wb-cover-ink)"/>
+<text x="532" y="38" font-size="15" font-weight="700" style="fill:var(--wb-fill-rust)">W: 4</text>
+</svg>
+        </div>
+      </div>
+      <div>
+        <ol class="steps" id="d3ido">
+          <li><span class="stepno">1</span> <b>Count.</b> W appears 4 times; H, R and V 3 times each.</li>
+          <li><span class="stepno">2</span> <b>Guess W = E.</b> W is 18 places after E. Key 18 gives nonsense &mdash; wrong guess.</li>
+          <li><span class="stepno">3</span> <b>Guess W = T.</b> W is 3 places after T. Try key 3&hellip;</li>
+          <li class="ans"><span class="stepno">&#10003;</span> <b>THE STORM IS COMING TO THE BASE</b></li>
+        </ol>
+        <button class="reveal-btn" data-target="#d3ido">Work it through</button>
+        <p class="frag">Short message, so E wasn't top. The method still worked &mdash; it just took a second guess.</p>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="wex:3">28</span> &middot; Part C</span></button>
+  </section>
+
+  <section class="slide" data-menu="The Vigenère cipher">
+    <p class="eyebrow">Part B &middot; key knowledge</p>
+    <h2>The Vigen&egrave;re cipher</h2>
+    <p>Use a <b>keyword</b>. Each keyword letter is a different shift (A&nbsp;=&nbsp;0, B&nbsp;=&nbsp;1, &hellip;, Z&nbsp;=&nbsp;25), and the keyword repeats along the message.</p>
+    <table class="tbl">
+      <tbody>
+        <tr><th>Plaintext</th><td>E</td><td>E</td><td>E</td><td>E</td><td>E</td><td>E</td></tr>
+        <tr><th>Keyword</th><td>K</td><td>E</td><td>Y</td><td>K</td><td>E</td><td>Y</td></tr>
+        <tr><th>Shift</th><td>10</td><td>4</td><td>24</td><td>10</td><td>4</td><td>24</td></tr>
+        <tr class="frag"><th>Ciphertext</th><td><b>O</b></td><td><b>I</b></td><td><b>C</b></td><td><b>O</b></td><td><b>I</b></td><td><b>C</b></td></tr>
+      </tbody>
+    </table>
+    <div class="box key frag">
+      <span class="lbl">Why it resists frequency analysis</span>
+      <p>The same plaintext letter becomes <b>different</b> ciphertext letters. Six E's turned into O, I and C &mdash; so no single letter sticks out when you count.</p>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="sub:3.3">27</span> &middot; §3.3</span></button>
+  </section>
+
+  <section class="slide" data-menu="We do — SOS with KEY">
+    <p class="eyebrow">Part C &middot; together</p>
+    <h2><span class="phase-tag wedo">We do</span> Encrypt SOS with the keyword KEY</h2>
+    <div class="cols">
+      <div>
+        <div class="qcard">
+          <p class="q">(a) Write the shift for K, E and Y (A&nbsp;=&nbsp;0).</p>
+          <p class="a">K&nbsp;=&nbsp;<b>10</b>, E&nbsp;=&nbsp;<b>4</b>, Y&nbsp;=&nbsp;<b>24</b></p>
+          <button class="reveal-btn">Show</button>
+        </div>
+        <div class="qcard">
+          <p class="q">(b) Encrypt SOS.</p>
+          <p class="a">S&nbsp;+&nbsp;10&nbsp;&rarr;&nbsp;C, O&nbsp;+&nbsp;4&nbsp;&rarr;&nbsp;S, S&nbsp;+&nbsp;24&nbsp;&rarr;&nbsp;Q (wrapping past Z): <b>CSQ</b></p>
+          <button class="reveal-btn">Show</button>
+        </div>
+      </div>
+      <div>
+        <div class="qcard">
+          <p class="q">(c) The two S's became different letters. Why, and why does that help against frequency analysis?</p>
+          <p class="a">They were shifted by different keyword letters (10 and 24). A repeated letter in the plaintext no longer repeats in the ciphertext, so counting letters doesn't point to E.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="wd:3.1">28</span> &middot; We do 3.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="You do — practice">
+    <p class="eyebrow">Part D &middot; on your own</p>
+    <h2><span class="phase-tag youdo">You do</span> Practice</h2>
+    <div class="cols">
+      <div>
+        <ol>
+          <li><b>Task 3.1</b> &mdash; crack an intercepted message by frequency.</li>
+          <li><b>Task 3.2</b> &mdash; encrypt AIR with the keyword BAD.</li>
+          <li><b>Task 3.3</b> &mdash; why frequency analysis beats Caesar but not Vigen&egrave;re.</li>
+        </ol>
+      </div>
+      <div>
+        <div class="box hint">
+          <span class="lbl">Stretch 3.4</span>
+          <p>A 3-letter keyword repeats every 3 letters. How could an attacker turn one Vigen&egrave;re cipher into three Caesar ciphers?</p>
+        </div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="prac:3">30</span> &middot; Part D</span></button>
+  </section>
+
+  <section class="slide" data-menu="Mission check — Tasks 3.1 and 3.2">
+    <p class="eyebrow">Mission check</p>
+    <h2>Check and correct</h2>
+    <div class="cols">
+      <div>
+        <div class="box question">
+          <span class="lbl">Task 3.1 &middot; QIIX XLI GVIA LIVI</span>
+          <ol class="steps" id="d3t1">
+            <li><span class="stepno">a</span> Most common: <b>I</b> (6 times)</li>
+            <li><span class="stepno">b</span> I is 4 places after E, so the key is <b>4</b></li>
+            <li><span class="stepno">c</span> <b>MEET THE CREW HERE</b></li>
+          </ol>
+          <button class="reveal-btn" data-target="#d3t1">Show the next part</button>
+        </div>
+      </div>
+      <div>
+        <div class="box question">
+          <span class="lbl">Task 3.2 &middot; AIR, keyword BAD</span>
+          <p>Shifts 1, 0, 3.</p>
+          <button class="reveal-btn" data-answer="#d3t2">Show answer</button>
+          <div class="a" id="d3t2"><span class="lbl-a">Answer</span>A&nbsp;+&nbsp;1&nbsp;&rarr;&nbsp;B, I&nbsp;+&nbsp;0&nbsp;&rarr;&nbsp;I, R&nbsp;+&nbsp;3&nbsp;&rarr;&nbsp;U: <b>BIU</b></div>
+        </div>
+        <div class="box key">
+          <span class="lbl">Next lesson</span>
+          <p>Passwords: how many guesses would brute force need, and why the outpost never stores yours.</p>
+        </div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="task:3.1">30</span> &middot; Task 3.1</span></button>
+  </section>
+
+  <section class="slide exit-slide" data-menu="Exit ticket">
+    <div class="exit-wrap">
+      <p class="eyebrow">Exit ticket</p>
+      <h1>Before you go&hellip;</h1>
+      <ol>
+        <li>What weakness of the Caesar cipher does frequency analysis exploit?</li>
+        <li>How many keys does a Caesar cipher have?</li>
+        <li>Encrypt <b>HI</b> with the Vigen&egrave;re keyword <b>AB</b>.</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<div class="keyhint"><span class="key">&rarr;</span> reveals then advances &middot; <span class="key">&larr;</span> back &middot; <span class="key">M</span> menu &middot; <span class="key">R</span> reveal &middot; <span class="key">B</span> booklet page &middot; <span class="key">N</span> site nav</div>
+<div class="chrome">
+  <button class="navbtn menubtn" aria-label="Slide menu">&#9776;</button>
+  <button class="navbtn" data-nav="prev" aria-label="Previous slide">&larr;</button>
+  <span class="counter"></span>
+  <button class="navbtn" data-nav="next" aria-label="Next slide">&rarr;</button>
+</div>
+<div class="slidemenu" hidden>
+  <button class="menuclose" aria-label="Close menu">&times;</button>
+  <h2>Lesson 3 &mdash; slide overview</h2>
+  <div class="menugrid"></div>
+</div>
+
+<script src="../../assets/js/deck.js" defer></script>
+<script src="../../assets/js/cipherwheel.js" defer></script>
+</body>
+</html>

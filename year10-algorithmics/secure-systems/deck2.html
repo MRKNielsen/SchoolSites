@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 2 &middot; Secret messages | Unit 1 &middot; Secure Systems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=Outfit:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/deck.css">
+<link rel="stylesheet" href="../../assets/css/cipherwheel.css">
+<link rel="stylesheet" href="../../assets/css/workbook.css">
+<script src="../../assets/js/workbook.js"></script>
+<link rel="stylesheet" href="../../assets/css/sitenav.css">
+<script src="../../assets/js/sitenav.js" defer></script>
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/icons/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<meta name="theme-color" content="#24576f">
+</head>
+<body class="deck-page theme-algorithmics workbook wb-algorithmics">
+
+<div class="progress"></div>
+<div class="lessontag">Unit 1 &middot; Lesson 2</div>
+<a class="homebtn" href="index.html">&#8962; Unit home</a>
+
+<main class="deck" data-booklet="booklet/Secure_Systems_Booklet_Yr10.tex" data-booklet-pages="booklet/pages/">
+
+  <section class="slide title-slide active" data-menu="Title">
+    <p class="eyebrow">Intro to Algorithms &amp; Computer Science <b>&middot;</b> Unit 1</p>
+    <h1>Secret messages</h1>
+    <p class="subtitle">Encrypting and decrypting with the Caesar cipher.</p>
+    <div class="head-meta">
+      <span class="pill">Plaintext, ciphertext and key</span>
+      <span class="pill">Encrypt with a shift</span>
+      <span class="pill">Decrypt by shifting back</span>
+    </div>
+    <p class="slide-foot">Unit 1 &middot; Secure Systems &middot; Outpost Kepler, Mission 1</p>
+    <p class="start-hint">Press <span class="key">&rarr;</span> to begin.</p>
+    <img class="title-cover" src="../covers/secure-systems-480.jpg" alt="">
+  </section>
+
+  <section class="slide" data-menu="Mission briefing">
+    <p class="eyebrow">Mission briefing</p>
+    <h2>Messages anyone can read</h2>
+    <div class="cols">
+      <div>
+        <p>Every message between Kepler and Earth crosses open space as a radio signal. Anyone with an antenna pointed the right way can pick it up.</p>
+        <p>Last lesson someone sent a <b>fake</b> order. If they can listen, they can also read every real one.</p>
+      </div>
+      <div>
+        <div class="box question">
+          <span class="lbl">Intercepted this morning</span>
+          <p class="result">PHHW DW WKH DLUORFN</p>
+          <p class="frag">Mission Control scrambled it before sending. Only someone who knows <b>how</b> it was scrambled can read it.</p>
+        </div>
+        <div class="box key frag">
+          <span class="lbl">By the end of today</span>
+          <p>You'll be able to read it &mdash; and scramble your own.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-menu="Learning intentions">
+    <p class="eyebrow">Today</p>
+    <h2>Learning intentions and success criteria</h2>
+    <div class="cols">
+      <div>
+        <div class="box key">
+          <span class="lbl">We are learning to</span>
+          <ul>
+            <li>explain plaintext, ciphertext, key and encryption</li>
+            <li>encrypt and decrypt a message with a Caesar shift</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="box defn">
+          <span class="lbl">I can</span>
+          <ul>
+            <li>encrypt and decrypt a message with a Caesar cipher and say what the key is</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-menu="Key vocabulary">
+    <p class="eyebrow">Part A &middot; copy into your booklet</p>
+    <h2>Key vocabulary</h2>
+    <p>Copy each meaning into your key vocabulary table. The first is done for you in the booklet.</p>
+    <ol class="steps" id="d2vocab">
+      <li><span class="stepno">1</span> <b>Encryption</b> &mdash; scrambling a message so only someone with the key can read it.</li>
+      <li><span class="stepno">2</span> <b>Decryption</b> &mdash; turning a scrambled message back into the original, using the key.</li>
+      <li><span class="stepno">3</span> <b>Plaintext</b> &mdash; the original message, before it is encrypted.</li>
+      <li><span class="stepno">4</span> <b>Ciphertext</b> &mdash; the scrambled message, after it is encrypted.</li>
+      <li><span class="stepno">5</span> <b>Cipher</b> &mdash; a method for encrypting and decrypting messages.</li>
+      <li><span class="stepno">6</span> <b>Key</b> &mdash; the secret that sets exactly how the cipher scrambles a message.</li>
+      <li><span class="stepno">7</span> <b>Caesar cipher</b> &mdash; a cipher that shifts every letter the same number of places along the alphabet.</li>
+    </ol>
+    <button class="reveal-btn" data-target="#d2vocab">Show the next word</button>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="vocab:2">18</span> &middot; Part A</span></button>
+  </section>
+
+  <section class="slide" data-menu="Shifting the alphabet">
+    <p class="eyebrow">Part B &middot; key knowledge</p>
+    <h2>Shifting the alphabet</h2>
+    <p>A <b>Caesar cipher</b> replaces each letter with the letter a fixed number of places further along. That number is the <b>key</b>. Here the key is 3.</p>
+    <table class="tbl">
+      <tbody>
+        <tr><th>Plain</th><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td><td>G</td><td>H</td><td>I</td><td>J</td><td>K</td><td>L</td><td>M</td></tr>
+        <tr><th>Cipher</th><td>D</td><td>E</td><td>F</td><td>G</td><td>H</td><td>I</td><td>J</td><td>K</td><td>L</td><td>M</td><td>N</td><td>O</td><td>P</td></tr>
+        <tr><th>Plain</th><td>N</td><td>O</td><td>P</td><td>Q</td><td>R</td><td>S</td><td>T</td><td>U</td><td>V</td><td>W</td><td>X</td><td>Y</td><td>Z</td></tr>
+        <tr><th>Cipher</th><td>Q</td><td>R</td><td>S</td><td>T</td><td>U</td><td>V</td><td>W</td><td>X</td><td>Y</td><td>Z</td><td>A</td><td>B</td><td>C</td></tr>
+      </tbody>
+    </table>
+    <div class="cols">
+      <div class="box key frag">
+        <span class="lbl">Wrap around</span>
+        <p>Run off the end and start again at A: with key 3, <b>X&nbsp;&rarr;&nbsp;A</b>, <b>Y&nbsp;&rarr;&nbsp;B</b>, <b>Z&nbsp;&rarr;&nbsp;C</b>.</p>
+      </div>
+      <div class="box key frag">
+        <span class="lbl">Decrypt</span>
+        <p>Shift the same number of places <b>back</b>. Same key, opposite direction.</p>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="sub:2.1">20</span> &middot; §2.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="The cipher wheel">
+    <p class="eyebrow">Part B &middot; key knowledge</p>
+    <h2>The cipher wheel</h2>
+    <div class="cols">
+      <div>
+        <p>Two alphabets on two circles: <b>plaintext outside</b>, <b>ciphertext inside</b>. Turn the inner wheel so the key letter sits under A, and every other letter lines up too.</p>
+        <p>It does exactly what the table does, without counting.</p>
+        <div class="box key">
+          <span class="lbl">Keep the key secret, not the method</span>
+          <p>Everyone can know you used a Caesar cipher. The message stays secret only as long as the key does. Every cipher in this unit follows the same rule.</p>
+        </div>
+      </div>
+      <div>
+        <div class="cipherwheel" data-key="3"></div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="sub:2.2">20</span> &middot; §2.2</span></button>
+  </section>
+
+  <section class="slide" data-menu="I do — encrypt DOME">
+    <p class="eyebrow">Part C &middot; worked example</p>
+    <h2><span class="phase-tag ido">I do</span> Encrypt DOME with key 3</h2>
+    <div class="cols">
+      <div>
+        <ol class="steps" id="d2ido">
+          <li><span class="stepno">1</span> <b>D</b> &rarr; three places on: E, F, <b>G</b></li>
+          <li><span class="stepno">2</span> <b>O</b> &rarr; P, Q, <b>R</b></li>
+          <li><span class="stepno">3</span> <b>M</b> &rarr; N, O, <b>P</b></li>
+          <li><span class="stepno">4</span> <b>E</b> &rarr; F, G, <b>H</b></li>
+          <li class="ans"><span class="stepno">&#10003;</span> <b>Ciphertext: GRPH</b></li>
+        </ol>
+        <button class="reveal-btn" data-target="#d2ido">Work it through</button>
+      </div>
+      <div>
+        <div class="box key">
+          <span class="lbl">Always check</span>
+          <p>Decrypt your answer: shift each letter of GRPH three places <b>back</b>. If DOME comes out, it's right.</p>
+        </div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="wex:2">21</span> &middot; Part C</span></button>
+  </section>
+
+  <section class="slide" data-menu="We do — decrypt VWRUP">
+    <p class="eyebrow">Part C &middot; together</p>
+    <h2><span class="phase-tag wedo">We do</span> Decrypt VWRUP</h2>
+    <div class="box question">
+      <span class="lbl">From Earth</span>
+      <p>A message reads <b>VWRUP</b>. The key is 3.</p>
+    </div>
+    <div class="cols">
+      <div>
+        <div class="qcard">
+          <p class="q">(a) Decrypt the message.</p>
+          <p class="a">V&rarr;S, W&rarr;T, R&rarr;O, U&rarr;R, P&rarr;M: <b>STORM</b>.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+      </div>
+      <div>
+        <div class="qcard">
+          <p class="q">(b) How does decrypting differ from encrypting?</p>
+          <p class="a">You use the <b>same key</b> but shift the other way &mdash; back instead of forward.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="wd:2.1">21</span> &middot; We do 2.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="You do — practice">
+    <p class="eyebrow">Part D &middot; on your own</p>
+    <h2><span class="phase-tag youdo">You do</span> Practice</h2>
+    <div class="cols">
+      <div>
+        <ol>
+          <li><b>Task 2.1</b> &mdash; encrypt and decrypt four words. Watch the keys change.</li>
+          <li><b>Task 2.2</b> &mdash; the intercepted message from Earth.</li>
+          <li><b>Task 2.3</b> &mdash; why 25 keys isn't enough.</li>
+        </ol>
+      </div>
+      <div>
+        <div class="box hint">
+          <span class="lbl">Stretch 2.4</span>
+          <p>A message with an unknown key: <b>YMJ GFXJ</b>. Find the key by trying shifts.</p>
+        </div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="prac:2">22</span> &middot; Part D</span></button>
+  </section>
+
+  <section class="slide" data-menu="Check — Task 2.1">
+    <p class="eyebrow">Check and correct</p>
+    <h2>Task 2.1</h2>
+    <table class="tbl">
+      <thead><tr><th>Plaintext</th><th>Key</th><th>Ciphertext</th></tr></thead>
+      <tbody>
+        <tr><td>AIR</td><td>1</td><td>BJS</td></tr>
+        <tr><td>OXYGEN</td><td>2</td><td class="frag"><b>QZAIGP</b></td></tr>
+        <tr><td>ROVER</td><td>5</td><td class="frag"><b>WTAJW</b></td></tr>
+        <tr><td class="frag"><b>ESCAPE</b></td><td>3</td><td>HVFDSH</td></tr>
+        <tr><td class="frag"><b>TUNNEL</b></td><td>13</td><td>GHAARY</td></tr>
+      </tbody>
+    </table>
+    <p class="figcap">OXYGEN wraps: Y&nbsp;&rarr;&nbsp;A. With key 13, encrypting and decrypting are the same shift &mdash; 13 is half of 26.</p>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="task:2.1">22</span> &middot; Task 2.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="Mission check — the intercept">
+    <p class="eyebrow">Mission check</p>
+    <h2>The intercepted message</h2>
+    <div class="cols">
+      <div>
+        <div class="box question">
+          <span class="lbl">Task 2.2(a) &middot; key 3</span>
+          <p class="result">PHHW DW WKH DLUORFN</p>
+          <button class="reveal-btn" data-answer="#d2meet">Show answer</button>
+          <div class="a" id="d2meet"><span class="lbl-a">Answer</span><b>MEET AT THE AIRLOCK</b></div>
+        </div>
+      </div>
+      <div>
+        <div class="box question">
+          <span class="lbl">Task 2.2(b)</span>
+          <p>Someone knows it's a Caesar cipher but not the key. How could they still read it?</p>
+          <button class="reveal-btn" data-answer="#d2brute">What to listen for</button>
+          <div class="a" id="d2brute"><span class="lbl-a">What we're listening for</span>Try every key, 1 to 25, until the message makes sense. There are only 25, so it takes minutes by hand and no time at all for a computer. That's called <b>brute force</b>.</div>
+        </div>
+        <div class="box key">
+          <span class="lbl">Next lesson</span>
+          <p>Breaking codes: brute force, and a faster trick that counts letters.</p>
+        </div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="task:2.2">22</span> &middot; Task 2.2</span></button>
+  </section>
+
+  <section class="slide exit-slide" data-menu="Exit ticket">
+    <div class="exit-wrap">
+      <p class="eyebrow">Exit ticket</p>
+      <h1>Before you go&hellip;</h1>
+      <ol>
+        <li>Decrypt <b>VDIH</b>. The key is 3.</li>
+        <li>Which word is the scrambled message: plaintext or ciphertext?</li>
+        <li>What must stay secret for a Caesar cipher to work?</li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+<div class="keyhint"><span class="key">&rarr;</span> reveals then advances &middot; <span class="key">&larr;</span> back &middot; <span class="key">M</span> menu &middot; <span class="key">R</span> reveal &middot; <span class="key">B</span> booklet page &middot; <span class="key">N</span> site nav</div>
+<div class="chrome">
+  <button class="navbtn menubtn" aria-label="Slide menu">&#9776;</button>
+  <button class="navbtn" data-nav="prev" aria-label="Previous slide">&larr;</button>
+  <span class="counter"></span>
+  <button class="navbtn" data-nav="next" aria-label="Next slide">&rarr;</button>
+</div>
+<div class="slidemenu" hidden>
+  <button class="menuclose" aria-label="Close menu">&times;</button>
+  <h2>Lesson 2 &mdash; slide overview</h2>
+  <div class="menugrid"></div>
+</div>
+
+<script src="../../assets/js/deck.js" defer></script>
+<script src="../../assets/js/cipherwheel.js" defer></script>
+</body>
+</html>

@@ -282,6 +282,36 @@ Optional modules — link only when a deck uses them:
   5 per quadrat on average). Student copy:
   `year7-science/bio-ecosystems/quadrat-lab.html`. Live in
   `styleguide/deck-demo.html`; used in Ecosystems Experiment 3.
+- `assets/css/forcesim.css` + `assets/js/forcesim.js` — forces and
+  motion (2027 Year 7 interactive, Forces). Markup is one line,
+  `<div class="forcesim"></div>`; the JS draws a cart on a long track
+  (the camera follows it; ticks every metre) with a push from each side
+  drawn to scale, a friction arrow, the net force above it, a readout
+  (net force, acceleration, speed and "balanced / speeds up / slows
+  down") and a speed–time graph of the last 12 s. Attributes:
+  `data-right`, `data-left` (N, 0–200 in tens), `data-mass` (10 | 20 |
+  40 kg), `data-friction="on"` and `data-controls="simple"` (no mass or
+  friction buttons). **Physics**: a = net force ÷ mass exactly; friction
+  is the Year 7 kind — up to 20 N holding the cart still, a steady 20 N
+  against the motion once it moves, and a slowing cart stops rather
+  than reversing unless the pushes beat friction. Student copy:
+  `year7-science/forces/forces-lab.html`. Live in
+  `styleguide/deck-demo.html`; used in Forces decks 2, 4 and 5.
+- `assets/css/projsim.css` + `assets/js/projsim.js` — projectile range
+  (2027 Year 7 interactive, Forces). Markup is one line,
+  `<div class="projsim"></div>`; the JS draws the launch to scale (the
+  same scale across and up, so the shape is true), keeps every path with
+  a landing mark, and lists the launches in a table (angle, speed,
+  height, range, time). Attributes: `data-angle` (0–90 in fives),
+  `data-speed` (0.5–25 m/s), `data-height`, `data-heights` (the height
+  buttons, default `0,0.8,1.8`; one value hides them), `data-air="on"`
+  and `data-controls="simple"` (no height or air buttons). With air off
+  the numbers match the booklet (g = 9.8; flat ground uses R = v²sin2θ÷g
+  exactly); air on adds drag ∝ speed² sized for an 8 g clay ball (45°
+  at 15 m/s: 23.0 m → 17.8 m). Classes are `pj-` (the particle sim
+  already uses `ps-`). Student copy:
+  `year7-science/forces/projectile-lab.html`. Live in
+  `styleguide/deck-demo.html`; used in Forces decks 12 and 14.
 - `assets/js/probgfx.js` — the SVG helpers the Year 11 Methods probability
   decks (`year11-methods/chapter-9`, `chapter-10`, `chapter-11`) share: `el()`, `fmt()`,
   `Graph` (axes, grid, curves), `rightAngle()` and the palette constants
@@ -365,6 +395,26 @@ Optional modules — link only when a deck uses them:
   the list as the count of steps showing, so a deck script can fade its own
   figures in with a `MutationObserver` (11A does). All of these read the
   DOM, so the button, the arrow keys and the reset on leaving a slide agree.
+- `assets/css/cipherwheel.css` + `assets/js/cipherwheel.js` — the Caesar
+  cipher wheel for Year 10 Algorithms Unit 1. Markup is one line,
+  `<div class="cipherwheel" data-key="3"></div>`; the JS builds the SVG
+  (plaintext ring outside, ciphertext ring inside, key in the hub, a
+  marker over A) plus − / + buttons and a readout ("Key 3 · A → D").
+  The inner ring turns so the ciphertext letter for A sits under A, the
+  way a paper wheel is set. `data-controls="off"` for a static figure.
+  Colours are the workbook cover fills with theme fallbacks; buttons are
+  hidden in print. Used in `year10-algorithmics/secure-systems/deck2.html`
+  (key knowledge) and `deck3.html` (brute-force starter).
+- `assets/css/hashdemo.css` + `assets/js/hashdemo.js` — the hash machine
+  for Year 10 Algorithms Unit 1 Lesson 4. Markup is one line,
+  `<div class="hashdemo" data-word="MARS"></div>`; the JS builds a text
+  box and two hashes of whatever is typed: the booklet's toy Kepler hash
+  (A = 1 … Z = 26, summed, last two digits) with its working, and a real
+  SHA-256 from `crypto.subtle`, with every digit that changed since the
+  last keystroke highlighted. MARS → MART moves the toy hash 51 → 52 and
+  changes about 60 of the 64 SHA digits; that contrast is the point, so
+  keep both rows. `data-real="off"` hides the SHA row. Typing is safe on
+  a deck: deck.js, sitenav.js and workbook.js ignore keys in an `<input>`.
 - Slide-jump menu — add `<button class="navbtn menubtn">` inside
   `.chrome` plus a `.slidemenu` overlay containing `.menugrid`, and give
   each slide a `data-menu="…"` title. deck.js builds the contents grid
@@ -429,13 +479,24 @@ A5-shaped `.lesson-page` in a `.page-grid`, captioned "Turn to page N".
 `data-booklet` names the booklet `.tex`, and
 
 ```bash
-python3 tools/booklet_pages.py year7-science/space/index.html          # write
-python3 tools/booklet_pages.py year7-science/space/index.html --check  # exit 1 if stale
+python3 tools/booklet_pages.py year7-science/water-resources/index.html          # write
+python3 tools/booklet_pages.py year7-science/water-resources/index.html --check  # exit 1 if stale
 ```
 
 builds the booklet in a scratch folder, reads the labels from the
 `.aux` and rewrites the numbers (needs xelatex). Re-run it whenever the
 booklet changes — the A5 rebuild will move every page.
+
+**The 2027 unit pages type it** (Dec 2026: Ecosystems, Forces, Space).
+Their lessons run from built A5 books and the A4 experiment booklet, so
+each `.lp-turn` names the book and its page as plain text — "Lesson book
+p. 4", "Book 1 p. 23", "Experiment booklet p. 7", "Advanced Space p. 25" —
+and their decks' `<main>` carries `data-booklet-pages` only, never
+`data-booklet`, so `booklet_pages.py` can't renumber them from an old A4
+`.tex`. When a book is rebuilt, check the pages against its PDF by eye.
+An experiment that shares its lesson (Ecosystems, Space) gets its own
+`.lp-item` beside that lesson: `href="expN.html"`, symbol `eN.svg`,
+number `EN`.
 
 **Lesson symbols.** Each lesson page leads with its symbol:
 `<img class="lp-art" src="img/symbols/lN.svg" alt="" width="300" height="300">`
@@ -446,7 +507,8 @@ the link, so nothing is clipped. Space's symbols come from
 `tools/space_symbols.py`, which draws each one once and writes the colour
 SVG for the site and an ink SVG + PDF for the booklet
 (`space/booklet/art/lN-ink.pdf`) from the same geometry — edit the script,
-never the SVGs. It asserts the orbit rule above. Particle Model's come from `tools/particle_symbols.py`, Ecosystems' from `tools/ecosystems_symbols.py` and Forces' (Lessons 1–18, the investigation included) from `tools/forces_symbols.py`; all reuse Space's drawing kit through `tools/unit_symbols_common.py`, which also drops duplicate SVG attributes so every ink file is valid XML. A lesson in the booklet without a deck yet is a `<div class="lesson-page is-soon">` with a "Deck coming" `.lp-flag` — never a link to a missing page; swap it for the `<a>` when the deck lands. Lesson 7 deliberately
+never the SVGs. It asserts the orbit rule above. The two experiments
+get `e1.svg`, `e2.svg` from the same script. Particle Model's come from `tools/particle_symbols.py`, Ecosystems' from `tools/ecosystems_symbols.py` and Forces' (Lessons 1–18, the investigation included) from `tools/forces_symbols.py`; all reuse Space's drawing kit through `tools/unit_symbols_common.py`, which also drops duplicate SVG attributes so every ink file is valid XML. A lesson in the booklet without a deck yet is a `<div class="lesson-page is-soon">` with a "Deck coming" `.lp-flag` — never a link to a missing page; swap it for the `<a>` when the deck lands. Lesson 7 deliberately
 draws the Milky Way and its dark lane, not the Emu or any other specific
 figure; keep it that way unless the unit's Aboriginal and Torres Strait
 Islander sources supply an image to use.
@@ -519,6 +581,7 @@ from the number. The page images are build output:
 python3 tools/booklet_images.py year7-science/space/booklet/Space_Unit_Booklet_Yr7_8.pdf          # write pNN.jpg
 python3 tools/booklet_images.py year7-science/space/booklet/Space_Unit_Booklet_Yr7_8.pdf --check  # exit 1 if stale
 python3 tools/booklet_images.py year7-science/forces/booklet/Trebuchet_Investigation_Yr7_8.pdf --out year7-science/forces/booklet/trebuchet-pages
+python3 tools/booklet_images.py year7-science/space/booklet/a5/Space_Lesson_Booklet_Yr7_A5_Book1.pdf --out year7-science/space/booklet/a5/book1-pages
 ```
 
 Images are named `p01.jpg … p99.jpg, p100.jpg …` — the names workbook.js

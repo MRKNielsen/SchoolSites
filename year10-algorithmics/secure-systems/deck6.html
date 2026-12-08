@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 6 &middot; How data moves | Unit 1 &middot; Secure Systems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=Outfit:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/deck.css">
+<link rel="stylesheet" href="../../assets/css/workbook.css">
+<script src="../../assets/js/workbook.js"></script>
+<link rel="stylesheet" href="../../assets/css/sitenav.css">
+<script src="../../assets/js/sitenav.js" defer></script>
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/icons/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<meta name="theme-color" content="#24576f">
+</head>
+<body class="deck-page theme-algorithmics workbook wb-algorithmics">
+
+<div class="progress"></div>
+<div class="lessontag">Unit 1 &middot; Lesson 6</div>
+<a class="homebtn" href="index.html">&#8962; Unit home</a>
+
+<main class="deck" data-booklet="booklet/Secure_Systems_Booklet_Yr10.tex" data-booklet-pages="booklet/pages/">
+
+  <section class="slide title-slide active" data-menu="Title">
+    <p class="eyebrow">Intro to Algorithms &amp; Computer Science <b>&middot;</b> Unit 1</p>
+    <h1>How data moves</h1>
+    <p class="subtitle">Packets, and checking who is allowed in.</p>
+    <div class="head-meta">
+      <span class="pill">Packets and routers</span>
+      <span class="pill">Authentication and authorisation</span>
+      <span class="pill">Access control</span>
+    </div>
+    <p class="slide-foot">Unit 1 &middot; Secure Systems &middot; Outpost Kepler, Mission 1</p>
+    <p class="start-hint">Press <span class="key">&rarr;</span> to begin.</p>
+    <img class="title-cover" src="../covers/secure-systems-480.jpg" alt="">
+  </section>
+
+  <section class="slide" data-menu="Starter — which key?">
+    <p class="eyebrow">Starter &middot; from last lesson</p>
+    <h2>Which key?</h2>
+    <div class="cols">
+      <div>
+        <div class="qcard">
+          <p class="q">Earth locks a secret for Kepler. Which key?</p>
+          <p class="a"><b>Kepler's public</b> key &mdash; the receiver's.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+      </div>
+      <div>
+        <div class="qcard">
+          <p class="q">Mission Control signs an order. Which key?</p>
+          <p class="a"><b>Mission Control's private</b> key &mdash; the sender's.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+      </div>
+    </div>
+    <p class="frag">Today: how the locked message actually <b>travels</b> &mdash; and what happens when someone at Kepler tries to use it.</p>
+  </section>
+
+  <section class="slide" data-menu="Learning intentions">
+    <p class="eyebrow">Today</p>
+    <h2>Learning intentions and success criteria</h2>
+    <div class="cols">
+      <div>
+        <div class="box key">
+          <span class="lbl">We are learning to</span>
+          <ul>
+            <li>describe how data travels across a network as packets</li>
+            <li>distinguish authentication from authorisation, and explain multi-factor authentication</li>
+            <li>read and design a simple access-control table for users and resources</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="box defn">
+          <span class="lbl">I can</span>
+          <ul>
+            <li>trace a message from Earth to Kepler as packets and say where it is checked, and fill in an access-control table for the crew</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-menu="Key vocabulary">
+    <p class="eyebrow">Part A &middot; copy into your booklet</p>
+    <h2>Key vocabulary</h2>
+    <p>Copy each meaning into your key vocabulary table. The first is done for you in the booklet.</p>
+    <ol class="steps" id="d6vocab">
+      <li><span class="stepno">1</span> <b>Packet</b> &mdash; a small numbered piece of a message, with a header saying where it is going.</li>
+      <li><span class="stepno">2</span> <b>Router</b> &mdash; a device that passes each packet on towards its destination.</li>
+      <li><span class="stepno">3</span> <b>Authentication</b> &mdash; checking that someone is who they say they are.</li>
+      <li><span class="stepno">4</span> <b>Authorisation</b> &mdash; deciding what someone is allowed to do.</li>
+      <li><span class="stepno">5</span> <b>Multi-factor authentication</b> &mdash; asking for two or more <em>different kinds</em> of evidence.</li>
+      <li><span class="stepno">6</span> <b>Access control</b> &mdash; rules setting what each user may do with each resource.</li>
+    </ol>
+    <button class="reveal-btn" data-target="#d6vocab">Show the next word</button>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="vocab:6">54</span> &middot; Part A</span></button>
+  </section>
+
+  <section class="slide" data-menu="Messages travel in packets">
+    <p class="eyebrow">Part B &middot; key knowledge</p>
+    <h2>Messages travel in packets</h2>
+    <div class="cols">
+      <div>
+        <p>A network doesn't send a message in one piece. It splits it into <b>packets</b>. Each one carries a <b>header</b> &mdash; from, to, and a sequence number &mdash; and a small piece of the data.</p>
+        <p><b>Routers</b> pass each packet on. Packets can take <b>different routes</b> and arrive in <b>any order</b>.</p>
+        <div class="box key frag">
+          <span class="lbl">At the other end</span>
+          <p>The receiver puts them back in order by sequence number, and asks again for any that are missing.</p>
+        </div>
+      </div>
+      <div>
+        <div class="graph-card">
+          <svg viewBox="0 0 460 300" role="img" aria-label="Three packets leave Earth, travel through different routers, and arrive at Kepler in the order 3, 1, 2">
+  <g stroke-width="2" style="stroke:var(--wb-cover-ink)">
+    <line x1="60" y1="150" x2="170" y2="70"/><line x1="60" y1="150" x2="170" y2="230"/>
+    <line x1="170" y1="70" x2="290" y2="70"/><line x1="170" y1="230" x2="290" y2="230"/><line x1="170" y1="70" x2="290" y2="230"/>
+    <line x1="290" y1="70" x2="400" y2="150"/><line x1="290" y1="230" x2="400" y2="150"/>
+  </g>
+  <circle cx="60" cy="150" r="34" style="fill:var(--wb-fill-navy)"/>
+  <text x="60" y="155" text-anchor="middle" font-size="15" font-weight="700" style="fill:var(--wb-cover-paper)">Earth</text>
+  <path d="M362 170 a38 38 0 0 1 76 0 z" style="fill:var(--wb-fill-teal)"/>
+  <text x="400" y="192" text-anchor="middle" font-size="15" font-weight="700" style="fill:var(--wb-cover-ink)">Kepler</text>
+  <g font-size="13" text-anchor="middle" style="fill:var(--wb-cover-ink)">
+    <rect x="152" y="54" width="36" height="32" rx="5" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)" stroke-width="2"/><text x="170" y="100" dy="14">router</text>
+    <rect x="272" y="54" width="36" height="32" rx="5" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)" stroke-width="2"/><text x="290" y="100" dy="14">router</text>
+    <rect x="152" y="214" width="36" height="32" rx="5" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)" stroke-width="2"/><text x="170" y="262" dy="14">router</text>
+    <rect x="272" y="214" width="36" height="32" rx="5" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)" stroke-width="2"/><text x="290" y="262" dy="14">router</text>
+  </g>
+  <g class="frag" font-size="15" font-weight="700" text-anchor="middle">
+    <rect x="216" y="20" width="30" height="24" rx="4" style="fill:var(--wb-fill-mustard)"/><text x="231" y="37" style="fill:var(--wb-cover-ink)">1</text>
+    <rect x="216" y="134" width="30" height="24" rx="4" style="fill:var(--wb-fill-mustard)"/><text x="231" y="151" style="fill:var(--wb-cover-ink)">2</text>
+    <rect x="216" y="256" width="30" height="24" rx="4" style="fill:var(--wb-fill-mustard)"/><text x="231" y="273" style="fill:var(--wb-cover-ink)">3</text>
+  </g>
+  <g class="frag" font-size="14" text-anchor="middle" style="fill:var(--wb-fill-rust)">
+    <text x="400" y="222" font-weight="700">arrive: 3, 1, 2</text>
+    <text x="400" y="240">sorted: 1, 2, 3</text>
+  </g>
+</svg>
+
+        </div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="sub:6.1">56</span> &middot; §6.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="I do — OPEN VENT 3">
+    <p class="eyebrow">Part C &middot; worked example</p>
+    <h2><span class="phase-tag ido">I do</span> Splitting an order into packets</h2>
+    <p>Earth sends Kepler: <b>OPEN VENT 3</b></p>
+    <table class="tbl">
+      <thead><tr><th>From</th><th>To</th><th>Seq</th><th>Data</th></tr></thead>
+      <tbody>
+        <tr class="frag"><td>Earth</td><td>Kepler</td><td>1 of 3</td><td><code>OPEN</code></td></tr>
+        <tr class="frag"><td>Earth</td><td>Kepler</td><td>2 of 3</td><td><code>&nbsp;VEN</code></td></tr>
+        <tr class="frag"><td>Earth</td><td>Kepler</td><td>3 of 3</td><td><code>T 3</code></td></tr>
+      </tbody>
+    </table>
+    <p class="frag">Even if packet 3 arrives first, Kepler rebuilds the message from the sequence numbers. The space is data too &mdash; it travels in packet 2.</p>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="wex:6">57</span> &middot; Part C</span></button>
+  </section>
+
+  <section class="slide" data-menu="We do — out of order">
+    <p class="eyebrow">Part C &middot; together</p>
+    <h2><span class="phase-tag wedo">We do</span> Packets out of order</h2>
+    <p>These arrive at Kepler in this order: &nbsp;<code>2 of 3: DOME</code> &nbsp; <code>3 of 3: &nbsp;2</code> &nbsp; <code>1 of 3: SEAL&nbsp;</code></p>
+    <div class="cols">
+      <div>
+        <div class="qcard">
+          <p class="q">(a) Write the message.</p>
+          <p class="a">1, 2, 3: <b>SEAL DOME 2</b></p>
+          <button class="reveal-btn">Show</button>
+        </div>
+      </div>
+      <div>
+        <div class="qcard">
+          <p class="q">(b) Packet 2 never arrives. What should Kepler's computer do?</p>
+          <p class="a">Notice the gap (it has 1 and 3 of 3), ask Earth to send packet 2 again, and wait before acting. Acting on &ldquo;SEAL &hellip; 2&rdquo; could seal the wrong dome.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="wd:6.1">57</span> &middot; We do 6.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="Who are you, and what may you do?">
+    <p class="eyebrow">Part B &middot; key knowledge</p>
+    <h2>Who are you, and what may you do?</h2>
+    <table class="tbl">
+      <thead><tr><th></th><th>Authentication</th><th>Authorisation</th></tr></thead>
+      <tbody>
+        <tr><th>Question</th><td>Are you who you say you are?</td><td>What are you allowed to do?</td></tr>
+        <tr><th>On Kepler</th><td>fingerprint at the airlock</td><td>the cook can't open medical records</td></tr>
+      </tbody>
+    </table>
+    <div class="cols three">
+      <div class="box defn frag"><span class="lbl">Something you know</span><p>a password, a PIN</p></div>
+      <div class="box defn frag"><span class="lbl">Something you have</span><p>a phone, a keycard, a watch</p></div>
+      <div class="box defn frag"><span class="lbl">Something you are</span><p>a fingerprint, a face</p></div>
+    </div>
+    <div class="box key frag">
+      <span class="lbl">Multi-factor authentication</span>
+      <p>Two <b>different kinds</b> of evidence. A password and a PIN are both things you know &mdash; that's still one factor.</p>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="sub:6.2">56</span> &middot; §6.2</span></button>
+  </section>
+
+  <section class="slide" data-menu="Access control">
+    <p class="eyebrow">Part B &middot; key knowledge</p>
+    <h2>Access control</h2>
+    <p><b>Access control</b> sets what each user may do with each resource: read (R), write (W), both (R/W) or no access (&mdash;).</p>
+    <table class="tbl">
+      <thead><tr><th>Role</th><th>Medical records</th><th>Airlock controls</th><th>Supply inventory</th></tr></thead>
+      <tbody>
+        <tr><td>Doctor</td><td>R/W</td><td>&mdash;</td><td>R</td></tr>
+      </tbody>
+    </table>
+    <div class="box key frag">
+      <span class="lbl">Only what the job needs</span>
+      <p>The doctor needs to read and update medical records, and to see what supplies there are. Nothing about their job needs the airlock, so they get no access to it. Every extra permission is one more thing a stolen login could misuse.</p>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="sub:6.3">56</span> &middot; §6.3</span></button>
+  </section>
+
+  <section class="slide" data-menu="You do — practice">
+    <p class="eyebrow">Part D &middot; on your own</p>
+    <h2><span class="phase-tag youdo">You do</span> Practice</h2>
+    <div class="cols">
+      <div>
+        <ol>
+          <li><b>Task 6.1</b> &mdash; authentication or authorisation?</li>
+          <li><b>Task 6.2</b> &mdash; complete Kepler's access-control table.</li>
+          <li><b>Task 6.3</b> &mdash; is it really multi-factor?</li>
+        </ol>
+      </div>
+      <div>
+        <div class="box hint">
+          <span class="lbl">Stretch 6.4</span>
+          <p>Mars at its closest is 55 million km away; radio travels at 300&nbsp;000 km a second. How long does a message take?</p>
+        </div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="prac:6">59</span> &middot; Part D</span></button>
+  </section>
+
+  <section class="slide" data-menu="Mission check — Tasks 6.1–6.3">
+    <p class="eyebrow">Mission check</p>
+    <h2>Check and correct</h2>
+    <div class="cols">
+      <div>
+        <table class="tbl">
+          <thead><tr><th>Task 6.1</th><th>Which one?</th></tr></thead>
+          <tbody>
+            <tr><td>Doctor can open records; cook can't</td><td class="frag"><b>Authorisation</b> &mdash; what each may do</td></tr>
+            <tr><td>Fingerprint at the airlock</td><td class="frag"><b>Authentication</b> &mdash; who you are</td></tr>
+            <tr><td>Visitor can read, not change, the inventory</td><td class="frag"><b>Authorisation</b> &mdash; what they may do</td></tr>
+          </tbody>
+        </table>
+        <div class="box question frag">
+          <span class="lbl">Task 6.3</span>
+          <p>(a) Something you <b>know</b> and something you <b>have</b>. (b) A password and a PIN are both things you know: one kind of evidence, twice.</p>
+        </div>
+      </div>
+      <div>
+        <div class="box question">
+          <span class="lbl">Task 6.2 &middot; one sensible table</span>
+          <table class="tbl">
+            <thead><tr><th>Role</th><th>Medical</th><th>Airlock</th><th>Supplies</th></tr></thead>
+            <tbody>
+              <tr><td>Commander</td><td>&mdash;</td><td>R/W</td><td>R/W</td></tr>
+              <tr><td>Engineer</td><td>&mdash;</td><td>R/W</td><td>R</td></tr>
+              <tr><td>Visitor</td><td>&mdash;</td><td>&mdash;</td><td>R</td></tr>
+            </tbody>
+          </table>
+          <button class="reveal-btn" data-answer="#d6acl">What to listen for</button>
+          <div class="a" id="d6acl"><span class="lbl-a">What we're listening for</span>Answers can differ. What matters is a reason from each role's job &mdash; for example, medical records are private, so even the commander has no access.</div>
+        </div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="task:6.1">59</span> &middot; Task 6.1</span></button>
+  </section>
+
+  <section class="slide exit-slide" data-menu="Exit ticket">
+    <div class="exit-wrap">
+      <p class="eyebrow">Exit ticket</p>
+      <h1>Before you go&hellip;</h1>
+      <ol>
+        <li>Give one example of <b>authentication</b> and one of <b>authorisation</b> from your school.</li>
+        <li>Why do packets carry a sequence number?</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<div class="keyhint"><span class="key">&rarr;</span> reveals then advances &middot; <span class="key">&larr;</span> back &middot; <span class="key">M</span> menu &middot; <span class="key">R</span> reveal &middot; <span class="key">B</span> booklet page &middot; <span class="key">N</span> site nav</div>
+<div class="chrome">
+  <button class="navbtn menubtn" aria-label="Slide menu">&#9776;</button>
+  <button class="navbtn" data-nav="prev" aria-label="Previous slide">&larr;</button>
+  <span class="counter"></span>
+  <button class="navbtn" data-nav="next" aria-label="Next slide">&rarr;</button>
+</div>
+<div class="slidemenu" hidden>
+  <button class="menuclose" aria-label="Close menu">&times;</button>
+  <h2>Lesson 6 &mdash; slide overview</h2>
+  <div class="menugrid"></div>
+</div>
+
+<script src="../../assets/js/deck.js" defer></script>
+</body>
+</html>

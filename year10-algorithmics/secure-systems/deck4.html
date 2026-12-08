@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 4 &middot; Passwords and hashing | Unit 1 &middot; Secure Systems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=Outfit:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/deck.css">
+<link rel="stylesheet" href="../../assets/css/hashdemo.css">
+<link rel="stylesheet" href="../../assets/css/workbook.css">
+<script src="../../assets/js/workbook.js"></script>
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+    svg: { fontCache: 'global' },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] },
+    startup: { pageReady: () => MathJax.startup.defaultPageReady()
+      .then(() => window.dispatchEvent(new Event('resize'))) }
+  };
+</script>
+<script src="../../assets/vendor/mathjax/tex-svg.js" async></script>
+<link rel="stylesheet" href="../../assets/css/sitenav.css">
+<script src="../../assets/js/sitenav.js" defer></script>
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/icons/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<meta name="theme-color" content="#24576f">
+</head>
+<body class="deck-page theme-algorithmics workbook wb-algorithmics">
+
+<div class="progress"></div>
+<div class="lessontag">Unit 1 &middot; Lesson 4</div>
+<a class="homebtn" href="index.html">&#8962; Unit home</a>
+
+<main class="deck" data-booklet="booklet/Secure_Systems_Booklet_Yr10.tex" data-booklet-pages="booklet/pages/">
+
+  <section class="slide title-slide active" data-menu="Title">
+    <p class="eyebrow">Intro to Algorithms &amp; Computer Science <b>&middot;</b> Unit 1</p>
+    <h1>Passwords and hashing</h1>
+    <p class="subtitle">How many guesses a password takes, and why sites store hashes.</p>
+    <div class="head-meta">
+      <span class="pill">Counting passwords</span>
+      <span class="pill">Brute-force and dictionary attacks</span>
+      <span class="pill">Hash functions</span>
+    </div>
+    <p class="slide-foot">Unit 1 &middot; Secure Systems &middot; Outpost Kepler, Mission 1</p>
+    <p class="start-hint">Press <span class="key">&rarr;</span> to begin.</p>
+    <img class="title-cover" src="../covers/secure-systems-480.jpg" alt="">
+  </section>
+
+  <section class="slide" data-menu="Starter — the door code">
+    <p class="eyebrow">Starter</p>
+    <h2>The lab door code</h2>
+    <div class="cols">
+      <div>
+        <p>Last lesson, brute force cracked the Caesar cipher because it has only 25 keys. Its <b>key space</b> is tiny.</p>
+        <p>The lab door at Kepler takes a <b>three-digit</b> code, 000 to 999.</p>
+      </div>
+      <div>
+        <div class="box question">
+          <span class="lbl">Think</span>
+          <p>How many codes would brute force have to try? How did you work it out?</p>
+          <button class="reveal-btn" data-answer="#d4door">Show answer</button>
+          <div class="a" id="d4door"><span class="lbl-a">Answer</span>Ten choices for each digit: \(10 \times 10 \times 10 = 1000\) codes. At one a second that's under 17 minutes &mdash; not much of a lock.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-menu="Learning intentions">
+    <p class="eyebrow">Today</p>
+    <h2>Learning intentions and success criteria</h2>
+    <div class="cols">
+      <div>
+        <div class="box key">
+          <span class="lbl">We are learning to</span>
+          <ul>
+            <li>calculate how many passwords are possible for a given length and character set</li>
+            <li>explain hashing as a one-way function and why systems store hashes, not passwords</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="box defn">
+          <span class="lbl">I can</span>
+          <ul>
+            <li>compare two passwords by counting combinations and explain why a stolen hash is less useful than a stolen password</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-menu="Key vocabulary">
+    <p class="eyebrow">Part A &middot; copy into your booklet</p>
+    <h2>Key vocabulary</h2>
+    <p>Copy each meaning into your key vocabulary table. The first is done for you in the booklet.</p>
+    <ol class="steps" id="d4vocab">
+      <li><span class="stepno">1</span> <b>Character set</b> &mdash; all the characters a password is allowed to use.</li>
+      <li><span class="stepno">2</span> <b>Brute-force attack</b> &mdash; trying every possible password until one works.</li>
+      <li><span class="stepno">3</span> <b>Dictionary attack</b> &mdash; trying common passwords and real words first.</li>
+      <li><span class="stepno">4</span> <b>Hash function</b> &mdash; turns any input into a short, fixed-size value that can't be turned back.</li>
+      <li><span class="stepno">5</span> <b>Hash</b> &mdash; the output of a hash function, like a fingerprint of the input.</li>
+      <li><span class="stepno">6</span> <b>One-way function</b> &mdash; easy to work out forwards, with no practical way to run backwards.</li>
+    </ol>
+    <button class="reveal-btn" data-target="#d4vocab">Show the next word</button>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="vocab:4">33</span> &middot; Part A</span></button>
+  </section>
+
+  <section class="slide" data-menu="Counting passwords">
+    <p class="eyebrow">Part B &middot; key knowledge</p>
+    <h2>Counting passwords</h2>
+    <div class="cols">
+      <div>
+        <p>Length \(L\), each character chosen from \(N\) characters:</p>
+        <p class="formula">\(N \times N \times \cdots \times N = N^{L}\)</p>
+        <table class="tbl">
+          <thead><tr><th>Character set</th><th>\(N\)</th></tr></thead>
+          <tbody>
+            <tr><td>Digits 0&ndash;9</td><td>10</td></tr>
+            <tr><td>Lowercase letters</td><td>26</td></tr>
+            <tr><td>Upper and lowercase letters</td><td>52</td></tr>
+            <tr><td>Letters and digits</td><td>62</td></tr>
+            <tr><td>Letters, digits and symbols</td><td>about 94</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <p>A computer tries a <b>billion</b> passwords a second.</p>
+        <div class="box question frag">
+          <span class="lbl">8 lowercase letters</span>
+          <p>\(26^{8} \approx 2.1 \times 10^{11}\) passwords: every one tried in <b>under 4 minutes</b>.</p>
+        </div>
+        <div class="box question frag">
+          <span class="lbl">12 characters from all 94</span>
+          <p>\(94^{12} \approx 4.8 \times 10^{23}\) passwords: about <b>15 million years</b>.</p>
+        </div>
+        <div class="box key frag">
+          <span class="lbl">But attackers don't start at aaaaaaaa</span>
+          <p>A <b>dictionary attack</b> tries common passwords and words first. Long only helps if it's also unpredictable.</p>
+        </div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="sub:4.1">35</span> &middot; §4.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="I do — six lowercase letters">
+    <p class="eyebrow">Part C &middot; worked example</p>
+    <h2><span class="phase-tag ido">I do</span> Six lowercase letters</h2>
+    <ol class="steps" id="d4ido">
+      <li><span class="stepno">1</span> <b>Count:</b> \(26^{6} = 308\,915\,776\) passwords.</li>
+      <li><span class="stepno">2</span> <b>Time:</b> at a million guesses a second, \(308\,915\,776 \div 1\,000\,000 \approx 309\) seconds.</li>
+      <li><span class="stepno">3</span> <b>Worst case:</b> about 5 minutes &mdash; on average, half that.</li>
+      <li><span class="stepno">4</span> <b>Two more letters</b> multiply the work by \(26^{2} = 676\): about 58 hours.</li>
+    </ol>
+    <button class="reveal-btn" data-target="#d4ido">Work it through</button>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="wex:4">37</span> &middot; Part C</span></button>
+  </section>
+
+  <section class="slide" data-menu="We do — a four-digit PIN">
+    <p class="eyebrow">Part C &middot; together</p>
+    <h2><span class="phase-tag wedo">We do</span> A four-digit PIN</h2>
+    <div class="cols">
+      <div>
+        <div class="qcard">
+          <p class="q">(a) How many four-digit PINs are there?</p>
+          <p class="a">\(10^{4} = 10\,000\)</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+        <div class="qcard">
+          <p class="q">(b) One guess a second. How long to try every PIN?</p>
+          <p class="a">\(10\,000\) seconds, about <b>2 hours 47 minutes</b>.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+      </div>
+      <div>
+        <div class="qcard">
+          <p class="q">(c) Why do phones lock after a few wrong guesses?</p>
+          <p class="a">A short PIN has a small key space, so brute force would succeed in hours. Locking after a few tries &mdash; and making you wait longer each time &mdash; means an attacker gets only a handful of the 10&nbsp;000 guesses.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="wd:4.1">37</span> &middot; We do 4.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="Hashing">
+    <p class="eyebrow">Part B &middot; key knowledge</p>
+    <h2>Hashing</h2>
+    <div class="cols">
+      <div>
+        <p>A <b>hash function</b> turns any input into a short, fixed-size <b>hash</b> &mdash; a fingerprint.</p>
+        <ul>
+          <li>The same input always gives the <b>same</b> hash.</li>
+          <li>A tiny change gives a <b>completely different</b> hash.</li>
+          <li>There's no practical way to run it <b>backwards</b>: it's a <b>one-way function</b>.</li>
+        </ul>
+        <div class="box hint">
+          <span class="lbl">The Kepler hash (a toy)</span>
+          <p>A&nbsp;=&nbsp;1 &hellip; Z&nbsp;=&nbsp;26, add them up, keep the last two digits. MARS: \(13 + 1 + 18 + 19 = 51\).</p>
+        </div>
+      </div>
+      <div>
+        <div class="box key">
+          <span class="lbl">Logging in</span>
+          <ol class="steps" id="d4login">
+            <li><span class="stepno">1</span> When you sign up, the system stores the <b>hash</b> of your password &mdash; never the password.</li>
+            <li><span class="stepno">2</span> When you log in, it hashes what you typed.</li>
+            <li><span class="stepno">3</span> If the two hashes match, you're in.</li>
+          </ol>
+          <button class="reveal-btn" data-target="#d4login">Next step</button>
+        </div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="sub:4.2">35</span> &middot; §4.2</span></button>
+  </section>
+
+  <section class="slide" data-menu="The hash machine">
+    <p class="eyebrow">Try it</p>
+    <h2>The hash machine</h2>
+    <div class="cols wide-right">
+      <div>
+        <ol>
+          <li>Type <b>MARS</b>, then <b>MART</b>. Watch both hashes.</li>
+          <li>Now try <b>DOME</b>, then <b>MODE</b>.</li>
+          <li>Which hash would you trust to protect a password?</li>
+        </ol>
+        <div class="box question frag">
+          <span class="lbl">Discuss</span>
+          <p>What does the toy hash get wrong?</p>
+          <button class="reveal-btn" data-answer="#d4toy">What to listen for</button>
+          <div class="a" id="d4toy"><span class="lbl-a">What we're listening for</span>One letter barely moves it (51 to 52), and different words share a hash (DOME and MODE are both 37). A real hash changes almost every digit and makes matching pairs practically impossible to find.</div>
+        </div>
+      </div>
+      <div>
+        <div class="hashdemo" data-word="MARS"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-menu="You do — practice">
+    <p class="eyebrow">Part D &middot; on your own</p>
+    <h2><span class="phase-tag youdo">You do</span> Practice</h2>
+    <div class="cols">
+      <div>
+        <ol>
+          <li><b>Task 4.1</b> &mdash; work out four Kepler hashes.</li>
+          <li><b>Task 4.2</b> &mdash; a hacker steals the login file.</li>
+          <li><b>Task 4.3</b> &mdash; rank three passwords, with reasons.</li>
+        </ol>
+      </div>
+      <div>
+        <div class="box hint">
+          <span class="lbl">Stretch 4.4</span>
+          <p>DOME has a Kepler hash of 37. Find another word with the same hash. Why must a real hash make that extremely hard?</p>
+        </div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="prac:4">39</span> &middot; Part D</span></button>
+  </section>
+
+  <section class="slide" data-menu="Mission check — Tasks 4.1 and 4.3">
+    <p class="eyebrow">Mission check</p>
+    <h2>Check and correct</h2>
+    <div class="cols">
+      <div>
+        <table class="tbl">
+          <thead><tr><th>Word</th><th>Letter values added</th><th>Hash</th></tr></thead>
+          <tbody>
+            <tr><td>MARS</td><td>13 + 1 + 18 + 19 = 51</td><td>51</td></tr>
+            <tr class="frag"><td>DOME</td><td>4 + 15 + 13 + 5 = 37</td><td><b>37</b></td></tr>
+            <tr class="frag"><td>CREW</td><td>3 + 18 + 5 + 23 = 49</td><td><b>49</b></td></tr>
+            <tr class="frag"><td>ROVER</td><td>18 + 15 + 22 + 5 + 18 = 78</td><td><b>78</b></td></tr>
+            <tr class="frag"><td>ORBIT</td><td>15 + 18 + 2 + 9 + 20 = 64</td><td><b>64</b></td></tr>
+          </tbody>
+        </table>
+        <p class="figcap">Task 4.1</p>
+      </div>
+      <div>
+        <div class="box question">
+          <span class="lbl">Task 4.3 &middot; weakest to strongest</span>
+          <p><code>kepler</code> &nbsp; <code>K3pl3r!</code> &nbsp; <code>dust-storm-tunnel-orbit</code></p>
+          <button class="reveal-btn" data-answer="#d4rank">What to listen for</button>
+          <div class="a" id="d4rank"><span class="lbl-a">What we're listening for</span><b>kepler</b> is a real word, so a dictionary attack finds it at once. <b>K3pl3r!</b> looks complex, but swapping e for 3 is a trick attackers try straight away, and it's only 7 characters. <b>dust-storm-tunnel-orbit</b> is 23 characters: length wins.</div>
+        </div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="task:4.1">39</span> &middot; Task 4.1</span></button>
+  </section>
+
+  <section class="slide exit-slide" data-menu="Exit ticket">
+    <div class="exit-wrap">
+      <p class="eyebrow">Exit ticket</p>
+      <h1>Before you go&hellip;</h1>
+      <ol>
+        <li>Rank from weakest to strongest, with a reason: <code>mars2027</code> &nbsp; <code>red-dust-quiet-airlock</code> &nbsp; <code>M@r5</code></li>
+        <li>Why does the outpost store the hash of your password, not the password?</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<div class="keyhint"><span class="key">&rarr;</span> reveals then advances &middot; <span class="key">&larr;</span> back &middot; <span class="key">M</span> menu &middot; <span class="key">R</span> reveal &middot; <span class="key">B</span> booklet page &middot; <span class="key">N</span> site nav</div>
+<div class="chrome">
+  <button class="navbtn menubtn" aria-label="Slide menu">&#9776;</button>
+  <button class="navbtn" data-nav="prev" aria-label="Previous slide">&larr;</button>
+  <span class="counter"></span>
+  <button class="navbtn" data-nav="next" aria-label="Next slide">&rarr;</button>
+</div>
+<div class="slidemenu" hidden>
+  <button class="menuclose" aria-label="Close menu">&times;</button>
+  <h2>Lesson 4 &mdash; slide overview</h2>
+  <div class="menugrid"></div>
+</div>
+
+<script src="../../assets/js/deck.js" defer></script>
+<script src="../../assets/js/hashdemo.js" defer></script>
+</body>
+</html>

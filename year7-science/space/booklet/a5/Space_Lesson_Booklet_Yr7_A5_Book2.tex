@@ -1,0 +1,1579 @@
+% ============================================================
+%  The Particle Model — Lesson Booklet (one section per lesson: A Reading · B Theory · C Practice · D Above level)
+%  Year 7 (Year 8 extension)  |  Victorian Curriculum F–10 Version 2.0
+%  Compile with: xelatex three times, then python3 fill.py Particle_Model_Lesson_Booklet_Yr7
+% ============================================================
+\documentclass[11pt,a5paper,twoside]{article}
+\newcommand{\wrcoverfile}{../../../covers/earth-solar-system.jpg}\newcommand{\unitname}{Space}\newcommand{\unitcaps}{SPACE}
+
+% ── Fonts (compile with LuaLaTeX) ────────────────────────────────────────────
+\usepackage{fontspec}
+% Bundled fonts (in ./fonts/) so the document compiles anywhere with XeLaTeX/LuaLaTeX
+\setmainfont{Lato}[                   % body — humanist sans (stands in for deck's Inter)
+  Path=../fonts/, Extension=.ttf, Ligatures=TeX,
+  UprightFont=Lato-Regular, ItalicFont=Lato-Italic,
+  BoldFont=Lato-Bold, BoldItalicFont=Lato-BoldItalic ]
+\newfontfamily\headingfont{Poppins}[  % display/headings — matches the slide decks
+  Path=../fonts/, Extension=.ttf, Ligatures=TeX,
+  UprightFont=Poppins-Regular, ItalicFont=Poppins-Italic,
+  BoldFont=Poppins-Bold, BoldItalicFont=Poppins-BoldItalic ]
+\setlength{\headheight}{22pt}
+
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage[a5paper, inner=17mm, outer=13mm, top=19mm, bottom=17mm, headheight=14pt, headsep=4mm, footskip=8mm]{geometry}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, shapes.geometric, calc, positioning, decorations.pathreplacing}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins, breakable, raster}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{multicol}
+\usepackage{amsmath}
+\usepackage{needspace}
+% TikZ diagram macros are embedded below (just before \begin{document}) for easy editing.
+\usepackage{longtable}
+\usepackage{graphicx}
+\usepackage{pifont}
+\usepackage{lastpage}
+\usepackage{calc}
+\usepackage{mdframed}
+\usepackage{setspace}
+\usepackage{ragged2e}
+% PDF bookmarks: one per lesson (made in \sectiondiv) plus the cover and
+% contents, and links from the contents table to each lesson.
+% implicit=false: hyperref adds no anchors of its own (an anchor on each
+% list item nudged lists down 1.5 mm, which would undo the page fill).
+% hidelinks keeps the links invisible, so the printed pages are unchanged.
+\usepackage[implicit=false, hidelinks,
+  pdftitle={Space — Lesson Booklet},
+  pdfsubject={Years 7–8 Science, Victorian Curriculum F–10 v2.0}]{hyperref}
+\usepackage{bookmark} % writes the outline itself, which implicit=false switches off in hyperref
+% hyperref 7.01 with implicit=false leaves \Hy@PageAnchorSlide undefined, which
+% throws at \end{document} and stops fill.py (it builds with -halt-on-error).
+\makeatletter\providecommand\Hy@PageAnchorSlide{}\makeatother
+
+% ── Colour Palette ───────────────────────────────────────────────────────────
+% Remapped to the slide-deck palette (names kept so body + diagrams cascade)
+\definecolor{NavyBlue}   {HTML}{16305C}
+\definecolor{MidBlue}    {HTML}{2E6FE0}
+\definecolor{LightBlue}  {HTML}{E8F1FF}
+\definecolor{TealGreen}  {HTML}{0F6E63}
+\definecolor{LightGreen} {HTML}{E0F7F3}
+\definecolor{GoldDark}   {HTML}{C77F12}
+\definecolor{GoldLight}  {HTML}{FFF3DC}
+\definecolor{PurpleDark} {HTML}{5B3FC0}
+\definecolor{PurpleLight}{HTML}{EFE9FF}
+\definecolor{OrangeDark} {HTML}{C9483D}
+\definecolor{OrangeLight}{HTML}{FFE9E6}
+\definecolor{MidGrey}    {HTML}{AEBED4}
+\definecolor{LightGrey}  {HTML}{F2F5FA}
+\definecolor{DarkGrey}   {HTML}{3A4759}
+\definecolor{TableHead}  {HTML}{16305C}
+\definecolor{RowAlt}     {HTML}{EEF4FF}
+% Bright accent tints (deck) for bars, rules and chips
+\definecolor{Blue}   {HTML}{2E6FE0}
+\definecolor{Teal}   {HTML}{18A999}
+\definecolor{Amber}  {HTML}{F5A623}
+\definecolor{Coral}  {HTML}{FF6B5E}
+\definecolor{Violet} {HTML}{7C5CE0}
+\definecolor{Sky}    {HTML}{4DA3FF}
+\definecolor{Ink}    {HTML}{16223A}
+\definecolor{Line}   {HTML}{DDE5F0}
+\definecolor{Paper}  {HTML}{FBFCFE}
+
+% ── Page Style ───────────────────────────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{NavyBlue}\leaders\hrule height \headrulewidth\hfill}}
+\fancyhead[L]{\headingfont\small\color{NavyBlue}The Particle Model}
+\fancyhead[R]{\headingfont\small\color{DarkGrey}Year 7 \textbar{} Victorian Curriculum F--10 v2.0}
+\fancyfoot[C]{\headingfont\small\color{DarkGrey}\thepage\ \textbar{} \pageref{LastPage}}
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyfoot[C]{\headingfont\small\color{DarkGrey}\thepage\ \textbar{} \pageref{LastPage}}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+% ── Section Formatting ───────────────────────────────────────────────────────
+\titleformat{\section}
+  {\headingfont\color{NavyBlue}\Large\bfseries}
+  {}{0em}{}
+  [{\color{Teal}\rule[0.6ex]{2.2em}{3pt}}{\color{Line}\rule[0.6ex]{\dimexpr\linewidth-2.2em\relax}{1pt}}]
+\titlespacing{\section}{0pt}{18pt}{8pt}
+
+\titleformat{\subsection}
+  {\headingfont\color{MidBlue}\large\bfseries}
+  {\thesubsection}{0.6em}{}
+\titlespacing{\subsection}{0pt}{12pt}{4pt}
+
+\titleformat{\subsubsection}
+  {\headingfont\color{NavyBlue}\normalsize\bfseries}
+  {}{0em}{}
+\titlespacing{\subsubsection}{0pt}{8pt}{2pt}
+
+% Deck-style eyebrow / kicker (optional use)
+\newcommand{\kicker}[2][Teal]{%
+  {\headingfont\bfseries\footnotesize\color{#1}%
+   \textcolor{#1}{\rule[0.18ex]{1.6em}{2.2pt}}\hspace{0.5em}\MakeUppercase{#2}\par}%
+  \vspace{2pt}}
+
+% ── Custom tcolorbox Environments ────────────────────────────────────────────
+
+% Section divider banner
+\newtcolorbox{sectionbanner}[2]{
+  enhanced, breakable=false,
+  colback=NavyBlue, colframe=NavyBlue,
+  fontupper=\color{white}\bfseries\large,
+  left=4mm, right=4mm, top=3mm, bottom=3mm,
+  title={\color{white}\Huge\bfseries #1},
+  attach boxed title to top left={yshift=-2mm, xshift=4mm},
+  boxed title style={colback=NavyBlue, colframe=NavyBlue},
+  after upper={\par\smallskip\normalfont\normalsize\color{white!80!NavyBlue}\textit{#2}}
+}
+
+% Key info box (blue)
+\newtcolorbox{infobox}[1]{
+  breakable, arc=2.5mm, boxrule=0.5pt,
+  colback=LightBlue, colframe=Blue!40,
+  fonttitle=\headingfont\bfseries, coltitle=MidBlue,
+  title={#1},
+  left=4mm, right=3.5mm, top=2.5mm, bottom=2.5mm
+}
+
+% Scaffold box (yellow)
+\newtcolorbox{scaffold}[1]{
+  breakable, arc=2.5mm, boxrule=0.5pt,
+  colback=GoldLight, colframe=Amber!40,
+  fonttitle=\headingfont\bfseries, coltitle=GoldDark,
+  title={#1},
+  left=4mm, right=3.5mm, top=2.5mm, bottom=2.5mm
+}
+
+% Worked example box
+\newtcolorbox{workedexbox}[1]{
+  breakable, arc=2.5mm, boxrule=0.5pt,
+  colback=white, colframe=Amber!50,
+  fonttitle=\headingfont\bfseries, coltitle=GoldDark,
+  title={#1},
+  left=4mm, right=3.5mm, top=2.5mm, bottom=2.5mm
+}
+% Worked examples: \begin{workedex}{title} -> "Worked Example N.M --- title",
+% auto-numbered per section and labelled we:N.M. Never type the number.
+\newcounter{wenum}[section]
+\renewcommand{\thewenum}{\thesection.\arabic{wenum}}
+\newenvironment{workedex}[1]
+  {\refstepcounter{wenum}\label{we:\thewenum}\begin{workedexbox}{Worked Example \thewenum\ --- #1}}
+  {\end{workedexbox}}
+
+% We do: straight after each worked example, a near-identical question the
+% class works through together, with its own writing space. Numbered to
+% match the worked example above it and labelled wd:N.M.
+%   \begin{wedo}{title} question ... \answerbox{h} \end{wedo}
+\newtcolorbox{wedobox}[1]{
+  enhanced, breakable=false, arc=2.5mm, boxrule=0.5pt,
+  colback=white, colframe=TealGreen!55,
+  fonttitle=\headingfont\bfseries, coltitle=TealGreen!75!black,
+  title={#1},
+  left=4mm, right=3.5mm, top=2.5mm, bottom=2.5mm
+}
+\newenvironment{wedo}[1]
+  {\par\needspace{9\baselineskip}\begin{wedobox}{We do \thewenum\ --- #1}\label{wd:\thewenum}\ignorespaces}
+  {\end{wedobox}}
+
+% Year 7 box (blue)
+\newtcolorbox{yr7box}{
+  breakable, arc=2.5mm, boxrule=0.5pt,
+  colback=LightBlue, colframe=Blue!40,
+  left=4mm, right=3.5mm, top=2.5mm, bottom=2.5mm
+}
+
+% Year 8 extension box (violet)
+\newtcolorbox{yr8box}{
+  breakable, arc=2.5mm, boxrule=0.5pt,
+  colback=PurpleLight, colframe=Violet!40,
+  left=4mm, right=3.5mm, top=2.5mm, bottom=2.5mm
+}
+
+% Answer lines box
+\newcommand{\answerbox}[1]{%
+  \begin{tcolorbox}[
+    enhanced, breakable, arc=2mm,
+    colback=Paper, colframe=Line,
+    left=2mm, right=2mm, top=1mm, bottom=1mm,
+    boxrule=1pt,
+    height=#1
+  ]
+  \end{tcolorbox}%
+}
+
+% Experiment header
+\newtcolorbox{expheader}[3]{
+  breakable=false, arc=2.5mm,
+  colback=RowAlt, colframe=Amber!50, boxrule=0.5pt,
+  fonttitle=\headingfont\bfseries\large, coltitle=NavyBlue,
+  title={Experiment #1: #2},
+  left=4mm, right=3.5mm, top=2.5mm, bottom=2.5mm,
+  after upper={\par\smallskip
+    {\headingfont\bfseries\color{GoldDark}Aim:}\ \textit{#3}},
+}
+
+% Reading comprehension passage box (green)
+\newtcolorbox{readingbox}[1]{
+  breakable, arc=2.5mm, boxrule=0.5pt,
+  colback=white, colframe=Teal!50,
+  fonttitle=\headingfont\bfseries, coltitle=TealGreen,
+  title={#1},
+  left=4mm, right=3.5mm, top=2.5mm, bottom=2.5mm,
+  fontupper=\normalsize
+}
+
+% Skill-builder box (for beginner scaffolding)
+\newtcolorbox{skillbox}[1]{
+  breakable, arc=2.5mm, boxrule=0.5pt,
+  colback=RowAlt, colframe=Blue!40,
+  fonttitle=\headingfont\bfseries, coltitle=MidBlue,
+  title={#1},
+  left=4mm, right=3.5mm, top=2.5mm, bottom=2.5mm
+}
+
+% ── Custom Commands ───────────────────────────────────────────────────────────
+
+% Question: \question{marks}{text}  (marks can be empty)
+% Numbered automatically as Q<section>.<n>, reset every section.
+% Do NOT write numbers by hand.
+\newcounter{qnum}[section]
+\renewcommand{\theqnum}{\thesection.\arabic{qnum}}
+\newcommand{\question}[2]{%
+  \refstepcounter{qnum}%
+  \needspace{3\baselineskip}%
+  \medskip
+  \noindent\label{q:\theqnum}\textbf{Q\theqnum}\ifx&#1&\else\ \textcolor{DarkGrey}{(#1 mark\ifnum#1=1\else s\fi)}\fi\quad #2%
+  \medskip
+}
+
+% Inline marks note
+\newcommand{\markscount}[1]{\hfill\textcolor{DarkGrey}{\textit{(#1 mark\ifnum#1=1\else s\fi)}}}
+
+% ── Practice set counter and question macros ─────────────────────────────────
+\newcounter{pqnum}
+\newcommand{\practiceset}[1]{%
+  \needspace{6\baselineskip}
+  \setcounter{pqnum}{0}%
+  \vspace{6pt}
+  {\headingfont\bfseries\large\color{GoldDark} Practice Set --- #1}\\[-2pt]
+  {\color{Amber}\rule{\linewidth}{1pt}}\\[2pt]
+}
+% \pq{question text}{working box height}
+\newcommand{\pq}[2]{%
+  \stepcounter{pqnum}%
+  \needspace{4\baselineskip}
+  \vspace{5pt}
+  \noindent\textbf{\thepqnum.}\quad #1\abpar
+  \vspace{2pt}
+  \answerbox{#2}
+}
+% Two short questions side by side, each with its own box
+\newcommand{\pqpair}[4]{%
+  \needspace{4\baselineskip}
+  \vspace{5pt}
+  \noindent
+  \begin{minipage}[t]{0.48\linewidth}
+    \stepcounter{pqnum}\textbf{\thepqnum.}\quad #1\par\vspace{2pt}
+    \begin{tcolorbox}[enhanced,arc=2mm,colback=Paper,colframe=Line,left=2mm,right=2mm,
+      top=1mm,bottom=1mm,boxrule=1pt,height=#2]\end{tcolorbox}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.48\linewidth}
+    \stepcounter{pqnum}\textbf{\thepqnum.}\quad #3\par\vspace{2pt}
+    \begin{tcolorbox}[enhanced,arc=2mm,colback=Paper,colframe=Line,left=2mm,right=2mm,
+      top=1mm,bottom=1mm,boxrule=1pt,height=#4]\end{tcolorbox}
+  \end{minipage}
+}
+
+% ── Comprehension question macro (compact, lined) ────────────────────────────
+\newcounter{rcnum}
+\newcommand{\rcreset}{\setcounter{rcnum}{0}}
+\newcommand{\rcq}[2]{%
+  \stepcounter{rcnum}%
+  \needspace{3\baselineskip}
+  \vspace{4pt}
+  \noindent\textbf{C\thercnum.}\quad #1\abpar
+  \vspace{2pt}
+  \linedbox{#2}
+}
+
+% Section divider (big numbered banner): \sectiondiv{title}{summary}
+%
+% This IS the section: it steps the real section counter, so subsections,
+% tasks, questions and figures inside it are numbered N.M automatically.
+% Put \label{sec:N} straight after it. Never hand-type a section number.
+\newcommand{\sectiondiv}[2]{%
+  \needspace{5\baselineskip}%
+  \refstepcounter{section}%
+  % PDF bookmark for the lesson; its anchor, lesson.N.1, is what the contents table links to
+  \pdfbookmark[1]{Lesson \thesection{} — #1}{lesson.\thesection}%
+  \begin{tcolorbox}[
+    enhanced, breakable=false, arc=3.5mm,
+    colback=NavyBlue, colframe=NavyBlue, boxrule=0pt,
+    sidebyside, sidebyside align=center,
+    lefthand width=2.4cm,
+    left=2mm, right=4mm, top=4mm, bottom=4mm
+  ]
+    \begin{center}
+      {\headingfont\bfseries\color{white!35!NavyBlue}\fontsize{50}{50}\selectfont \thesection}
+    \end{center}
+    \tcblower
+    {\headingfont\bfseries\color{white}\LARGE #1}\\[3pt]
+    {\itshape\color{white!75!NavyBlue}\small #2}
+  \end{tcolorbox}%
+}
+
+% Tasks: \task, \task[a] (part a of a NEW task), \taskpart{b} (next part
+% of the same task), \exttask (Year 8 "Extension" — same counter).
+% Numbered Task <section>.<n>, reset every section. Do NOT type numbers.
+% Every task, question and figure also gets an automatic label
+% (task:1.7b, q:2.4, fig:1.2, fig:E2.1) so page refs come from the .aux.
+\newcounter{tasknum}[section]
+\renewcommand{\thetasknum}{\thesection.\arabic{tasknum}}
+\NewDocumentCommand{\task}{o}{\refstepcounter{tasknum}\label{task:\thetasknum\IfValueT{#1}{#1}}\textbf{Task \thetasknum\IfValueT{#1}{#1}}}
+\newcommand{\taskpart}[1]{\label{task:\thetasknum#1}\textbf{Task \thetasknum#1}}
+\newcommand{\exttask}{\refstepcounter{tasknum}\label{task:\thetasknum}\textbf{Extension \thetasknum}}
+
+% Figure captions: \figcap[fig:label]{caption} -> "Figure N.M --- caption"
+% \expfigcap{caption} -> "Figure EN.M" (experiment pages). Both auto-numbered.
+\newcounter{fignum}[section]
+\renewcommand{\thefignum}{\thesection.\arabic{fignum}}
+\newcounter{expfignum}[section]
+\renewcommand{\theexpfignum}{E\thesection.\arabic{expfignum}}
+\newcommand{\figcap}[2][]{\abpar%
+  \begin{center}
+    \refstepcounter{fignum}\label{fig:\thefignum}\if\relax\detokenize{#1}\relax\else\label{#1}\fi
+    \small\itshape\color{DarkGrey} Figure \thefignum\ --- #2
+  \end{center}%
+}
+\newcommand{\expfigcap}[1]{%
+  \begin{center}
+    \refstepcounter{expfignum}\label{fig:\theexpfignum}%
+    \small\itshape\color{DarkGrey} Figure \theexpfignum\ --- #1
+  \end{center}%
+}
+
+% Diagram include
+\newcommand{\diagramfig}[3]{%  {filename}{width fraction}{caption}
+  \begin{center}
+    \includegraphics[width=#2\linewidth]{#1}\\[4pt]
+    \small\itshape\color{DarkGrey} #3
+  \end{center}%
+}
+
+% Table column types
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\Centering\arraybackslash}p{#1}}
+
+% Table header colour
+\newcommand{\thead}[1]{\cellcolor{TableHead}\color{white}\bfseries #1}
+\newcommand{\talt}{\rowcolor{RowAlt}}
+\newcommand{\tmid}{\rowcolor{MidGrey}}
+
+% Inline year tags
+\newcommand{\tagyr}[1]{%
+  \tikz[baseline=-0.5ex]\node[
+    rounded corners=2pt,
+    fill=#1!20, draw=#1, text=#1,
+    inner xsep=4pt, inner ysep=1pt,
+    font=\scriptsize\bfseries
+  ]{Yr #1 only};}
+
+% Draw answer lines
+\newcommand{\anslines}[1]{%
+  \vspace{2pt}%
+  \foreach \n in {1,...,#1}{%
+    \par\noindent\rule{\linewidth}{0.3pt}\vspace{3pt}%
+  }%
+}
+
+% ── Document ─────────────────────────────────────────────────────────────────
+% ── Optional-lesson note, shown under the lesson banner ──────────────────────
+\newcommand{\optionalnote}[1]{%
+  % the title is a bold lead-in on the first line rather than a title bar,
+  % which keeps Lesson 11's reading on the lesson's first page
+  \begin{tcolorbox}[enhanced, breakable=false, arc=2.5mm, boxrule=0.5pt,
+    colback=PurpleLight, colframe=Violet!50,
+    left=4mm, right=3.5mm, top=2mm, bottom=2mm]
+  {\headingfont\bfseries\color{PurpleDark}Optional lesson \textbullet{} Year 8 extension.}\enspace #1
+  \end{tcolorbox}\vspace{2pt}}
+
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  LESSON STRUCTURE (lesson booklet, Oct 2026)
+%  Every lesson runs in the same four parts, in this order:
+%    \lessonpart{A}{Reading and comprehension}{Teal}   \label{read:N}
+%    \lessonpart{B}{Theory and examples}{Blue}         \label{theory:N}
+%    \lessonpart{C}{Practice}{Amber}                    \label{prac:N}
+%    \lessonpart{D}{Above level}{Violet}                \label{ext:N}
+%  Above-level / higher-order questions live ONLY in Part D, at the end.
+% ══════════════════════════════════════════════════════════════════════════════
+\newcommand{\lessonpart}[3]{%
+  \par\if#1A\needspace{10\baselineskip}\vspace{10pt}\else
+    \if#1C\notesfill\fi\clearpage\fi
+  \begin{tcolorbox}[enhanced, breakable=false, arc=2mm, boxrule=0pt,
+    colback=#3!14, borderline west={4pt}{0pt}{#3},
+    left=4mm, right=3mm, top=1.6mm, bottom=1.6mm]
+  {\headingfont\bfseries\color{#3!60!black}\large Part #1 \textbullet{} #2}
+  \end{tcolorbox}\vspace{2pt}}
+
+% Key vocabulary at the start of each lesson: students copy each definition
+% from the vocabulary slide in the lesson's starter. First row = red scaffold.
+\newcommand{\vocabhead}{%
+  \par\vspace{6pt}%
+  \begin{tcolorbox}[enhanced, breakable=false, arc=2mm, boxrule=0pt,
+    colback=NavyBlue!10, borderline west={4pt}{0pt}{NavyBlue},
+    left=4mm, right=3mm, top=1.6mm, bottom=1.6mm]
+  {\headingfont\bfseries\color{NavyBlue}\large Key vocabulary}
+  \end{tcolorbox}\vspace{2pt}%
+  \noindent Copy the definition of each word from the slide. The first one has been done for you.\par}
+
+% Curriculum codes under a lesson banner
+\newcommand{\lessoncodes}[1]{%
+  {\small\headingfont\color{DarkGrey}Victorian Curriculum 2.0:\ \textbf{#1}}\par\vspace{4pt}}
+
+% Two short tasks side by side, each with its own working box
+% \taskpair{text}{box height}{text}{box height}
+% The two boxes line up: the shorter question is padded by the difference in
+% text height (measured in a scratch box, task counter restored, no label).
+\newsavebox\tpbox
+\newlength\tpA \newlength\tpB
+\newcount\tpsaved
+\newcommand\tpmeasure[2]{%
+  \tpsaved=\value{tasknum}%
+  \sbox\tpbox{\vbox{\hsize=0.485\linewidth \linewidth=\hsize \parskip=0pt
+    \renewcommand\label[1]{}\task #1\par}}%
+  \setlength{#2}{\dimexpr\ht\tpbox+\dp\tpbox\relax}%
+  \setcounter{tasknum}{\tpsaved}}
+\newcommand{\taskpair}[4]{%
+  \par\needspace{9\baselineskip}\vspace{4pt}%
+  \tpmeasure{#1}{\tpA}\tpmeasure{#3}{\tpB}%
+  \noindent
+  \edef\abgrp{\number\numexpr\value{abox}+1\relax}%
+  \begin{minipage}[t]{0.485\linewidth}
+    \task #1\par\ifdim\tpB>\tpA\vspace{\dimexpr\tpB-\tpA\relax}\fi\vspace{2pt}\answerbox{#2}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.485\linewidth}
+    \task #3\par\ifdim\tpA>\tpB\vspace{\dimexpr\tpA-\tpB\relax}\fi\vspace{2pt}\answerbox{#4}
+  \end{minipage}\par\gdef\abgrp{0}\vspace{4pt}}
+% Two parts of one question side by side, with their answer boxes level:
+% \ptpair{a}{part (a) text}{box height}{b}{part (b) text}{box height}.
+% The shorter part's text gets space below it to match the longer one.
+\newcommand\ptmeasure[3]{%
+  \sbox\tpbox{\vbox{\hsize=0.485\linewidth \linewidth=\hsize \parskip=0pt \pt{#1}#2\par}}%
+  \setlength{#3}{\dimexpr\ht\tpbox+\dp\tpbox\relax}}
+\newcommand{\ptpair}[6]{%
+  \ptmeasure{#1}{#2}{\tpA}\ptmeasure{#4}{#5}{\tpB}%
+  \par\noindent
+  \edef\abgrp{\number\numexpr\value{abox}+1\relax}%
+  \begin{minipage}[t]{0.485\linewidth}
+    \pt{#1}#2\par\ifdim\tpB>\tpA\vspace{\dimexpr\tpB-\tpA\relax}\fi\answerbox{#3}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.485\linewidth}
+    \pt{#4}#5\par\ifdim\tpA>\tpB\vspace{\dimexpr\tpA-\tpB\relax}\fi\answerbox{#6}
+  \end{minipage}\par\gdef\abgrp{0}}
+
+% Answer boxes never split across a page (a half box on its own page is useless)
+% ── Page filling ────────────────────────────────────────────────────────────
+% Every writing box gets an id. Its page is logged to \jobname.abp; fill.py
+% measures the empty space left at the foot of each page and shares it out
+% among that page's boxes via \jobname.abx (\abset{id}{extra}). Side-by-side
+% boxes share a group so they grow together.
+\newcounter{abox}
+\newwrite\abpos \immediate\openout\abpos=\jobname.abp
+\newcommand{\abset}[2]{\expandafter\gdef\csname abx@#1\endcsname{#2}}
+\InputIfFileExists{\jobname.abx}{}{}
+\def\abgrp{0}
+\newcommand{\abnext}{\stepcounter{abox}%
+  \edef\abcur{\ifcsname abx@\theabox\endcsname\csname abx@\theabox\endcsname\else 0pt\fi}}
+\newcommand{\ablog}{\edef\abtmp{\noexpand\write\abpos{\theabox\space\abgrp\space\noexpand\thepage}}\abtmp}
+\newcommand{\abh}[1]{\dimexpr#1+\abcur\relax}
+\renewcommand{\answerbox}[1]{%
+  \abnext
+  \begin{tcolorbox}[enhanced, breakable=false, arc=2mm, colback=Paper, colframe=Line,
+    left=2mm, right=2mm, top=1mm, bottom=1mm, boxrule=1pt, height=\abh{#1}]
+  \end{tcolorbox}\ablog%
+}
+% \linedbox{height}: an answer box ruled in dotted thirds. Lines are \thirdrow/3 apart and run dotted, dotted,
+% solid (the baseline), repeating, and end on one dotted line. The number of
+% rows is worked out from the box's final height, so the ruling still fills the
+% box after fill.py has grown it; the rows are centred in the box.
+\newlength\thirdrow \setlength\thirdrow{9mm}
+\tikzset{thirdsolid/.style={draw=DarkGrey!70, line width=0.5pt},
+         thirddot/.style={draw=DarkGrey!70, line width=0.6pt, dash pattern=on 0.9pt off 1.6pt}}
+\newlength\lbH \newlength\lbO \newcount\lbN
+\newcommand{\linedbox}[1]{%
+  \abnext
+  % interior height = box height less the 1pt frame top and bottom
+  \setlength\lbH{\dimexpr\abh{#1}-2pt\relax}%
+  % whole rows that fit with at least 3 mm spare top and bottom (at least one)
+  \lbN=\numexpr(\dimexpr\lbH-6mm-\thirdrow/2\relax)/\thirdrow\relax
+  \ifnum\lbN<1 \lbN=1 \fi
+  \setlength\lbO{\dimexpr(\lbH-\lbN\thirdrow)/2\relax}%
+  \begin{tcolorbox}[enhanced, breakable=false, arc=2mm, colback=Paper, colframe=Line,
+    left=2mm, right=2mm, top=1mm, bottom=1mm, boxrule=1pt, height=\abh{#1},
+    underlay={\begin{tcbclipinterior}
+      \foreach \i in {1,...,\the\lbN}{
+        \draw[thirddot] ([xshift=3mm,yshift=-\lbO-(\i-1)*\thirdrow]interior.north west) -- ([xshift=-3mm,yshift=-\lbO-(\i-1)*\thirdrow]interior.north east);
+        \draw[thirddot] ([xshift=3mm,yshift=-\lbO-(\i-1)*\thirdrow-\thirdrow/3]interior.north west) -- ([xshift=-3mm,yshift=-\lbO-(\i-1)*\thirdrow-\thirdrow/3]interior.north east);
+        \draw[thirdsolid] ([xshift=3mm,yshift=-\lbO-(\i-1)*\thirdrow-2*\thirdrow/3]interior.north west) -- ([xshift=-3mm,yshift=-\lbO-(\i-1)*\thirdrow-2*\thirdrow/3]interior.north east);}
+      \draw[thirddot] ([xshift=3mm,yshift=-\lbO-\lbN\thirdrow]interior.north west) -- ([xshift=-3mm,yshift=-\lbO-\lbN\thirdrow]interior.north east);
+    \end{tcbclipinterior}}]
+  \end{tcolorbox}\ablog%
+}
+% Every written-response box is ruled the same way (Part A comprehension, We do,
+% Part C tasks and Part D extensions, including side-by-side pairs). Space for
+% mathematical working uses \workbox{height} instead and stays plain, as do
+% \drawbox and the write-in tables.
+\let\workbox\answerbox   % plain box: mathematical working (calculations) stays unruled
+\let\answerbox\linedbox
+% \drawbox{height}{contents}: white box for a diagram or drawing
+\newcommand{\drawbox}[2]{%
+  \abnext
+  \begin{tcolorbox}[colback=white, colframe=MidGrey, boxrule=0.5pt, height=\abh{#1}]#2\end{tcolorbox}\ablog}
+% Notes box at the end of Part B: fills whatever is left of the page (if worth it)
+\newcommand{\notesfill}{\par
+  \ifdim\dimexpr\pagegoal-\pagetotal\relax>3.2cm
+    \vspace*{\fill}%
+    \begin{tcolorbox}[enhanced, breakable=false, arc=2mm, colback=Paper, colframe=Line,
+      left=2mm, right=2mm, top=1mm, bottom=1mm, boxrule=1pt,
+      height=\dimexpr\pagegoal-\pagetotal-1.0cm\relax]
+      {\small\headingfont\color{DarkGrey}Notes}
+    \end{tcolorbox}%
+  \fi}
+
+
+
+% Centred table: wrap every content table in \begin{ctab} ... \end{ctab}
+% (figures already centre themselves inside their \diag... macros)
+% ctab also registers write-in tables (S column) for page filling: the extra
+% height is per row, logged with the row count.
+\newenvironment{ctab}{\abpar\smallskip\begingroup\centering
+  \abnext\let\tbcur\abcur\global\wtrows0 }{\par
+  \ifnum\wtrows>0 \edef\abtmp{\noexpand\write\abpos{\theabox\space\abgrp\space\noexpand\thepage\space\the\wtrows}}\abtmp\fi
+  \endgroup\smallskip}
+
+% ── Booklet formatting rules (Oct 2026) ─────────────────────────────────────
+% 1. No marks are shown anywhere in the booklet.
+\renewcommand{\markscount}[1]{}
+% 2. A task's heading sits on its own line; its text starts on the next
+%    line, left aligned. Parts (a), (b)… each start a new line: use \pt{a}.
+\RenewDocumentCommand{\task}{o}{\par\noindent\refstepcounter{tasknum}\label{task:\thetasknum\IfValueT{#1}{#1}}\textbf{Task \thetasknum\IfValueT{#1}{#1}}\par\nobreak\noindent\ignorespaces}
+\renewcommand{\taskpart}[1]{\par\noindent\label{task:\thetasknum#1}\textbf{Task \thetasknum#1}\par\nobreak\noindent\ignorespaces}
+\renewcommand{\exttask}{\par\noindent\refstepcounter{tasknum}\label{task:\thetasknum}\textbf{Extension \thetasknum}\par\nobreak\noindent\ignorespaces}
+\newcommand{\pt}[1]{\par\noindent\textbf{(#1)}\ \ignorespaces}
+% Workstation pages (Experiment 1): numbered method steps with a hanging
+% indent, and a one-line safety reminder under the materials list.
+\newcommand{\wsstep}[1]{\par\noindent\hangindent=1.6em\hangafter=1\makebox[1.6em][l]{\textbf{#1}}\ignorespaces}
+\newcommand{\wssafety}[1]{\par\smallskip{\small\textcolor{ScaffoldRed}{\headingfont\bfseries Safety:}\ #1}\par}
+% 3. Tables have vertical rules between columns and down both sides
+%    (write | between and around the columns, e.g. {|L{3cm}|C{2cm}|}).
+%    Keep the normal padding at the outer edges (no @{} there): colortbl paints
+%    header colour one \tabcolsep past each edge, so trimming the padding makes
+%    the header overhang the grid.
+\arrayrulecolor{MidGrey}
+\setlength{\arrayrulewidth}{0.6pt}
+% 4. Write-in tables: W/Z are left/centred columns that centre text
+%    vertically; put the S column first (see below).
+\newcolumntype{W}[1]{>{\RaggedRight\arraybackslash}m{#1}}
+\newcolumntype{Z}[1]{>{\Centering\arraybackslash}m{#1}}
+\def\tbcur{0pt}
+\newcount\wtrows
+\newcommand{\whbase}{1.5cm}
+\newcommand{\wh}{\global\advance\wtrows1 \rule[\dimexpr-\whbase/2-\tbcur/2\relax]{0pt}{\dimexpr\whbase+\tbcur\relax}}
+% S = zero-width first column that makes every row of a write-in table
+% at least 1.5 cm tall with its text vertically centred. Start each data
+% row with "&"; start the header row with "\hd &" so it stays slim.
+\newif\ifnowh
+\newcolumntype{S}{@{}>{}c<{\ifnowh\else\wh\fi\global\nowhfalse}@{\hspace{\tabcolsep}}}
+\newcommand{\hd}{\global\nowhtrue}
+% 5. The first row of a multi-row write-in table is a worked scaffold in red.
+\definecolor{ScaffoldRed}{HTML}{C0392B}
+\newcommand{\scaf}[1]{\textcolor{ScaffoldRed}{\itshape #1}}
+% 6. Tables are a light grid (rules between rows and columns) on white —
+%    row shading is off, because colortbl paints shading over column rules.
+\renewcommand{\talt}{}
+\renewcommand{\tmid}{}
+% ══════════════════════════════════════════════════════════════════════════════
+%  DIAGRAM DEFINITIONS — The Particle Model
+%  Self-contained TikZ macros, no external image files. Each \diag... macro is
+%  called from the body by name.
+% ══════════════════════════════════════════════════════════════════════════════
+\usetikzlibrary{arrows.meta,calc,positioning,patterns,backgrounds}
+\tikzset{
+  thin arrow/.style={-{Stealth[length=6pt,width=4pt]}, line width=1.4pt},
+}
+
+% ── Lesson 1: the same three jars holding a solid, a liquid and a gas ───────────
+% The solid keeps its own shape, the liquid takes the jar's shape with a flat top,
+% the gas fills the whole jar. No particles yet: those arrive in Lesson 4.
+\newcommand{\jar}[1]{% jar outline with its base at (#1,0)
+  \draw[line width=1.2pt, Ink] (#1-1.25,2.9) -- (#1-1.25,0.15) arc (180:270:0.15)
+    -- (#1+1.1,0) arc (270:360:0.15) -- (#1+1.25,2.9);}
+\newcommand{\diagStates}{%
+\begin{center}
+\begin{tikzpicture}[font=\small, x=1cm, y=1cm]
+  % solid: a block sitting in the corner
+  \fill[GoldLight] (-0.95,0.02) rectangle (0.15,1.25);
+  \draw[GoldDark, line width=1.1pt] (-0.95,0.02) rectangle (0.15,1.25);
+  \jar{0}
+  \node[font=\bfseries, text=NavyBlue] at (0,-0.45) {Solid};
+  \node[align=center, font=\footnotesize, text=DarkGrey] at (0,-1.05) {keeps its own shape\\and volume};
+  % liquid: takes the jar's shape, flat top
+  \begin{scope}[xshift=4.2cm]
+    \fill[Sky!35] (-1.25,0.15) arc (180:270:0.15) -- (1.1,0) arc (270:360:0.15) -- (1.25,1.1) -- (-1.25,1.1) -- cycle;
+    \draw[MidBlue, line width=1.1pt] (-1.25,1.1) -- (1.25,1.1);
+    \jar{0}
+    \node[font=\bfseries, text=NavyBlue] at (0,-0.45) {Liquid};
+    \node[align=center, font=\footnotesize, text=DarkGrey] at (0,-1.05) {takes the jar's shape,\\keeps its volume};
+  \end{scope}
+  % gas: fills the whole (sealed) jar
+  \begin{scope}[xshift=8.4cm]
+    \fill[Violet!16] (-1.25,0.15) arc (180:270:0.15) -- (1.1,0) arc (270:360:0.15) -- (1.25,2.9) -- (-1.25,2.9) -- cycle;
+    \draw[line width=2.2pt, DarkGrey] (-1.4,2.9) -- (1.4,2.9);
+    \jar{0}
+    \node[font=\scriptsize, text=DarkGrey, anchor=south] at (0,2.95) {lid};
+    \node[font=\bfseries, text=NavyBlue] at (0,-0.45) {Gas};
+    \node[align=center, font=\footnotesize, text=DarkGrey] at (0,-1.05) {spreads out to fill\\the whole jar};
+  \end{scope}
+\end{tikzpicture}
+\end{center}}
+
+% ── Lesson 1, Worked Example 1.2 and We do 1.2: the same syringe, before and after
+\newcommand{\diagSyringe}[3]{% {start mL}{end mL}{contents: gas|liquid}
+\begin{center}\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[font=\scriptsize, x=0.11cm, y=1cm]
+  \foreach \row/\vol/\lab in {0/#1/before, -1.15/#2/after}{
+    \begin{scope}[yshift=\row cm]
+      \ifx#3g\fill[Violet!16] (0,0) rectangle (\vol,0.7);\else\fill[Sky!35] (0,0) rectangle (\vol,0.7);\fi
+      \draw[line width=1pt, Ink] (0,0) rectangle (60,0.7);
+      \draw[line width=1pt, Ink] (0,0.25) -- (-4,0.25) (0,0.45) -- (-4,0.45);
+      \fill[Ink] (-5.5,0.15) rectangle (-4,0.55);
+      \foreach \t in {0,10,...,60}{\draw[Ink] (\t,0.7) -- (\t,0.85); \node[anchor=south, font=\tiny] at (\t,0.82) {\t};}
+      \fill[DarkGrey] (\vol,0.04) rectangle (\vol+1.6,0.66);
+      \draw[line width=2pt, DarkGrey] (\vol+1.6,0.35) -- (\vol+26,0.35);
+      \draw[line width=2pt, DarkGrey] (\vol+26,0.05) -- (\vol+26,0.65);
+      \node[anchor=east, font=\scriptsize\bfseries, text=DarkGrey] at (-7,0.35) {\lab};
+    \end{scope}}
+  \node[font=\tiny, text=DarkGrey, anchor=west] at (61,0.35) {mL};
+  \node[font=\tiny, text=DarkGrey, anchor=north] at (-4.75,-1.2) {sealed tip};
+\end{tikzpicture}}
+\end{center}}
+
+% needspace.sty reserves room by planting a penalty -100 with 9 lines of
+% temporary stretch. On a page that can't be filled tightly that fake break
+% always wins, so a We do that fitted was pushed over and left half a page
+% empty. This version breaks only when the room really isn't there, and
+% ragged bottom lets every other page run on until something won't fit;
+% fill.py then grows the writing boxes into what is left at the foot.
+\renewcommand{\needspace}[1]{\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<\dimexpr#1\relax\newpage\fi}
+\raggedbottom
+% Part D sits in a breakable yr8box, where \needspace can't see the page (the box
+% is built off the page first). Wrap each extension in keepext so it is one
+% unsplittable block: the yr8box then breaks between extensions, never inside one.
+\newenvironment{keepext}{\par\begin{tcolorbox}[blankest, breakable=false]}{\end{tcolorbox}\par}
+\usetikzlibrary{patterns}
+
+\usetikzlibrary{arrows.meta, calc}
+% Moon phases (from the A4 master), in ink.
+\colorlet{moonshadow}{black!80}\colorlet{moonlit}{white}\colorlet{moonink}{Ink}
+\newcommand{\moonR}{0.55}
+\newcommand{\moonGap}{1.45}
+\newcommand{\moonphase}[4]{%
+  \begin{scope}[shift={(#1*\moonGap,0)}]
+    \fill[moonshadow] (0,0) circle[radius=\moonR cm];
+    \begin{scope}[xscale=#2]
+      \fill[moonlit] (0,\moonR) arc[start angle=90, end angle=-90, radius=\moonR cm]
+        arc[start angle=-90, end angle=90, x radius=#3*\moonR cm, y radius=\moonR cm] -- cycle;
+    \end{scope}
+    \draw[moonshadow, line width=0.4pt] (0,0) circle[radius=\moonR cm];
+    \node[moonink, font=\scriptsize, align=center, anchor=north] at (0,-\moonR-0.14) {#4};
+  \end{scope}}
+\providecommand{\lessonart}{\thesection}
+
+\providecommand{\unitname}{Space}\providecommand{\unitcaps}{SPACE}
+% ══════════════════════════════════════════════════════════════════════════════
+%  2027 WORKBOOK STYLE — A5 LESSON BOOKLET (added by make_a5.py)
+%  Same look as the Space A5 trial and the A4 experiment booklets: colour
+%  cover, black-and-white inside, Outfit headings, a lesson opener band with
+%  the lesson's ink symbol, boxes told apart by frame and icon:
+%    I do ● solid · We do ●● dashed · You do ●●● heavy · key idea / reading ◆
+%    thin · Above level ▲ double · Country ◎ dotted
+%  The body still names the master's colours; they are mapped to ink here.
+% ══════════════════════════════════════════════════════════════════════════════
+\usepackage{pdflscape}
+\usetikzlibrary{patterns}
+
+% A picture wider than the A5 text block is scaled down to fit it.
+\newsavebox\fitb
+\newenvironment{fitbox}{\begin{lrbox}{\fitb}}{\end{lrbox}%
+  \ifdim\wd\fitb>\linewidth\resizebox{\linewidth}{!}{\usebox\fitb}\else\usebox\fitb\fi}
+
+% ── Fonts: Outfit for headings ──────────────────────────────────────────────
+\renewfontfamily\headingfont{Outfit}[
+  Path=../fonts/, Extension=.ttf, Ligatures=TeX,
+  UprightFont=Outfit-Regular, BoldFont=Outfit-SemiBold,
+  ItalicFont=Outfit-Regular, ItalicFeatures={FakeSlant=0.18},
+  BoldItalicFont=Outfit-SemiBold, BoldItalicFeatures={FakeSlant=0.18} ]
+
+% ── Black and white inside ──────────────────────────────────────────────────
+\definecolor{Ink}{HTML}{111111}
+\colorlet{NavyBlue}{Ink}\colorlet{MidBlue}{Ink}\colorlet{TealGreen}{Ink}
+\colorlet{GoldDark}{Ink}\colorlet{PurpleDark}{Ink}\colorlet{OrangeDark}{Ink}
+\colorlet{TableHead}{Ink}
+\colorlet{Blue}{Ink}\colorlet{Teal}{Ink}\colorlet{Amber}{Ink}\colorlet{Coral}{Ink}
+\colorlet{Violet}{Ink}\colorlet{Sky}{Ink}
+\colorlet{LightBlue}{white}\colorlet{LightGreen}{white}\colorlet{GoldLight}{white}
+\colorlet{PurpleLight}{white}\colorlet{OrangeLight}{white}\colorlet{RowAlt}{white}
+\colorlet{LightGrey}{white}\colorlet{Paper}{white}
+\colorlet{DarkGrey}{black!72}\colorlet{MidGrey}{black!45}\colorlet{Line}{black!45}
+\arrayrulecolor{black!60}
+% Particle kinds stay distinguishable without colour: white, light grey,
+% dotted and dark.
+\tikzset{
+  pA/.style={circle, fill=white, draw=Ink, line width=0.6pt, minimum size=3.2mm, inner sep=0pt},
+  pB/.style={circle, fill=black!35, draw=Ink, line width=0.6pt, minimum size=3.2mm, inner sep=0pt},
+  pC/.style={circle, preaction={fill=white}, pattern=dots, draw=Ink, line width=0.6pt, minimum size=3.2mm, inner sep=0pt},
+  pD/.style={circle, fill=black!75, draw=Ink, line width=0.6pt, minimum size=3.2mm, inner sep=0pt}}
+
+% ── Page style: mirrored, running head on the outside ───────────────────────
+\fancypagestyle{fancy}{\fancyhf{}%
+  \renewcommand{\headrulewidth}{0.4pt}%
+  \renewcommand{\headrule}{\hbox to\headwidth{\color{Ink}\leaders\hrule height \headrulewidth\hfill}}%
+  \fancyhead[LE]{\headingfont\footnotesize \unitname}%
+  \fancyhead[RO]{\headingfont\footnotesize\leftmark}%
+  \fancyfoot[LE,RO]{\headingfont\footnotesize\thepage}}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}%
+  \fancyfoot[LE,RO]{\headingfont\footnotesize\thepage}}
+\fancypagestyle{opener}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}%
+  \fancyfoot[LE,RO]{\headingfont\footnotesize\thepage}}
+\pagestyle{fancy}\markboth{}{}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\titleformat{\subsection}{\headingfont\large\bfseries}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\headingfont\normalsize\bfseries}{}{0em}{}
+
+% ── Lesson opener band (replaces the navy section banner) ────────────────────
+\renewcommand{\sectiondiv}[2]{%
+  \clearpage\thispagestyle{opener}%
+  \refstepcounter{section}\markboth{\thesection\ \textbullet\ #1}{\thesection\ \textbullet\ #1}%
+  \pdfbookmark[1]{Lesson \thesection{} — #1}{lesson.\thesection}\hypertarget{lesson.\thesection.1}{}%
+  \noindent\begin{minipage}[b]{\dimexpr\linewidth-36mm\relax}
+    {\headingfont\bfseries\scriptsize\addfontfeatures{LetterSpace=14}\unitcaps\ \textbullet\ LESSON}\par\vspace{1mm}
+    {\headingfont\bfseries\fontsize{40}{40}\selectfont\thesection}\par\vspace{1.5mm}
+    {\headingfont\bfseries\fontsize{15}{18}\selectfont\RaggedRight #1\par}\vspace{1mm}
+    {\footnotesize\itshape\RaggedRight #2\par}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{34mm}\includegraphics[width=34mm]{../art/l\lessonart-ink.pdf}\end{minipage}\par
+  \vspace{2.5mm}\noindent\rule{\linewidth}{1.6pt}\par\vspace{1mm}}
+\renewcommand{\lessoncodes}[1]{{\small\itshape VC 2.0: #1}\par\vspace{2pt}}
+
+% Lesson parts: a heading and a rule; B, C and D start a new page.
+\renewcommand{\lessonpart}[3]{%
+  \par\if#1A\needspace{10\baselineskip}\vspace{8pt}\else
+    \if#1C\notesfill\fi\clearpage\fi
+  {\headingfont\bfseries\Large Part #1 \textbullet\ #2}\par\vspace{0.5mm}\noindent\rule{\linewidth}{0.6pt}\par\vspace{1mm}}
+\renewcommand{\vocabhead}{%
+  \par\vspace{4pt}{\headingfont\bfseries\Large Key vocabulary}\par\vspace{1pt}%
+  \noindent{\small Copy the meaning of each word from the slide. The first one has been done for you.}\par}
+\renewcommand{\thead}[1]{\headingfont\bfseries #1}
+
+% ── Box system ──────────────────────────────────────────────────────────────
+\newcommand{\icodots}[1]{\tikz[baseline=-0.6ex]{\foreach \k in {1,...,#1}{\fill[white] (\k*1.9mm,0) circle (0.7mm);}}}
+\newcommand{\icokey}{\tikz[baseline=-0.6ex]{\fill[white] (0,0.9mm)--(0.9mm,0)--(0,-0.9mm)--(-0.9mm,0)--cycle;}}
+\newcommand{\icoup}{\tikz[baseline=-0.6ex]{\fill[white] (-1mm,-0.8mm)--(1mm,-0.8mm)--(0,1mm)--cycle;}}
+\newcommand{\icocountry}{\tikz[baseline=-0.6ex]{\draw[white,line width=0.5pt] (0,0) circle (1mm); \fill[white] (0,0) circle (0.45mm);}}
+\newcommand{\icoread}{\tikz[baseline=-0.6ex]{\draw[white,line width=0.6pt] (-1.1mm,-0.8mm) rectangle (1.1mm,0.8mm); \draw[white,line width=0.5pt] (0,-0.8mm) -- (0,0.8mm);}}
+\newcommand{\tagicon}[1]{\tikz[baseline=-0.6ex]\node[fill=Ink, rounded corners=0.8mm, inner xsep=1.2mm, inner ysep=1mm]{#1};}
+\tcbset{wbbase/.style={enhanced, colback=white, arc=1.2mm,
+    left=3mm, right=3mm, top=4.2mm, bottom=2.4mm, before skip=10pt, after skip=7pt,
+    attach boxed title to top left={xshift=3mm, yshift=-2.4mm},
+    boxed title style={colback=Ink, colframe=Ink, arc=0.8mm, boxrule=0pt,
+                       left=1.6mm, right=1.8mm, top=0.6mm, bottom=0.6mm},
+    fonttitle=\headingfont\bfseries\footnotesize, coltitle=white}}
+\renewtcolorbox{workedexbox}[1]{wbbase, breakable=false, colframe=Ink, boxrule=1pt,
+  title={\icodots{1}\ I do \textbullet\ #1}}
+\renewenvironment{workedex}[1]
+  {\refstepcounter{wenum}\label{we:\thewenum}\begin{workedexbox}{Worked example \thewenum\ --- #1}}
+  {\end{workedexbox}}
+\renewtcolorbox{wedobox}[1]{wbbase, breakable=false, frame hidden,
+  borderline={1.1pt}{0pt}{Ink, dash pattern=on 4pt off 2.6pt},
+  title={\icodots{2}\ #1}}
+\renewenvironment{wedo}[1]
+  {\par\begin{wedobox}{We do \thewenum\ --- #1}\label{wd:\thewenum}\ignorespaces}
+  {\end{wedobox}}
+\renewtcolorbox{yr7box}{wbbase, breakable, colframe=Ink, boxrule=2.4pt, top=5mm,
+  title={\icodots{3}\ You do \textbullet\ Check your understanding}}
+\renewtcolorbox{yr8box}{wbbase, breakable, frame hidden,
+  borderline={0.6pt}{0pt}{Ink}, borderline={0.6pt}{1.6pt}{Ink},
+  title={\icoup\ Above level \textbullet\ Year 8 extension}}
+\renewtcolorbox{infobox}[1]{wbbase, breakable, colframe=Ink, boxrule=0.5pt, title={\icokey\ #1}}
+\renewtcolorbox{scaffold}[1]{wbbase, breakable, colframe=Ink, boxrule=0.5pt, title={\icokey\ #1}}
+\renewtcolorbox{skillbox}[1]{wbbase, breakable, colframe=Ink, boxrule=0.5pt, title={\icokey\ #1}}
+\renewtcolorbox{readingbox}[1]{wbbase, breakable, colframe=Ink, boxrule=0.5pt, title={\icoread\ #1}}
+\renewtcolorbox{expheader}[3]{wbbase, breakable=false, colframe=Ink, boxrule=1pt,
+  title={\icokey\ Experiment #1: #2},
+  after upper={\par\smallskip{\headingfont\bfseries Aim:}\ \textit{#3}}}
+\newtcolorbox{countrybox}[1]{wbbase, breakable, frame hidden,
+  borderline={1.4pt}{0pt}{Ink, line cap=round, dash pattern=on 0pt off 2.4pt},
+  title={\icocountry\ #1}}
+
+% ── Padding to a multiple of 4 (copier booklet mode) ────────────────────────
+\newcommand{\notespage}{\clearpage\markboth{Notes}{Notes}%
+  {\headingfont\bfseries\Large Notes}\par\vspace{3mm}%
+  \noindent\begin{tikzpicture}\foreach \y in {0,...,17}{\draw[black!35, line width=0.4pt] (0,-\y*9mm) -- (\linewidth,-\y*9mm);}\end{tikzpicture}}
+\newcount\padleft
+\newcommand{\padtofour}{\clearpage
+  \pgfmathtruncatemacro\pagesused{\the\value{page}-1}%
+  \pgfmathtruncatemacro\padn{mod(4-mod(\pagesused,4),4)}%
+  \padleft=\padn\relax
+  \loop\ifnum\padleft>0 \notespage\advance\padleft by -1 \repeat
+  \clearpage}
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  EARTH IN OUR SOLAR SYSTEM — COVER
+%  The unit's cover art (covers/earth-solar-system.jpg), full bleed. The A5 lesson
+%  booklet sets \wrcoverfile one folder deeper.
+% ══════════════════════════════════════════════════════════════════════════════
+\providecommand{\wrcoverfile}{../../covers/earth-solar-system.jpg}
+\newcommand{\wrcover}{%
+\begin{tikzpicture}[remember picture, overlay]
+  \node[anchor=north] at (current page.north) {\includegraphics[width=\paperwidth]{\wrcoverfile}};
+\end{tikzpicture}}
+% ── A5: every question full page width (stacked, never side by side) ───────
+\renewcommand{\taskpair}[4]{%
+  \par\needspace{6\baselineskip}\vspace{2pt}%
+  \task #1\abpar\vspace{2pt}\answerbox{#2}%
+  \par\needspace{6\baselineskip}%
+  \task #3\abpar\vspace{2pt}\answerbox{#4}\par\vspace{2pt}}
+\renewcommand{\ptpair}[6]{%
+  \pt{#1}#2\abpar\answerbox{#3}%
+  \pt{#4}#5\abpar\answerbox{#6}}
+\renewcommand{\pqpair}[4]{%
+  \needspace{4\baselineskip}\vspace{5pt}%
+  \stepcounter{pqnum}\noindent\textbf{\thepqnum.}\quad #1\par\vspace{2pt}
+  \begin{tcolorbox}[enhanced,arc=2mm,colback=Paper,colframe=Line,left=2mm,right=2mm,
+    top=1mm,bottom=1mm,boxrule=1pt,height=#2]\end{tcolorbox}
+  \stepcounter{pqnum}\noindent\textbf{\thepqnum.}\quad #3\par\vspace{2pt}
+  \begin{tcolorbox}[enhanced,arc=2mm,colback=Paper,colframe=Line,left=2mm,right=2mm,
+    top=1mm,bottom=1mm,boxrule=1pt,height=#4]\end{tcolorbox}}
+\makeatletter
+% ── Keep-together rules (A5 booklets, Dec 2026; added by a5_finish.py) ─────
+% \abpar ends the paragraph before a writing box or table without letting it
+% break across a page, and \abnb then forbids a page break before the box or
+% table - unless the last thing set was itself a box, a table or a framed box
+% (I do, We do, reading ...), so a question stays with its box and a task with
+% its table, but two boxes in a row may still part. Every box and table starts
+% with \abnext, so it gets both.
+\newif\ifabboxlast
+\AddToHook{para/begin}{\global\abboxlastfalse}
+\newcommand{\abnb}{\ifvmode\ifabboxlast\else\nobreak\fi\fi}
+\newcommand{\abpar}{\ifhmode\begingroup\interlinepenalty10000 \clubpenalty10000 \widowpenalty10000 \par\endgroup\fi\abnb}
+\let\abnextplain\abnext
+\renewcommand{\abnext}{\abpar\abnextplain\global\ablogpendingtrue}
+% A box logs its page for fill_a5.py from inside itself (it used to log just
+% after it, and a page break under the box could carry the log over).
+\newif\ifablogpending
+\let\ablogplain\ablog
+\tcbset{every box/.append style={before upper={\ifablogpending\global\ablogpendingfalse\ablogplain\fi}}}
+\renewcommand{\ablog}{\ifablogpending\global\ablogpendingfalse\ablogplain\fi\global\abboxlasttrue}
+\AddToHook{env/ctab/end}{\global\ablogpendingfalse}
+\AddToHook{env/ctab/after}{\global\abboxlasttrue}
+% Notes box: fills whatever is left of the page (if worth it)
+\providecommand{\notesfill}{\par
+  \ifdim\dimexpr\pagegoal-\pagetotal\relax>3.2cm
+    \vspace*{\fill}%
+    \begin{tcolorbox}[enhanced, breakable=false, arc=1.2mm, colback=white, colframe=black!45,
+      left=2mm, right=2mm, top=1mm, bottom=1mm, boxrule=0.8pt,
+      height=\dimexpr\pagegoal-\pagetotal-1.0cm\relax]
+      {\small\headingfont\color{black!60}Notes}
+    \end{tcolorbox}%
+  \fi}
+\@for\abenv:=workedexbox,wedobox,idobox,youdobox,readingbox,keybox,countrybox,abovebox,infobox,scaffold,skillbox,yr7box,expheader,keepext\do{%
+  \AddToHook{env/\abenv/after}{\global\abboxlasttrue}}
+\makeatother
+
+\begin{document}
+\pdfbookmark[1]{Cover}{cover}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+% ---- Cover: the unit's cover art, full bleed, in colour ------------------
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture, overlay]
+  \node[anchor=north] at (current page.north) {\includegraphics[width=\paperwidth]{../../../covers/earth-solar-system.jpg}};
+  \node[anchor=north east, fill=white, draw=Ink, line width=0.6pt, rounded corners=1.2mm,
+        inner xsep=2mm, inner ysep=1.8mm, text width=30mm, font=\headingfont\footnotesize]
+    at ([xshift=-4mm, yshift=-4mm]current page.north east)
+    {\textbf{Name}\par\vspace{4mm}\hrule\vspace{2mm}\textbf{Class}\par\vspace{4mm}\hrule};
+  \node[anchor=south east, fill=white, draw=Ink, line width=0.6pt, rounded corners=1.2mm,
+        inner xsep=2.6mm, inner ysep=2mm, font=\headingfont\bfseries, align=right]
+    at ([xshift=-4mm, yshift=6mm]current page.south east)
+    {Lesson Booklet 2\\[-1pt]{\normalfont\headingfont\scriptsize Lessons 5--7}};
+\end{tikzpicture}
+\mbox{}
+\clearpage
+
+% ---- Inside cover ---------------------------------------------------------
+\thispagestyle{plain}
+{\headingfont\bfseries\fontsize{22}{26}\selectfont Space}\par\vspace{1mm}
+{\headingfont\large Lesson Booklet 2 \textbullet\ Lessons 5--7 \textbullet\ Year 7}\par\vspace{1mm}
+{\small\itshape VC 2.0: VC2S8U11 \textbullet\ VC2S8U12 \textbullet\ VC2S8I01--I08 \textbullet\ VC2S8H01--H04}\par\vspace{4mm}
+\textbf{Teacher}\ \hrulefill\par
+
+\begin{countrybox}{Acknowledgement of Country}
+This booklet was created on the unceded Country of the Wurundjeri Woi-wurrung people of the Kulin Nation. We acknowledge Elders past, present and emerging.
+\end{countrybox}
+
+\begin{infobox}{How this booklet works}
+One section for each lesson. Each opens with its key vocabulary, then:\par\smallskip
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}p{24mm}p{70mm}@{}}
+\textbf{Part A} & a reading with comprehension questions \\
+\textbf{Part B} & the ideas, worked through \\
+\textbf{Part C} & practice on your own \\
+\end{tabular}
+
+\smallskip
+\begin{tabular}{@{}p{24mm}p{70mm}@{}}
+\textbf{I do} \tagicon{\icodots{1}} & your teacher works an example (solid frame) \\
+\textbf{We do} \tagicon{\icodots{2}} & you try one together (dashed frame) \\
+\textbf{Reading} \tagicon{\icoread} & a passage to read (thin frame) \\
+\end{tabular}
+
+\smallskip
+Two lesson books. The two experiments share Lessons 2 and 5 and are in the \textbf{Experiment Booklet}. Finished your lesson work and want to go further? Ask your teacher about \textbf{Advanced Space}.
+\end{infobox}
+
+\clearpage
+\markboth{Contents}{Contents}
+{\headingfont\bfseries\LARGE Contents}\par\vspace{1mm}\noindent\rule{\linewidth}{0.6pt}\par\vspace{2mm}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{|C{1.1cm}|L{6.0cm}|C{2.4cm}|}
+  \hline\thead{Lesson} & \thead{Title} & \thead{Page} \\ \hline
+  1 & \textit{Earth, Moon and Sun} & Book 1 \\ \hline
+  2 & \textit{Day, Night and Seasons} \newline{\footnotesize\itshape + Experiment: The Angle of Sunlight (Experiment Booklet)} & Book 1 \\ \hline
+  3 & \textit{The Moon: Phases and Tides} & Book 1 \\ \hline
+  4 & \textit{Reading the Rocks (optional)} & Book 1 \\ \hline
+  5 & \hyperlink{lesson.5.1}{Our Solar System} \newline{\footnotesize\itshape + Experiment: Impact Craters (Experiment Booklet)} & \hyperlink{lesson.5.1}{p.\ \pageref{sec:5}} \\ \hline
+  6 & \hyperlink{lesson.6.1}{Space Technology and Sustainability} & \hyperlink{lesson.6.1}{p.\ \pageref{sec:6}} \\ \hline
+  7 & \hyperlink{lesson.7.1}{Aboriginal and Torres Strait Islander Astronomy} & \hyperlink{lesson.7.1}{p.\ \pageref{sec:7}} \\ \hline
+  8--10 & \textit{The search for life; gravity and orbits; stars and galaxies} & Advanced Space \\ \hline
+  --- & \hyperlink{glossary}{Glossary} & \hyperlink{glossary}{\pageref{sec:glossary}} \\ \hline
+\end{tabular}
+\renewcommand{\arraystretch}{1}
+\clearpage
+% ══════════════════════════════════════════════════════════════════════════════
+%  SPACE — A5 LESSON BOOK 2, LESSONS 5–7
+%  Written for the 2027 workbook style (Dec 2026) from Space_Unit_Booklet_Yr7_8.tex.
+%  Lesson 6 is trimmed to one period (Kodie, 8 Dec 2026): the mission history is
+%  the reading, the lesson is satellites, debris and what to do about it; the
+%  kinetic-energy work and mission evaluation are in Advanced Space Topic 2.
+%  Lesson 7's facts were checked again (Dec 2026): the Kulin calendar has seven
+%  seasons; Stanbridge's 1857 catalogue came from two Boorong men at Lake Tyrrell.
+% ══════════════════════════════════════════════════════════════════════════════
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  LESSON 5 — OUR SOLAR SYSTEM
+% ══════════════════════════════════════════════════════════════════════════════
+\setcounter{section}{4}
+\sectiondiv{Our Solar System}{The eight planets \textbullet{} Rocky planets and giants \textbullet{} What counts as a planet}\label{sec:5}
+\lessoncodes{VC2S8U12 \textbullet{} VC2S8H01 \textbullet{} VC2S8I02 \textbullet{} VC2S8I04 \textbullet{} VC2S8I05 \textbullet{} VC2S8I06}
+
+\vocabhead
+\begin{ctab}
+\begin{tabular}{|SW{3.4cm}|W{7.0cm}|}
+  \hline\hd & \thead{Word} & \thead{Definition (copy from the slide)} \\ \hline
+  & \scaf{\textbf{Planet}\label{voc:planet}} & \scaf{A large, round body that orbits the Sun and has cleared its path of other objects.} \\ \hline
+  & \textbf{Geocentric model}\label{voc:geocentric-model} & \\ \hline
+  & \textbf{Heliocentric model}\label{voc:heliocentric-model} & \\ \hline
+  & \textbf{Astronomical unit}\label{voc:astronomical-unit} & \\ \hline
+  & \textbf{Terrestrial planet}\label{voc:terrestrial-planet} & \\ \hline
+  & \textbf{Gas giant}\label{voc:gas-giant} & \\ \hline
+\end{tabular}
+\end{ctab}
+\newpage
+\begin{ctab}
+\begin{tabular}{|SW{3.4cm}|W{7.0cm}|}
+  \hline\hd & \thead{Word} & \thead{Definition (copy from the slide)} \\ \hline
+  & \textbf{Dwarf planet}\label{voc:dwarf-planet} & \\ \hline
+\end{tabular}
+\end{ctab}
+
+% ─── PART A ───────────────────────────────────────────────────────────────────
+\lessonpart{A}{Reading and comprehension}{Teal}\label{read:5}
+
+\begin{readingbox}{Reading --- Changing the Model}
+For more than a thousand years, most European and Middle Eastern astronomers used the \textbf{geocentric model}: Earth sat still at the centre, and the Sun, Moon and \textbf{planets} all circled it. It matched what people saw, because the Sun really does seem to cross our sky.
+
+In 1543 Nicolaus Copernicus published a different idea, the \textbf{heliocentric model}: the Sun is at the centre, and Earth is just one of the planets going around it. Few people believed him at first. Then, in 1610, Galileo Galilei pointed one of the first telescopes at Jupiter and saw four moons circling it. Here were objects that did \emph{not} go around Earth. New evidence had made the old model hard to keep, and over the next century the heliocentric model won.
+
+Models keep changing. Today we know of eight planets. The four nearest the Sun are small, rocky \textbf{terrestrial planets} like Earth. Further out are the \textbf{gas giants}, Jupiter and Saturn, and the ice giants, Uranus and Neptune. Distances this big are measured in \textbf{astronomical units} (AU): 1\,AU is the distance from Earth to the Sun.
+
+Pluto was called the ninth planet from its discovery in 1930. Then, in 2005, astronomers found Eris, a body beyond Pluto about the same size. In 2006 the International Astronomical Union wrote the first scientific definition of a planet, and Pluto and Eris became \textbf{dwarf planets}.
+\end{readingbox}
+
+\rcreset
+\rcq{What did the geocentric model put at the centre?}{1.5cm}
+\rcq{What evidence did Galileo find in 1610, and why did it matter?}{2.5cm}
+\rcq{How many planets are there, and which four are terrestrial planets?}{2cm}
+\rcq{What is one astronomical unit?}{1.5cm}
+\rcq{What discovery led to Pluto being called a dwarf planet?}{2cm}
+
+% ─── PART B ───────────────────────────────────────────────────────────────────
+\lessonpart{B}{Theory and examples}{Blue}\label{theory:5}
+
+\subsection{The Eight Planets}\label{sub:5.1}\abpar
+\begin{ctab}
+\begin{tabular}{|L{1.7cm}|L{2.0cm}|C{1.7cm}|C{2.0cm}|C{1.6cm}|}
+  \hline\thead{Planet} & \thead{Type} & \thead{Distance (AU)} & \thead{Diameter (km)} & \thead{Moons} \\ \hline
+  Mercury & terrestrial & 0.39 & 4879 & 0 \\ \hline
+  Venus & terrestrial & 0.72 & 12\,104 & 0 \\ \hline
+  Earth & terrestrial & 1.00 & 12\,742 & 1 \\ \hline
+  Mars & terrestrial & 1.52 & 6779 & 2 \\ \hline
+  Jupiter & gas giant & 5.20 & 139\,820 & about 115 \\ \hline
+  Saturn & gas giant & 9.54 & 116\,460 & about 290 \\ \hline
+  Uranus & ice giant & 19.2 & 50\,724 & 29 \\ \hline
+  Neptune & ice giant & 30.1 & 49\,244 & 16 \\ \hline
+\end{tabular}
+\end{ctab}
+{\footnotesize\itshape Moon counts are from 2026. Astronomers keep finding small moons around the giants, so the numbers keep growing.}
+
+\begin{center}
+\begin{fitbox}\begin{tikzpicture}[font=\scriptsize]
+  \def\k{0.34}
+  \draw[Ink, line width=0.8pt, -{Stealth[length=4pt]}] (0,0) -- (31*\k,0);
+  \foreach \x in {0,5,10,15,20,25,30}{\draw[Ink, line width=0.5pt] (\x*\k,-0.08) -- (\x*\k,0.08); \node[below] at (\x*\k,-0.1) {\x};}
+  \node[anchor=west] at (31.2*\k,0) {AU};
+  \fill[black!20] (0,0) circle (0.12); \draw[Ink] (0,0) circle (0.12);
+  \foreach \d/\n/\h in {0.39/Mercury/0.95, 0.72/Venus/0.7, 1.00/Earth/0.45, 1.52/Mars/1.2, 5.20/Jupiter/0.45, 9.54/Saturn/0.45, 19.2/Uranus/0.45, 30.1/Neptune/0.45}{
+    \fill[Ink] (\d*\k,0) circle (0.05);
+    \draw[Ink, line width=0.3pt] (\d*\k,0.06) -- (\d*\k,\h);
+    \node[anchor=south, rotate=0] at (\d*\k,\h) {\n};}
+\end{tikzpicture}\end{fitbox}
+\figcap{Distances from the Sun, to scale. The four terrestrial planets are crowded close to the Sun.}
+\end{center}
+
+\needspace{8\baselineskip}\begin{skillbox}{The astronomical unit}
+$1\,\text{AU} = 150\,000\,000\,\text{km}$, the average distance from Earth to the Sun.\par
+To change AU into kilometres, \textbf{multiply} by 150\,000\,000.\par
+Mnemonic for the order: \textbf{M}y \textbf{V}ery \textbf{E}xcited \textbf{M}other \textbf{J}ust \textbf{S}erved \textbf{U}s \textbf{N}oodles.
+\end{skillbox}
+
+\begin{workedex}{How far is Mars from the Sun?}
+Mars is 1.52\,AU from the Sun. Convert this to kilometres.
+
+\smallskip
+$1.52 \times 150\,000\,000 = 228\,000\,000\,\text{km}$
+
+\smallskip
+\textbf{Mars is about 228 million km from the Sun.}
+\end{workedex}
+
+\begin{wedo}{How far is Saturn from the Sun?}
+Saturn is 9.54\,AU from the Sun. Convert this to kilometres.
+\workbox{4cm}
+\end{wedo}
+
+\subsection{Rocky Planets and Giants}\label{sub:5.2}\abpar
+\begin{ctab}
+\begin{tabular}{|L{2.4cm}|L{3.4cm}|L{3.4cm}|}
+  \hline & \thead{Terrestrial planets} & \thead{Gas and ice giants} \\ \hline
+  Which & Mercury, Venus, Earth, Mars & Jupiter, Saturn, Uranus, Neptune \\ \hline
+  Made of & rock and metal, with a solid surface & mostly gas and ice; no solid surface to stand on \\ \hline
+  Size & small & huge: Jupiter is 11 Earths across \\ \hline
+  Moons & few or none & many \\ \hline
+  Rings & none & all four have rings \\ \hline
+  Distance & close to the Sun & far from the Sun \\ \hline
+\end{tabular}
+\end{ctab}
+
+\begin{workedex}{Compare Earth and Jupiter}
+Use two pieces of data from the planet table to compare Earth and Jupiter.
+
+\smallskip
+\textbf{Size:} Jupiter's diameter is 139\,820\,km and Earth's is 12\,742\,km. $139\,820 \div 12\,742 = 11$, so Jupiter is about 11 times wider.
+
+\smallskip
+\textbf{Moons:} Earth has 1 moon; Jupiter has about 115. A good comparison always gives the numbers for \emph{both}.
+\end{workedex}
+
+\begin{wedo}{Compare Mars and Saturn}
+Mars: terrestrial, 1.52\,AU, 6779\,km across, 2 moons. Saturn: gas giant, 9.54\,AU, 116\,460\,km across, about 290 moons. Compare them using two pieces of data, with numbers for both.
+\answerbox{5cm}
+\end{wedo}
+
+\subsection{What Counts as a Planet?}\label{sub:5.3}
+
+\begin{skillbox}{The three tests (International Astronomical Union, 2006)}
+A body is a \textbf{planet} only if it passes all three:\par
+1. It \textbf{orbits the Sun} (so a moon is out, however big).\par
+2. Its own gravity has pulled it into a \textbf{round} shape.\par
+3. It has \textbf{cleared its path}: it is by far the biggest thing in its orbit.\par\smallskip
+A \textbf{dwarf planet} passes tests 1 and 2 but not 3. Pluto, Ceres, Eris, Haumea and Makemake are dwarf planets.
+\end{skillbox}\abpar
+\begin{ctab}
+\begin{tabular}{|L{2.6cm}|L{6.6cm}|}
+  \hline\thead{Object} & \thead{What and where} \\ \hline
+  Asteroid belt & rocky and metal \textbf{asteroids} between Mars and Jupiter; Jupiter's gravity stopped them joining into a planet \\ \hline
+  Kuiper Belt & icy bodies beyond Neptune, 30--50\,AU from the Sun; Pluto is one of them \\ \hline
+  Comets & lumps of ice and dust; near the Sun the ice turns to gas and they grow long tails \\ \hline
+  Oort Cloud & a huge, distant shell of icy bodies; where long-period comets come from \\ \hline
+\end{tabular}
+\end{ctab}
+
+\begin{workedex}{Is Ceres a planet?}
+Ceres is a round body about 940\,km across, in the asteroid belt, orbiting the Sun.
+
+\smallskip
+Test 1: it orbits the Sun. \textbf{Pass.} Test 2: it is round. \textbf{Pass.}\\
+Test 3: it shares its orbit with millions of asteroids. \textbf{Fail.}
+
+\smallskip
+\textbf{Ceres is a dwarf planet.}
+\end{workedex}
+
+\begin{wedo}{Is Ganymede a planet?}
+Ganymede is round, 5268\,km across (wider than Mercury), and orbits Jupiter. Use the three tests to decide whether it is a planet.
+\answerbox{5cm}
+\end{wedo}
+
+% ─── PART C ───────────────────────────────────────────────────────────────────
+\lessonpart{C}{Practice}{Amber}\label{prac:5}
+
+\task Write the planets in order from the Sun, with each planet's type. Word bank: \emph{Saturn \textbullet{} Mercury \textbullet{} Neptune \textbullet{} Earth \textbullet{} Jupiter \textbullet{} Venus \textbullet{} Uranus \textbullet{} Mars}.
+\begin{ctab}
+\begin{tabular}{|SZ{1.3cm}|W{3.8cm}|W{4.4cm}|}
+  \hline\hd & \thead{Order} & \thead{Planet} & \thead{Type} \\ \hline
+  & \scaf{1} & \scaf{Mercury} & \scaf{terrestrial} \\ \hline
+  & 2 & & \\ \hline
+  & 3 & & \\ \hline
+  & 4 & & \\ \hline
+  & 5 & & \\ \hline
+  & 6 & & \\ \hline
+  & 7 & & \\ \hline
+  & 8 & & \\ \hline
+\end{tabular}
+\end{ctab}
+
+\needspace{10\baselineskip}
+\task Jupiter is 5.20\,AU from the Sun, and 1\,AU is 150\,000\,000\,km. Convert Jupiter's distance into kilometres.
+\workbox{4cm}
+
+\needspace{10\baselineskip}
+\task Neptune is 30.1\,AU from the Sun and Mars is 1.52\,AU from the Sun. How many times farther from the Sun is Neptune than Mars?
+\workbox{4cm}
+
+\needspace{10\baselineskip}
+\task A planet must orbit the Sun, be round, and have cleared its path. Pluto orbits the Sun, is round and 2377\,km across, and shares the Kuiper Belt with thousands of icy bodies. Explain which test Pluto fails, and what it is called instead.
+\answerbox{5cm}
+
+\needspace{10\baselineskip}
+\task Describe what happens to a comet as it comes close to the Sun.
+\answerbox{5cm}
+
+\needspace{10\baselineskip}
+\task In 1610 Galileo saw four moons orbiting Jupiter. Explain why this was evidence against the geocentric model, where everything circles Earth.
+\answerbox{5cm}
+\newpage
+
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  LESSON 6 — SPACE TECHNOLOGY AND SUSTAINABILITY (one period)
+% ══════════════════════════════════════════════════════════════════════════════
+\setcounter{section}{5}
+\sectiondiv{Space Technology and Sustainability}{What satellites do for us \textbullet{} Space debris \textbullet{} Kessler syndrome and what we can do}\label{sec:6}
+\lessoncodes{VC2S8H03 \textbullet{} VC2S8H04 \textbullet{} VC2S8U12}
+
+\vocabhead
+\begin{ctab}
+\begin{tabular}{|SW{3.4cm}|W{7.0cm}|}
+  \hline\hd & \thead{Word} & \thead{Definition (copy from the slide)} \\ \hline
+  & \scaf{\textbf{Orbit}\label{voc:orbit}} & \scaf{The curved path an object takes around a planet, moon or star.} \\ \hline
+  & \textbf{Artificial satellite}\label{voc:artificial-satellite} & \\ \hline
+  & \textbf{Low Earth orbit}\label{voc:low-earth-orbit} & \\ \hline
+  & \textbf{Space probe}\label{voc:space-probe} & \\ \hline
+  & \textbf{Space debris}\label{voc:space-debris} & \\ \hline
+  & \textbf{Kessler syndrome}\label{voc:kessler-syndrome} & \\ \hline
+\end{tabular}
+\end{ctab}
+\newpage
+\begin{ctab}
+\begin{tabular}{|SW{3.4cm}|W{7.0cm}|}
+  \hline\hd & \thead{Word} & \thead{Definition (copy from the slide)} \\ \hline
+  & \textbf{Sustainable}\label{voc:sustainable} & \\ \hline
+\end{tabular}
+\end{ctab}
+
+% ─── PART A ───────────────────────────────────────────────────────────────────
+\lessonpart{A}{Reading and comprehension}{Teal}\label{read:6}
+
+\begin{readingbox}{Reading --- From Sputnik to the Square Kilometre Array}
+On 4 October 1957 the Soviet Union launched Sputnik 1, a metal ball the size of a beach ball. It was the first \textbf{artificial satellite}: a human-made object in \textbf{orbit} around Earth. Four years later Yuri Gagarin became the first person in space. In July 1969 Apollo 11 landed the first people on the Moon. About 600 million people watched the Moon walk on TV, and most of the pictures came to them through Australian dishes, including the Parkes radio telescope in New South Wales.
+
+Since then, uncrewed \textbf{space probes} have visited every planet, the Hubble Space Telescope (1990) and the James Webb Space Telescope (2021) have looked deeper into space than ever, and since 2000 people have lived on the International Space Station without a break. It circles 400\,km up, in \textbf{low Earth orbit}, once every 90 minutes.
+
+Australia has played its part. In 1967 WRESAT was launched from Woomera in South Australia. CSIRO radio astronomers invented a key part of Wi-Fi. The Australian Space Agency began in 2018. And on Wajarri Yamaji Country in Western Australia, the world's biggest radio telescope, the SKA-Low, is being built.
+
+All this has left a mess behind. Dead satellites, old rocket stages and broken pieces circle Earth as \textbf{space debris}. If it builds up too far, one crash can cause more crashes in a chain reaction, the \textbf{Kessler syndrome}. Keeping space \textbf{sustainable}, usable for people in the future, is now one of the big problems of space science.
+\end{readingbox}
+
+\rcreset
+\rcq{What was Sputnik 1, and when was it launched?}{2cm}
+\rcq{What part did Australian dishes, including Parkes, play in Apollo 11?}{2cm}
+\rcq{How high is the International Space Station, and how long does one orbit take?}{2cm}
+\rcq{Give two Australian contributions to space science.}{2cm}
+\rcq{What is space debris?}{2cm}
+\rcq{What does it mean to keep space sustainable?}{2cm}
+
+% ─── PART B ───────────────────────────────────────────────────────────────────
+\lessonpart{B}{Theory and examples}{Blue}\label{theory:6}
+
+\subsection{What Satellites Do for Us}\label{sub:6.1}\abpar
+\begin{ctab}
+\begin{tabular}{|L{2.6cm}|L{6.6cm}|}
+  \hline\thead{Use} & \thead{What satellites do} \\ \hline
+  Weather & track storms and cyclones as they form; forecasts more than a day ahead depend on satellite data \\ \hline
+  Navigation (GPS) & about 30 satellites let a phone or plane find its position to within a few metres \\ \hline
+  Communication & carry phone calls, internet and TV to places cables do not reach \\ \hline
+  Watching Earth & map fires, floods, crops, sea ice and coral bleaching \\ \hline
+\end{tabular}
+\end{ctab}
+
+\begin{skillbox}{Benefits and risks}
+To \textbf{evaluate} a space mission, weigh its \textbf{benefits} (what it gives us) against its \textbf{risks and costs} (what could go wrong, what it costs, what it leaves behind). Finish with a judgement: is it worth it, and why?
+\end{skillbox}
+
+\begin{workedex}{Evaluate a weather satellite}
+Japan's Himawari satellites watch the weather over Australia and Asia.
+
+\smallskip
+\textbf{Benefit:} cyclones are seen as they form, so warnings come days earlier and lives are saved.\\
+\textbf{Risk and cost:} each satellite costs hundreds of millions of dollars, and when it stops working it becomes space debris unless it is moved out of the way.
+
+\smallskip
+\textbf{Judgement:} worth it, because the lives saved outweigh the cost, as long as old satellites are moved out of busy orbits.
+\end{workedex}
+
+\begin{wedo}{Evaluate GPS}
+GPS needs about 30 satellites. Give one benefit and one risk or cost of GPS, then make a judgement.
+\answerbox{5cm}
+\end{wedo}
+
+\begin{countrybox}{Satellite data on Country}
+Aboriginal ranger groups across northern Australia use satellite fire maps to plan cultural burns early in the dry season, when fires are cool and small. This cuts the hot, late-season fires that damage Country. Knowledge of Country built over tens of thousands of years, and data from space, work together.
+\end{countrybox}
+
+\subsection{Space Debris}\label{sub:6.2}\abpar
+\begin{ctab}
+\begin{tabular}{|L{5.2cm}|C{3.8cm}|}
+  \hline\thead{Debris in orbit (ESA, 2025)} & \thead{About how many} \\ \hline
+  Objects tracked from the ground & 40\,000 \\ \hline
+  Pieces bigger than 1\,cm & 1.2 million \\ \hline
+  Pieces 1\,mm to 1\,cm & 130 million \\ \hline
+\end{tabular}
+\end{ctab}
+
+In low Earth orbit, everything moves at about \textbf{7.8\,km every second}, about 30 times faster than a passenger jet. At that speed a 1\,cm fragment hits with the energy of a hand grenade. The International Space Station has moved more than 30 times to dodge debris.
+
+\begin{workedex}{How far in one minute?}
+Debris in low Earth orbit travels 7.8\,km every second. How far does it travel in one minute?
+
+\smallskip
+$7.8 \times 60 = 468\,\text{km}$
+
+\smallskip
+\textbf{468\,km in one minute}: about the straight-line distance from Melbourne to Canberra.
+\end{workedex}
+
+\begin{wedo}{Once around Earth}
+The path around Earth in low Earth orbit is about 42\,000\,km long. At 7.8\,km every second, how long does one orbit take? Give your answer in minutes.
+\workbox{4.5cm}
+\end{wedo}
+
+\subsection{Kessler Syndrome and What We Can Do}\label{sub:6.3}
+
+\begin{skillbox}{Kessler syndrome}
+In 1978 the NASA scientist Donald Kessler warned that if enough objects crowd one orbit, one collision makes fragments, the fragments cause more collisions, and those make more fragments. The chain could make some orbits unusable for years.\par\smallskip
+It has started: in 2009 two satellites, Iridium 33 and Cosmos 2251, collided and made more than 2000 tracked fragments. In 2021 a missile test that destroyed an old satellite made more than 1500.
+\end{skillbox}\abpar
+\begin{ctab}
+\begin{tabular}{|L{3.4cm}|L{5.8cm}|}
+  \hline\thead{Response} & \thead{How it works} \\ \hline
+  Five-year rule & US satellites in low Earth orbit must be brought down within five years of finishing their job (2022) \\ \hline
+  Design to burn up & satellites built to break up and burn in the atmosphere when they come down \\ \hline
+  Removal missions & a spacecraft grabs a dead satellite and drags it down \\ \hline
+  No missile tests & countries promise not to blow up satellites in tests; the UN voted for this in 2022 \\ \hline
+\end{tabular}
+\end{ctab}
+
+\begin{workedex}{Evaluate the five-year rule}
+\textbf{How it helps:} dead satellites leave busy orbits quickly, so there are fewer targets for collisions.\\
+\textbf{Trade-off:} each satellite must carry extra fuel to steer down, so it is heavier and costs more to launch. And the rule only covers satellites one country licenses.
+
+\smallskip
+\textbf{Judgement:} a good start, but it only works fully if every country agrees to it.
+\end{workedex}
+
+\begin{wedo}{Evaluate a removal mission}
+A removal spacecraft can grab one large dead satellite per mission and drag it down. Give one way it helps, one trade-off, and a judgement.
+\answerbox{5cm}
+\end{wedo}
+
+% ─── PART C ───────────────────────────────────────────────────────────────────
+\lessonpart{C}{Practice}{Amber}\label{prac:6}
+
+\task Put these events in order, from earliest to latest, and say what each achieved: \emph{Apollo 11 \textbullet{} James Webb Space Telescope launched \textbullet{} Sputnik 1 \textbullet{} Yuri Gagarin's flight \textbullet{} Hubble Space Telescope launched}.
+\begin{ctab}
+\begin{tabular}{|SZ{1.2cm}|W{3.8cm}|W{4.6cm}|}
+  \hline\hd & \thead{Order} & \thead{Event} & \thead{What it achieved} \\ \hline
+  & \scaf{1} & \scaf{Sputnik 1 (1957)} & \scaf{first artificial satellite} \\ \hline
+  & 2 & & \\ \hline
+  & 3 & & \\ \hline
+  & 4 & & \\ \hline
+  & 5 & & \\ \hline
+\end{tabular}
+\end{ctab}
+
+\needspace{10\baselineskip}
+\task The Parkes radio telescope, a dish 64\,m wide, received most of the TV pictures of the first Moon walk from 384\,400\,km away. Suggest why such a huge dish was needed.
+\answerbox{5cm}
+
+\needspace{10\baselineskip}
+\task Choose one: weather satellites, GPS or internet satellites. Give one benefit and one risk or cost, then make a judgement.
+\answerbox{5cm}
+
+\needspace{10\baselineskip}
+\task A fragment of debris is only 1\,cm across. Explain why it is still dangerous to a spacecraft.
+\answerbox{5cm}
+
+\needspace{10\baselineskip}
+\task Explain the Kessler syndrome, and how one collision can lead to many more.
+\answerbox{5cm}
+
+\needspace{10\baselineskip}
+\task Propose one way to reduce space debris. Explain how it works, give one trade-off, and say why every country would need to agree.
+\answerbox{5cm}
+\newpage
+
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  LESSON 7 — ABORIGINAL AND TORRES STRAIT ISLANDER ASTRONOMY
+% ══════════════════════════════════════════════════════════════════════════════
+\setcounter{section}{6}
+\sectiondiv{Aboriginal and Torres Strait Islander Astronomy}{Dark constellations \textbullet{} The Boorong star catalogue \textbullet{} Seasonal calendars and navigation}\label{sec:7}
+\lessoncodes{VC2S8H02 \textbullet{} VC2S8U12}
+
+\vocabhead
+\begin{ctab}
+\begin{tabular}{|SW{3.4cm}|W{7.0cm}|}
+  \hline\hd & \thead{Word} & \thead{Definition (copy from the slide)} \\ \hline
+  & \scaf{\textbf{Dark constellation}\label{voc:dark-constellation}} & \scaf{A figure traced by the dark dust lanes of the Milky Way, not by joining stars.} \\ \hline
+  & \textbf{Molecular cloud}\label{voc:molecular-cloud} & \\ \hline
+  & \textbf{Oral tradition}\label{voc:oral-tradition} & \\ \hline
+  & \textbf{Star catalogue}\label{voc:star-catalogue} & \\ \hline
+  & \textbf{Seasonal calendar}\label{voc:seasonal-calendar} & \\ \hline
+  & \textbf{Navigation}\label{voc:navigation} & \\ \hline
+\end{tabular}
+\end{ctab}
+\newpage
+\begin{ctab}
+\begin{tabular}{|SW{3.4cm}|W{7.0cm}|}
+  \hline\hd & \thead{Word} & \thead{Definition (copy from the slide)} \\ \hline
+  & \textbf{Two-way science}\label{voc:two-way-science} & \\ \hline
+\end{tabular}
+\end{ctab}
+
+% ─── PART A ───────────────────────────────────────────────────────────────────
+\lessonpart{A}{Reading and comprehension}{Teal}\label{read:7}
+
+\begin{readingbox}{Reading --- The World's Oldest Astronomy}
+Aboriginal and Torres Strait Islander peoples have watched the sky for tens of thousands of years. Their knowledge is living science, still taught and used. There is no single ``Aboriginal astronomy''. There are hundreds of peoples, each with its own language, Country and knowledge of the sky, and some of that knowledge belongs to particular people and is not shared with everyone.
+
+Much of it is carried by \textbf{oral tradition}: passed from one generation to the next through story, song, dance, art and ceremony. Each way of telling checks the others, so the knowledge is hard to lose or change.
+
+In the southern sky the Milky Way is bright and runs right overhead, and the dark lanes in it are easy to see. Many peoples see figures in those dark shapes: \textbf{dark constellations}. The best known is the Emu in the Sky. Its dark shapes are \textbf{molecular clouds}, cold clouds of gas and dust that block the light of the stars behind them.
+
+In 1857 two Boorong men at Lake Tyrrell in north-western Victoria shared their knowledge with William Stanbridge, a farmer, who published a \textbf{star catalogue} of about forty stars, planets and other objects with their Boorong names.
+
+The sky is also a \textbf{seasonal calendar}: when certain stars rise or set, it is time to harvest, fish or burn. And it is a guide for \textbf{navigation}, for finding the way across land and sea. Today, on Wajarri Yamaji Country in Western Australia, Traditional Owners and radio astronomers share the sky. Two knowledge systems working side by side is called \textbf{two-way science}.
+\end{readingbox}
+
+\rcreset
+\rcq{Why is it wrong to talk about a single ``Aboriginal astronomy''?}{2cm}
+\rcq{Name three ways knowledge is passed on in an oral tradition.}{2cm}
+\rcq{What are the dark shapes in the Milky Way made of?}{2cm}
+\rcq{Who shared the knowledge in Stanbridge's 1857 star catalogue, and where?}{2cm}
+\rcq{Give two ways the sky is used, apart from telling stories.}{2cm}
+
+% ─── PART B ───────────────────────────────────────────────────────────────────
+\lessonpart{B}{Theory and examples}{Blue}\label{theory:7}
+
+\subsection{Dark Constellations}\label{sub:7.1}
+
+Western constellations join bright stars into figures. A dark constellation is traced by the \textbf{dark spaces between the stars}: dust lanes in the Milky Way. In the Emu in the Sky, the emu's head is the Coalsack, a dark cloud right beside the Southern Cross, and its neck and body stretch along the dark lanes of the Milky Way towards Scorpius.
+
+The Emu changes through the year, because the Milky Way's position in the evening sky changes with the seasons. In the traditions of the Kamilaroi and Euahlayi peoples of New South Wales:\abpar
+\begin{ctab}
+\begin{tabular}{|L{2.0cm}|L{3.4cm}|L{3.8cm}|}
+  \hline\thead{After sunset} & \thead{The Emu in the Sky} & \thead{Emus on the ground} \\ \hline
+  April--May & whole body and legs visible: a female running & females chase males; the breeding season, and eggs are laid \\ \hline
+  June--July & legs disappear: a male sitting & males sit on the nest, keeping the eggs warm \\ \hline
+\end{tabular}
+\end{ctab}
+
+\begin{workedex}{Why is the Emu in the Sky science?}
+\textbf{Observation:} people watched the Emu's shape change across the year, over many generations.\\
+\textbf{Pattern:} each shape matched what emus on the ground were doing.\\
+\textbf{Prediction:} the shape tells people when eggs can be found, and when to leave the nests alone.\\
+\textbf{Tested:} biologists' records of emu breeding agree with the sky calendar.
+
+\smallskip
+\textbf{It is science}: careful observation turned into a pattern that makes correct predictions.
+\end{workedex}
+
+\begin{wedo}{What are the emus doing?}
+It is late June. After sunset the Emu in the Sky's legs seem to have disappeared, and it looks as if it is sitting. What are emus on the ground doing at this time, and what could people learn from the sky?
+\answerbox{5cm}
+\end{wedo}
+
+\subsection{The Boorong Star Catalogue}\label{sub:7.2}
+
+The Boorong people lived around Lake Tyrrell, a salt lake whose name comes from the Boorong word for sky: on still nights its water mirrors the stars. William Stanbridge's 1857 paper recorded about forty objects with their Boorong names, including the Sun and Moon, the planets Jupiter and Venus, many bright stars, the Magellanic Clouds, and the Coalsack.
+
+One star in it, \emph{Collowgulloric War}, has been identified by astronomers as Eta Carinae. In the 1840s Eta Carinae suddenly brightened to become one of the brightest stars in the sky, then faded from view, an event European astronomers recorded through telescopes.
+
+\begin{workedex}{Why the Eta Carinae record matters}
+The Boorong record and the European telescope records were made by different people, in different places, with different methods.
+
+\smallskip
+Both describe the same star brightening at the same time, so each \textbf{independently checks} the other.
+
+\smallskip
+\textbf{It shows the Boorong were watching the sky carefully enough to notice a change in one star}, and passed it on accurately.
+\end{workedex}
+
+\begin{wedo}{The wandering stars}
+The Boorong named Jupiter and Venus. Planets slowly move against the background of stars from night to night, and the stars do not. What does naming the planets tell you about how carefully the Boorong watched the sky?
+\answerbox{5cm}
+\end{wedo}
+
+\subsection{Seasonal Calendars and Navigation}\label{sub:7.3}
+
+The Wurundjeri Woi-wurrung people of the Kulin Nation, on whose Country our school stands, recognise \textbf{seven seasons}, each marked by signs on the land and in the sky. Over them lie two longer cycles: a flood season roughly every 28 years and a fire season roughly every seven.\abpar
+\begin{ctab}
+\begin{tabular}{|L{2.1cm}|L{1.5cm}|L{5.6cm}|}
+  \hline\thead{Season} & \thead{Months} & \thead{Some of its signs} \\ \hline
+  Biderap (dry) & Jan--Feb & hot and dry; the Southern Cross high in the south at sunrise \\ \hline
+  Iuk (eel) & Mar & eels fat and ready to harvest; manna gums flower; the star Canopus almost due south at sunset \\ \hline
+  Waring (wombat) & Apr--Jul & cold and wet; wombats bask in the sun; Sagittarius rises in the south-east after sunset \\ \hline
+  Guling (orchid) & Aug & orchids and silver wattles flower \\ \hline
+  Poorneet (tadpole) & Sep--Oct & yam daisies flower; the star Arcturus low in the north-west after sunset \\ \hline
+  Buath Gurru (grass flowering) & Nov & kangaroo grass flowers; Orion setting in the west at sunrise \\ \hline
+  Garrawang (kangaroo-apple) & Dec & kangaroo-apples fruit; wedge-tailed eagles breed \\ \hline
+\end{tabular}
+\end{ctab}
+{\footnotesize\itshape Source: the Eastern Kulin seasonal calendar, Bunjilaka, Melbourne Museum.}
+
+\begin{countrybox}{Tagai: a guide across the sea}
+For Torres Strait Islanders, the great constellation Tagai is a man standing in a canoe. The Southern Cross is his left hand, holding a fishing spear. Tagai guides navigation between the islands, because the Southern Cross points south, and it marks the seasons: when Tagai's left hand dips into the sea, the wet season, Kuki, is about to begin.
+\end{countrybox}
+
+\begin{workedex}{Reading the Iuk sign}
+In Iuk (March) the star Canopus is seen almost due south at sunset. What should people be doing?
+
+\smallskip
+The sky sign arrives each year at the same time as the signs on the land: the eels are fat and ready to harvest.
+
+\smallskip
+\textbf{So Canopus in the south at sunset says: it is time to harvest eels.}
+\end{workedex}
+
+\begin{wedo}{Reading the Poorneet sign}
+The star Arcturus is low in the north-west soon after sunset. Which Wurundjeri season is it, and what food is ready?
+\answerbox{5cm}
+\end{wedo}
+
+\needspace{10\baselineskip}\begin{countrybox}{Two-way science: sharing sky and stars}
+In 2022 the Wajarri Yamaji people, Traditional Owners of the land where the SKA-Low telescope is being built, gave the observatory a Wajarri name: \emph{Inyarrimanha Ilgari Bundara}, meaning ``sharing sky and stars''. An Indigenous Land Use Agreement protects Wajarri sites and culture, and Wajarri words name the telescopes on site.
+\end{countrybox}
+
+% ─── PART C ───────────────────────────────────────────────────────────────────
+\lessonpart{C}{Practice}{Amber}\label{prac:7}
+
+\task Explain how a dark constellation is different from a Western constellation, using the Emu in the Sky as your example.
+\answerbox{5cm}
+
+\needspace{10\baselineskip}
+\task The dark lanes of the Milky Way are molecular clouds. Explain what they are, and why they look dark.
+\answerbox{5cm}
+
+\needspace{10\baselineskip}
+\task In the 1840s the star Eta Carinae suddenly brightened, then faded. The Boorong recorded it, and so did European astronomers with telescopes. Explain why this is scientifically important.
+\answerbox{5cm}
+
+\needspace{10\baselineskip}
+\task The Wurundjeri calendar has seven seasons, marked by plants, animals and stars. The European calendar has four seasons of three months each. Describe two differences between them.
+\answerbox{5cm}
+
+\needspace{10\baselineskip}
+\task A student says: ``Aboriginal astronomy can't be reliable science, because it wasn't written down.'' Write a reply with three points, each with a piece of evidence.
+\answerbox{6cm}
+
+\needspace{10\baselineskip}
+\task Give one example of Aboriginal or Torres Strait Islander knowledge and Western science working together, and explain how each side benefits.
+\answerbox{5cm}
+\newpage
+
+\clearpage\markboth{Glossary}{Glossary}\hypertarget{glossary}{}\pdfbookmark[1]{Glossary}{glossarybm}
+{\headingfont\bfseries\LARGE Glossary}\label{sec:glossary}\par\vspace{1mm}\noindent\rule{\linewidth}{0.6pt}\par
+{\small Every key word in this booklet and the page it is introduced on.}\par\smallskip
+\renewcommand{\arraystretch}{1.3}
+\expandafter\ifx\csname ifnowh\endcsname\relax\expandafter\newif\csname ifnowh\endcsname\fi\providecommand{\hd}{\global\nowhtrue}
+\newcolumntype{G}{@{}>{}c<{\ifnowh\else\rule[-0.5\glrow]{0pt}{\glrow}\fi\global\nowhfalse}@{\hspace{\tabcolsep}}}
+\newcolumntype{Q}{|G>{\RaggedRight}m{34mm}|m{9mm}|m{\dimexpr\linewidth-43mm-6\tabcolsep-4\arrayrulewidth-1pt\relax}|}
+\newcommand{\glhead}{\hline\hd & \rule{0pt}{4mm}\headingfont\bfseries Word & \headingfont\bfseries Page & \headingfont\bfseries In my own words \\ \hline}
+\newlength\glrow \newlength\glA \newlength\glB \newlength\glH \newlength\glh \newcount\glk \newcount\glc \newcount\glt
+\setlength\glrow{0pt}\setbox0\hbox{\begin{tabular}{Q}\glhead\end{tabular}}\setlength\glH{\dimexpr\ht0+\dp0\relax}
+\penalty10000 \setlength\glA{\dimexpr\pagegoal-\pagetotal-\LTpre-\glH-1.5mm\relax}\setlength\glB{\dimexpr\textheight-\glH-1.5mm\relax}
+\def\gltry#1{\setlength\glh{\dimexpr#1/\glk-1sp\relax}\ifdim\glh>\glrow \glc=\glA \divide\glc by \glh \glt=\glB \divide\glt by \glh \multiply\glt by 2 \advance\glc by \glt \ifnum\glc<21 \else\setlength\glrow{\glh}\fi\fi}
+\glk=0 \loop\advance\glk by 1 \gltry\glA\gltry\glB\ifnum\glk<21 \repeat
+\addtolength\glrow{-\arrayrulewidth}
+\begin{longtable}{Q}
+\glhead \endhead
+  & Artificial satellite & \pageref{voc:artificial-satellite} & \\ \hline
+  & Astronomical unit & \pageref{voc:astronomical-unit} & \\ \hline
+  & Dark constellation & \pageref{voc:dark-constellation} & \\ \hline
+  & Dwarf planet & \pageref{voc:dwarf-planet} & \\ \hline
+  & Gas giant & \pageref{voc:gas-giant} & \\ \hline
+  & Geocentric model & \pageref{voc:geocentric-model} & \\ \hline
+  & Heliocentric model & \pageref{voc:heliocentric-model} & \\ \hline
+  & Kessler syndrome & \pageref{voc:kessler-syndrome} & \\ \hline
+  & Low Earth orbit & \pageref{voc:low-earth-orbit} & \\ \hline
+  & Molecular cloud & \pageref{voc:molecular-cloud} & \\ \hline
+  & Navigation & \pageref{voc:navigation} & \\ \hline
+  & Oral tradition & \pageref{voc:oral-tradition} & \\ \hline
+  & Orbit & \pageref{voc:orbit} & \\ \hline
+  & Planet & \pageref{voc:planet} & \\ \hline
+  & Seasonal calendar & \pageref{voc:seasonal-calendar} & \\ \hline
+  & Space debris & \pageref{voc:space-debris} & \\ \hline
+  & Space probe & \pageref{voc:space-probe} & \\ \hline
+  & Star catalogue & \pageref{voc:star-catalogue} & \\ \hline
+  & Sustainable & \pageref{voc:sustainable} & \\ \hline
+  & Terrestrial planet & \pageref{voc:terrestrial-planet} & \\ \hline
+  & Two-way science & \pageref{voc:two-way-science} & \\ \hline
+\end{longtable}
+\padtofour
+\end{document}

@@ -15,6 +15,7 @@ two versions can never drift apart.
 
 Writes
     year7-science/space/img/symbols/lN.svg        colour, transparent ground (contents page, decks)
+    year7-science/space/img/symbols/eN.svg        the same for the two experiments
     year7-science/space/booklet/art/lN-ink.svg    black and white, for the booklet
     year7-science/space/booklet/art/lN-ink.pdf    the same as PDF for XeLaTeX (only if rsvg-convert exists)
 
@@ -434,13 +435,64 @@ def lesson10(p):
             p.line(228, ly, 286, ly, 1.6, "ink")
 
 
+
+# ---------------------------------------------------------------- experiments
+def exp1(p):
+    """Experiment 1, the angle of sunlight: the same width of beam lands on a
+    small patch when it is steep (summer) and a long patch when it is low."""
+    gy = 238
+    p.raw(f'<rect x="0" y="{gy}" width="300" height="{300 - gy}" fill="{p.P["pale"]}"'
+          + (' stroke="#111" stroke-width="1.8"' if p.mode == "ink" else "") + "/>")
+    for x in range(10, 300, 24):
+        p.line(x, gy + 8, x, 292, 1.2, extra=' opacity=".45"')
+    for y in range(gy + 18, 300, 22):
+        p.line(4, y, 296, y, 1.2, extra=' opacity=".45"')
+    def beam(x0, w, deg, length, ground_role):
+        """A beam of width w meeting the ground at deg, its far end cut square."""
+        a = math.radians(deg)
+        x1 = x0 + w / math.sin(a)
+        ux, uy = -math.cos(a), -math.sin(a)
+        l1 = length + (x1 - x0) * math.cos(a)
+        p.path(f"M{x0:.1f},{gy} L{x1:.1f},{gy} L{x1 + l1 * ux:.1f},{gy + l1 * uy:.1f} "
+               f"L{x0 + length * ux:.1f},{gy + length * uy:.1f} Z",
+               "sun", ' opacity=".9"' if p.mode == "colour" else "")
+        p.path(f"M{x0:.1f},{gy - 6} L{x1:.1f},{gy - 6} L{x1:.1f},{gy + 6} L{x0:.1f},{gy + 6} Z", ground_role)
+    beam(62, 44, 75, 188, "warm")   # summer: steep, a small bright patch
+    beam(186, 44, 30, 80, "cool")   # winter: low, the same light spread twice as far
+
+
+def exp2(p):
+    """Experiment 2, impact craters: a ball falls into a tray of flour; the
+    crater has a raised rim and a spray of ejecta."""
+    rng = random.Random(7)
+    gy, cx, rx = 214, 150, 74
+    p.path(f"M0,{gy} L{cx - rx - 14},{gy} Q{cx - rx},{gy - 12} {cx - rx + 6},{gy} "
+           f"Q{cx},{gy + 66} {cx + rx - 6},{gy} Q{cx + rx},{gy - 12} {cx + rx + 14},{gy} "
+           f"L300,{gy} L300,300 L0,300 Z", "pale")
+    p.line(0, gy, cx - rx - 14, gy, 2.4)
+    p.line(cx + rx + 14, gy, 300, gy, 2.4)
+    p.raw(f'<path d="M{cx - rx - 14},{gy} Q{cx - rx},{gy - 12} {cx - rx + 6},{gy} Q{cx},{gy + 66} {cx + rx - 6},{gy} '
+          f'Q{cx + rx},{gy - 12} {cx + rx + 14},{gy}" fill="none" stroke="{p.P["ink"]}" stroke-width="2.4"/>')
+    for _ in range(26):
+        side = rng.choice((-1, 1))
+        x = cx + side * rng.uniform(rx + 20, rx + 66)
+        r = rng.uniform(2, 3.6)
+        p.circle(x, gy - r - rng.uniform(0, 1.5), r, "warm")
+    p.circle(cx, 70, 26, "dark")
+    if p.mode == "colour":
+        p.circle(cx - 8, 62, 7, "cool")
+    for dy in (112, 132, 152):
+        p.line(cx, dy, cx, dy + 10, 2.4, extra=' opacity=".7"')
+
+
 LESSONS = {1: lesson1, 2: lesson2, 3: lesson3, 4: lesson4, 5: lesson5,
            6: lesson6, 7: lesson7, 8: lesson8, 9: lesson9, 10: lesson10}
+EXPERIMENTS = {1: exp1, 2: exp2}
 
 
-def render(n, mode, ground):
-    p = Pic(mode, f"l{n}")
-    LESSONS[n](p)
+def render(n, mode, ground, table=LESSONS, prefix="l"):
+    p = Pic(mode, f"{prefix}{n}")
+    table[n](p)
     return p.svg(ground=ground)
 
 
@@ -448,16 +500,17 @@ def main(argv):
     os.makedirs(SITE, exist_ok=True)
     os.makedirs(BOOK, exist_ok=True)
     rsvg = shutil.which("rsvg-convert")
-    for n in LESSONS:
-        with open(os.path.join(SITE, f"l{n}.svg"), "w", encoding="utf-8", newline="\n") as f:
-            f.write(render(n, "colour", ground=False))
-        ink = os.path.join(BOOK, f"l{n}-ink.svg")
-        with open(ink, "w", encoding="utf-8", newline="\n") as f:
-            f.write(render(n, "ink", ground=False))
-        if rsvg:
-            subprocess.run([rsvg, "-f", "pdf", ink, "-o", ink[:-4] + ".pdf"], check=True)
-    print(f"wrote {len(LESSONS)} colour symbols to {os.path.relpath(SITE, ROOT)}"
-          f" and {len(LESSONS)} ink symbols to {os.path.relpath(BOOK, ROOT)}"
+    for table, prefix in ((LESSONS, "l"), (EXPERIMENTS, "e")):
+        for n in table:
+            with open(os.path.join(SITE, f"{prefix}{n}.svg"), "w", encoding="utf-8", newline="\n") as f:
+                f.write(render(n, "colour", ground=False, table=table, prefix=prefix))
+            ink = os.path.join(BOOK, f"{prefix}{n}-ink.svg")
+            with open(ink, "w", encoding="utf-8", newline="\n") as f:
+                f.write(render(n, "ink", ground=False, table=table, prefix=prefix))
+            if rsvg:
+                subprocess.run([rsvg, "-f", "pdf", ink, "-o", ink[:-4] + ".pdf"], check=True)
+    print(f"wrote {len(LESSONS)} lesson and {len(EXPERIMENTS)} experiment colour symbols to {os.path.relpath(SITE, ROOT)}"
+          f" and their ink versions to {os.path.relpath(BOOK, ROOT)}"
           + ("" if rsvg else " (no rsvg-convert: ink PDFs not rebuilt)"))
     if "--sheet" in argv:
         from PIL import Image
@@ -465,14 +518,15 @@ def main(argv):
         tiles = []
         with tempfile.TemporaryDirectory() as tmp:
             for mode in ("colour", "ink"):
-                for n in LESSONS:
-                    svg = os.path.join(tmp, f"{n}-{mode}.svg")
+                for table, prefix in ((LESSONS, "l"), (EXPERIMENTS, "e")):
+                  for n in table:
+                    svg = os.path.join(tmp, f"{prefix}{n}-{mode}.svg")
                     with open(svg, "w") as f:
-                        f.write(render(n, mode, ground=True))
+                        f.write(render(n, mode, ground=True, table=table, prefix=prefix))
                     png = svg[:-4] + ".png"
                     subprocess.run([rsvg, "-w", "240", svg, "-o", png], check=True)
                     tiles.append(Image.open(png).convert("RGB"))
-        cols = len(LESSONS)
+        cols = len(LESSONS) + len(EXPERIMENTS)
         sheet = Image.new("RGB", (cols * 250 + 10, 2 * 250 + 10), "#888")
         for i, t in enumerate(tiles):
             sheet.paste(t, (10 + (i % cols) * 250, 10 + (i // cols) * 250))

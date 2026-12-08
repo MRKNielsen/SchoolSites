@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 5 &middot; Sharing secrets without meeting | Unit 1 &middot; Secure Systems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=Outfit:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/deck.css">
+<link rel="stylesheet" href="../../assets/css/workbook.css">
+<script src="../../assets/js/workbook.js"></script>
+<link rel="stylesheet" href="../../assets/css/sitenav.css">
+<script src="../../assets/js/sitenav.js" defer></script>
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/icons/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<meta name="theme-color" content="#24576f">
+</head>
+<body class="deck-page theme-algorithmics workbook wb-algorithmics">
+
+<div class="progress"></div>
+<div class="lessontag">Unit 1 &middot; Lesson 5</div>
+<a class="homebtn" href="index.html">&#8962; Unit home</a>
+
+<main class="deck" data-booklet="booklet/Secure_Systems_Booklet_Yr10.tex" data-booklet-pages="booklet/pages/">
+
+  <section class="slide title-slide active" data-menu="Title">
+    <p class="eyebrow">Intro to Algorithms &amp; Computer Science <b>&middot;</b> Unit 1</p>
+    <h1>Sharing secrets without meeting</h1>
+    <p class="subtitle">Public keys, private keys and digital signatures.</p>
+    <div class="head-meta">
+      <span class="pill">The key-sharing problem</span>
+      <span class="pill">The padlock model</span>
+      <span class="pill">Digital signatures</span>
+    </div>
+    <p class="slide-foot">Unit 1 &middot; Secure Systems &middot; Outpost Kepler, Mission 1</p>
+    <p class="start-hint">Press <span class="key">&rarr;</span> to begin.</p>
+    <img class="title-cover" src="../covers/secure-systems-480.jpg" alt="">
+  </section>
+
+  <section class="slide" data-menu="Starter — the fake order">
+    <p class="eyebrow">Starter</p>
+    <h2>Two problems we haven't solved</h2>
+    <div class="cols">
+      <div>
+        <div class="box question">
+          <span class="lbl">Problem 1 &middot; the key</span>
+          <p>Every cipher so far needs Earth and Kepler to share the same key. How does the key get to Mars without anyone overhearing it?</p>
+        </div>
+      </div>
+      <div>
+        <div class="box question">
+          <span class="lbl">Problem 2 &middot; the fake order</span>
+          <p>Someone sent an order to vent the airlock, pretending to be Mission Control. How could the crew have known it was fake?</p>
+        </div>
+      </div>
+    </div>
+    <div class="box key frag">
+      <span class="lbl">Today</span>
+      <p>One idea &mdash; a pair of keys instead of one &mdash; solves both.</p>
+    </div>
+  </section>
+
+  <section class="slide" data-menu="Learning intentions">
+    <p class="eyebrow">Today</p>
+    <h2>Learning intentions and success criteria</h2>
+    <div class="cols">
+      <div>
+        <div class="box key">
+          <span class="lbl">We are learning to</span>
+          <ul>
+            <li>explain the key-sharing problem</li>
+            <li>describe how public and private keys let strangers communicate securely (the padlock model)</li>
+            <li>explain how a digital signature shows a message hasn't been tampered with</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="box defn">
+          <span class="lbl">I can</span>
+          <ul>
+            <li>use the padlock model to explain how Earth sends Kepler a secret and how Kepler knows it really came from Earth</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-menu="Reading R2">
+    <p class="eyebrow">Part A &middot; before the lesson</p>
+    <h2>Reading R2 &mdash; Keys, locks and trust</h2>
+    <div class="cols">
+      <div>
+        <p>You read this at home. Two minutes with a partner:</p>
+        <ol>
+          <li>Retell the padlock story in three sentences.</li>
+          <li>Which bold word was hardest to define? Help each other with it.</li>
+        </ol>
+        <p>Then check your vocabulary and key questions on the next slides.</p>
+      </div>
+      <div>
+        <div class="box hint">
+          <span class="lbl">Didn't read it?</span>
+          <p>Read it now, on the booklet page. Your vocabulary table and key questions are straight after it.</p>
+        </div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="read:5">42</span> &middot; Part A</span></button>
+  </section>
+
+  <section class="slide" data-menu="Key vocabulary — check">
+    <p class="eyebrow">Part B &middot; check and correct</p>
+    <h2>Key vocabulary</h2>
+    <p>Check each meaning against yours. Correct it <b>in another colour</b> &mdash; don't rub anything out.</p>
+    <ol class="steps" id="d5vocab">
+      <li><span class="stepno">1</span> <b>Symmetric encryption</b> &mdash; the same key locks and unlocks the message.</li>
+      <li><span class="stepno">2</span> <b>Key-sharing problem</b> &mdash; how to get a secret key to the other end without anyone overhearing it.</li>
+      <li><span class="stepno">3</span> <b>Public key</b> &mdash; the key anyone may have; it only locks.</li>
+      <li><span class="stepno">4</span> <b>Private key</b> &mdash; the key that unlocks, kept secret by its owner and never sent anywhere.</li>
+      <li><span class="stepno">5</span> <b>Asymmetric encryption</b> &mdash; one key locks and a different key unlocks.</li>
+      <li><span class="stepno">6</span> <b>Digital signature</b> &mdash; a stamp made with a private key that anyone can check with the matching public key.</li>
+      <li><span class="stepno">7</span> <b>Authenticity</b> &mdash; the message really came from who it says it came from.</li>
+    </ol>
+    <button class="reveal-btn" data-target="#d5vocab">Show the next word</button>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="vocab:5">44</span> &middot; Part B</span></button>
+  </section>
+
+  <section class="slide" data-menu="Key questions">
+    <p class="eyebrow">Part C &middot; what we start from</p>
+    <h2>Key questions</h2>
+    <div class="cols">
+      <div>
+        <div class="qcard">
+          <p class="q">5.1 Why can't Earth simply radio a Caesar key to Kepler first?</p>
+          <p class="a">Anyone listening would hear the key too, and could then read every message locked with it.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+        <div class="qcard">
+          <p class="q">5.2 In the padlock story, what plays the public key and what plays the private key?</p>
+          <p class="a">The <b>open padlock</b> is the public key; the <b>key that opens it</b>, kept at Kepler, is the private key.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+      </div>
+      <div>
+        <div class="qcard">
+          <p class="q">5.3 Anyone can have Kepler's public key. Why can't they read messages sent to Kepler?</p>
+          <p class="a">The public key only <b>locks</b>. Unlocking needs Kepler's private key, which never leaves the outpost.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+        <div class="qcard">
+          <p class="q">5.4 How could a digital signature have stopped the fake order?</p>
+          <p class="a">Real orders would be signed with Mission Control's private key. The fake one couldn't be, so its signature would fail the check and the crew would ignore it.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="kq:5">46</span> &middot; Part C</span></button>
+  </section>
+
+  <section class="slide" data-menu="Two kinds of encryption">
+    <p class="eyebrow">Part D &middot; key knowledge</p>
+    <h2>Two kinds of encryption</h2>
+    <table class="tbl">
+      <thead><tr><th></th><th>Symmetric</th><th>Asymmetric</th></tr></thead>
+      <tbody>
+        <tr><th>Keys</th><td>one shared key</td><td>a public key and a private key</td></tr>
+        <tr><th>Speed</th><td>fast</td><td>slow</td></tr>
+        <tr><th>Weakness</th><td>the key must be shared first</td><td>needs more computing</td></tr>
+        <tr><th>Example</th><td>Caesar, Vigen&egrave;re</td><td>the padlock model</td></tr>
+      </tbody>
+    </table>
+    <div class="box key frag">
+      <span class="lbl">Real systems use both</span>
+      <p>Asymmetric once, to share a fresh symmetric key safely. Then everything else with the fast symmetric key.</p>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="sub:5.1">48</span> &middot; §5.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="The padlock model">
+    <p class="eyebrow">Part D &middot; key knowledge</p>
+    <h2>Sending a secret with a public key</h2>
+    <div class="graph-card">
+      <svg viewBox="0 0 680 300" role="img" aria-label="Padlock model: Kepler sends an open padlock to Earth; Earth locks the message in a box and sends it back; an eavesdropper copies the box but cannot open it; only Kepler's private key opens it">
+  <defs>
+    <g id="pl-open"><path d="M-9 -2 v-10 a9 9 0 0 1 18 0 v-6" fill="none" stroke-width="4" style="stroke:var(--wb-cover-ink)"/><rect x="-13" y="-2" width="26" height="20" rx="3" style="fill:var(--wb-fill-teal);stroke:var(--wb-cover-ink)" stroke-width="2"/></g>
+    <g id="pl-shut"><path d="M-9 -2 v-8 a9 9 0 0 1 18 0 v8" fill="none" stroke-width="4" style="stroke:var(--wb-cover-ink)"/><rect x="-13" y="-2" width="26" height="20" rx="3" style="fill:var(--wb-fill-teal);stroke:var(--wb-cover-ink)" stroke-width="2"/></g>
+    <g id="pl-key"><circle r="9" fill="none" stroke-width="4" style="stroke:var(--wb-fill-mustard)"/><path d="M9 0 h26 m-8 0 v8 m-8 -8 v6" fill="none" stroke-width="4" style="stroke:var(--wb-fill-mustard)"/></g>
+  </defs>
+  <!-- Earth and Kepler -->
+  <circle cx="70" cy="150" r="46" style="fill:var(--wb-fill-navy)"/>
+  <text x="70" y="156" text-anchor="middle" font-size="17" font-weight="700" style="fill:var(--wb-cover-paper)">Earth</text>
+  <path d="M560 182 a50 50 0 0 1 100 0 z" style="fill:var(--wb-fill-teal)"/>
+  <rect x="556" y="182" width="108" height="10" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)" stroke-width="1.5"/>
+  <text x="610" y="214" text-anchor="middle" font-size="17" font-weight="700" style="fill:var(--wb-cover-ink)">Kepler</text>
+
+  <g class="frag">
+    <path d="M548 90 L140 90" fill="none" stroke-width="2.5" stroke-dasharray="7 6" style="stroke:var(--wb-cover-ink)"/>
+    <path d="M140 90 l12 -7 v14 z" style="fill:var(--wb-cover-ink)"/>
+    <use href="#pl-open" x="345" y="70"/>
+    <text x="345" y="122" text-anchor="middle" font-size="15" style="fill:var(--wb-cover-ink)">1. Kepler hands out open padlocks: its <tspan font-weight="700">public key</tspan></text>
+  </g>
+  <g class="frag">
+    <path d="M140 196 L548 196" fill="none" stroke-width="2.5" style="stroke:var(--wb-cover-ink)"/>
+    <path d="M548 196 l-12 -7 v14 z" style="fill:var(--wb-cover-ink)"/>
+    <rect x="315" y="166" width="60" height="44" rx="4" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)" stroke-width="2"/>
+    <use href="#pl-shut" x="345" y="178"/>
+    <text x="345" y="234" text-anchor="middle" font-size="15" style="fill:var(--wb-cover-ink)">2. Earth snaps one shut on the message and sends it</text>
+  </g>
+  <g class="frag">
+    <path d="M345 240 L345 262" fill="none" stroke-width="2" stroke-dasharray="4 4" style="stroke:var(--wb-fill-rust)"/>
+    <circle cx="300" cy="272" r="9" style="fill:var(--wb-fill-rust)"/>
+    <path d="M286 298 a14 14 0 0 1 28 0 z" style="fill:var(--wb-fill-rust)"/>
+    <text x="324" y="284" font-size="15" style="fill:var(--wb-fill-rust)">3. An eavesdropper copies it &mdash; and can't open it</text>
+  </g>
+  <g class="frag">
+    <use href="#pl-key" x="590" y="256"/>
+    <text x="610" y="40" text-anchor="middle" font-size="15" style="fill:var(--wb-cover-ink)">4. Only Kepler's</text>
+    <text x="610" y="58" text-anchor="middle" font-size="15" font-weight="700" style="fill:var(--wb-cover-ink)">private key opens it</text>
+    <path d="M610 64 L610 128" fill="none" stroke-width="2" stroke-dasharray="4 4" style="stroke:var(--wb-cover-ink)"/>
+  </g>
+</svg>
+
+    </div>
+    <p class="figcap">The secret crosses open space, and no key that unlocks anything is ever sent.</p>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="sub:5.2">48</span> &middot; §5.2</span></button>
+  </section>
+
+  <section class="slide" data-menu="Signing a message">
+    <p class="eyebrow">Part D &middot; key knowledge</p>
+    <h2>Signing a message</h2>
+    <div class="cols">
+      <div>
+        <ol class="steps" id="d5sign">
+          <li><span class="stepno">1</span> Mission Control signs the order with its <b>private</b> key.</li>
+          <li><span class="stepno">2</span> Kepler checks the signature with Mission Control's <b>public</b> key.</li>
+          <li><span class="stepno">3</span> A pass means the order is <b>authentic</b> (it came from Mission Control) and has <b>integrity</b> (not one letter changed).</li>
+        </ol>
+        <button class="reveal-btn" data-target="#d5sign">Next step</button>
+      </div>
+      <div>
+        <div class="box key">
+          <span class="lbl">Which key?</span>
+          <p><b>Locking a secret:</b> the <b>receiver's public</b> key.</p>
+          <p><b>Signing:</b> the <b>sender's private</b> key.</p>
+          <p>Private keys never leave their owner.</p>
+        </div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="sub:5.3">48</span> &middot; §5.3</span></button>
+  </section>
+
+  <section class="slide" data-menu="I do — the new airlock code">
+    <p class="eyebrow">Part E &middot; worked example</p>
+    <h2><span class="phase-tag ido">I do</span> Earth sends Kepler the new airlock code</h2>
+    <ol class="steps" id="d5ido">
+      <li><span class="stepno">1</span> Earth fetches Kepler's <b>public</b> key. It's published, so that's safe.</li>
+      <li><span class="stepno">2</span> Earth locks the code with it and transmits it.</li>
+      <li><span class="stepno">3</span> An eavesdropper copies the transmission. They have the public key too &mdash; but it only locks.</li>
+      <li><span class="stepno">4</span> Kepler unlocks it with its <b>private</b> key.</li>
+      <li class="ans"><span class="stepno">&#10003;</span> The secret crossed open space, and no key was ever sent.</li>
+    </ol>
+    <button class="reveal-btn" data-target="#d5ido">Work it through</button>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="wex:5">49</span> &middot; Part E</span></button>
+  </section>
+
+  <section class="slide" data-menu="We do — Kepler reports back">
+    <p class="eyebrow">Part E &middot; together</p>
+    <h2><span class="phase-tag wedo">We do</span> Kepler sends a secret medical report to Earth</h2>
+    <div class="cols">
+      <div>
+        <div class="qcard">
+          <p class="q">(a) Whose public key does Kepler lock it with?</p>
+          <p class="a"><b>Mission Control's</b> &mdash; the receiver's.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+        <div class="qcard">
+          <p class="q">(b) Who is the only one who can unlock it?</p>
+          <p class="a"><b>Mission Control</b>, with its private key.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+      </div>
+      <div>
+        <div class="qcard">
+          <p class="q">(c) An attacker copies the locked report. Why can't they read it?</p>
+          <p class="a">They can get Mission Control's public key, but it only locks. Unlocking needs Mission Control's private key, which never leaves Earth.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="wd:5.1">49</span> &middot; We do 5.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="You do — practice">
+    <p class="eyebrow">Part F &middot; on your own</p>
+    <h2><span class="phase-tag youdo">You do</span> Practice</h2>
+    <div class="cols">
+      <div>
+        <ol>
+          <li><b>Task 5.1</b> &mdash; public or private, and whose?</li>
+          <li><b>Task 5.2</b> &mdash; the attacker signs a fake order.</li>
+          <li><b>Task 5.3</b> &mdash; why Mission Control's private key stays on Earth.</li>
+        </ol>
+      </div>
+      <div>
+        <div class="box hint">
+          <span class="lbl">Stretch 5.4</span>
+          <p>Why do real systems use slow asymmetric encryption only once, then switch to a fast symmetric key?</p>
+        </div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="prac:5">51</span> &middot; Part F</span></button>
+  </section>
+
+  <section class="slide" data-menu="Mission check — Task 5.1">
+    <p class="eyebrow">Mission check</p>
+    <h2>Check and correct</h2>
+    <table class="tbl">
+      <thead><tr><th>Situation</th><th>Public or private?</th><th>Whose key?</th></tr></thead>
+      <tbody>
+        <tr><td>Earth locks a secret for Kepler</td><td>Public</td><td>Kepler's</td></tr>
+        <tr class="frag"><td>Kepler unlocks Earth's secret</td><td><b>Private</b></td><td><b>Kepler's</b></td></tr>
+        <tr class="frag"><td>Mission Control signs an order</td><td><b>Private</b></td><td><b>Mission Control's</b></td></tr>
+        <tr class="frag"><td>Kepler checks the order's signature</td><td><b>Public</b></td><td><b>Mission Control's</b></td></tr>
+        <tr class="frag"><td>Kepler locks a report for Earth</td><td><b>Public</b></td><td><b>Mission Control's</b></td></tr>
+      </tbody>
+    </table>
+    <div class="box question frag">
+      <span class="lbl">Task 5.2(b)</span>
+      <p>A digital signature protects <b>integrity</b> &mdash; and authenticity: the order is unchanged and really from Mission Control.</p>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="task:5.1">51</span> &middot; Task 5.1</span></button>
+  </section>
+
+  <section class="slide exit-slide" data-menu="Exit ticket">
+    <div class="exit-wrap">
+      <p class="eyebrow">Exit ticket</p>
+      <h1>Before you go&hellip;</h1>
+      <ol>
+        <li>An attacker signs a fake order with their own private key. Why does Kepler's check fail?</li>
+        <li>Which key locks a secret sent to Kepler: Kepler's public key, or Kepler's private key?</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<div class="keyhint"><span class="key">&rarr;</span> reveals then advances &middot; <span class="key">&larr;</span> back &middot; <span class="key">M</span> menu &middot; <span class="key">R</span> reveal &middot; <span class="key">B</span> booklet page &middot; <span class="key">N</span> site nav</div>
+<div class="chrome">
+  <button class="navbtn menubtn" aria-label="Slide menu">&#9776;</button>
+  <button class="navbtn" data-nav="prev" aria-label="Previous slide">&larr;</button>
+  <span class="counter"></span>
+  <button class="navbtn" data-nav="next" aria-label="Next slide">&rarr;</button>
+</div>
+<div class="slidemenu" hidden>
+  <button class="menuclose" aria-label="Close menu">&times;</button>
+  <h2>Lesson 5 &mdash; slide overview</h2>
+  <div class="menugrid"></div>
+</div>
+
+<script src="../../assets/js/deck.js" defer></script>
+</body>
+</html>
