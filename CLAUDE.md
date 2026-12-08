@@ -333,6 +333,11 @@ Optional modules — link only when a deck uses them:
   by row with `li[data-part]`. A worked example sits in `.algo-split`
   (diagram beside steps) so both stay on a 768px-high screen; We Do
   answers carry a finished `svg.algo.sm`.
+  **Every content slide in these decks is `.slide.top`** (title and exit
+  slides excepted): their answers are `display:none` until revealed, so
+  on a centred slide each reveal re-centred the block and moved the
+  question 20–50px. Pinned, the heading never moves. Keep new slides
+  pinned too.
 - `deck.js` also supports two optional behaviours on a `.steps` list:
   `<li data-part="a">` groups steps into parts (once a part has started,
   the other parts' steps are hidden, so each part of a worked example gets
