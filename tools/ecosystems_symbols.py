@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Year 7 Biodiversity & Ecosystems lesson symbols (Lessons 1-11).
+"""Year 7 Biodiversity & Ecosystems lesson symbols (Lessons 1-11) and
+experiment symbols (Experiments 1-5).
 
 Same system as tools/space_symbols.py: each symbol drawn once, every shape
 carries a role, colour for the site and ink for the booklet.
 
     python3 tools/ecosystems_symbols.py [--sheet]
 
-Writes year7-science/bio-ecosystems/img/symbols/lN.svg and
-year7-science/bio-ecosystems/booklet/art/lN-ink.{svg,pdf}.
+Writes year7-science/bio-ecosystems/img/symbols/lN.svg and eN.svg, and
+year7-science/bio-ecosystems/booklet/art/lN-ink.{svg,pdf} and eN-ink.{svg,pdf}.
 """
 import math
 import os
@@ -198,8 +199,80 @@ def lesson11(p):
     p.raw(f'<rect x="20" y="20" width="260" height="260" fill="none" stroke="{ink(p)}" stroke-width="2.6"/>')
 
 
+# Experiments ---------------------------------------------------------
+def exp1(p):
+    """Is yeast alive? A flask of warm sugary yeast has blown up the balloon
+    on its neck: the gas is the sign of respiration."""
+    p.raw(f'<ellipse cx="150" cy="70" rx="44" ry="50" fill="{p.P["warm"]}"{p.edge("warm")} stroke="{ink(p)}" stroke-width="2.4"/>')
+    p.path("M140,118 L160,118 L156,132 L144,132 Z", "warm", f' stroke="{ink(p)}" stroke-width="2"')
+    p.path("M132,132 L168,132 L168,168 L236,270 L64,270 L132,168 Z", "pale", f' stroke="{ink(p)}" stroke-width="3"')
+    p.path("M104,210 L196,210 L236,270 L64,270 Z", "cream")
+    for x, y, r in [(120, 224, 6), (150, 238, 8), (178, 220, 5), (136, 252, 5), (196, 248, 7), (108, 256, 4)]:
+        p.circle(x, y, r, "paper", f' stroke="{ink(p)}" stroke-width="1.6"')
+    stroke(p, "M132,132 L168,132 L168,168 L236,270 L64,270 L132,168 Z", 3)
+
+
+def exp2(p):
+    """Key the schoolyard: a fallen leaf, and the first split of a key."""
+    leaf(p, 28, 250, -48, 200, 52, "deep")
+    stroke(p, "M28,250 L162,101", 2.4, colour=p.P["paper"] if p.mode == "colour" else "#111")
+    for t in (0.3, 0.5, 0.7):
+        x, y = 28 + 134 * t, 250 - 149 * t
+        stroke(p, f"M{x:.0f},{y:.0f} l-5,-26 M{x:.0f},{y:.0f} l26,3", 1.8, colour=p.P["paper"] if p.mode == "colour" else "#111")
+    stroke(p, "M206,92 L206,150 M206,150 L176,214 M206,150 L240,214", 4)
+    p.circle(206, 84, 13, "paper", f' stroke="{ink(p)}" stroke-width="3"')
+    p.circle(176, 232, 18, "mustard")
+    p.circle(240, 232, 18, "warm")
+
+
+def exp3(p):
+    """Quadrat survey: a square frame thrown onto the grass, counting what
+    is inside."""
+    random.seed(3)
+    for _ in range(46):
+        x, y = random.uniform(34, 270), random.uniform(52, 282)
+        stroke(p, f"M{x:.0f},{y:.0f} l-5,-14 M{x:.0f},{y:.0f} l4,-15", 2.2, colour=p.P["deep"] if p.mode == "colour" else "#111")
+    for x, y in [(118, 126), (186, 170), (140, 196)]:
+        for k in range(5):
+            a = math.radians(k * 72)
+            p.circle(x + 9 * math.cos(a), y + 9 * math.sin(a), 6, "mustard")
+        p.circle(x, y, 5, "warm")
+    p.raw(f'<rect x="70" y="80" width="160" height="160" fill="none" stroke="{p.P["cream"] if p.mode == "colour" else "#fff"}" stroke-width="16"/>')
+    p.raw(f'<rect x="70" y="80" width="160" height="160" fill="none" stroke="{ink(p)}" stroke-width="3"/>')
+    p.raw(f'<rect x="62" y="72" width="176" height="176" fill="none" stroke="{ink(p)}" stroke-width="2"/>')
+
+
+def exp4(p):
+    """Beaks and food: a spoon "beak" scoops grains from the tray."""
+    p.path("M30,250 L270,250 L250,284 L50,284 Z", "cream", f' stroke="{ink(p)}" stroke-width="2.4"')
+    random.seed(4)
+    for _ in range(22):
+        x, y = random.uniform(70, 230), random.uniform(256, 276)
+        p.raw(f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="6" ry="3" transform="rotate({random.uniform(-40, 40):.0f} {x:.1f} {y:.1f})" fill="{p.P["pale"]}" stroke="{ink(p)}" stroke-width="1.4"/>')
+    stroke(p, "M250,34 L150,170", 12, colour=ink(p))
+    stroke(p, "M250,34 L150,170", 6, colour=p.P["dark"] if p.mode == "colour" else "#fff")
+    p.raw(f'<ellipse cx="130" cy="196" rx="46" ry="30" transform="rotate(-36 130 196)" fill="{p.P["dark"]}"{p.edge("dark")} stroke="{ink(p)}" stroke-width="2.4"/>')
+    for x, y in [(120, 196), (134, 188), (138, 204), (124, 210), (146, 196)]:
+        p.raw(f'<ellipse cx="{x}" cy="{y}" rx="6" ry="3" fill="{p.P["pale"]}" stroke="{ink(p)}" stroke-width="1.4"/>')
+
+
+def exp5(p):
+    """The rabbit and fox model: two lines that rise and fall in turn, the
+    predator a little behind its prey."""
+    stroke(p, "M40,30 L40,262 L282,262", 4)
+    pts_r = [(40 + i * 8, 170 - 80 * math.sin(i * 0.33)) for i in range(31)]
+    pts_f = [(40 + i * 8, 214 - 34 * math.sin(i * 0.33 - 1.2)) for i in range(31)]
+    d_r = "M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in pts_r)
+    d_f = "M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in pts_f)
+    stroke(p, d_r, 6, colour=p.P["warm"] if p.mode == "colour" else "#111")
+    stroke(p, d_f, 5, dash="10 8", colour=p.P["deep"] if p.mode == "colour" else "#111")
+
+
+EXPERIMENTS = {n: globals()[f"exp{n}"] for n in range(1, 6)}
+
 LESSONS = {n: globals()[f"lesson{n}"] for n in range(1, 12)}
 
 if __name__ == "__main__":
     random.seed(0)
     write_all(LESSONS, "eco", os.path.join(UNIT, "img", "symbols"), os.path.join(UNIT, "booklet", "art"), sys.argv)
+    write_all(EXPERIMENTS, "ecoe", os.path.join(UNIT, "img", "symbols"), os.path.join(UNIT, "booklet", "art"), sys.argv, prefix="e")

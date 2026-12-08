@@ -33,6 +33,7 @@ window.SITEMAP = {
          "g": 1,
          "c": [
           {
+<<<<<<< Updated upstream
            "t": "1C — Adding and Subtracting Positive Integers",
            "h": "year7-mathematics/whole-numbers/1C_Adding_and_Subtracting_Positive_Integers_Slides.html",
            "k": "maths"
@@ -73,6 +74,58 @@ window.SITEMAP = {
            "k": "maths"
           },
           {
+=======
+           "t": "1A — Place Value in Ancient Number Systems",
+           "h": "year7-mathematics/whole-numbers/1A_Place_Value_in_Ancient_Number_Systems_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "1B — Place Value in Hindu-Arabic Numbers",
+           "h": "year7-mathematics/whole-numbers/1B_Place_Value_in_Hindu-Arabic_Numbers_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "1C — Adding and Subtracting Positive Integers",
+           "h": "year7-mathematics/whole-numbers/1C_Adding_and_Subtracting_Positive_Integers_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "1D — Algorithms for Adding and Subtracting",
+           "h": "year7-mathematics/whole-numbers/1D_Algorithms_for_Adding_and_Subtracting_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "1E — Multiplying Small Positive Integers",
+           "h": "year7-mathematics/whole-numbers/1E_Multiplying_Small_Positive_Integers_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "1F — Multiplying Large Positive Integers",
+           "h": "year7-mathematics/whole-numbers/1F_Multiplying_Large_Positive_Integers_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "1G — Dividing Positive Integers",
+           "h": "year7-mathematics/whole-numbers/1G_Dividing_Positive_Integers_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "1H — Estimating and Rounding Positive Integers",
+           "h": "year7-mathematics/whole-numbers/1H_Estimating_and_Rounding_Positive_Integers_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "1I — Order of Operations with Positive Integers",
+           "h": "year7-mathematics/whole-numbers/1I_Order_of_Operations_with_Positive_Integers_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "AL1 — Laws of Arithmetic & Mental Strategies",
+           "h": "year7-mathematics/whole-numbers/AL1_Laws_of_Arithmetic_Slides.html",
+           "k": "maths"
+          },
+          {
+>>>>>>> Stashed changes
            "t": "AL2 — Problem Solving & Modelling",
            "h": "year7-mathematics/whole-numbers/AL2_Problem_Solving_and_Modelling_Slides.html",
            "k": "maths"
@@ -99,57 +152,57 @@ window.SITEMAP = {
          "g": 1,
          "c": [
           {
-           "t": "Lesson 1 · Living or Non-living?",
+           "t": "Lesson 1 — Living or Non-living? | Biodiversity and Ecosystems",
            "h": "year7-science/bio-ecosystems/deck1.html",
            "k": "science"
           },
           {
-           "t": "Lesson 2 · Classification: Levels",
+           "t": "Lesson 2 — Classification: Linnaean Levels | Biodiversity and Ecosystems",
            "h": "year7-science/bio-ecosystems/deck2.html",
            "k": "science"
           },
           {
-           "t": "Lesson 3 · Scientific Names & The Six Kingdoms",
+           "t": "Lesson 3 — Scientific Names and the Six Kingdoms | Biodiversity and Ecosystems",
            "h": "year7-science/bio-ecosystems/deck3.html",
            "k": "science"
           },
           {
-           "t": "Lesson 4 · Dichotomous Keys",
+           "t": "Lesson 4 — Dichotomous Keys | Biodiversity and Ecosystems",
            "h": "year7-science/bio-ecosystems/deck4.html",
            "k": "science"
           },
           {
-           "t": "Lesson 5 · Australian Ecosystems & Biodiversity",
+           "t": "Lesson 5 — Australian Ecosystems and Biodiversity | Biodiversity and Ecosystems",
            "h": "year7-science/bio-ecosystems/deck5.html",
            "k": "science"
           },
           {
-           "t": "Lesson 6 · Food Webs & Energy Flow",
+           "t": "Lesson 6 — Food Webs and Energy Flow | Biodiversity and Ecosystems",
            "h": "year7-science/bio-ecosystems/deck6.html",
            "k": "science"
           },
           {
-           "t": "Lesson 7 · Ecosystem Services",
+           "t": "Lesson 7 — Ecosystem Services | Biodiversity and Ecosystems",
            "h": "year7-science/bio-ecosystems/deck7.html",
            "k": "science"
           },
           {
-           "t": "Lesson 8 · Adaptations",
+           "t": "Lesson 8 — Adaptations | Biodiversity and Ecosystems",
            "h": "year7-science/bio-ecosystems/deck8.html",
            "k": "science"
           },
           {
-           "t": "Lesson 9 · Introduced Species",
+           "t": "Lesson 9 — Introduced Species | Biodiversity and Ecosystems",
            "h": "year7-science/bio-ecosystems/deck9.html",
            "k": "science"
           },
           {
-           "t": "Lesson 10 · Human Impacts on Ecosystems",
+           "t": "Lesson 10 — Human Impacts on Ecosystems | Biodiversity and Ecosystems",
            "h": "year7-science/bio-ecosystems/deck10.html",
            "k": "science"
           },
           {
-           "t": "Lesson 11 · Conservation & Action",
+           "t": "Lesson 11 — Conservation and Action | Biodiversity and Ecosystems",
            "h": "year7-science/bio-ecosystems/deck11.html",
            "k": "science"
           }
@@ -221,6 +274,36 @@ window.SITEMAP = {
          "g": 1,
          "c": [
           {
+           "t": "Experiment 1 — Is Yeast Alive? | Biodiversity and Ecosystems",
+           "h": "year7-science/bio-ecosystems/exp1.html",
+           "k": "science"
+          },
+          {
+           "t": "Experiment 2 — Key the Schoolyard | Biodiversity and Ecosystems",
+           "h": "year7-science/bio-ecosystems/exp2.html",
+           "k": "science"
+          },
+          {
+           "t": "Experiment 3 — Quadrat Survey | Biodiversity and Ecosystems",
+           "h": "year7-science/bio-ecosystems/exp3.html",
+           "k": "science"
+          },
+          {
+           "t": "Experiment 4 — Beaks and Food | Biodiversity and Ecosystems",
+           "h": "year7-science/bio-ecosystems/exp4.html",
+           "k": "science"
+          },
+          {
+           "t": "Experiment 5 — The Rabbit and Fox Model | Biodiversity and Ecosystems",
+           "h": "year7-science/bio-ecosystems/exp5.html",
+           "k": "science"
+          },
+          {
+           "t": "Food Web Lab | Biodiversity and Ecosystems",
+           "h": "year7-science/bio-ecosystems/food-web-lab.html",
+           "k": "science"
+          },
+          {
            "t": "Unit Plan",
            "h": "year7-science/bio-ecosystems/planner.html",
            "k": "science"
@@ -228,6 +311,11 @@ window.SITEMAP = {
           {
            "t": "Research Portfolio Answers",
            "h": "year7-science/bio-ecosystems/portfolio-solutions.html",
+           "k": "science"
+          },
+          {
+           "t": "Quadrat Lab | Biodiversity and Ecosystems",
+           "h": "year7-science/bio-ecosystems/quadrat-lab.html",
            "k": "science"
           },
           {

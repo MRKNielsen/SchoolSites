@@ -61,7 +61,7 @@ def dedupe(svg):
     return _TAG.sub(fix, svg)
 
 
-def write_all(lessons, key, site_dir, book_dir, argv):
+def write_all(lessons, key, site_dir, book_dir, argv, prefix="l"):
     os.makedirs(site_dir, exist_ok=True)
     os.makedirs(book_dir, exist_ok=True)
     rsvg = shutil.which("rsvg-convert")
@@ -72,14 +72,14 @@ def write_all(lessons, key, site_dir, book_dir, argv):
         return dedupe(p.svg(ground=ground_))
 
     for n in lessons:
-        with open(os.path.join(site_dir, f"l{n}.svg"), "w", encoding="utf-8", newline="\n") as f:
+        with open(os.path.join(site_dir, f"{prefix}{n}.svg"), "w", encoding="utf-8", newline="\n") as f:
             f.write(render(n, "colour", False))
-        inkf = os.path.join(book_dir, f"l{n}-ink.svg")
+        inkf = os.path.join(book_dir, f"{prefix}{n}-ink.svg")
         with open(inkf, "w", encoding="utf-8", newline="\n") as f:
             f.write(render(n, "ink", False))
         if rsvg:
             subprocess.run([rsvg, "-f", "pdf", inkf, "-o", inkf[:-4] + ".pdf"], check=True)
-    print(f"wrote {len(lessons)} colour + ink symbols" + ("" if rsvg else " (no rsvg-convert: ink PDFs not rebuilt)"))
+    print(f"wrote {len(lessons)} colour + ink symbols ({prefix}N)" + ("" if rsvg else " (no rsvg-convert: ink PDFs not rebuilt)"))
     if "--sheet" in argv:
         from PIL import Image
         tiles = []

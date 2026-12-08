@@ -251,6 +251,37 @@ Optional modules — link only when a deck uses them:
   spot looks dark until it separates. Student copy:
   `year7-science/separation/chromatography-lab.html`. Live in
   `styleguide/deck-demo.html`; used in Separation deck 16.
+- `assets/css/foodweb.css` + `assets/js/foodweb.js` — food web
+  knock-out (2027 Year 7 interactive, Ecosystems). Markup is one line,
+  `<div class="foodweb"></div>`; the JS draws the web as the booklet does
+  (arrows from the eaten to the eater) with a population bar under every
+  species, 100% = normal. Click a species to *Remove* it or, in *Disease*
+  mode, hold it at 20%; the rest settle season by season. Attributes:
+  `data-web` (`woodland` = Figure 6.2's Victorian woodland, `invaders` =
+  a grassland with the European rabbit and red fox waiting at the side,
+  clicked to bring them in) and `data-controls="simple"` (no mode
+  buttons). **The model**: each species settles towards a target set by
+  the share of its diet still on offer and how hard its predators hit it,
+  relative to the normal web; bandicoots and stone-curlews are naive prey
+  for the fox (hit 2.5 times as hard). It shows directions and rough
+  sizes, not counts — keep the lessons' answers true to it (grasshopper
+  disease: falcons fall, grass rises; rabbit + fox: curlews and
+  bandicoots fall most). Give it a full-width slide. Student copy:
+  `year7-science/bio-ecosystems/food-web-lab.html`. Live in
+  `styleguide/deck-demo.html`; used in Ecosystems decks 6 and 9.
+- `assets/css/quadrat.css` + `assets/js/quadrat.js` — quadrat sampling
+  (2027 Year 7 interactive, Ecosystems). Markup is one line,
+  `<div class="quadsim"></div>`; the JS draws a 15 m by 9 m site of small
+  plant and minibeast symbols, a close-up of the last quadrat, a table of
+  recent throws and the running average species richness, with *Throw a
+  quadrat*, *Throw 10*, *Clear* and *Show the whole site*. Attributes:
+  `data-site` (`oval` | `garden`, the site shown first) and
+  `data-controls="simple"` (no Throw 10 or whole-site buttons). **Each
+  site is built from a fixed seed**, so it is the same every load; only
+  the throws are random. True richness: oval 5, garden 12 (about 2.4 and
+  5 per quadrat on average). Student copy:
+  `year7-science/bio-ecosystems/quadrat-lab.html`. Live in
+  `styleguide/deck-demo.html`; used in Ecosystems Experiment 3.
 - `assets/js/probgfx.js` — the SVG helpers the Year 11 Methods probability
   decks (`year11-methods/chapter-9`, `chapter-10`, `chapter-11`) share: `el()`, `fmt()`,
   `Graph` (axes, grid, curves), `rightAngle()` and the palette constants

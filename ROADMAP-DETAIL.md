@@ -81,10 +81,15 @@ with the unit's 2027 decks where those decks are still to be written.
       green ink and the forged note run up the paper, with two mistakes to
       switch on and distances/Rf for above level. In Separation deck 16
       and `separation/chromatography-lab.html`.
-- [ ] **Quadrat sampling** — random quadrats on a field; estimate the
-      population and compare with the true count. Ecosystems. **M**
-- [ ] **Food web knock-out** — remove a species, watch the others'
-      populations shift. Ecosystems. **M**
+- [x] **Quadrat sampling** — `quadrat.js` (8 Dec 2026). A mown oval and a
+      garden bed (fixed-seed sites, 15 m by 9 m); throw 1 m quadrats at
+      random, see each close up, and compare the average species richness
+      with the whole site. In Ecosystems Experiment 3 and
+      `bio-ecosystems/quadrat-lab.html`.
+- [x] **Food web knock-out** — `foodweb.js` (8 Dec 2026). Remove a
+      species or hold it at 20% with a disease and watch the web settle;
+      a second web brings in rabbits and foxes. In Ecosystems decks 6 and
+      9 and `bio-ecosystems/food-web-lab.html`.
 - [ ] **Forces and motion** — add force arrows, see the net force, watch
       the object speed up or slow down. Forces. **M**
 - [ ] **Projectile range** — angle and speed against range, into the
@@ -137,7 +142,7 @@ booklet's lesson set matches the plan's theory lessons one for one.
 | Particle Model | `particle-model/booklet/Particle_Model_Experiment_Booklet_Yr7` — Mini-lab A (L1), Exps 1–3 (L3, L6, L9), 48 pp | `particle-model/booklet/a5/` — Book 1 L1, 2, 4; Book 2 L5, 7, 8 (56 pp each) |
 | Water Cycle + Resources | `water-resources/booklet/` — Exp 1 Water Cycle in a Bag (L2), Exp 2 Household Energy Audit (L6), 28 pp | `water-resources/booklet/a5/` — L1, 3, 4, 5, 48 pp |
 | Separation | `separation/booklet/` — Exps 1–9 in teaching order, "Separation techniques at a glance", 78 pp | `separation/booklet/a5/` — Book 1 L1, 2, 4, 5, 7 (72 pp); Book 2 L8, 10, 12, 16 (56 pp) |
-| Ecosystems | `bio-ecosystems/booklet/Ecosystems_Experiment_Booklet_Yr7` — Exps 1–5: Is Yeast Alive? (L1), Key the Schoolyard (L4), Quadrat Survey (L5), Beaks and Food (L8), Rabbit and Fox Model (L9), 49 pp | `bio-ecosystems/booklet/a5/` — Book 1 L1–4 (52 pp), Book 2 L5–8 (48 pp), Book 3 L9–11 (36 pp); written fresh in the 2027 lesson shape (`eco-lessons-1/2/3.tex`) from the A4 unit booklet's content |
+| Ecosystems | `bio-ecosystems/booklet/Ecosystems_Experiment_Booklet_Yr7` — Exps 1–5: Is Yeast Alive? (L1), Key the Schoolyard (L4), Quadrat Survey (L5), Beaks and Food (L8), Rabbit and Fox Model (L9), 49 pp | `bio-ecosystems/booklet/a5/` — Book 1 L1–4 (44 pp), Book 2 L5–8 (40 pp), Book 3 L9–11 (32 pp); written fresh in the 2027 lesson shape (`eco-lessons-1/2/3.tex`) from the A4 unit booklet's content |
 | Space | `space/booklet/Space_Experiment_Booklet_Yr7` — Exp 1 Angle of Sunlight (L2), Exp 2 Impact Craters (L5), 27 pp | `space/booklet/a5/` — core book L1–7 (76 pp), above-level book L8–10 (40 pp), generated from the A4 master by the Section 1 trial's rules |
 | Forces | `forces/booklet/Forces_Experiment_Booklet_Yr7` — Exp 1 Everyday Forces (L3), Exp 2 Friction and Mass (L6), Exp 3 Bounce Efficiency (L8), Exp 4 Mechanical Advantage (L10), Exp 5 Measuring g (L13), 63 pp; every answer slot keeps its A4 key (`forces-diagrams.tex`) | `forces/booklet/a5/` — at level: Book 1 L1, 2, 4, 5 (76 pp), Book 2 L7, 9, 12 (52 pp); **Advanced Forces** Book 1 Topics 1–4 (56 pp), Book 2 Topics 5–7 (56 pp). Pilot of the at-level / Advanced split (25 Nov) |
 
@@ -279,6 +284,27 @@ Still to do *(Kodie, 2026-11-24)*:
         Advanced Science Skills topic instead. Still open for S.S.S: lesson
         worksheets for L1, L4, L5, and a recorded (not in-deck) safety quiz
         if the faculty wants marks kept.
+- [ ] **2027 decks for Ecosystems, Forces and Space**, in teaching order,
+      on the A5 lesson books and the experiment booklets. **L**
+  - [x] **Ecosystems done (8 Dec 2026).** `year7-science/bio-ecosystems/`:
+        decks 1–11 rebuilt on Lesson Books 1–3 (`booklet/a5/book1-pages/`,
+        `book2-pages/`, `book3-pages/`) and five experiment decks
+        `exp1.html`–`exp5.html` on the experiment booklet
+        (`booklet/exp-pages/`), each shown beside its lesson on the unit
+        page (E1 with Lesson 1, E2 with 4, E3 with 5, E4 with 8, E5 with 9).
+        Experiment symbols `e1`–`e5.svg` from `tools/ecosystems_symbols.py`
+        (`write_all()` in `unit_symbols_common.py` takes a `prefix` now).
+        Each lesson deck's Going further names its Advanced Ecosystems topic.
+        Unit page rebuilt in 2027 weeks (T2 W9 – T3 W4) with tabs for the
+        three books and the experiment booklet; the old worksheets, quiz,
+        portfolio, profile, 2026 booklet and staff pages are all still
+        linked. Planner: A5 page ranges, deck titles, experiment deck links
+        and notes fixed. `questions.js` unchanged (decks 1–11; the
+        experiment decks quiz their lesson). Two new interactives with
+        student pages: the food web lab and the quadrat lab. Not touched:
+        the A4 `booklet/pages/` images are no longer used by any deck.
+  - [ ] Forces.
+  - [ ] Space.
 
 ### Landed — Forces catch-up summary: deck + workbook (22 Nov 2026)
 
