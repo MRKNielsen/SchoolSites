@@ -6,7 +6,7 @@ says exactly what the slides say. Per lesson:
   1 Numeracy practice  (slide 2)      2 Warm-up            (slide 4)
   3 Lesson intentions  (slide 3)      4 Key idea           (slide 12, summary)
   5 I Do / We Do       (slides 5-8)   6 Problem solving    (slide 10, You Do)
-  7 Textbook practice  (slide 11)
+  7 You Do (textbook practice, slide 11, with the exercise's start page)
 then a two-page review after each unit (new exit-ticket and hinge questions
 in review_questions.py, not the slides' own) and a CAT review of both units: new problem-solving
 questions, three per lesson, in cat_review.py (answers checked at build time).
@@ -218,7 +218,7 @@ def lesson(path, num, of, unit, figs_log):
 
     # 7 textbook practice (slide 11)
     w(r'\Needspace{16\baselineskip}')   # heading + the whole table
-    w(r'\wbpart{7}{Textbook practice}{%s}' % T(S[10].select_one('.lede')))
+    w(r'\wbpart{7}{You Do}{%s}' % T(S[10].select_one('.lede')))
     tb = S[10].select_one('.box')
     rows = []
     for tr in tb.select('tr'):

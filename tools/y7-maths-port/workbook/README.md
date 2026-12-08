@@ -9,7 +9,7 @@ Per lesson, in order: 1 Numeracy practice (slide 2) · 2 Warm-up (slide 4) ·
 3 Lesson intentions (slide 3) · 4 Key idea (slide 12, the summary) · 5 each
 I Do pair (slides 5–8: the worked example in full, then the We Do questions
 with working space) · 6 Problem solving (slide 10, the You Do questions, with
-working space) · 7 Textbook practice (slide 11). After each unit a two-page
+working space) · 7 You Do (slide 11: the textbook exercise, its start page and the Mild/Medium/Spicy table). After each unit a two-page
 review (three exit-ticket questions and one hinge question per lesson); at the
 end a CAT review of both units.
 
@@ -63,3 +63,14 @@ Worked examples are unbreakable boxes so neither version splits one.
 `\teacheranswers` and `\input`s the student file, so every `\ans{}` prints in
 red in the space a student writes in, on the same page. Gitignored — share it
 with staff directly; never commit or link it.
+
+## Textbook pages
+
+Slide 11 of every lesson gives the page its exercise starts on (lede and box
+label), and the workbook's You Do part copies it. The pages are the printed
+page numbers of *Essential Mathematics for the Victorian Curriculum 7*, 3rd
+edition (the chapter PDFs in George's `Textbook chapters` folder): 1C 17 ·
+1D 22 · 1E 28 · 1F 33 · 1G 38 · 1H 45 · 1I 49 · 2A 66 · 2B 72 · 2C 76 · 2D 81 ·
+2E 85 · 2F 90 · 2G 96 · 2H 102 · 2I 111 · 2J 118. New units: find the
+"Exercise nX" heading in the chapter PDF and use the page number printed on
+that page.
