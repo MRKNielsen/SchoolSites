@@ -886,3 +886,28 @@ svg.algo .gstage.on { visibility: visible; }
 svg.algo .dg.now { fill: var(--accent); font-weight: 700; }
 svg.algo .cy.now, svg.algo .cyg.now .cy { font-size: 17px; }
 @media print { svg.algo .gstage { visibility: visible; } }
+/* ---- Blind answers (opt in: <main class="deck answers-blind">) ----
+   Each hidden answer is laid out from the start as a working-space box,
+   its text the same colour as the box, so revealing it only changes the
+   ink colour: nothing moves and the slide can stay vertically centred.
+   Coloured bits inside an answer (bold numbers, an svg.algo) are hidden
+   with it. Trialled on Year 7 Whole Numbers 1C (Dec 2026). */
+.answers-blind {
+  --ws-bg: color-mix(in srgb, var(--accent) 6%, var(--card));
+  --ws-line: color-mix(in srgb, var(--accent) 28%, var(--card));
+}
+.answers-blind .qcard .a,
+.answers-blind .box > .a {
+  display: block; min-height: 2.6em;
+  margin-top: 10px; padding: 8px 12px;
+  background: var(--ws-bg); border: 1.5px dashed var(--ws-line); border-radius: 6px;
+  transition: color .35s ease;
+}
+.answers-blind .qcard .a:not(.shown),
+.answers-blind .box > .a:not(.shown) { color: var(--ws-bg); user-select: none; }
+.answers-blind .qcard .a:not(.shown) *,
+.answers-blind .box > .a:not(.shown) * { color: inherit !important; }
+.answers-blind .qcard .a:not(.shown) svg,
+.answers-blind .box > .a:not(.shown) svg { visibility: hidden; }
+.answers-blind .box > .a.shown { animation: none; }
+@media print { .answers-blind .qcard .a:not(.shown), .answers-blind .box > .a:not(.shown) { color: var(--ink); } .answers-blind .a:not(.shown) svg { visibility: visible; } }

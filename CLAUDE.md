@@ -333,11 +333,20 @@ Optional modules — link only when a deck uses them:
   by row with `li[data-part]`. A worked example sits in `.algo-split`
   (diagram beside steps) so both stay on a 768px-high screen; We Do
   answers carry a finished `svg.algo.sm`.
-  **Every content slide in these decks is `.slide.top`** (title and exit
-  slides excepted): their answers are `display:none` until revealed, so
-  on a centred slide each reveal re-centred the block and moved the
-  question 20–50px. Pinned, the heading never moves. Keep new slides
-  pinned too.
+  **Revealing answers in Year 7 Maths: blind answers** (George's call,
+  8 Dec 2026 — the default for every Year 7 Maths deck, existing and new).
+  `<main class="deck answers-blind">`: each `.qcard .a` / `.box > .a` is
+  laid out from the start as a dashed working-space box with its text in
+  the box's own colour, and revealing it only changes the ink. Slides stay
+  vertically centred and nothing moves when an answer appears. (Before
+  this, a `display:none` answer re-centred the slide on reveal and moved
+  the question 20–50px; pinning every slide with `.slide.top` fixed that
+  but left short slides sitting high on a projector.) Step lists already
+  reserve their space. **Exception:** a slide whose steps page by part
+  (`li[data-part]`, 1F long multiplication) changes height when the part
+  changes, so it alone stays `.slide.top`. Styling is the "Blind answers"
+  block at the end of deck.css; `year7-mathematics/deck.tmpl.html` is
+  opted in.
 - `deck.js` also supports two optional behaviours on a `.steps` list:
   `<li data-part="a">` groups steps into parts (once a part has started,
   the other parts' steps are hidden, so each part of a worked example gets

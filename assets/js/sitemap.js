@@ -10,7 +10,7 @@
      p = PDF
    ============================================================ */
 window.SITEMAP = {
- "generated": "2026-12-07",
+ "generated": "2026-12-08",
  "tree": [
   {
    "t": "Home",
@@ -33,7 +33,6 @@ window.SITEMAP = {
          "g": 1,
          "c": [
           {
-<<<<<<< Updated upstream
            "t": "1C — Adding and Subtracting Positive Integers",
            "h": "year7-mathematics/whole-numbers/1C_Adding_and_Subtracting_Positive_Integers_Slides.html",
            "k": "maths"
@@ -74,58 +73,6 @@ window.SITEMAP = {
            "k": "maths"
           },
           {
-=======
-           "t": "1A — Place Value in Ancient Number Systems",
-           "h": "year7-mathematics/whole-numbers/1A_Place_Value_in_Ancient_Number_Systems_Slides.html",
-           "k": "maths"
-          },
-          {
-           "t": "1B — Place Value in Hindu-Arabic Numbers",
-           "h": "year7-mathematics/whole-numbers/1B_Place_Value_in_Hindu-Arabic_Numbers_Slides.html",
-           "k": "maths"
-          },
-          {
-           "t": "1C — Adding and Subtracting Positive Integers",
-           "h": "year7-mathematics/whole-numbers/1C_Adding_and_Subtracting_Positive_Integers_Slides.html",
-           "k": "maths"
-          },
-          {
-           "t": "1D — Algorithms for Adding and Subtracting",
-           "h": "year7-mathematics/whole-numbers/1D_Algorithms_for_Adding_and_Subtracting_Slides.html",
-           "k": "maths"
-          },
-          {
-           "t": "1E — Multiplying Small Positive Integers",
-           "h": "year7-mathematics/whole-numbers/1E_Multiplying_Small_Positive_Integers_Slides.html",
-           "k": "maths"
-          },
-          {
-           "t": "1F — Multiplying Large Positive Integers",
-           "h": "year7-mathematics/whole-numbers/1F_Multiplying_Large_Positive_Integers_Slides.html",
-           "k": "maths"
-          },
-          {
-           "t": "1G — Dividing Positive Integers",
-           "h": "year7-mathematics/whole-numbers/1G_Dividing_Positive_Integers_Slides.html",
-           "k": "maths"
-          },
-          {
-           "t": "1H — Estimating and Rounding Positive Integers",
-           "h": "year7-mathematics/whole-numbers/1H_Estimating_and_Rounding_Positive_Integers_Slides.html",
-           "k": "maths"
-          },
-          {
-           "t": "1I — Order of Operations with Positive Integers",
-           "h": "year7-mathematics/whole-numbers/1I_Order_of_Operations_with_Positive_Integers_Slides.html",
-           "k": "maths"
-          },
-          {
-           "t": "AL1 — Laws of Arithmetic & Mental Strategies",
-           "h": "year7-mathematics/whole-numbers/AL1_Laws_of_Arithmetic_Slides.html",
-           "k": "maths"
-          },
-          {
->>>>>>> Stashed changes
            "t": "AL2 — Problem Solving & Modelling",
            "h": "year7-mathematics/whole-numbers/AL2_Problem_Solving_and_Modelling_Slides.html",
            "k": "maths"

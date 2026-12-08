@@ -53,7 +53,9 @@ const SKIP_TOP = new Set(["algorithmics", "foundation", "methods", "specialist"]
    fragments that are not standalone pages, and 404.html — GitHub Pages
    serves that one automatically and it is a destination you arrive at by
    accident, not one to offer in a contents list. */
-const SKIP_FILE = /(-payload\.html$)|^404\.html$/;
+/* *.tmpl.html = an unbuilt deck template ({{placeholders}}, asset paths for
+   the folder it will be built into) — never a page to send students to. */
+const SKIP_FILE = /(-payload\.html$)|(\.tmpl\.html$)|^404\.html$/;
 
 /* Third-party exports we link to but never inject into (marimo apps). */
 const OPAQUE_DIRS = new Set(["workbooks", "workbooks-web"]);
