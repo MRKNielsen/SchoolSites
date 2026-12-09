@@ -2169,7 +2169,7 @@ Recap slide to `.exit-slide`) are written down there.
   - [x] **Algebra (Ch 4) + Equations (Ch 9), with one combined workbook**
         *(done 2026-12-09 — George)* 7 + 8 decks and 11 above-level
         Algebra decks, older template normalised by `old2v1.py`. One book
-        for the shared CAT, 92 pages, `questions_algebra_equations.py`,
+        for the shared CAT, 102 pages, `questions_algebra_equations.py`,
         page `algebra/workbook.html` (card on both unit pages). Generator
         now reads slide roles; Fractions book rebuilt (3 wrong figures).
   - [ ] Next units from the same OneDrive folder: Directed Numbers,

@@ -113,7 +113,7 @@ cd .. && python3 ../tools/y7-maths-port/workbook/build_unit_workbook_page.py sta
 
 ## Two units, one book: Algebra & Equations (Dec 2026)
 
-`Algebra_and_Equations_Workbook_Yr7` (4A–4G + 9A–9H, 92 pages) covers both
+`Algebra_and_Equations_Workbook_Yr7` (4A–4G + 9A–9H, 102 pages) covers both
 units because they share one CAT. Two unit specs, one question module:
 
 ```bash
@@ -137,9 +137,11 @@ generator now reads each slide's **role** rather than its position:
 learning intentions, optional numeracy ("Quick-fire"), warm-up, teaching
 slides up to the hinge, You Do (`.box.try`), the answers slide
 (`.youdo-ans`, source of the problem-solving answers), optional textbook
-table, summary, exit. A lesson with no numeracy slide drops that part, and one with no You Do
-practice slide (Algebra and Equations since 9 Dec) drops problem solving:
-these lessons have five parts, ending with the textbook table.
+table, summary, exit. A lesson with no numeracy slide drops that part, and one with no problem-solving
+slide drops that part. Algebra and Equations lessons have six parts: their
+own "You Do · Problem solving" slide (`.box.try` + `.box.answer`) is part 5,
+then the textbook table. Their CAT review questions were rewritten where a
+problem-solving slide asks something close (9 Dec).
 Teaching slides are walked in document order (`walk_ido`, mirrored in
 `export_figs.py`'s FIND — keep `FIGSEL` the same in both): bespoke drawings
 (balance, area, tiles, function machines, value tables…) print as images;

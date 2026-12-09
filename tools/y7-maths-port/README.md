@@ -61,4 +61,6 @@ inside (4E), and 9D's "then × 4" (should be ÷ 4 — George's V1 still has it).
 Those fixes are `fix_algebra_equations.py .` (run after every re-port). Re-ported
 the same day from George's new V1s: the You Do practice and answers slides
 are gone; every deck now ends with the textbook table, as in the other units.
+Re-ported again: each deck gained a "You Do · Problem solving" slide before
+the textbook slide (old2v1 turns its two notes into `.box.try` / `.box.answer`).
 
