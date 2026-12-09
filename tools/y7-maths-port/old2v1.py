@@ -1,0 +1,242 @@
+#!/usr/bin/env python3
+"""Rewrite George's older-generation Year 7 lesson files (Algebra, Equations:
+title, goals, mini-test, I Do | We Do pairs, hinge, You Do with fluency +
+problem solving, textbook, summary, exit) into the V1 shape port_unit.py reads.
+
+  python3 old2v1.py SRC_DIR OUT_DIR UNIT_TITLE OF PAGES_JSON
+
+Writes one V1-shaped file per lesson to OUT_DIR, named so port_unit finds its
+code: "<Unit> - Lesson n - <Title> (<code>) - V1.html". Then run port_unit.py
+on OUT_DIR as usual. Content is untouched: only the slide shell changes, inline
+styles go (except the few V1 markers port_unit keys on), SVG hex colours become
+theme tokens, stacked .fr fractions become MathJax, and the two scripted
+reveals (a "reveal all" button, a table that fills in with its steps) become the
+site's data-answer / data-steps-for forms.
+
+PAGES_JSON: {"4A": 235, ...} start pages for decks with no textbook slide
+(Algebra): a line under the You Do heading gives the page.
+"""
+import re, sys, os, glob, json, html
+from bs4 import BeautifulSoup, NavigableString
+
+SRC, OUT, UNIT, OF = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4])
+PAGES = json.loads(sys.argv[5]) if len(sys.argv) > 5 else {}
+os.makedirs(OUT, exist_ok=True)
+
+KEEP_STYLE = {'margin:12px 0 4px', 'margin:0', 'display:block'}   # V1 markers port_unit reads
+# SVG colours -> a class per role; the colours live in deck.css (".svgc"), so
+# figures follow the theme and the dark scheme, and pages carry no hex
+HEX = {
+    '#33508f': 'accent', '#2456a6': 'accent', '#16263d': 'ink', '#5c6b80': 'muted', '#c23b32': 'neg',
+    '#9a6410': 'warm', '#1e7d56': 'pos', '#6b3fa0': 'alt', '#8a6fc0': 'alt', '#c9d4e2': 'rule',
+    '#eef2fb': 'tint', '#e7f0fb': 'tint', '#cfe0f6': 'tint2', '#f4f0fa': 'alt-tint', '#efe6fb': 'alt-tint',
+    '#c9b7ea': 'alt-tint2', '#fdf1da': 'warm-tint', '#fce6c4': 'warm-tint2', '#fbd6d6': 'neg-tint',
+    '#c9ead9': 'pos-tint', '#ffffff': 'card', '#fff': 'card',
+}
+EMOJI = re.compile('[\U0001F300-\U0001FAFF☀-➿️]')
+
+def mathify(el):
+    """inner of a .fr numerator/denominator -> TeX"""
+    t = el.get_text()
+    return (t.replace('−', '-').replace('×', r'\times ').replace('÷', r'\div ')
+             .replace(' ', ' ').strip())
+
+def tok(c):
+    c = c.strip().lower()
+    if c not in HEX:
+        raise ValueError('svg colour %s has no class' % c)
+    return HEX[c]
+
+def convert(path, n):
+    s = open(path, encoding='utf-8').read()
+    soup = BeautifulSoup(s, 'html.parser')
+    title = soup.title.string
+    m = re.match(r'\s*(Above Level (\d+)|\w+)\s*[—-]\s*(.*?)\s*\|', title)
+    if m.group(2):
+        code = 'AL' + m.group(2)
+        # an above-level deck named for its Year 8 section (8A ...) keeps that in its title
+        tt = re.sub(r'^Above Level \d+\s*—\s*', '', title.split('|')[0]).strip()
+    else:
+        code, tt = m.group(1), m.group(3)
+    deck = soup.find('div', id='deck')
+    for d in deck.find_all('details'):
+        pass
+    # a few styles carry meaning: keep it as a class
+    for el in deck.find_all(style=True):
+        st = el['style']
+        add = []
+        if 'color:var(--youdo)' in st: add.append('c-green')
+        if 'color:var(--red)' in st: add.append('c-red')
+        if el.name == 'span' and 'side' in el.get('class', []):
+            add.append('top' if st.startswith('top') else 'left')
+        if 'grid-template-columns:1fr 1fr 1fr' in st: add.append('three')
+        if add: el['class'] = el.get('class', []) + add
+    # styles: drop all but the V1 markers
+    for el in deck.find_all(style=True):
+        if el.name in ('svg', 'rect', 'circle', 'path', 'line', 'polygon', 'text', 'ellipse', 'g', 'polyline'):
+            continue
+        st = el['style'].strip().rstrip(';')
+        keep = (st == 'margin:0' and 'note' in el.get('class', [])) or \
+               (st == 'display:block' and 'posed' in el.get('class', [])) or st == 'margin:12px 0 4px'
+        if not keep:
+            del el['style']
+    for el in deck.select('div.posed'):
+        el['class'] = ['posed']
+    # SVG: hex colours -> classes (f-<role> fill, s-<role> stroke); the svg gets .svgc
+    for svg in deck.find_all('svg'):
+        if svg.find_parent(class_='wb-banner'):
+            svg.decompose(); continue
+        svg['class'] = svg.get('class', []) + ['svgc']
+        for el in [svg] + svg.find_all(True):
+            cl = []
+            for a, p in (('fill', 'f'), ('stroke', 's')):
+                if el.has_attr(a) and el[a].startswith('#'):
+                    cl.append('%s-%s' % (p, tok(el[a]))); del el[a]
+            if el.has_attr('style'):
+                raise ValueError('svg style in %s' % path)
+            if cl: el['class'] = el.get('class', []) + cl
+            if el.has_attr('font-family'):
+                el['class'] = el.get('class', []) + ['math' if 'STIX' in el['font-family'] else 'sans']
+                del el['font-family']
+    # stacked .fr fractions -> MathJax
+    for fr in deck.select('span.fr'):
+        num, den = fr.select_one('.num'), fr.select_one('.den')
+        fr.replace_with(NavigableString(r'\(\dfrac{%s}{%s}\)' % (mathify(num), mathify(den))))
+    # "reveal all" button (data-show=g) and its .sol[data-reveal=g] spots -> data-answer on their common box
+    for btn in deck.select('button[data-show]'):
+        g = btn['data-show']; spots = deck.select('[data-reveal="%s"]' % g)
+        anc = spots[0]
+        while not all(anc in sp.parents or anc is sp for sp in spots):
+            anc = anc.parent
+        aid = 'rv-%s-%s' % (code.lower(), g)
+        anc['id'] = aid
+        anc['class'] = anc.get('class', []) + ['sol-group']
+        btn['data-answer'] = '#' + aid; del btn['data-show']
+        for sp in spots: del sp['data-reveal']
+    # a data-ans button outside a question card: its answer gets an id
+    for i, btn in enumerate(deck.select('button.reveal-btn[data-ans]')):
+        if btn.find_parent(class_='qcard'): continue
+        a_ = btn.find_next_sibling(class_='a')
+        if a_ is None or btn.find_parent(class_='note') and 'Answers' in (btn.find_parent(class_='note').h3 or btn).get_text(): continue
+        aid = 'ans-%s-x%d' % (code.lower(), i)
+        a_['id'] = aid; btn['data-answer'] = '#' + aid; del btn['data-ans']
+    # a table that fills in with its steps -> data-steps-for + .gstage cells
+    for td in deck.select('td.sol[data-sync]'):
+        sid, st = td['data-sync'], td['data-st']
+        tb = td.find_parent('table'); tb['data-steps-for'] = '#' + sid
+        inner = ''.join(str(c) for c in td.contents)
+        td.clear(); td.append(BeautifulSoup('<span class="gstage" data-stage="%s">%s</span>' % (st, inner), 'html.parser'))
+        td['class'] = [c for c in td['class'] if c != 'sol'] or None
+        if td['class'] is None: del td['class']
+        del td['data-sync'], td['data-st']
+    for tr in deck.select('tr.eqhi'):
+        del tr['class']
+        if tr.has_attr('data-sync'): del tr['data-sync']
+
+    secs = deck.find_all('section', recursive=False)
+    # title: lesson pill first, emoji out of pills, h1 without the code
+    t0 = secs[0]
+    for p in t0.select('.pill'):
+        txt = EMOJI.sub('', p.get_text()).replace(' ', ' ').strip()
+        p.string = txt
+    hm = t0.select_one('.head-meta')
+    pill = soup.new_tag('span', attrs={'class': 'pill'})
+    pill.string = 'Above level' if code.startswith('AL') else 'Lesson %d of %d' % (n, OF)
+    hm.insert(0, pill)
+    h1 = t0.h1
+    h1.string = re.sub(r'^\s*(Above Level \d+|\w+)\s*·\s*', '', ' '.join(h1.get_text(' ').split()))
+
+    for sec in secs[1:]:
+        h2 = sec.find('h2')
+        h2t = h2.get_text() if h2 else ''
+        # notes with no colour: the slide decides what they are
+        for nt in sec.select('div.note'):
+            cl = nt['class']
+            if cl == ['note']:
+                h3 = nt.find('h3'); h = h3.get_text() if h3 else ''
+                if 'Problem Solving' in h:
+                    nt['style'] = 'border-left:5px solid var(--youdo);max-width:1180px;width:100%;margin:0 auto'
+                elif h.strip().startswith('Answers'):
+                    nt['style'] = 'margin:10px auto 0;max-width:1180px;width:100%'
+                elif nt.get('style') == 'margin:0':
+                    pass                                    # a hinge option
+                else:
+                    nt['class'] = ['note', 'accent']
+            elif 'purple' in cl:
+                nt['class'] = ['note', 'accent']
+        # You Do with a long fluency list: fluency full width in columns, problem solving under it
+        fl = [nt for nt in sec.select('div.note') if nt.h3 and 'Fluency' in nt.h3.get_text()]
+        if fl:
+            cols = fl[0].find_parent('div', class_='cols')
+            if cols is not None:
+                cols.unwrap()
+            sec['class'] = sec.get('class', []) + ['top', 'youdo-fl']
+            # the worked answers get a slide of their own: on one slide with the
+            # questions they push everything off the bottom
+            ans = [nt for nt in sec.select('div.note') if nt.h3 and nt.h3.get_text().strip().startswith('Answers')]
+            if ans:
+                ex = re.sub(r'^\s*You Do\s*', '', h2t).strip()
+                ns = BeautifulSoup('<section class="slide top"><div class="eyebrow">Independent practice &middot; <b>Answers</b></div>'
+                                   '<h2><span class="phase-tag youdo">You Do</span> Answers &mdash; %s</h2></section>' % html.escape(ex), 'html.parser').section
+                a_ = ans[0].extract()
+                inner = a_.select_one('.a')
+                if inner is not None:      # one line per question: "(a) E  (b) N  (c) E"
+                    h = re.sub(r'<br/?>\s*\(', ' &nbsp; (', inner.decode_contents(formatter='html'))
+                    inner.clear(); inner.append(BeautifulSoup(h, 'html.parser'))
+                ns['class'] = ns['class'] + ['youdo-ans']
+                ns.append(a_)
+                sec.insert_after(ns)
+        if 'textbook' in h2t.lower() and sec.select_one('table'):
+            textbook(sec, soup, code)
+        if sec.get('class') and 'exit-slide' in sec['class']:
+            exit_slide(sec, soup)
+        if h2 and h2.select_one('.phase-tag.youdo') and 'Exercise' in h2t and code in PAGES:
+            p = soup.new_tag('p', attrs={'class': 'lede'})
+            p.append(BeautifulSoup('Textbook: Exercise&nbsp;%s starts on <b>page&nbsp;%d</b>.' % (code, PAGES[code]), 'html.parser'))
+            h2.insert_after(p)
+
+    tag = soup.select_one('.lessontag')
+    out = soup.decode(formatter='html').replace('<br/>', '<br>').replace('data-ans=""', 'data-ans')
+    out = re.sub(r'<title>.*?</title>', '<title>%s &mdash; %s | Year 7 %s</title>' % (code, html.escape(tt), html.escape(UNIT)), out, flags=re.S)
+    name = '%s - Lesson %d - %s (%s) - V1.html' % (UNIT, n, re.sub(r'[^\w ]', '', tt), code)
+    open(os.path.join(OUT, name), 'w', encoding='utf-8').write(out)
+    return code, name
+
+def textbook(sec, soup, code):
+    tb = sec.select_one('table')
+    rows = tb.find_all('tr')
+    body = ''.join('<tr>%s</tr>' % ''.join('<td>%s</td>' % ''.join(str(c) for c in td.contents) for td in r.find_all('td')) for r in rows[1:])
+    note = tb.find_parent('div', class_='note')
+    mini = note.find_all('div')[-1] if note.find_all('div') else None
+    new = BeautifulSoup(
+        '<div class="note" style="border-left:5px solid var(--amber)"><h3>&#128218; Cambridge textbook &mdash; Exercise %s</h3>'
+        '<table class="tbx"><tr><th>Exercise %s</th><th style="color:var(--youdo)">Mild</th><th style="color:var(--amber)">Medium</th>'
+        '<th style="color:var(--red)">Spicy &#127798;</th></tr>%s</table>'
+        '<div style="font-size:14.5px;color:var(--muted);margin-top:6px">%s</div></div>'
+        % (code, code, body, ''.join(str(c) for c in mini.contents) if mini else ''), 'html.parser')
+    note.replace_with(new)
+    lede = sec.select_one('p.lede')
+    lede.clear(); lede.append(BeautifulSoup('Work through Exercise&nbsp;%s at your level &mdash; start on Mild, then push up.' % code, 'html.parser'))
+
+def exit_slide(sec, soup):
+    w = sec.select_one('.exit-wrap')
+    key = w.select_one('.note-key')
+    kt = ''.join(str(c) for c in key.contents)
+    kt = re.sub(r'^\s*Key:\s*', '', kt)
+    nxt = ''
+    mm = re.search(r'\s*Next:(.*)$', kt, re.S)
+    if mm:
+        nxt, kt = mm.group(1).strip(), kt[:mm.start()]
+    kt = re.sub(r'(?:(?<=^)|(?<=\s)|(?<=&nbsp;))(\d)\)\s*', r'<b>\1.</b> ', kt.strip())
+    h2 = w.find('h2'); h2.clear(); h2.append(BeautifulSoup('&#127919; Before you go', 'html.parser'))
+    eb = soup.new_tag('div', attrs={'class': 'eyebrow'}); eb.string = 'Exit ticket'; h2.insert_before(eb)
+    key.replace_with(BeautifulSoup(
+        '<div style="margin-top:10px"><button class="reveal-btn" data-ans>Show key</button>'
+        '<div class="a" style="text-align:left;display:none">%s</div></div>%s'
+        % (kt, ('<p class="start-hint">Next: %s</p>' % nxt) if nxt else ''), 'html.parser'))
+
+files = sorted(glob.glob(os.path.join(SRC, '*.html')),
+               key=lambda f: [int(x) if x.isdigit() else x for x in re.split(r'(\d+)', os.path.basename(f))])
+for f in files:
+    mm = re.search(r'(?:Lesson|Above Level) (\d+)', os.path.basename(f))
+    print(convert(f, int(mm.group(1))))

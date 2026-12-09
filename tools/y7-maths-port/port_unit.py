@@ -7,7 +7,7 @@ import re, sys, os, html, glob, collections, json
 CFG = json.load(open(sys.argv[1])); SRC, OUT = sys.argv[2], sys.argv[3]
 UNIT = CFG['unit']
 
-NOTE_MAP = {'accent': 'key', 'blue': 'key', 'flag': 'flag'}
+NOTE_MAP = {'accent': 'key', 'blue': 'key', 'flag': 'flag', 'purple': 'key'}
 HEX_TOKEN = {'#0f766e': 'accent', '#0b5e57': 'accent', '#9a6410': 'warm', '#c23b32': 'neg',
              '#1e7d56': 'pos', '#16263d': 'ink', '#2456a6': 'accent', '#33508f': 'accent'}
 
@@ -193,8 +193,8 @@ def convert_body(b, code):
     # ---- posed example -> .box.question ----
     def posed(m, inner):
         mm = re.match(r'\s*<span class="lbl">(.*?)</span>\s*(?:<br>)?\s*(.*?)\s*$', inner, re.S)
-        if not mm:
-            raise ValueError('posed without lbl in ' + code)
+        if not mm:            # an unlabelled example (Algebra above-level decks)
+            return '<div class="box question"><p><b>%s</b></p></div>' % inner.strip()
         return '<div class="box question"><span class="lbl">%s</span><p><b>%s</b></p></div>' % (mm.group(1), mm.group(2))
     b = sub_divs(b, r'<div class="posed"[^>]*>', posed)
 
@@ -271,7 +271,7 @@ def convert_body(b, code):
     b = re.sub(r'<div class="(eyebrow|subtitle|start-hint)">(.*?)</div>', r'<p class="\1">\2</p>', b, flags=re.S)
     b = re.sub(r'<div class="figcap">(.*?)</div>', r'<p class="figcap">\1</p>', b, flags=re.S)
     b = b.replace('<button class="reveal-btn" data-ans>', '<button class="reveal-btn">')
-    b = re.sub(r'data-steps="(\w+)"', r'data-target="#\1"', b)
+    b = re.sub(r'data-steps="([\w-]+)"', r'data-target="#\1"', b)
     # "renumber" maps George's lesson labels (e.g. 4i, 4ii) to the site's 1..N
     b = re.sub(r'<span class="pill">Lesson (\w+)(?: of \d+)?</span>', lambda m: '<span class="pill">Lesson %s of %d</span>' % (CFG.get('renumber', {}).get(m.group(1), m.group(1)), CFG['of']), b)
     b = b.replace('<span class="pill">Above level</span>', '<span class="pill pill-ext">Above level</span>')

@@ -50,7 +50,7 @@ else:
     from cat_review import QUESTIONS as CATQ
 
 # ---------------------------------------------------------------- HTML -> LaTeX
-SPECIAL = {'&': r'\&', '%': r'\%', '$': r'\$', '#': r'\#', '_': r'\_', '{': r'\{', '}': r'\}',
+SPECIAL = {'√': r'\(\surd\)', '&': r'\&', '%': r'\%', '$': r'\$', '#': r'\#', '_': r'\_', '{': r'\{', '}': r'\}',
            '~': r'\textasciitilde{}', '^': r'\textasciicircum{}', '\\': r'\textbackslash{}'}
 EMOJI = re.compile('[\U0001F300-\U0001FAFF\u2600-\u27BF\uFE0F]')
 
@@ -73,7 +73,30 @@ def tex(node, skip=()):
     cls = node.get('class', [])
     if node.name in ('button', 'script', 'details') or 'stepno' in cls or any(c in cls for c in skip):
         return ''
+    kids = [c for c in node.children if isinstance(c, Tag)]
+    if 'vwork' in cls:      # lhs / rhs pairs, aligned on =
+        rows = [(tex(a, skip).strip(), tex(b, skip).strip()) for a, b in zip(kids[0::2], kids[1::2])]
+        return '\\begin{tabular}[t]{@{}r@{\\,}l@{}}' + '\\\\'.join('%s & %s' % r for r in rows) + '\\end{tabular}'
+    if 'solve' in cls:      # l / r rows with the operation done to both sides between them
+        rows, cur = [], None
+        for k in kids:
+            kc = k.get('class', [])
+            if 'l' in kc: cur = [tex(k, skip).strip(), '', '']; rows.append(cur)
+            elif 'r' in kc and cur: cur[1] = tex(k, skip).strip()
+            elif 'op' in kc and cur: cur[2] = r'{\color{Muted}\small(%s both sides)}' % tex(k, skip).strip()
+        return '\\begin{tabular}[t]{@{}r@{\\,}l@{\\quad}l@{}}' + '\\\\'.join('%s & %s & %s' % tuple(r) for r in rows) + '\\end{tabular}'
+    if 'fbox' in cls or ('in' in cls and node.parent is not None and 'house' in node.parent.get('class', [])):
+        return r'\fbox{%s}' % ''.join(tex(c, skip) for c in node.children).strip()
+    if 'fop' in cls:
+        ar = r'$\leftarrow$' if 'undo' in (node.parent.get('class', []) if node.parent is not None else []) else r'$\rightarrow$'
+        return r' %s %s %s ' % (ar, ''.join(tex(c, skip) for c in node.children).strip(), ar)
+    if 'flow' in cls:
+        return r'\par\smallskip %s\par\smallskip ' % ''.join(tex(c, skip) for c in node.children).strip()
+    if 's4' in cls:
+        n4 = node.find('span', class_='n')
+        return r'\textbf{%s.} %s\newline ' % (esc(n4.get_text()) if n4 else '', ''.join(tex(c, skip) for c in node.children if c is not n4).strip())
     inner = ''.join(tex(c, skip) for c in node.children)
+    if 'var' in cls: return r'\textit{%s}' % inner
     n = node.name
     if n in ('b', 'strong'): return r'\textbf{%s}' % inner
     if n in ('i', 'em'): return r'\emph{%s}' % inner
@@ -90,6 +113,7 @@ def tex(node, skip=()):
 def clean(s):
     s = re.sub(r'[ \t\r\n]+', ' ', s)
     s = re.sub(r'(\\newline\s*)+$', '', s.strip())
+    s = re.sub(r'^(\\newline\s*)+', '', s)
     return s.replace(' \n', '\n')
 
 def T(node, skip=()):
@@ -145,9 +169,9 @@ def has_figure(a):
 
 def steps_tex(ul):
     items = []
-    for li in ul.find_all('li', recursive=False):
+    for i, li in enumerate(ul.find_all('li', recursive=False)):
         no = li.find('span', class_='stepno')
-        n = no.get_text(strip=True) if no else ''
+        n = no.get_text(strip=True) if no else str(i + 1)
         items.append(r'\step{%s}{%s}' % (esc(n), T(li)))
     return '\\begin{steplist}\n' + '\n'.join(items) + '\n\\end{steplist}\n'
 
@@ -168,135 +192,161 @@ def table_tex(t):
     out.append(r'\end{tabular}\end{center}')
     return '\n'.join(out)
 
-def single_slide(s, figs, w):
-    """a teaching slide that isn't an I Do | We Do pair (Fractions' "Compare: two
-    models" and "Build: concrete → pictorial → abstract"): its boxes and figures
-    in a box titled by the slide's tag, then any question card as a We Do"""
-    tag = s.select_one('h2 .phase-tag')
-    w(r'\begin{ido}[%s]' % (T(tag).upper() if tag else 'I DO'))
-    qs = []
-    def walk(el):
-        for ch in el.find_all(recursive=False):
-            c = ch.get('class', [])
-            if 'qcard' in c: qs.append(ch)
-            elif 'box' in c and 'question' in c: w(r'\example{%s}{%s}' % (lbl(ch), body(ch)))
-            elif 'box' in c: w(r'\method{%s}{%s}' % (lbl(ch), body(ch)))
-            elif 'graph-card' in c:
-                cap = ch.find('span', class_='lbl', recursive=False)
-                if cap: w(r'{\centering\small\headfont\bfseries\color{Muted}%s\par}' % T(cap))
-                w(figs.next(fig_width(ch)) + figcap(ch))
-            elif ch.name == 'div': walk(ch)
-    walk(s)
-    w(r'\end{ido}')
-    if qs:
-        w(r'\begin{wedo}')
-        for q in qs:
-            a = q.select_one('.a')
-            w(r'\wedoq{%s}{%s}{%s}' % (T(q.select_one('.q')), answer_tex(a, figs), '5.6cm' if has_figure(a) else '3.1cm'))
-        w(r'\end{wedo}')
+# components that print as pictures of the slide (exported by export_figs.py in
+# the same order): the site's figures, and the Algebra / Equations components
+FIGSEL = ('.graph-card, .balance-card, .area-card, .rectfig, .fmachine, .tiles, '
+          'table.vtable, .exprbig, .moves, .lr, .subjbox, '
+          '.steps4, .attempt, .work, .sq, .anlegend')
+
+FIGCLS = {x.strip().split('.')[-1] for x in FIGSEL.split(',')}
+def is_fig(el):
+    c = set(el.get('class', []))
+    return bool(c & FIGCLS) and (el.name != 'table' or 'vtable' in c or 'graph-card' in c)
+
+def role(s):
+    h2 = s.find('h2'); h = h2.get_text(' ') if h2 else ''
+    if 'exit-slide' in s.get('class', []): return 'exit'
+    if 'Quick-fire' in h: return 'num'
+    if 'Learning intentions' in h: return 'li'
+    if 'Hinge question' in h: return 'hinge'
+    if 'Required textbook' in h: return 'tb'
+    if s.select_one('.box.try'): return 'yd'
+    if 'youdo-ans' in s.get('class', []): return 'ans'
+    return ''
+
+def walk_ido(el, figs, w, qs, code):
+    """an I Do column (or a single teaching slide), in document order"""
+    for ch in el.find_all(recursive=False):
+        c = ch.get('class', [])
+        if ch.name in ('span', 'button', 'details', 'h2') or 'eyebrow' in c: continue
+        if 'qcard' in c: qs.append(ch); continue
+        if is_fig(ch):
+            cap = ch.find('span', class_='lbl', recursive=False)
+            if cap: w(r'{\centering\small\headfont\bfseries\color{Muted}%s\par}' % T(cap))
+            w(figs.next(fig_width(ch)) + figcap(ch)); continue
+        if 'wexq' in c or 'given' in c:
+            w(r'\par\smallskip{\large\bfseries %s\par}\smallskip' % T(ch)); continue
+        if 'box' in c and 'question' in c: w(r'\example{%s}{%s}' % (lbl(ch), body(ch)))
+        elif 'box' in c: w(r'\method{%s}{%s}' % (lbl(ch), body(ch)))
+        elif 'algo-split' in c:
+            f = figs.next(fig_width(ch.select_one('.graph-card')))
+            w(r'\algosplit{%s}{%s}' % (f, steps_tex(ch.select_one('.steps'))))
+        elif 'steps' in c: w(steps_tex(ch))
+        elif ch.name == 'table': w(table_tex(ch))
+        elif ch.name == 'div' and ch.find(True): walk_ido(ch, figs, w, qs, code)
+        elif T(ch): w(T(ch) + r'\par')
 
 def lesson(path, num, of, unit, figs_log):
     soup = BeautifulSoup(open(path, encoding='utf-8').read(), 'html.parser')
     S = soup.select('main > section')
-    assert len(S) >= 12, path      # 3 or more teaching slides
-    # by place: the last five are hinge, problem solving, textbook, summary, exit
-    HING, YD, TB, SUMM, EXITS = S[-5], S[-4], S[-3], S[-2], S[-1]
+    R = [role(s) for s in S]
     code = re.match(r'(\w+?)_', os.path.basename(path)).group(1)
+    get = lambda r: S[R.index(r)] if r in R else None
+    NUM, LI, HING, YD, TB, EXITS = get('num'), get('li'), get('hinge'), get('yd'), get('tb'), get('exit')
+    ANS = get('ans') or YD
+    SUMM = S[R.index('exit') - 1]
+    warm = max(R.index('li'), R.index('num') if NUM else 0) + 1
+    WARM, TEACH = S[warm], S[warm + 1:R.index('hinge')]
+    assert LI and HING and (YD or TB) and EXITS, (path, R)
     figs = Figs(code)
     title = T(S[0].h1); sub = T(S[0].select_one('.subtitle'))
     L = []
     w = L.append
+    part = [0]
+    def wbpart(t, lead):
+        part[0] += 1
+        return r'\wbpart{%d}{%s}{%s}' % (part[0], t, lead)
     w('\n%% ======================== %s ========================' % code)
     w(r'\lessonopener{%d}{%d}{%s}{%s}{%s}{%s}' % (num, of, code, title, sub, unit))
 
-    # 1 numeracy (slide 2)
-    w(r'\wbpart{1}{Numeracy practice}{%s}' % T(S[1].select_one('.cue')))
-    cols = S[1].select_one('.cols').find_all('div', recursive=False)
-    for c in cols:
-        w(r'\numhead{%s}' % T(c.h3))
-        w(r'\begin{quickrow}[4]')
-        for q in c.select('.qcard'):
-            w(r'\quick{%s}{%s}' % (T(q.select_one('.q')), T(q.select_one('.a'))))
-        w(r'\end{quickrow}')
+    # numeracy (V1 decks only)
+    if NUM:
+        w(wbpart('Numeracy practice', T(NUM.select_one('.cue'))))
+        cols = NUM.select_one('.cols').find_all('div', recursive=False)
+        for c in cols:
+            w(r'\numhead{%s}' % T(c.h3))
+            w(r'\begin{quickrow}[4]')
+            for q in c.select('.qcard'):
+                w(r'\quick{%s}{%s}' % (T(q.select_one('.q')), T(q.select_one('.a'))))
+            w(r'\end{quickrow}')
 
-    # 2 warm-up (slide 4)
-    w(r'\wbpart{2}{Warm-up}{%s}' % T(S[3].select_one('.cue')))
-    w(r'\begin{quickrow}[%d]' % (5 if len(S[3].select('.qcard')) == 5 else 4))
-    for q in S[3].select('.qcard'):
+    # warm-up
+    wq = WARM.select('.qcard')
+    w(wbpart('Warm-up', T(WARM.select_one('.cue'))))
+    w(r'\begin{quickrow}[%d]' % (5 if len(wq) == 5 else 4))
+    for q in wq:
         w(r'\quick{%s}{%s}' % (T(q.select_one('.q')), T(q.select_one('.a'))))
     w(r'\end{quickrow}')
 
-    # 3 lesson intentions (slide 3)
-    w(r'\wbpart{3}{Lesson intentions}{}')
-    b = S[2].select('.box')
+    # lesson intentions
+    w(wbpart('Lesson intentions', ''))
+    b = LI.select('.box')
     w(r'\intentions{%s}{%s}{%s}{%s}' % (lbl(b[0]), body(b[0]), lbl(b[1]), body(b[1])))
 
-    # 4 key idea (slide 12: the whole idea on one page)
-    w(r'\wbpart{4}{Key idea}{%s}' % T(SUMM.h2))
+    # key idea (the summary slide)
+    w(wbpart('Key idea', T(SUMM.h2)))
     sb = SUMM.select('.cols .box')
     w(r'\keyidea{%s}{%s}{%s}{%s}' % (lbl(sb[0]), body(sb[0]), lbl(sb[1]), body(sb[1])))
     for tb in SUMM.find_all('div', class_='box', recursive=False):
         w(r'\trap{%s}{%s}' % (lbl(tb), body(tb)))
 
-    # 5 I Do / We Do (slides 5-8)
-    w(r'\wbpart{5}{I Do, then We Do}{}')
-    for s in S[4:-5]:
+    # I Do / We Do: every teaching slide
+    w(wbpart('I Do, then We Do', ''))
+    for s in TEACH:
         eb = T(s.select_one('.eyebrow')); h = T(s.h2, skip=('phase-tag',))
         w(r'\pairhead{%s}{%s}' % (eb, h))
-        if not s.select_one('.cols.split'):
-            single_slide(s, figs, w)
-            continue
-        ido, wedo = s.select_one('.cols.split').find_all('div', recursive=False)
-        w(r'\begin{ido}')
-        for el in ido.find_all(recursive=False):
-            c = el.get('class', [])
-            if el.name in ('span', 'button'): continue
-            if 'box' in c and 'question' in c:
-                w(r'\example{%s}{%s}' % (lbl(el), body(el)))
-            elif 'box' in c:
-                w(r'\method{%s}{%s}' % (lbl(el), body(el)))
-            elif 'graph-card' in c:
-                w(figs.next(fig_width(el)) + figcap(el))
-            elif 'algo-split' in c:
-                f = figs.next(fig_width(el.select_one('.graph-card')))
-                w(r'\algosplit{%s}{%s}' % (f, steps_tex(el.select_one('.steps'))))
-            elif 'steps' in c:
-                w(steps_tex(el))
-            elif el.name == 'table':
-                w(table_tex(el))
-            else:
-                raise ValueError('I Do block %s in %s' % (c, code))
-        w(r'\end{ido}')
-        w(r'\begin{wedo}')
-        for q in wedo.select('.qcard'):
-            a = q.select_one('.a')
-            big = has_figure(a)
-            w(r'\wedoq{%s}{%s}{%s}' % (T(q.select_one('.q')), answer_tex(a, figs), '5.6cm' if big else '3.1cm'))
-        w(r'\end{wedo}')
-        for tb in s.find_all('div', class_='box', recursive=False):
-            w(r'\tip{%s}{%s}' % (lbl(tb), body(tb)))
+        qs = []
+        split = s.select_one('.cols.split')
+        if split:
+            ido, wedo = split.find_all('div', recursive=False)
+            w(r'\begin{ido}')
+            walk_ido(ido, figs, w, qs, code)
+            w(r'\end{ido}')
+            qs += wedo.select('.qcard')
+        else:
+            tag = s.select_one('h2 .phase-tag')
+            w(r'\begin{ido}[%s]' % (T(tag).upper() if tag else 'I DO'))
+            walk_ido(s, figs, w, qs, code)
+            w(r'\end{ido}')
+        if qs:
+            w(r'\begin{wedo}')
+            for q in qs:
+                a = q.select_one('.a')
+                w(r'\wedoq{%s}{%s}{%s}' % (T(q.select_one('.q')), answer_tex(a, figs), '5.6cm' if has_figure(a) else '3.1cm'))
+            w(r'\end{wedo}')
+        if split:
+            for tb in s.find_all('div', class_='box', recursive=False):
+                w(r'\tip{%s}{%s}' % (lbl(tb), body(tb)))
     assert figs.k == figs_log.get(code, figs.k), (code, figs.k)
 
-    # 6 problem solving (slide 10: the You Do questions, worked solutions as answers)
-    yd = YD
-    ydq = [T(li) for li in yd.select('.box.try ol > li')]
-    yda = split_numbered(yd.select_one('.box.answer .a'), len(ydq))
-    ydall = T(yd.select_one('.box.answer .a'))
-    w(r'\Needspace{15\baselineskip}')   # heading + first question and its space
-    w(r'\wbpart{6}{Problem solving}{%s}' % T(yd.h2.find_next_sibling('p')) if yd.h2.find_next_sibling('p') else r'\wbpart{6}{Problem solving}{Show your working.}')
-    for i, q in enumerate(ydq, 1):
-        a = yda[i - 1] if yda else (ydall if i == 1 else '')
-        w(r'\psq{%d}{%s}{%s}' % (i, q, a))
+    # problem solving (the You Do questions, worked solutions as answers); not every deck has them
+    ydq, yda, ydall = [], None, ''
+    if YD:
+        ydq = [T(li) for li in YD.select('.box.try ol > li')]
+        aa = ANS.select_one('.box.answer .a')
+        yda = split_numbered(aa, len(ydq))
+        ydall = T(aa)
+        lead = YD.h2.find_next_sibling('p')
+        w(r'\Needspace{15\baselineskip}')   # heading + first question and its space
+        w(wbpart('Problem solving', T(lead) if lead is not None and 'lede' not in lead.get('class', []) else 'Show your working.'))
+        for i, q in enumerate(ydq, 1):
+            a = yda[i - 1] if yda else (ydall if i == 1 else '')
+            w(r'\psq{%d}{%s}{%s}' % (i, q, a))
 
-    # 7 textbook practice (slide 11)
-    w(r'\Needspace{16\baselineskip}')   # heading + the whole table
-    w(r'\wbpart{7}{You Do}{%s}' % T(TB.select_one('.lede')))
-    tb = TB.select_one('.box')
-    rows = []
-    for tr in tb.select('tr'):
-        cells = [T(c) for c in tr.find_all(['th', 'td'])]
-        rows.append(' & '.join(cells))
-    w(r'\textbooktable{%s}{%s}{%s}' % (lbl(tb), ' \\\\ '.join(rows[1:]), T(tb.select_one('.mini'))))
+
+    # You Do: the textbook exercise (a table of levels where the deck has one)
+    if TB:
+        w(r'\Needspace{16\baselineskip}')   # heading + the whole table
+        w(wbpart('You Do', T(TB.select_one('.lede'))))
+        tb = TB.select_one('.box')
+        rows = []
+        for tr in tb.select('tr'):
+            cells = [T(c) for c in tr.find_all(['th', 'td'])]
+            rows.append(' & '.join(cells))
+        w(r'\textbooktable{%s}{%s}{%s}' % (lbl(tb), ' \\\\ '.join(rows[1:]), T(tb.select_one('.mini'))))
+    elif YD is not None and YD.select_one('p.lede'):
+        w(r'\Needspace{5\baselineskip}')
+        w(wbpart('You Do', T(YD.select_one('p.lede'))))
 
     # for the reviews
     ex = EXITS

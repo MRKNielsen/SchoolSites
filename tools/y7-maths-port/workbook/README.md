@@ -110,3 +110,41 @@ cd .. && python3 ../tools/y7-maths-port/workbook/build_unit_workbook_page.py sta
   (images), and two "Example 16 3¼"-style joins in 3F2 / 3G2.
 - A table set straight into an I Do column (Decimals' place-value tables)
   is typeset, not exported; a figure's caption prints under its image.
+
+## Two units, one book: Algebra & Equations (Dec 2026)
+
+`Algebra_and_Equations_Workbook_Yr7` (4A–4G + 9A–9H, 92 pages) covers both
+units because they share one CAT. Two unit specs, one question module:
+
+```bash
+cd year7-mathematics/booklet
+python3 ../../tools/y7-maths-port/workbook/export_figs.py ../.. figs ../algebra/4*_Slides.html ../equations/9*_Slides.html
+python3 ../../tools/y7-maths-port/workbook/build_workbook.py Algebra_and_Equations_Workbook_Yr7.tex figs \
+  --book "Algebra & Equations" --questions algebra_equations \
+  "Algebra|Chapter 4|../algebra/4A_…html,…" "Equations|Chapter 9|../equations/9A_…html,…"
+cd .. && python3 ../tools/y7-maths-port/workbook/build_unit_workbook_page.py algebra \
+  booklet/Algebra_and_Equations_Workbook_Yr7.pdf "Algebra & Equations" 4 \
+  --title Algebra --also equations:9:Equations
+```
+
+Each unit gets its own review (EXIT/HINGE), then one CAT review over both.
+The page lives at `algebra/workbook.html`; `--also` adds the card to
+`equations/index.html` too, pointing there. The above-level decks (AL…)
+are not in the book.
+
+These decks are the older template (normalised by `old2v1.py`), so the
+generator now reads each slide's **role** rather than its position:
+learning intentions, optional numeracy ("Quick-fire"), warm-up, teaching
+slides up to the hinge, You Do (`.box.try`), the answers slide
+(`.youdo-ans`, source of the problem-solving answers), optional textbook
+table, summary, exit. A lesson with no numeracy slide drops that part, and one with no You Do
+practice slide (Algebra and Equations since 9 Dec) drops problem solving:
+these lessons have five parts, ending with the textbook table.
+Teaching slides are walked in document order (`walk_ido`, mirrored in
+`export_figs.py`'s FIND — keep `FIGSEL` the same in both): bespoke drawings
+(balance, area, tiles, function machines, value tables…) print as images;
+working (`.vwork`, `.solve`), flow diagrams and worked parts (`.wex`,
+`.wexq`, `.given`) are typeset. This walk also fixed Fractions 3G1, 3G2 and
+3H, where a graph-card nested in another shifted the figure numbers (the
+book had three wrong pictures; rebuilt).
+

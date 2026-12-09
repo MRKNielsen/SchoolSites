@@ -45,3 +45,20 @@ three I Do | We Do pairs (12 slides). New here: place-value tables →
 `.colcalc` plate, `numberline` figures drawn at 520 px. Fixed on the site:
 5B's hinge marked B (4.34) correct; 4.349 to 2 dp is A, 4.35. George's V1
 file still has the slip.
+
+**Algebra and Equations** (`algebra.json`, `equations.json`, ported 9 Dec
+2026): 4A–4G plus the 11 above-level decks AL1–AL11 → `year7-mathematics/algebra/`,
+9A–9H → `year7-mathematics/equations/` (Equations is Chapter 9 in the
+textbook; the calendar said 10). These decks were the **older template**,
+so `old2v1.py SRC OUT UNIT OF [PAGES_JSON]` first rewrites each into the V1
+shape port_unit expects: inline styles and SVG hex colours → classes,
+reveal groups → `.sol-group`, title pill, You Do fluency in three columns
+with the answers on their own slide (`.youdo-ans`), V1 exit and textbook
+slides. `build_unit_index.py <unit> "Title" <chap> "blurb"` writes the unit
+page with an *Above level* section. Fixed on the site after the port:
+glued words in titles, 9G's question labels, MathJax fractions with tags
+inside (4E), and 9D's "then × 4" (should be ÷ 4 — George's V1 still has it).
+Those fixes are `fix_algebra_equations.py .` (run after every re-port). Re-ported
+the same day from George's new V1s: the You Do practice and answers slides
+are gone; every deck now ends with the textbook table, as in the other units.
+

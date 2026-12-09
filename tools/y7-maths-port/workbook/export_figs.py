@@ -12,25 +12,57 @@ k in the book is figure k on the slides.
 Needs Python Playwright (Chromium). Usage:
   python3 export_figs.py SITE_ROOT OUT_DIR deck.html [deck.html ...]
 """
-import asyncio, os, re, sys
+import asyncio, json, os, re, sys
 from PIL import Image, ImageChops
 from playwright.async_api import async_playwright
 
 ROOT, OUT, DECKS = sys.argv[1], sys.argv[2], sys.argv[3:]
 
 PRINT_CSS = """
-.graph-card { background:#fff !important; box-shadow:none !important; }
+.graph-card, .balance-card, .area-card, .rectfig, .fmachine, .tiles, .exprbig, .moves, .lr, .subjbox, .sq, .anlegend { background:#fff !important; box-shadow:none !important; }
+.reveal-btn { display:none !important; }
 .answers-blind .a { color: inherit !important; background: #fff !important; border-color: transparent !important; }
 """
 
-SEL = '.graph-card, .a > svg.algo'
-FORCE = """(slide) => {
-  const SEL = '%s';
+# the figures, in the order build_workbook.py meets them (keep the two in step):
+# walk each teaching slide's I Do column (or the whole slide if it isn't a pair),
+# stopping at a figure; then the figures in its question cards' answers
+FIGSEL = ('.graph-card, .balance-card, .area-card, .rectfig, .fmachine, .tiles, '
+          'table.vtable, .exprbig, .moves, .lr, .subjbox, '
+          '.steps4, .attempt, .work, .sq, .anlegend')
+FIND = """(slide) => {
+  const FIGCLS = new Set(%s);
   const s = document.querySelectorAll('main > section')[slide];
   s.querySelectorAll('.gstage').forEach(g => { g.classList.add('on'); g.classList.remove('now', 'done'); });
-  s.querySelectorAll('.a').forEach(a => a.classList.add('shown'));
-  return s.querySelectorAll(SEL).length;
-}""" % SEL
+  s.querySelectorAll('.a, .sol-group, .steps > li').forEach(a => a.classList.add('shown'));
+  const isFig = el => [...el.classList].some(c => FIGCLS.has(c)) && (el.tagName !== 'TABLE' || el.classList.contains('vtable') || el.classList.contains('graph-card'));
+  const out = [], qs = [];
+  const walk = el => { for (const ch of el.children) {
+    const c = ch.classList;
+    if (['SPAN', 'BUTTON', 'DETAILS', 'H2'].includes(ch.tagName) || c.contains('eyebrow')) continue;
+    if (c.contains('qcard')) { qs.push(ch); continue; }
+    if (isFig(ch)) { out.push(ch); continue; }
+    if (c.contains('algo-split')) { out.push(ch.querySelector('.graph-card')); continue; }
+    if (c.contains('box') || c.contains('steps') || ch.tagName === 'TABLE') continue;
+    if (ch.tagName === 'DIV' && ch.firstElementChild) walk(ch);
+  } };
+  const split = s.querySelector('.cols.split');
+  if (split) { walk(split.children[0]); qs.push(...split.children[1].querySelectorAll('.qcard')); }
+  else walk(s);
+  for (const q of qs) { const a = q.querySelector('.a'); if (!a) continue;
+    a.querySelectorAll('svg.algo, .graph-card').forEach(f => { if (!(f.matches('svg') && f.closest('.graph-card'))) out.push(f); }); }
+  out.forEach((el, i) => el.setAttribute('data-figk', i + 1));
+  return out.length;
+}""" % json.dumps(sorted({x.strip().split('.')[-1] for x in FIGSEL.split(',')}))
+
+def roles(path):
+    """teaching slides: after the warm-up, before the hinge (as build_workbook.py)"""
+    secs = re.findall(r'<section[^>]*>.*?</section>', open(path, encoding='utf-8').read(), re.S)
+    h2 = [re.sub(r'<[^>]+>', ' ', (re.search(r'<h2[^>]*>(.*?)</h2>', x, re.S) or [None, ''])[1]) for x in secs]
+    li = next(i for i, h in enumerate(h2) if 'Learning intentions' in h)
+    num = next((i for i, h in enumerate(h2) if 'Quick-fire' in h), 0)
+    hinge = next(i for i, h in enumerate(h2) if 'Hinge question' in h)
+    return range(max(li, num) + 2, hinge)
 
 def trim(f, pad=18):
     """crop to the drawing: a figure on a wide plate would otherwise print tiny"""
@@ -53,18 +85,17 @@ async def main():
             await pg.add_style_tag(content=PRINT_CSS)
             await pg.wait_for_timeout(600)
             k = 0
-            nsl = await pg.evaluate("document.querySelectorAll('main > section').length")
-            for slide in range(4, nsl - 5):          # every teaching slide: after the warm-up, before the hinge
+            for slide in roles(deck):
                 await pg.evaluate("i=>document.dispatchEvent(new CustomEvent('deck:goto',{detail:{slide:i},cancelable:true}))", slide)
                 await pg.wait_for_timeout(250)
-                n = await pg.evaluate(FORCE, slide)
-                await pg.wait_for_timeout(150)
-                cards = await pg.query_selector_all(', '.join('main > section.active ' + x.strip() for x in SEL.split(',')))
-                assert len(cards) == n
-                for c in cards:
+                n = await pg.evaluate(FIND, slide)
+                await pg.wait_for_timeout(200)
+                for i in range(1, n + 1):
+                    c = await pg.query_selector('main > section.active [data-figk="%d"]' % i)
                     k += 1
                     # the drawing itself, not its plate: the plate's edge runs into its neighbours
-                    target = await c.query_selector('svg.algo, .numfig, table, .colcalc') or c
+                    target = (await c.query_selector('svg.algo, .numfig, table, .colcalc')) if await c.evaluate("e => e.classList.contains('graph-card')") else None
+                    target = target or c
                     await target.scroll_into_view_if_needed()
                     f = os.path.join(OUT, '%s-f%d.png' % (code, k))
                     await target.screenshot(path=f)

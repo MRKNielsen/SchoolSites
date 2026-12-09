@@ -2166,8 +2166,14 @@ Recap slide to `.exit-slide`) are written down there.
         start pages; place-value tables `table.tbl.pv`. 5B hinge answer
         corrected (A, 4.35). Workbook 60 pages, `questions_decimals.py`,
         page `decimals/workbook.html`; teacher copy gitignored.
+  - [x] **Algebra (Ch 4) + Equations (Ch 9), with one combined workbook**
+        *(done 2026-12-09 — George)* 7 + 8 decks and 11 above-level
+        Algebra decks, older template normalised by `old2v1.py`. One book
+        for the shared CAT, 92 pages, `questions_algebra_equations.py`,
+        page `algebra/workbook.html` (card on both unit pages). Generator
+        now reads slide roles; Fractions book rebuilt (3 wrong figures).
   - [ ] Next units from the same OneDrive folder: Directed Numbers,
-        Algebra, Equations, Geometry, Measurement, Probability. **M each**
+        Geometry, Measurement, Probability. **M each**
   - [ ] Add a `.numfig` / `.colcalc` slide to `styleguide/deck-demo.html`. **S**
 
 ### Tier 3 — LaTeX → HTML conversions (several sessions each)

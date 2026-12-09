@@ -10,7 +10,7 @@
      p = PDF
    ============================================================ */
 window.SITEMAP = {
- "generated": "2026-12-08",
+ "generated": "2026-12-09",
  "tree": [
   {
    "t": "Home",
@@ -379,6 +379,175 @@ window.SITEMAP = {
           {
            "t": "Decimals and Percentages workbook",
            "h": "year7-mathematics/decimals/workbook.html",
+           "k": "maths"
+          }
+         ]
+        }
+       ],
+       "k": "maths"
+      },
+      {
+       "t": "Algebra",
+       "h": "year7-mathematics/algebra/index.html",
+       "u": 1,
+       "c": [
+        {
+         "t": "Lessons",
+         "g": 1,
+         "c": [
+          {
+           "t": "4A — Introduction to Algebra",
+           "h": "year7-mathematics/algebra/4A_Introduction_to_Algebra_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "4B — Substituting & Evaluating",
+           "h": "year7-mathematics/algebra/4B_Substituting_and_Evaluating_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "4C — Equivalent Expressions",
+           "h": "year7-mathematics/algebra/4C_Equivalent_Expressions_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "4D — Like Terms",
+           "h": "year7-mathematics/algebra/4D_Like_Terms_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "4E — Multiplying & Dividing Expressions",
+           "h": "year7-mathematics/algebra/4E_Multiplying_and_Dividing_Expressions_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "4F — Expanding Brackets",
+           "h": "year7-mathematics/algebra/4F_Expanding_Brackets_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "4G — Applying Algebra",
+           "h": "year7-mathematics/algebra/4G_Applying_Algebra_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "AL1 — Simplify Algebraic Expressions",
+           "h": "year7-mathematics/algebra/AL1_Simplify_Algebraic_Expressions_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "AL2 — Factorising (Numeric Factors)",
+           "h": "year7-mathematics/algebra/AL2_Factorising_Numeric_Factors_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "AL3 — The Distributive Law",
+           "h": "year7-mathematics/algebra/AL3_The_Distributive_Law_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "AL4 — Binomial Expansion",
+           "h": "year7-mathematics/algebra/AL4_Binomial_Expansion_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "AL5 — Algebraic Factors",
+           "h": "year7-mathematics/algebra/AL5_Algebraic_Factors_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "AL6 — Expanding Binomial Products (8A)",
+           "h": "year7-mathematics/algebra/AL6_Expanding_Binomial_Products_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "AL7 — Perfect Squares & Difference of Two Squares (8B)",
+           "h": "year7-mathematics/algebra/AL7_Perfect_Squares_and_Difference_of_Two_Squares_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "AL8 — Factorising with Common Factors (8C)",
+           "h": "year7-mathematics/algebra/AL8_Factorising_with_Common_Factors_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "AL9 — Factorising the Difference of Two Squares (8D)",
+           "h": "year7-mathematics/algebra/AL9_Factorising_the_Difference_of_Two_Squares_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "AL10 — Factorising by Grouping in Pairs (8E)",
+           "h": "year7-mathematics/algebra/AL10_Factorising_by_Grouping_in_Pairs_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "AL11 — Factorising Monic Quadratic Trinomials (8F)",
+           "h": "year7-mathematics/algebra/AL11_Factorising_Monic_Quadratic_Trinomials_Slides.html",
+           "k": "maths"
+          }
+         ]
+        },
+        {
+         "t": "Resources",
+         "g": 1,
+         "c": [
+          {
+           "t": "Algebra & Equations workbook",
+           "h": "year7-mathematics/algebra/workbook.html",
+           "k": "maths"
+          }
+         ]
+        }
+       ],
+       "k": "maths"
+      },
+      {
+       "t": "Equations",
+       "h": "year7-mathematics/equations/index.html",
+       "u": 1,
+       "c": [
+        {
+         "t": "Lessons",
+         "g": 1,
+         "c": [
+          {
+           "t": "9A — Introduction to Equations",
+           "h": "year7-mathematics/equations/9A_Introduction_to_Equations_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "9B — Solving Equations by Inspection",
+           "h": "year7-mathematics/equations/9B_Solving_by_Inspection_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "9C — Equivalent Equations",
+           "h": "year7-mathematics/equations/9C_Equivalent_Equations_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "9D — Solving Equations Algebraically",
+           "h": "year7-mathematics/equations/9D_Solving_Equations_Algebraically_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "9E — Equations with Fractions",
+           "h": "year7-mathematics/equations/9E_Equations_with_Fractions_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "9F — Equations with Brackets",
+           "h": "year7-mathematics/equations/9F_Equations_with_Brackets_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "9G — Using Formulas",
+           "h": "year7-mathematics/equations/9G_Using_Formulas_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "9H — Using Equations to Solve Problems",
+           "h": "year7-mathematics/equations/9H_Using_Equations_to_Solve_Problems_Slides.html",
            "k": "maths"
           }
          ]
