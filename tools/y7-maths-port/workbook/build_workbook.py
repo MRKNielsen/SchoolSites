@@ -151,6 +151,23 @@ def steps_tex(ul):
         items.append(r'\step{%s}{%s}' % (esc(n), T(li)))
     return '\\begin{steplist}\n' + '\n'.join(items) + '\n\\end{steplist}\n'
 
+def figcap(card):
+    """a figure's caption: the export captures the drawing only"""
+    c = card.find('p', class_='figcap')
+    return (r'{\centering\footnotesize\color{Muted}%s\par}' % T(c)) if c else ''
+
+def table_tex(t):
+    """a small table set straight into a slide (Decimals' place-value tables)"""
+    rows = [[T(c) for c in tr.find_all(['th', 'td'])] for tr in t.select('tr')]
+    n = max(len(r) for r in rows)
+    head = t.select_one('tr').find('th') is not None
+    out = [r'\begin{center}\renewcommand{\arraystretch}{1.3}\begin{tabular}{%s}' % ('c' * n)]
+    for i, r in enumerate(rows):
+        r = r + [''] * (n - len(r))
+        out.append(' & '.join((r'\textbf{\color{Navy}%s}' % c) if head and i == 0 else (r'{\Large %s}' % c) for c in r) + r' \\' + (r' \hline' if head and i == 0 else ''))
+    out.append(r'\end{tabular}\end{center}')
+    return '\n'.join(out)
+
 def single_slide(s, figs, w):
     """a teaching slide that isn't an I Do | We Do pair (Fractions' "Compare: two
     models" and "Build: concrete → pictorial → abstract"): its boxes and figures
@@ -167,7 +184,7 @@ def single_slide(s, figs, w):
             elif 'graph-card' in c:
                 cap = ch.find('span', class_='lbl', recursive=False)
                 if cap: w(r'{\centering\small\headfont\bfseries\color{Muted}%s\par}' % T(cap))
-                w(figs.next(fig_width(ch)))
+                w(figs.next(fig_width(ch)) + figcap(ch))
             elif ch.name == 'div': walk(ch)
     walk(s)
     w(r'\end{ido}')
@@ -181,7 +198,7 @@ def single_slide(s, figs, w):
 def lesson(path, num, of, unit, figs_log):
     soup = BeautifulSoup(open(path, encoding='utf-8').read(), 'html.parser')
     S = soup.select('main > section')
-    assert len(S) >= 13, path
+    assert len(S) >= 12, path      # 3 or more teaching slides
     # by place: the last five are hinge, problem solving, textbook, summary, exit
     HING, YD, TB, SUMM, EXITS = S[-5], S[-4], S[-3], S[-2], S[-1]
     code = re.match(r'(\w+?)_', os.path.basename(path)).group(1)
@@ -239,12 +256,14 @@ def lesson(path, num, of, unit, figs_log):
             elif 'box' in c:
                 w(r'\method{%s}{%s}' % (lbl(el), body(el)))
             elif 'graph-card' in c:
-                w(figs.next(fig_width(el)))
+                w(figs.next(fig_width(el)) + figcap(el))
             elif 'algo-split' in c:
                 f = figs.next(fig_width(el.select_one('.graph-card')))
                 w(r'\algosplit{%s}{%s}' % (f, steps_tex(el.select_one('.steps'))))
             elif 'steps' in c:
                 w(steps_tex(el))
+            elif el.name == 'table':
+                w(table_tex(el))
             else:
                 raise ValueError('I Do block %s in %s' % (c, code))
         w(r'\end{ido}')

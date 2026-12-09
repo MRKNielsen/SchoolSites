@@ -48,7 +48,7 @@ def h3_to_lbl(inner):
 
 # natural width of the Fractions figures (their V1 drawing width): drawn at
 # this size (data-w) instead of filling a wide plate
-NAT_W = {'fbar': 440, 'fbars': 460, 'fnl': 520, 'fgrid': 280}
+NAT_W = {'fbar': 440, 'fbars': 460, 'fnl': 520, 'fgrid': 280, 'numberline': 520}
 def nat_w(kind, j):
     mw = re.search(r'"w":\s*(\d+)', j)
     return int(mw.group(1)) if mw else NAT_W.get(kind)
@@ -95,6 +95,12 @@ def convert_body(b, code):
         return '<div class="diagram" style="max-width:%spx"><div class="fig" data-kind="divbar" data-fig=\'%s\'></div>' % (m.group(0).split('max-width:')[1].split('px')[0], js)
     b = re.sub(r'<div class="diagram" style="max-width:\d+px"><div style="display:flex;border-radius:8px;overflow:hidden;border:1.5px solid var\(--line\)">((?:<div style="width:\d+%;[^"]*">.*?</div>)+)</div>', divbar, b)
 
+    # ---- Decimals unit: place-value tables (inline styles -> classes); two captions -> one
+    b = b.replace('<table class="tbl" style="width:auto;margin:8px auto">', '<table class="dtab pv">')
+    b = b.replace('<th style="text-align:center;padding:6px 14px">', '<th>')
+    b = b.replace('<td style="text-align:center;font-size:1.4rem;padding:6px 14px">', '<td>')
+    b = re.sub(r'<div class="figcap">([^<]*(?:<(?!/div)[^>]*>[^<]*)*)</div><div class="figcap">(.*?)</div>', r'<div class="figcap">\1 &middot; \2</div>', b)
+
     # ---- Statistics unit: stem-and-leaf tables (George's inline styles -> classes) ----
     b = b.replace('<table class="dtab" style="font-family:\'STIX Two Text\',Georgia,serif;margin:0 auto">', '<table class="dtab stemleaf">')
     b = b.replace('<td style="text-align:center;border-right:2.5px solid var(--accent);font-weight:700">', '<td class="stem">')
@@ -136,7 +142,7 @@ def convert_body(b, code):
         if mn:
             return '<div class="box key"><p>%s</p>%s</div>' % (mn.group(1).strip(),
                    '<p class="note">%s</p>' % cap if cap else '')
-        mt = re.match(r'\s*(<table class="dtab(?: stemleaf)?">.*</table>)\s*$', inner, re.S)
+        mt = re.match(r'\s*(<table class="dtab(?: stemleaf| pv)?">.*</table>)\s*$', inner, re.S)
         if mt:
             tb = re.sub(r'\s*style="display:none"', '', mt.group(1))
             if sync:
@@ -144,7 +150,10 @@ def convert_body(b, code):
             return '<div class="graph-card">%s%s</div>' % (tb, capp)
         raise ValueError('unknown diagram in %s: %s' % (code, inner[:200]))
     b = sub_divs(b, r'<div class="diagram"[^>]*>', diagram)
+    # a written sum set straight into a column (Decimals 5C): its own plate
+    b = re.sub(r'<div class="calc">(.*?)</div>', r'<div class="graph-card calc-card"><div class="colcalc">\1</div></div>', b)
     b = b.replace('<table class="dtab stemleaf"', '<table class="tbl stemleaf"')
+    b = b.replace('<table class="dtab pv"', '<table class="tbl pv"')
     b = b.replace('<table class="dtab"', '<table class="tbl filled"')
     b = re.sub(r'<div class="fig" data-kind="(\w+)" data-fig=\'(.*?)\'></div>',
                lambda m: '<div class="graph-card fit"><div class="numfig" data-kind="%s" data-w="%d" data-fig=\'%s\'></div></div>' % (m.group(1), nat_w(m.group(1), m.group(2)), fig_json(m.group(2))), b)

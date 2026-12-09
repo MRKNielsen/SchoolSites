@@ -317,6 +317,76 @@ window.SITEMAP = {
        "k": "maths"
       },
       {
+       "t": "Decimals and Percentages",
+       "h": "year7-mathematics/decimals/index.html",
+       "u": 1,
+       "c": [
+        {
+         "t": "Lessons",
+         "g": 1,
+         "c": [
+          {
+           "t": "5A — Place Value and Decimals",
+           "h": "year7-mathematics/decimals/5A_Place_Value_and_Decimals_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "5B — Rounding Decimals",
+           "h": "year7-mathematics/decimals/5B_Rounding_Decimals_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "5C — Adding and Subtracting Decimals",
+           "h": "year7-mathematics/decimals/5C_Adding_and_Subtracting_Decimals_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "5D — Multiplying and Dividing by Powers of 10",
+           "h": "year7-mathematics/decimals/5D_Multiplying_and_Dividing_by_Powers_of_10_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "5E — Multiplying Decimals",
+           "h": "year7-mathematics/decimals/5E_Multiplying_Decimals_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "5F — Dividing Decimals",
+           "h": "year7-mathematics/decimals/5F_Dividing_Decimals_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "5G — Decimals and Fractions",
+           "h": "year7-mathematics/decimals/5G_Decimals_and_Fractions_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "5H",
+           "h": "year7-mathematics/decimals/5H_Decimals_and_Percentages_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "5I — Proportions",
+           "h": "year7-mathematics/decimals/5I_Proportions_Slides.html",
+           "k": "maths"
+          }
+         ]
+        },
+        {
+         "t": "Resources",
+         "g": 1,
+         "c": [
+          {
+           "t": "Decimals and Percentages workbook",
+           "h": "year7-mathematics/decimals/workbook.html",
+           "k": "maths"
+          }
+         ]
+        }
+       ],
+       "k": "maths"
+      },
+      {
        "t": "Whole Numbers & Number Patterns workbook",
        "h": "year7-mathematics/workbook.html",
        "k": "maths"

@@ -2161,6 +2161,11 @@ Recap slide to `.exit-slide`) are written down there.
         Generator now finds slides by place and takes `--book` /
         `--questions`; pages `statistics/workbook.html`,
         `fractions/workbook.html`. Teacher copies gitignored.
+  - [x] **Decimals and Percentages (Ch 5) → `year7-mathematics/decimals`, with its workbook**
+        *(done 2026-12-09 — George)* 9 decks (5A–5I), cover art, textbook
+        start pages; place-value tables `table.tbl.pv`. 5B hinge answer
+        corrected (A, 4.35). Workbook 60 pages, `questions_decimals.py`,
+        page `decimals/workbook.html`; teacher copy gitignored.
   - [ ] Next units from the same OneDrive folder: Directed Numbers,
         Algebra, Equations, Geometry, Measurement, Probability. **M each**
   - [ ] Add a `.numfig` / `.colcalc` slide to `styleguide/deck-demo.html`. **S**

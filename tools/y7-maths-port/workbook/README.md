@@ -77,8 +77,9 @@ that page.
 
 ## More books: one unit each (Dec 2026)
 
-`Statistics_and_Data_Workbook_Yr7` (8A–8F, 46 pages) and
-`Fractions_and_Percentages_Workbook_Yr7` (3A–3J, 109 pages) are built by the
+`Statistics_and_Data_Workbook_Yr7` (8A–8F, 46 pages),
+`Fractions_and_Percentages_Workbook_Yr7` (3A–3J, 109 pages) and
+`Decimals_and_Percentages_Workbook_Yr7` (5A–5I, 60 pages) are built by the
 same generator with two options:
 
 ```bash
@@ -107,3 +108,5 @@ cd .. && python3 ../tools/y7-maths-port/workbook/build_unit_workbook_page.py sta
   unit review on it runs a page longer than the student copy.
 - `verify_numbers.py` misses only figure text: 8E's stem-and-leaf tables
   (images), and two "Example 16 3¼"-style joins in 3F2 / 3G2.
+- A table set straight into an I Do column (Decimals' place-value tables)
+  is typeset, not exported; a figure's caption prints under its image.
