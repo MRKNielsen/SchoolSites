@@ -1,0 +1,1939 @@
+% ============================================================
+%  The Particle Model — Lesson Booklet (one section per lesson: A Reading · B Theory · C Practice · D Above level)
+%  Year 7 (Year 8 extension)  |  Victorian Curriculum F–10 Version 2.0
+%  Compile with: xelatex three times, then python3 fill.py Particle_Model_Lesson_Booklet_Yr7
+% ============================================================
+\documentclass[11pt,a5paper,twoside]{article}
+\newcommand{\wrcoverfile}{../../../covers/earth-solar-system.jpg}\newcommand{\unitname}{Advanced Space}\newcommand{\unitcaps}{ADVANCED SPACE}
+
+% ── Fonts (compile with LuaLaTeX) ────────────────────────────────────────────
+\usepackage{fontspec}
+% Bundled fonts (in ./fonts/) so the document compiles anywhere with XeLaTeX/LuaLaTeX
+\setmainfont{Lato}[                   % body — humanist sans (stands in for deck's Inter)
+  Path=../fonts/, Extension=.ttf, Ligatures=TeX,
+  UprightFont=Lato-Regular, ItalicFont=Lato-Italic,
+  BoldFont=Lato-Bold, BoldItalicFont=Lato-BoldItalic ]
+\newfontfamily\headingfont{Poppins}[  % display/headings — matches the slide decks
+  Path=../fonts/, Extension=.ttf, Ligatures=TeX,
+  UprightFont=Poppins-Regular, ItalicFont=Poppins-Italic,
+  BoldFont=Poppins-Bold, BoldItalicFont=Poppins-BoldItalic ]
+\setlength{\headheight}{22pt}
+
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage[a5paper, inner=17mm, outer=13mm, top=19mm, bottom=17mm, headheight=14pt, headsep=4mm, footskip=8mm]{geometry}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, shapes.geometric, calc, positioning, decorations.pathreplacing}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins, breakable, raster}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{multicol}
+\usepackage{amsmath}
+\usepackage{needspace}
+% TikZ diagram macros are embedded below (just before \begin{document}) for easy editing.
+\usepackage{longtable}
+\usepackage{graphicx}
+\usepackage{pifont}
+\usepackage{lastpage}
+\usepackage{calc}
+\usepackage{mdframed}
+\usepackage{setspace}
+\usepackage{ragged2e}
+% PDF bookmarks: one per lesson (made in \sectiondiv) plus the cover and
+% contents, and links from the contents table to each lesson.
+% implicit=false: hyperref adds no anchors of its own (an anchor on each
+% list item nudged lists down 1.5 mm, which would undo the page fill).
+% hidelinks keeps the links invisible, so the printed pages are unchanged.
+\usepackage[implicit=false, hidelinks,
+  pdftitle={Advanced Space (Solutions)},
+  pdfsubject={Years 7–8 Science, Victorian Curriculum F–10 v2.0}]{hyperref}
+\usepackage{bookmark} % writes the outline itself, which implicit=false switches off in hyperref
+% hyperref 7.01 with implicit=false leaves \Hy@PageAnchorSlide undefined, which
+% throws at \end{document} and stops fill.py (it builds with -halt-on-error).
+\makeatletter\providecommand\Hy@PageAnchorSlide{}\makeatother
+
+% ── Colour Palette ───────────────────────────────────────────────────────────
+% Remapped to the slide-deck palette (names kept so body + diagrams cascade)
+\definecolor{NavyBlue}   {HTML}{16305C}
+\definecolor{MidBlue}    {HTML}{2E6FE0}
+\definecolor{LightBlue}  {HTML}{E8F1FF}
+\definecolor{TealGreen}  {HTML}{0F6E63}
+\definecolor{LightGreen} {HTML}{E0F7F3}
+\definecolor{GoldDark}   {HTML}{C77F12}
+\definecolor{GoldLight}  {HTML}{FFF3DC}
+\definecolor{PurpleDark} {HTML}{5B3FC0}
+\definecolor{PurpleLight}{HTML}{EFE9FF}
+\definecolor{OrangeDark} {HTML}{C9483D}
+\definecolor{OrangeLight}{HTML}{FFE9E6}
+\definecolor{MidGrey}    {HTML}{AEBED4}
+\definecolor{LightGrey}  {HTML}{F2F5FA}
+\definecolor{DarkGrey}   {HTML}{3A4759}
+\definecolor{TableHead}  {HTML}{16305C}
+\definecolor{RowAlt}     {HTML}{EEF4FF}
+% Bright accent tints (deck) for bars, rules and chips
+\definecolor{Blue}   {HTML}{2E6FE0}
+\definecolor{Teal}   {HTML}{18A999}
+\definecolor{Amber}  {HTML}{F5A623}
+\definecolor{Coral}  {HTML}{FF6B5E}
+\definecolor{Violet} {HTML}{7C5CE0}
+\definecolor{Sky}    {HTML}{4DA3FF}
+\definecolor{Ink}    {HTML}{16223A}
+\definecolor{Line}   {HTML}{DDE5F0}
+\definecolor{Paper}  {HTML}{FBFCFE}
+
+% ── Page Style ───────────────────────────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{NavyBlue}\leaders\hrule height \headrulewidth\hfill}}
+\fancyhead[L]{\headingfont\small\color{NavyBlue}The Particle Model}
+\fancyhead[R]{\headingfont\small\color{DarkGrey}Year 7 \textbar{} Victorian Curriculum F--10 v2.0}
+\fancyfoot[C]{\headingfont\small\color{DarkGrey}\thepage\ \textbar{} \pageref{LastPage}}
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyfoot[C]{\headingfont\small\color{DarkGrey}\thepage\ \textbar{} \pageref{LastPage}}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+% ── Section Formatting ───────────────────────────────────────────────────────
+\titleformat{\section}
+  {\headingfont\color{NavyBlue}\Large\bfseries}
+  {}{0em}{}
+  [{\color{Teal}\rule[0.6ex]{2.2em}{3pt}}{\color{Line}\rule[0.6ex]{\dimexpr\linewidth-2.2em\relax}{1pt}}]
+\titlespacing{\section}{0pt}{18pt}{8pt}
+
+\titleformat{\subsection}
+  {\headingfont\color{MidBlue}\large\bfseries}
+  {\thesubsection}{0.6em}{}
+\titlespacing{\subsection}{0pt}{12pt}{4pt}
+
+\titleformat{\subsubsection}
+  {\headingfont\color{NavyBlue}\normalsize\bfseries}
+  {}{0em}{}
+\titlespacing{\subsubsection}{0pt}{8pt}{2pt}
+
+% Deck-style eyebrow / kicker (optional use)
+\newcommand{\kicker}[2][Teal]{%
+  {\headingfont\bfseries\footnotesize\color{#1}%
+   \textcolor{#1}{\rule[0.18ex]{1.6em}{2.2pt}}\hspace{0.5em}\MakeUppercase{#2}\par}%
+  \vspace{2pt}}
+
+% ── Custom tcolorbox Environments ────────────────────────────────────────────
+
+% Section divider banner
+\newtcolorbox{sectionbanner}[2]{
+  enhanced, breakable=false,
+  colback=NavyBlue, colframe=NavyBlue,
+  fontupper=\color{white}\bfseries\large,
+  left=4mm, right=4mm, top=3mm, bottom=3mm,
+  title={\color{white}\Huge\bfseries #1},
+  attach boxed title to top left={yshift=-2mm, xshift=4mm},
+  boxed title style={colback=NavyBlue, colframe=NavyBlue},
+  after upper={\par\smallskip\normalfont\normalsize\color{white!80!NavyBlue}\textit{#2}}
+}
+
+% Key info box (blue)
+\newtcolorbox{infobox}[1]{
+  breakable, arc=2.5mm, boxrule=0.5pt,
+  colback=LightBlue, colframe=Blue!40,
+  fonttitle=\headingfont\bfseries, coltitle=MidBlue,
+  title={#1},
+  left=4mm, right=3.5mm, top=2.5mm, bottom=2.5mm
+}
+
+% Scaffold box (yellow)
+\newtcolorbox{scaffold}[1]{
+  breakable, arc=2.5mm, boxrule=0.5pt,
+  colback=GoldLight, colframe=Amber!40,
+  fonttitle=\headingfont\bfseries, coltitle=GoldDark,
+  title={#1},
+  left=4mm, right=3.5mm, top=2.5mm, bottom=2.5mm
+}
+
+% Worked example box
+\newtcolorbox{workedexbox}[1]{
+  breakable, arc=2.5mm, boxrule=0.5pt,
+  colback=white, colframe=Amber!50,
+  fonttitle=\headingfont\bfseries, coltitle=GoldDark,
+  title={#1},
+  left=4mm, right=3.5mm, top=2.5mm, bottom=2.5mm
+}
+% Worked examples: \begin{workedex}{title} -> "Worked Example N.M --- title",
+% auto-numbered per section and labelled we:N.M. Never type the number.
+\newcounter{wenum}[section]
+\renewcommand{\thewenum}{\thesection.\arabic{wenum}}
+\newenvironment{workedex}[1]
+  {\refstepcounter{wenum}\label{we:\thewenum}\begin{workedexbox}{Worked Example \thewenum\ --- #1}}
+  {\end{workedexbox}}
+
+% We do: straight after each worked example, a near-identical question the
+% class works through together, with its own writing space. Numbered to
+% match the worked example above it and labelled wd:N.M.
+%   \begin{wedo}{title} question ... \answerbox{h} \end{wedo}
+\newtcolorbox{wedobox}[1]{
+  enhanced, breakable=false, arc=2.5mm, boxrule=0.5pt,
+  colback=white, colframe=TealGreen!55,
+  fonttitle=\headingfont\bfseries, coltitle=TealGreen!75!black,
+  title={#1},
+  left=4mm, right=3.5mm, top=2.5mm, bottom=2.5mm
+}
+\newenvironment{wedo}[1]
+  {\par\needspace{9\baselineskip}\begin{wedobox}{We do \thewenum\ --- #1}\label{wd:\thewenum}\ignorespaces}
+  {\end{wedobox}}
+
+% Year 7 box (blue)
+\newtcolorbox{yr7box}{
+  breakable, arc=2.5mm, boxrule=0.5pt,
+  colback=LightBlue, colframe=Blue!40,
+  left=4mm, right=3.5mm, top=2.5mm, bottom=2.5mm
+}
+
+% Year 8 extension box (violet)
+\newtcolorbox{yr8box}{
+  breakable, arc=2.5mm, boxrule=0.5pt,
+  colback=PurpleLight, colframe=Violet!40,
+  left=4mm, right=3.5mm, top=2.5mm, bottom=2.5mm
+}
+
+% Answer lines box
+\newcommand{\answerbox}[1]{%
+  \begin{tcolorbox}[
+    enhanced, breakable, arc=2mm,
+    colback=Paper, colframe=Line,
+    left=2mm, right=2mm, top=1mm, bottom=1mm,
+    boxrule=1pt,
+    height=#1
+  ]
+  \end{tcolorbox}%
+}
+
+% Experiment header
+\newtcolorbox{expheader}[3]{
+  breakable=false, arc=2.5mm,
+  colback=RowAlt, colframe=Amber!50, boxrule=0.5pt,
+  fonttitle=\headingfont\bfseries\large, coltitle=NavyBlue,
+  title={Experiment #1: #2},
+  left=4mm, right=3.5mm, top=2.5mm, bottom=2.5mm,
+  after upper={\par\smallskip
+    {\headingfont\bfseries\color{GoldDark}Aim:}\ \textit{#3}},
+}
+
+% Reading comprehension passage box (green)
+\newtcolorbox{readingbox}[1]{
+  breakable, arc=2.5mm, boxrule=0.5pt,
+  colback=white, colframe=Teal!50,
+  fonttitle=\headingfont\bfseries, coltitle=TealGreen,
+  title={#1},
+  left=4mm, right=3.5mm, top=2.5mm, bottom=2.5mm,
+  fontupper=\normalsize
+}
+
+% Skill-builder box (for beginner scaffolding)
+\newtcolorbox{skillbox}[1]{
+  breakable, arc=2.5mm, boxrule=0.5pt,
+  colback=RowAlt, colframe=Blue!40,
+  fonttitle=\headingfont\bfseries, coltitle=MidBlue,
+  title={#1},
+  left=4mm, right=3.5mm, top=2.5mm, bottom=2.5mm
+}
+
+% ── Custom Commands ───────────────────────────────────────────────────────────
+
+% Question: \question{marks}{text}  (marks can be empty)
+% Numbered automatically as Q<section>.<n>, reset every section.
+% Do NOT write numbers by hand.
+\newcounter{qnum}[section]
+\renewcommand{\theqnum}{\thesection.\arabic{qnum}}
+\newcommand{\question}[2]{%
+  \refstepcounter{qnum}%
+  \needspace{3\baselineskip}%
+  \medskip
+  \noindent\label{q:\theqnum}\textbf{Q\theqnum}\ifx&#1&\else\ \textcolor{DarkGrey}{(#1 mark\ifnum#1=1\else s\fi)}\fi\quad #2%
+  \medskip
+}
+
+% Inline marks note
+\newcommand{\markscount}[1]{\hfill\textcolor{DarkGrey}{\textit{(#1 mark\ifnum#1=1\else s\fi)}}}
+
+% ── Practice set counter and question macros ─────────────────────────────────
+\newcounter{pqnum}
+\newcommand{\practiceset}[1]{%
+  \needspace{6\baselineskip}
+  \setcounter{pqnum}{0}%
+  \vspace{6pt}
+  {\headingfont\bfseries\large\color{GoldDark} Practice Set --- #1}\\[-2pt]
+  {\color{Amber}\rule{\linewidth}{1pt}}\\[2pt]
+}
+% \pq{question text}{working box height}
+\newcommand{\pq}[2]{%
+  \stepcounter{pqnum}%
+  \needspace{4\baselineskip}
+  \vspace{5pt}
+  \noindent\textbf{\thepqnum.}\quad #1\abpar
+  \vspace{2pt}
+  \answerbox{#2}
+}
+% Two short questions side by side, each with its own box
+\newcommand{\pqpair}[4]{%
+  \needspace{4\baselineskip}
+  \vspace{5pt}
+  \noindent
+  \begin{minipage}[t]{0.48\linewidth}
+    \stepcounter{pqnum}\textbf{\thepqnum.}\quad #1\par\vspace{2pt}
+    \begin{tcolorbox}[enhanced,arc=2mm,colback=Paper,colframe=Line,left=2mm,right=2mm,
+      top=1mm,bottom=1mm,boxrule=1pt,height=#2]\end{tcolorbox}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.48\linewidth}
+    \stepcounter{pqnum}\textbf{\thepqnum.}\quad #3\par\vspace{2pt}
+    \begin{tcolorbox}[enhanced,arc=2mm,colback=Paper,colframe=Line,left=2mm,right=2mm,
+      top=1mm,bottom=1mm,boxrule=1pt,height=#4]\end{tcolorbox}
+  \end{minipage}
+}
+
+% ── Comprehension question macro (compact, lined) ────────────────────────────
+\newcounter{rcnum}
+\newcommand{\rcreset}{\setcounter{rcnum}{0}}
+\newcommand{\rcq}[2]{%
+  \stepcounter{rcnum}%
+  \needspace{3\baselineskip}
+  \vspace{4pt}
+  \noindent\textbf{C\thercnum.}\quad #1\abpar
+  \vspace{2pt}
+  \linedbox{#2}
+}
+
+% Section divider (big numbered banner): \sectiondiv{title}{summary}
+%
+% This IS the section: it steps the real section counter, so subsections,
+% tasks, questions and figures inside it are numbered N.M automatically.
+% Put \label{sec:N} straight after it. Never hand-type a section number.
+\newcommand{\sectiondiv}[2]{%
+  \needspace{5\baselineskip}%
+  \refstepcounter{section}%
+  % PDF bookmark for the lesson; its anchor, lesson.N.1, is what the contents table links to
+  \pdfbookmark[1]{Lesson \thesection{} — #1}{lesson.\thesection}%
+  \begin{tcolorbox}[
+    enhanced, breakable=false, arc=3.5mm,
+    colback=NavyBlue, colframe=NavyBlue, boxrule=0pt,
+    sidebyside, sidebyside align=center,
+    lefthand width=2.4cm,
+    left=2mm, right=4mm, top=4mm, bottom=4mm
+  ]
+    \begin{center}
+      {\headingfont\bfseries\color{white!35!NavyBlue}\fontsize{50}{50}\selectfont \thesection}
+    \end{center}
+    \tcblower
+    {\headingfont\bfseries\color{white}\LARGE #1}\\[3pt]
+    {\itshape\color{white!75!NavyBlue}\small #2}
+  \end{tcolorbox}%
+}
+
+% Tasks: \task, \task[a] (part a of a NEW task), \taskpart{b} (next part
+% of the same task), \exttask (Year 8 "Extension" — same counter).
+% Numbered Task <section>.<n>, reset every section. Do NOT type numbers.
+% Every task, question and figure also gets an automatic label
+% (task:1.7b, q:2.4, fig:1.2, fig:E2.1) so page refs come from the .aux.
+\newcounter{tasknum}[section]
+\renewcommand{\thetasknum}{\thesection.\arabic{tasknum}}
+\NewDocumentCommand{\task}{o}{\refstepcounter{tasknum}\label{task:\thetasknum\IfValueT{#1}{#1}}\textbf{Task \thetasknum\IfValueT{#1}{#1}}}
+\newcommand{\taskpart}[1]{\label{task:\thetasknum#1}\textbf{Task \thetasknum#1}}
+\newcommand{\exttask}{\refstepcounter{tasknum}\label{task:\thetasknum}\textbf{Extension \thetasknum}}
+
+% Figure captions: \figcap[fig:label]{caption} -> "Figure N.M --- caption"
+% \expfigcap{caption} -> "Figure EN.M" (experiment pages). Both auto-numbered.
+\newcounter{fignum}[section]
+\renewcommand{\thefignum}{\thesection.\arabic{fignum}}
+\newcounter{expfignum}[section]
+\renewcommand{\theexpfignum}{E\thesection.\arabic{expfignum}}
+\newcommand{\figcap}[2][]{\abpar%
+  \begin{center}
+    \refstepcounter{fignum}\label{fig:\thefignum}\if\relax\detokenize{#1}\relax\else\label{#1}\fi
+    \small\itshape\color{DarkGrey} Figure \thefignum\ --- #2
+  \end{center}%
+}
+\newcommand{\expfigcap}[1]{%
+  \begin{center}
+    \refstepcounter{expfignum}\label{fig:\theexpfignum}%
+    \small\itshape\color{DarkGrey} Figure \theexpfignum\ --- #1
+  \end{center}%
+}
+
+% Diagram include
+\newcommand{\diagramfig}[3]{%  {filename}{width fraction}{caption}
+  \begin{center}
+    \includegraphics[width=#2\linewidth]{#1}\\[4pt]
+    \small\itshape\color{DarkGrey} #3
+  \end{center}%
+}
+
+% Table column types
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\Centering\arraybackslash}p{#1}}
+
+% Table header colour
+\newcommand{\thead}[1]{\cellcolor{TableHead}\color{white}\bfseries #1}
+\newcommand{\talt}{\rowcolor{RowAlt}}
+\newcommand{\tmid}{\rowcolor{MidGrey}}
+
+% Inline year tags
+\newcommand{\tagyr}[1]{%
+  \tikz[baseline=-0.5ex]\node[
+    rounded corners=2pt,
+    fill=#1!20, draw=#1, text=#1,
+    inner xsep=4pt, inner ysep=1pt,
+    font=\scriptsize\bfseries
+  ]{Yr #1 only};}
+
+% Draw answer lines
+\newcommand{\anslines}[1]{%
+  \vspace{2pt}%
+  \foreach \n in {1,...,#1}{%
+    \par\noindent\rule{\linewidth}{0.3pt}\vspace{3pt}%
+  }%
+}
+
+% ── Document ─────────────────────────────────────────────────────────────────
+% ── Optional-lesson note, shown under the lesson banner ──────────────────────
+\newcommand{\optionalnote}[1]{%
+  % the title is a bold lead-in on the first line rather than a title bar,
+  % which keeps Lesson 11's reading on the lesson's first page
+  \begin{tcolorbox}[enhanced, breakable=false, arc=2.5mm, boxrule=0.5pt,
+    colback=PurpleLight, colframe=Violet!50,
+    left=4mm, right=3.5mm, top=2mm, bottom=2mm]
+  {\headingfont\bfseries\color{PurpleDark}Optional lesson \textbullet{} Year 8 extension.}\enspace #1
+  \end{tcolorbox}\vspace{2pt}}
+
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  LESSON STRUCTURE (lesson booklet, Oct 2026)
+%  Every lesson runs in the same four parts, in this order:
+%    \lessonpart{A}{Reading and comprehension}{Teal}   \label{read:N}
+%    \lessonpart{B}{Theory and examples}{Blue}         \label{theory:N}
+%    \lessonpart{C}{Practice}{Amber}                    \label{prac:N}
+%    \lessonpart{D}{Above level}{Violet}                \label{ext:N}
+%  Above-level / higher-order questions live ONLY in Part D, at the end.
+% ══════════════════════════════════════════════════════════════════════════════
+\newcommand{\lessonpart}[3]{%
+  \par\if#1A\needspace{10\baselineskip}\vspace{10pt}\else
+    \if#1C\notesfill\fi\clearpage\fi
+  \begin{tcolorbox}[enhanced, breakable=false, arc=2mm, boxrule=0pt,
+    colback=#3!14, borderline west={4pt}{0pt}{#3},
+    left=4mm, right=3mm, top=1.6mm, bottom=1.6mm]
+  {\headingfont\bfseries\color{#3!60!black}\large Part #1 \textbullet{} #2}
+  \end{tcolorbox}\vspace{2pt}}
+
+% Key vocabulary at the start of each lesson: students copy each definition
+% from the vocabulary slide in the lesson's starter. First row = red scaffold.
+\newcommand{\vocabhead}{%
+  \par\vspace{6pt}%
+  \begin{tcolorbox}[enhanced, breakable=false, arc=2mm, boxrule=0pt,
+    colback=NavyBlue!10, borderline west={4pt}{0pt}{NavyBlue},
+    left=4mm, right=3mm, top=1.6mm, bottom=1.6mm]
+  {\headingfont\bfseries\color{NavyBlue}\large Key vocabulary}
+  \end{tcolorbox}\vspace{2pt}%
+  \noindent Copy the definition of each word from the slide. The first one has been done for you.\par}
+
+% Curriculum codes under a lesson banner
+\newcommand{\lessoncodes}[1]{%
+  {\small\headingfont\color{DarkGrey}Victorian Curriculum 2.0:\ \textbf{#1}}\par\vspace{4pt}}
+
+% Two short tasks side by side, each with its own working box
+% \taskpair{text}{box height}{text}{box height}
+% The two boxes line up: the shorter question is padded by the difference in
+% text height (measured in a scratch box, task counter restored, no label).
+\newsavebox\tpbox
+\newlength\tpA \newlength\tpB
+\newcount\tpsaved
+\newcommand\tpmeasure[2]{%
+  \tpsaved=\value{tasknum}%
+  \sbox\tpbox{\vbox{\hsize=0.485\linewidth \linewidth=\hsize \parskip=0pt
+    \renewcommand\label[1]{}\task #1\par}}%
+  \setlength{#2}{\dimexpr\ht\tpbox+\dp\tpbox\relax}%
+  \setcounter{tasknum}{\tpsaved}}
+\newcommand{\taskpair}[4]{%
+  \par\needspace{9\baselineskip}\vspace{4pt}%
+  \tpmeasure{#1}{\tpA}\tpmeasure{#3}{\tpB}%
+  \noindent
+  \edef\abgrp{\number\numexpr\value{abox}+1\relax}%
+  \begin{minipage}[t]{0.485\linewidth}
+    \task #1\par\ifdim\tpB>\tpA\vspace{\dimexpr\tpB-\tpA\relax}\fi\vspace{2pt}\answerbox{#2}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.485\linewidth}
+    \task #3\par\ifdim\tpA>\tpB\vspace{\dimexpr\tpA-\tpB\relax}\fi\vspace{2pt}\answerbox{#4}
+  \end{minipage}\par\gdef\abgrp{0}\vspace{4pt}}
+% Two parts of one question side by side, with their answer boxes level:
+% \ptpair{a}{part (a) text}{box height}{b}{part (b) text}{box height}.
+% The shorter part's text gets space below it to match the longer one.
+\newcommand\ptmeasure[3]{%
+  \sbox\tpbox{\vbox{\hsize=0.485\linewidth \linewidth=\hsize \parskip=0pt \pt{#1}#2\par}}%
+  \setlength{#3}{\dimexpr\ht\tpbox+\dp\tpbox\relax}}
+\newcommand{\ptpair}[6]{%
+  \ptmeasure{#1}{#2}{\tpA}\ptmeasure{#4}{#5}{\tpB}%
+  \par\noindent
+  \edef\abgrp{\number\numexpr\value{abox}+1\relax}%
+  \begin{minipage}[t]{0.485\linewidth}
+    \pt{#1}#2\par\ifdim\tpB>\tpA\vspace{\dimexpr\tpB-\tpA\relax}\fi\answerbox{#3}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.485\linewidth}
+    \pt{#4}#5\par\ifdim\tpA>\tpB\vspace{\dimexpr\tpA-\tpB\relax}\fi\answerbox{#6}
+  \end{minipage}\par\gdef\abgrp{0}}
+
+% Answer boxes never split across a page (a half box on its own page is useless)
+% ── Page filling ────────────────────────────────────────────────────────────
+% Every writing box gets an id. Its page is logged to \jobname.abp; fill.py
+% measures the empty space left at the foot of each page and shares it out
+% among that page's boxes via \jobname.abx (\abset{id}{extra}). Side-by-side
+% boxes share a group so they grow together.
+\newcounter{abox}
+\newwrite\abpos \immediate\openout\abpos=\jobname.abp
+\newcommand{\abset}[2]{\expandafter\gdef\csname abx@#1\endcsname{#2}}
+\InputIfFileExists{Advanced_Space_Yr7_A5.abx}{}{}
+\def\abgrp{0}
+\newcommand{\abnext}{\stepcounter{abox}%
+  \edef\abcur{\ifcsname abx@\theabox\endcsname\csname abx@\theabox\endcsname\else 0pt\fi}}
+\newcommand{\ablog}{\edef\abtmp{\noexpand\write\abpos{\theabox\space\abgrp\space\noexpand\thepage}}\abtmp}
+\newcommand{\abh}[1]{\dimexpr#1+\abcur\relax}
+\renewcommand{\answerbox}[1]{%
+  \abnext
+  \begin{tcolorbox}[enhanced, breakable=false, arc=2mm, colback=Paper, colframe=Line,
+    left=2mm, right=2mm, top=1mm, bottom=1mm, boxrule=1pt, height=\abh{#1}]
+  \end{tcolorbox}\ablog%
+}
+% \linedbox{height}: an answer box ruled in dotted thirds. Lines are \thirdrow/3 apart and run dotted, dotted,
+% solid (the baseline), repeating, and end on one dotted line. The number of
+% rows is worked out from the box's final height, so the ruling still fills the
+% box after fill.py has grown it; the rows are centred in the box.
+\newlength\thirdrow \setlength\thirdrow{9mm}
+\tikzset{thirdsolid/.style={draw=DarkGrey!70, line width=0.5pt},
+         thirddot/.style={draw=DarkGrey!70, line width=0.6pt, dash pattern=on 0.9pt off 1.6pt}}
+\newlength\lbH \newlength\lbO \newcount\lbN
+\newcommand{\linedbox}[1]{%
+  \abnext
+  % interior height = box height less the 1pt frame top and bottom
+  \setlength\lbH{\dimexpr\abh{#1}-2pt\relax}%
+  % whole rows that fit with at least 3 mm spare top and bottom (at least one)
+  \lbN=\numexpr(\dimexpr\lbH-6mm-\thirdrow/2\relax)/\thirdrow\relax
+  \ifnum\lbN<1 \lbN=1 \fi
+  \setlength\lbO{\dimexpr(\lbH-\lbN\thirdrow)/2\relax}%
+  \begin{tcolorbox}[enhanced, breakable=false, arc=2mm, colback=Paper, colframe=Line,
+    left=2mm, right=2mm, top=1mm, bottom=1mm, boxrule=1pt, height=\abh{#1},
+    underlay={\begin{tcbclipinterior}
+      \foreach \i in {1,...,\the\lbN}{
+        \draw[thirddot] ([xshift=3mm,yshift=-\lbO-(\i-1)*\thirdrow]interior.north west) -- ([xshift=-3mm,yshift=-\lbO-(\i-1)*\thirdrow]interior.north east);
+        \draw[thirddot] ([xshift=3mm,yshift=-\lbO-(\i-1)*\thirdrow-\thirdrow/3]interior.north west) -- ([xshift=-3mm,yshift=-\lbO-(\i-1)*\thirdrow-\thirdrow/3]interior.north east);
+        \draw[thirdsolid] ([xshift=3mm,yshift=-\lbO-(\i-1)*\thirdrow-2*\thirdrow/3]interior.north west) -- ([xshift=-3mm,yshift=-\lbO-(\i-1)*\thirdrow-2*\thirdrow/3]interior.north east);}
+      \draw[thirddot] ([xshift=3mm,yshift=-\lbO-\lbN\thirdrow]interior.north west) -- ([xshift=-3mm,yshift=-\lbO-\lbN\thirdrow]interior.north east);
+    \end{tcbclipinterior}}]
+  \end{tcolorbox}\ablog%
+}
+% Every written-response box is ruled the same way (Part A comprehension, We do,
+% Part C tasks and Part D extensions, including side-by-side pairs). Space for
+% mathematical working uses \workbox{height} instead and stays plain, as do
+% \drawbox and the write-in tables.
+\let\workbox\answerbox   % plain box: mathematical working (calculations) stays unruled
+\let\answerbox\linedbox
+% \drawbox{height}{contents}: white box for a diagram or drawing
+\newcommand{\drawbox}[2]{%
+  \abnext
+  \begin{tcolorbox}[colback=white, colframe=MidGrey, boxrule=0.5pt, height=\abh{#1}]#2\end{tcolorbox}\ablog}
+% Notes box at the end of Part B: fills whatever is left of the page (if worth it)
+\newcommand{\notesfill}{\par
+  \ifdim\dimexpr\pagegoal-\pagetotal\relax>3.2cm
+    \vspace*{\fill}%
+    \begin{tcolorbox}[enhanced, breakable=false, arc=2mm, colback=Paper, colframe=Line,
+      left=2mm, right=2mm, top=1mm, bottom=1mm, boxrule=1pt,
+      height=\dimexpr\pagegoal-\pagetotal-1.0cm\relax]
+      {\small\headingfont\color{DarkGrey}Notes}
+    \end{tcolorbox}%
+  \fi}
+
+
+
+% Centred table: wrap every content table in \begin{ctab} ... \end{ctab}
+% (figures already centre themselves inside their \diag... macros)
+% ctab also registers write-in tables (S column) for page filling: the extra
+% height is per row, logged with the row count.
+\newenvironment{ctab}{\abpar\smallskip\begingroup\centering
+  \abnext\let\tbcur\abcur\global\wtrows0 }{\par
+  \ifnum\wtrows>0 \edef\abtmp{\noexpand\write\abpos{\theabox\space\abgrp\space\noexpand\thepage\space\the\wtrows}}\abtmp\fi
+  \endgroup\smallskip}
+
+% ── Booklet formatting rules (Oct 2026) ─────────────────────────────────────
+% 1. No marks are shown anywhere in the booklet.
+\renewcommand{\markscount}[1]{}
+% 2. A task's heading sits on its own line; its text starts on the next
+%    line, left aligned. Parts (a), (b)… each start a new line: use \pt{a}.
+\RenewDocumentCommand{\task}{o}{\par\noindent\refstepcounter{tasknum}\label{task:\thetasknum\IfValueT{#1}{#1}}\textbf{Task \thetasknum\IfValueT{#1}{#1}}\par\nobreak\noindent\ignorespaces}
+\renewcommand{\taskpart}[1]{\par\noindent\label{task:\thetasknum#1}\textbf{Task \thetasknum#1}\par\nobreak\noindent\ignorespaces}
+\renewcommand{\exttask}{\par\noindent\refstepcounter{tasknum}\label{task:\thetasknum}\textbf{Extension \thetasknum}\par\nobreak\noindent\ignorespaces}
+\newcommand{\pt}[1]{\par\noindent\textbf{(#1)}\ \ignorespaces}
+% Workstation pages (Experiment 1): numbered method steps with a hanging
+% indent, and a one-line safety reminder under the materials list.
+\newcommand{\wsstep}[1]{\par\noindent\hangindent=1.6em\hangafter=1\makebox[1.6em][l]{\textbf{#1}}\ignorespaces}
+\newcommand{\wssafety}[1]{\par\smallskip{\small\textcolor{ScaffoldRed}{\headingfont\bfseries Safety:}\ #1}\par}
+% 3. Tables have vertical rules between columns and down both sides
+%    (write | between and around the columns, e.g. {|L{3cm}|C{2cm}|}).
+%    Keep the normal padding at the outer edges (no @{} there): colortbl paints
+%    header colour one \tabcolsep past each edge, so trimming the padding makes
+%    the header overhang the grid.
+\arrayrulecolor{MidGrey}
+\setlength{\arrayrulewidth}{0.6pt}
+% 4. Write-in tables: W/Z are left/centred columns that centre text
+%    vertically; put the S column first (see below).
+\newcolumntype{W}[1]{>{\RaggedRight\arraybackslash}m{#1}}
+\newcolumntype{Z}[1]{>{\Centering\arraybackslash}m{#1}}
+\def\tbcur{0pt}
+\newcount\wtrows
+\newcommand{\whbase}{1.5cm}
+\newcommand{\wh}{\global\advance\wtrows1 \rule[\dimexpr-\whbase/2-\tbcur/2\relax]{0pt}{\dimexpr\whbase+\tbcur\relax}}
+% S = zero-width first column that makes every row of a write-in table
+% at least 1.5 cm tall with its text vertically centred. Start each data
+% row with "&"; start the header row with "\hd &" so it stays slim.
+\newif\ifnowh
+\newcolumntype{S}{@{}>{}c<{\ifnowh\else\wh\fi\global\nowhfalse}@{\hspace{\tabcolsep}}}
+\newcommand{\hd}{\global\nowhtrue}
+% 5. The first row of a multi-row write-in table is a worked scaffold in red.
+\definecolor{ScaffoldRed}{HTML}{C0392B}
+\newcommand{\scaf}[1]{\textcolor{ScaffoldRed}{\itshape #1}}
+% 6. Tables are a light grid (rules between rows and columns) on white —
+%    row shading is off, because colortbl paints shading over column rules.
+\renewcommand{\talt}{}
+\renewcommand{\tmid}{}
+% ══════════════════════════════════════════════════════════════════════════════
+%  DIAGRAM DEFINITIONS — The Particle Model
+%  Self-contained TikZ macros, no external image files. Each \diag... macro is
+%  called from the body by name.
+% ══════════════════════════════════════════════════════════════════════════════
+\usetikzlibrary{arrows.meta,calc,positioning,patterns,backgrounds}
+\tikzset{
+  thin arrow/.style={-{Stealth[length=6pt,width=4pt]}, line width=1.4pt},
+}
+
+% ── Lesson 1: the same three jars holding a solid, a liquid and a gas ───────────
+% The solid keeps its own shape, the liquid takes the jar's shape with a flat top,
+% the gas fills the whole jar. No particles yet: those arrive in Lesson 4.
+\newcommand{\jar}[1]{% jar outline with its base at (#1,0)
+  \draw[line width=1.2pt, Ink] (#1-1.25,2.9) -- (#1-1.25,0.15) arc (180:270:0.15)
+    -- (#1+1.1,0) arc (270:360:0.15) -- (#1+1.25,2.9);}
+\newcommand{\diagStates}{%
+\begin{center}
+\begin{tikzpicture}[font=\small, x=1cm, y=1cm]
+  % solid: a block sitting in the corner
+  \fill[GoldLight] (-0.95,0.02) rectangle (0.15,1.25);
+  \draw[GoldDark, line width=1.1pt] (-0.95,0.02) rectangle (0.15,1.25);
+  \jar{0}
+  \node[font=\bfseries, text=NavyBlue] at (0,-0.45) {Solid};
+  \node[align=center, font=\footnotesize, text=DarkGrey] at (0,-1.05) {keeps its own shape\\and volume};
+  % liquid: takes the jar's shape, flat top
+  \begin{scope}[xshift=4.2cm]
+    \fill[Sky!35] (-1.25,0.15) arc (180:270:0.15) -- (1.1,0) arc (270:360:0.15) -- (1.25,1.1) -- (-1.25,1.1) -- cycle;
+    \draw[MidBlue, line width=1.1pt] (-1.25,1.1) -- (1.25,1.1);
+    \jar{0}
+    \node[font=\bfseries, text=NavyBlue] at (0,-0.45) {Liquid};
+    \node[align=center, font=\footnotesize, text=DarkGrey] at (0,-1.05) {takes the jar's shape,\\keeps its volume};
+  \end{scope}
+  % gas: fills the whole (sealed) jar
+  \begin{scope}[xshift=8.4cm]
+    \fill[Violet!16] (-1.25,0.15) arc (180:270:0.15) -- (1.1,0) arc (270:360:0.15) -- (1.25,2.9) -- (-1.25,2.9) -- cycle;
+    \draw[line width=2.2pt, DarkGrey] (-1.4,2.9) -- (1.4,2.9);
+    \jar{0}
+    \node[font=\scriptsize, text=DarkGrey, anchor=south] at (0,2.95) {lid};
+    \node[font=\bfseries, text=NavyBlue] at (0,-0.45) {Gas};
+    \node[align=center, font=\footnotesize, text=DarkGrey] at (0,-1.05) {spreads out to fill\\the whole jar};
+  \end{scope}
+\end{tikzpicture}
+\end{center}}
+
+% ── Lesson 1, Worked Example 1.2 and We do 1.2: the same syringe, before and after
+\newcommand{\diagSyringe}[3]{% {start mL}{end mL}{contents: gas|liquid}
+\begin{center}\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[font=\scriptsize, x=0.11cm, y=1cm]
+  \foreach \row/\vol/\lab in {0/#1/before, -1.15/#2/after}{
+    \begin{scope}[yshift=\row cm]
+      \ifx#3g\fill[Violet!16] (0,0) rectangle (\vol,0.7);\else\fill[Sky!35] (0,0) rectangle (\vol,0.7);\fi
+      \draw[line width=1pt, Ink] (0,0) rectangle (60,0.7);
+      \draw[line width=1pt, Ink] (0,0.25) -- (-4,0.25) (0,0.45) -- (-4,0.45);
+      \fill[Ink] (-5.5,0.15) rectangle (-4,0.55);
+      \foreach \t in {0,10,...,60}{\draw[Ink] (\t,0.7) -- (\t,0.85); \node[anchor=south, font=\tiny] at (\t,0.82) {\t};}
+      \fill[DarkGrey] (\vol,0.04) rectangle (\vol+1.6,0.66);
+      \draw[line width=2pt, DarkGrey] (\vol+1.6,0.35) -- (\vol+26,0.35);
+      \draw[line width=2pt, DarkGrey] (\vol+26,0.05) -- (\vol+26,0.65);
+      \node[anchor=east, font=\scriptsize\bfseries, text=DarkGrey] at (-7,0.35) {\lab};
+    \end{scope}}
+  \node[font=\tiny, text=DarkGrey, anchor=west] at (61,0.35) {mL};
+  \node[font=\tiny, text=DarkGrey, anchor=north] at (-4.75,-1.2) {sealed tip};
+\end{tikzpicture}}
+\end{center}}
+
+% needspace.sty reserves room by planting a penalty -100 with 9 lines of
+% temporary stretch. On a page that can't be filled tightly that fake break
+% always wins, so a We do that fitted was pushed over and left half a page
+% empty. This version breaks only when the room really isn't there, and
+% ragged bottom lets every other page run on until something won't fit;
+% fill.py then grows the writing boxes into what is left at the foot.
+\renewcommand{\needspace}[1]{\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<\dimexpr#1\relax\newpage\fi}
+\raggedbottom
+% Part D sits in a breakable yr8box, where \needspace can't see the page (the box
+% is built off the page first). Wrap each extension in keepext so it is one
+% unsplittable block: the yr8box then breaks between extensions, never inside one.
+\newenvironment{keepext}{\par\begin{tcolorbox}[blankest, breakable=false]}{\end{tcolorbox}\par}
+\usetikzlibrary{patterns}
+
+\usetikzlibrary{arrows.meta, calc}
+% Moon phases (from the A4 master), in ink.
+\colorlet{moonshadow}{black!80}\colorlet{moonlit}{white}\colorlet{moonink}{Ink}
+\newcommand{\moonR}{0.55}
+\newcommand{\moonGap}{1.45}
+\newcommand{\moonphase}[4]{%
+  \begin{scope}[shift={(#1*\moonGap,0)}]
+    \fill[moonshadow] (0,0) circle[radius=\moonR cm];
+    \begin{scope}[xscale=#2]
+      \fill[moonlit] (0,\moonR) arc[start angle=90, end angle=-90, radius=\moonR cm]
+        arc[start angle=-90, end angle=90, x radius=#3*\moonR cm, y radius=\moonR cm] -- cycle;
+    \end{scope}
+    \draw[moonshadow, line width=0.4pt] (0,0) circle[radius=\moonR cm];
+    \node[moonink, font=\scriptsize, align=center, anchor=north] at (0,-\moonR-0.14) {#4};
+  \end{scope}}
+\providecommand{\lessonart}{\thesection}
+
+\providecommand{\unitname}{Advanced Space}\providecommand{\unitcaps}{ADVANCED SPACE}
+% ══════════════════════════════════════════════════════════════════════════════
+%  2027 WORKBOOK STYLE — A5 TOPIC BOOKLET (added by make_a5.py)
+%  Same look as the Space A5 trial and the A4 experiment booklets: colour
+%  cover, black-and-white inside, Outfit headings, a lesson opener band with
+%  the lesson's ink symbol, boxes told apart by frame and icon:
+%    I do ● solid · We do ●● dashed · You do ●●● heavy · key idea / reading ◆
+%    thin · Above level ▲ double · Country ◎ dotted
+%  The body still names the master's colours; they are mapped to ink here.
+% ══════════════════════════════════════════════════════════════════════════════
+\usepackage{pdflscape}
+\usetikzlibrary{patterns}
+
+% A picture wider than the A5 text block is scaled down to fit it.
+\newsavebox\fitb
+\newenvironment{fitbox}{\begin{lrbox}{\fitb}}{\end{lrbox}%
+  \ifdim\wd\fitb>\linewidth\resizebox{\linewidth}{!}{\usebox\fitb}\else\usebox\fitb\fi}
+
+% ── Fonts: Outfit for headings ──────────────────────────────────────────────
+\renewfontfamily\headingfont{Outfit}[
+  Path=../fonts/, Extension=.ttf, Ligatures=TeX,
+  UprightFont=Outfit-Regular, BoldFont=Outfit-SemiBold,
+  ItalicFont=Outfit-Regular, ItalicFeatures={FakeSlant=0.18},
+  BoldItalicFont=Outfit-SemiBold, BoldItalicFeatures={FakeSlant=0.18} ]
+
+% ── Black and white inside ──────────────────────────────────────────────────
+\definecolor{Ink}{HTML}{111111}
+\colorlet{NavyBlue}{Ink}\colorlet{MidBlue}{Ink}\colorlet{TealGreen}{Ink}
+\colorlet{GoldDark}{Ink}\colorlet{PurpleDark}{Ink}\colorlet{OrangeDark}{Ink}
+\colorlet{TableHead}{Ink}
+\colorlet{Blue}{Ink}\colorlet{Teal}{Ink}\colorlet{Amber}{Ink}\colorlet{Coral}{Ink}
+\colorlet{Violet}{Ink}\colorlet{Sky}{Ink}
+\colorlet{LightBlue}{white}\colorlet{LightGreen}{white}\colorlet{GoldLight}{white}
+\colorlet{PurpleLight}{white}\colorlet{OrangeLight}{white}\colorlet{RowAlt}{white}
+\colorlet{LightGrey}{white}\colorlet{Paper}{white}
+\colorlet{DarkGrey}{black!72}\colorlet{MidGrey}{black!45}\colorlet{Line}{black!45}
+\arrayrulecolor{black!60}
+% Particle kinds stay distinguishable without colour: white, light grey,
+% dotted and dark.
+\tikzset{
+  pA/.style={circle, fill=white, draw=Ink, line width=0.6pt, minimum size=3.2mm, inner sep=0pt},
+  pB/.style={circle, fill=black!35, draw=Ink, line width=0.6pt, minimum size=3.2mm, inner sep=0pt},
+  pC/.style={circle, preaction={fill=white}, pattern=dots, draw=Ink, line width=0.6pt, minimum size=3.2mm, inner sep=0pt},
+  pD/.style={circle, fill=black!75, draw=Ink, line width=0.6pt, minimum size=3.2mm, inner sep=0pt}}
+
+% ── Page style: mirrored, running head on the outside ───────────────────────
+\fancypagestyle{fancy}{\fancyhf{}%
+  \renewcommand{\headrulewidth}{0.4pt}%
+  \renewcommand{\headrule}{\hbox to\headwidth{\color{Ink}\leaders\hrule height \headrulewidth\hfill}}%
+  \fancyhead[LE]{\headingfont\footnotesize \unitname}%
+  \fancyhead[RO]{\headingfont\footnotesize\leftmark}%
+  \fancyfoot[LE,RO]{\headingfont\footnotesize\thepage}}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}%
+  \fancyfoot[LE,RO]{\headingfont\footnotesize\thepage}}
+\fancypagestyle{opener}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}%
+  \fancyfoot[LE,RO]{\headingfont\footnotesize\thepage}}
+\pagestyle{fancy}\markboth{}{}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\titleformat{\subsection}{\headingfont\large\bfseries}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\headingfont\normalsize\bfseries}{}{0em}{}
+
+% ── Lesson opener band (replaces the navy section banner) ────────────────────
+\renewcommand{\sectiondiv}[2]{%
+  \clearpage\thispagestyle{opener}%
+  \refstepcounter{section}\markboth{\thesection\ \textbullet\ #1}{\thesection\ \textbullet\ #1}%
+  \pdfbookmark[1]{Lesson \thesection{} — #1}{lesson.\thesection}\hypertarget{lesson.\thesection.1}{}%
+  \noindent\begin{minipage}[b]{\dimexpr\linewidth-36mm\relax}
+    {\headingfont\bfseries\scriptsize\addfontfeatures{LetterSpace=14}\unitcaps\ \textbullet\ TOPIC}\par\vspace{1mm}
+    {\headingfont\bfseries\fontsize{40}{40}\selectfont\thesection}\par\vspace{1.5mm}
+    {\headingfont\bfseries\fontsize{15}{18}\selectfont\RaggedRight #1\par}\vspace{1mm}
+    {\footnotesize\itshape\RaggedRight #2\par}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{34mm}\includegraphics[width=34mm]{../art/l\lessonart-ink.pdf}\end{minipage}\par
+  \vspace{2.5mm}\noindent\rule{\linewidth}{1.6pt}\par\vspace{1mm}}
+\renewcommand{\lessoncodes}[1]{{\small\itshape VC 2.0: #1}\par\vspace{2pt}}
+
+% Lesson parts: a heading and a rule; B, C and D start a new page.
+\renewcommand{\lessonpart}[3]{%
+  \par\if#1A\needspace{10\baselineskip}\vspace{8pt}\else
+    \if#1C\notesfill\fi\clearpage\fi
+  {\headingfont\bfseries\Large Part #1 \textbullet\ #2}\par\vspace{0.5mm}\noindent\rule{\linewidth}{0.6pt}\par\vspace{1mm}}
+\renewcommand{\vocabhead}{%
+  \par\vspace{4pt}{\headingfont\bfseries\Large Key vocabulary}\par\vspace{1pt}%
+  \noindent{\small Copy the meaning of each word from the slide. The first one has been done for you.}\par}
+\renewcommand{\thead}[1]{\headingfont\bfseries #1}
+
+% ── Box system ──────────────────────────────────────────────────────────────
+\newcommand{\icodots}[1]{\tikz[baseline=-0.6ex]{\foreach \k in {1,...,#1}{\fill[white] (\k*1.9mm,0) circle (0.7mm);}}}
+\newcommand{\icokey}{\tikz[baseline=-0.6ex]{\fill[white] (0,0.9mm)--(0.9mm,0)--(0,-0.9mm)--(-0.9mm,0)--cycle;}}
+\newcommand{\icoup}{\tikz[baseline=-0.6ex]{\fill[white] (-1mm,-0.8mm)--(1mm,-0.8mm)--(0,1mm)--cycle;}}
+\newcommand{\icocountry}{\tikz[baseline=-0.6ex]{\draw[white,line width=0.5pt] (0,0) circle (1mm); \fill[white] (0,0) circle (0.45mm);}}
+\newcommand{\icoread}{\tikz[baseline=-0.6ex]{\draw[white,line width=0.6pt] (-1.1mm,-0.8mm) rectangle (1.1mm,0.8mm); \draw[white,line width=0.5pt] (0,-0.8mm) -- (0,0.8mm);}}
+\newcommand{\tagicon}[1]{\tikz[baseline=-0.6ex]\node[fill=Ink, rounded corners=0.8mm, inner xsep=1.2mm, inner ysep=1mm]{#1};}
+\tcbset{wbbase/.style={enhanced, colback=white, arc=1.2mm,
+    left=3mm, right=3mm, top=4.2mm, bottom=2.4mm, before skip=10pt, after skip=7pt,
+    attach boxed title to top left={xshift=3mm, yshift=-2.4mm},
+    boxed title style={colback=Ink, colframe=Ink, arc=0.8mm, boxrule=0pt,
+                       left=1.6mm, right=1.8mm, top=0.6mm, bottom=0.6mm},
+    fonttitle=\headingfont\bfseries\footnotesize, coltitle=white}}
+\renewtcolorbox{workedexbox}[1]{wbbase, breakable=false, colframe=Ink, boxrule=1pt,
+  title={\icodots{1}\ I do \textbullet\ #1}}
+\renewenvironment{workedex}[1]
+  {\refstepcounter{wenum}\label{we:\thewenum}\begin{workedexbox}{Worked example \thewenum\ --- #1}}
+  {\end{workedexbox}}
+\renewtcolorbox{wedobox}[1]{wbbase, breakable=false, frame hidden,
+  borderline={1.1pt}{0pt}{Ink, dash pattern=on 4pt off 2.6pt},
+  title={\icodots{2}\ #1}}
+\renewenvironment{wedo}[1]
+  {\par\begin{wedobox}{We do \thewenum\ --- #1}\label{wd:\thewenum}\ignorespaces}
+  {\end{wedobox}}
+\renewtcolorbox{yr7box}{wbbase, breakable, colframe=Ink, boxrule=2.4pt, top=5mm,
+  title={\icodots{3}\ You do \textbullet\ Check your understanding}}
+\renewtcolorbox{yr8box}{wbbase, breakable, frame hidden,
+  borderline={0.6pt}{0pt}{Ink}, borderline={0.6pt}{1.6pt}{Ink},
+  title={\icoup\ Above level \textbullet\ Year 8 extension}}
+\renewtcolorbox{infobox}[1]{wbbase, breakable, colframe=Ink, boxrule=0.5pt, title={\icokey\ #1}}
+\renewtcolorbox{scaffold}[1]{wbbase, breakable, colframe=Ink, boxrule=0.5pt, title={\icokey\ #1}}
+\renewtcolorbox{skillbox}[1]{wbbase, breakable, colframe=Ink, boxrule=0.5pt, title={\icokey\ #1}}
+\renewtcolorbox{readingbox}[1]{wbbase, breakable, colframe=Ink, boxrule=0.5pt, title={\icoread\ #1}}
+\renewtcolorbox{expheader}[3]{wbbase, breakable=false, colframe=Ink, boxrule=1pt,
+  title={\icokey\ Experiment #1: #2},
+  after upper={\par\smallskip{\headingfont\bfseries Aim:}\ \textit{#3}}}
+\newtcolorbox{countrybox}[1]{wbbase, breakable, frame hidden,
+  borderline={1.4pt}{0pt}{Ink, line cap=round, dash pattern=on 0pt off 2.4pt},
+  title={\icocountry\ #1}}
+
+% ── Padding to a multiple of 4 (copier booklet mode) ────────────────────────
+\newcommand{\notespage}{\clearpage\markboth{Notes}{Notes}%
+  {\headingfont\bfseries\Large Notes}\par\vspace{3mm}%
+  \noindent\begin{tikzpicture}\foreach \y in {0,...,17}{\draw[black!35, line width=0.4pt] (0,-\y*9mm) -- (\linewidth,-\y*9mm);}\end{tikzpicture}}
+\newcount\padleft
+\newcommand{\padtofour}{\clearpage
+  \pgfmathtruncatemacro\pagesused{\the\value{page}-1}%
+  \pgfmathtruncatemacro\padn{mod(4-mod(\pagesused,4),4)}%
+  \padleft=\padn\relax
+  \loop\ifnum\padleft>0 \notespage\advance\padleft by -1 \repeat
+  \clearpage}
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  EARTH IN OUR SOLAR SYSTEM — COVER
+%  The unit's cover art (covers/earth-solar-system.jpg), full bleed. The A5 lesson
+%  booklet sets \wrcoverfile one folder deeper.
+% ══════════════════════════════════════════════════════════════════════════════
+\providecommand{\wrcoverfile}{../../covers/earth-solar-system.jpg}
+\newcommand{\wrcover}{%
+\begin{tikzpicture}[remember picture, overlay]
+  \node[anchor=north] at (current page.north) {\includegraphics[width=\paperwidth]{\wrcoverfile}};
+\end{tikzpicture}}
+% ── A5: every question full page width (stacked, never side by side) ───────
+\renewcommand{\taskpair}[4]{%
+  \par\needspace{6\baselineskip}\vspace{2pt}%
+  \task #1\abpar\vspace{2pt}\answerbox{#2}%
+  \par\needspace{6\baselineskip}%
+  \task #3\abpar\vspace{2pt}\answerbox{#4}\par\vspace{2pt}}
+\renewcommand{\ptpair}[6]{%
+  \pt{#1}#2\abpar\answerbox{#3}%
+  \pt{#4}#5\abpar\answerbox{#6}}
+\renewcommand{\pqpair}[4]{%
+  \needspace{4\baselineskip}\vspace{5pt}%
+  \stepcounter{pqnum}\noindent\textbf{\thepqnum.}\quad #1\par\vspace{2pt}
+  \begin{tcolorbox}[enhanced,arc=2mm,colback=Paper,colframe=Line,left=2mm,right=2mm,
+    top=1mm,bottom=1mm,boxrule=1pt,height=#2]\end{tcolorbox}
+  \stepcounter{pqnum}\noindent\textbf{\thepqnum.}\quad #3\par\vspace{2pt}
+  \begin{tcolorbox}[enhanced,arc=2mm,colback=Paper,colframe=Line,left=2mm,right=2mm,
+    top=1mm,bottom=1mm,boxrule=1pt,height=#4]\end{tcolorbox}}
+\makeatletter
+% ── Keep-together rules (A5 booklets, Dec 2026; added by a5_finish.py) ─────
+% \abpar ends the paragraph before a writing box or table without letting it
+% break across a page, and \abnb then forbids a page break before the box or
+% table - unless the last thing set was itself a box, a table or a framed box
+% (I do, We do, reading ...), so a question stays with its box and a task with
+% its table, but two boxes in a row may still part. Every box and table starts
+% with \abnext, so it gets both.
+\newif\ifabboxlast
+\AddToHook{para/begin}{\global\abboxlastfalse}
+\newcommand{\abnb}{\ifvmode\ifabboxlast\else\nobreak\fi\fi}
+\newcommand{\abpar}{\ifhmode\begingroup\interlinepenalty10000 \clubpenalty10000 \widowpenalty10000 \par\endgroup\fi\abnb}
+\let\abnextplain\abnext
+\renewcommand{\abnext}{\abpar\abnextplain\global\ablogpendingtrue}
+% A box logs its page for fill_a5.py from inside itself (it used to log just
+% after it, and a page break under the box could carry the log over).
+\newif\ifablogpending
+\let\ablogplain\ablog
+\tcbset{every box/.append style={before upper={\ifablogpending\global\ablogpendingfalse\ablogplain\fi}}}
+\renewcommand{\ablog}{\ifablogpending\global\ablogpendingfalse\ablogplain\fi\global\abboxlasttrue}
+\AddToHook{env/ctab/end}{\global\ablogpendingfalse}
+\AddToHook{env/ctab/after}{\global\abboxlasttrue}
+% Notes box: fills whatever is left of the page (if worth it)
+\providecommand{\notesfill}{\par
+  \ifdim\dimexpr\pagegoal-\pagetotal\relax>3.2cm
+    \vspace*{\fill}%
+    \begin{tcolorbox}[enhanced, breakable=false, arc=1.2mm, colback=white, colframe=black!45,
+      left=2mm, right=2mm, top=1mm, bottom=1mm, boxrule=0.8pt,
+      height=\dimexpr\pagegoal-\pagetotal-1.0cm\relax]
+      {\small\headingfont\color{black!60}Notes}
+    \end{tcolorbox}%
+  \fi}
+\@for\abenv:=workedexbox,wedobox,idobox,youdobox,readingbox,keybox,countrybox,abovebox,infobox,scaffold,skillbox,yr7box,expheader,keepext\do{%
+  \AddToHook{env/\abenv/after}{\global\abboxlasttrue}}
+\makeatother
+
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  SOLUTIONS COPY (added by tools/make_solutions.py): answers in red, written on
+%  the ruled lines of each box; same boxes, same pages as the student copy.
+% ══════════════════════════════════════════════════════════════════════════════
+\definecolor{AnsRed}{HTML}{D0021B}
+\newcommand{\ans}[1]{\leavevmode\hyphenpenalty10000 \exhyphenpenalty10000 \color{AnsRed}\upshape #1}
+\newcommand{\anstop}[1]{\leavevmode\smash{\parbox[t]{\linewidth}{\RaggedRight\hyphenpenalty10000 \exhyphenpenalty10000 \scriptsize\color{AnsRed}\upshape #1}}}
+\newcommand{\ansmid}[1]{\leavevmode\smash{\raisebox{-1.6pt}{\parbox{\linewidth}{\RaggedRight\hyphenpenalty10000 \exhyphenpenalty10000 \scriptsize\baselineskip7.4pt\color{AnsRed}\upshape #1}}}}
+\newcommand{\anstopc}[1]{\leavevmode\smash{\parbox[t]{\linewidth}{\Centering\hyphenpenalty10000 \exhyphenpenalty10000 \scriptsize\color{AnsRed}\upshape #1}}}
+\makeatletter
+% answers queue up (a \taskpair or \ptpair takes two); each box takes the next
+% (each answer is wrapped in \ans@item, so popping one never strips the
+% braces from the next)
+\gdef\ans@q{}
+\let\ans@item\@gobble
+\newcommand{\setans}[1]{\g@addto@macro\ans@q{\ans@item{#1}}}
+\def\ans@pop\ans@item#1#2\@nil{\def\ans@text{#1}\gdef\ans@q{#2}}
+\newsavebox\ans@b
+\newcount\ans@n
+\newlength\ans@W
+\newif\ifans@lines
+\newif\ifans@plain
+\newcommand{\ans@set}[2]{\setbox\ans@b\vtop{\color@begingroup\hsize\ans@W \linewidth\hsize
+  \parindent0pt \parskip0pt \RaggedRight \hyphenpenalty10000 \exhyphenpenalty10000 #1\baselineskip#2\relax
+  \ifans@lines\lineskiplimit-\maxdimen\lineskip0pt\fi
+  \leavevmode\color{AnsRed}\ans@text\par\color@endgroup}%
+  \global\ans@n=\numexpr(\dimexpr\dp\ans@b-1.5pt\relax)/\dimexpr#2\relax+1\relax}
+\renewcommand{\linedbox}[1]{%
+  \abnext
+  \setlength\lbH{\dimexpr\abh{#1}-2pt\relax}%
+  \lbN=\numexpr(\dimexpr\lbH-6mm-\thirdrow/2\relax)/\thirdrow\relax
+  \ifnum\lbN<1 \lbN=1 \fi
+  \setlength\lbO{\dimexpr(\lbH-\lbN\thirdrow)/2\relax}%
+  \ifx\ans@q\@empty
+    \PackageWarningNoLine{solutions}{ANSMISSING box \theabox\space on page \thepage}\def\ans@text{}%
+  \else\expandafter\ans@pop\ans@q\@nil\fi
+  \setlength\ans@W{\dimexpr\linewidth-2pt-12mm\relax}% 4 mm in from each side of the interior
+  \ifans@plain
+    \ans@linesfalse
+    \ans@set{\normalsize}{\normalbaselineskip}%
+    \ifdim\dimexpr\ht\ans@b+\dp\ans@b\relax>\dimexpr\lbH-5mm\relax
+      \ans@set{\small}{13pt}\fi
+    \ifdim\dimexpr\ht\ans@b+\dp\ans@b\relax>\dimexpr\lbH-5mm\relax
+      \ans@set{\footnotesize}{11pt}\fi
+    \ifdim\dimexpr\ht\ans@b+\dp\ans@b\relax>\dimexpr\lbH-4mm\relax
+      \PackageWarningNoLine{solutions}{ANSOVERFLOW box \theabox\space on page \thepage}\fi
+  \else
+  \ans@linestrue
+  \ans@set{\normalsize}{\thirdrow}%
+  \ifnum\ans@n>\lbN \ans@set{\small}{\thirdrow}\fi
+  \ifnum\ans@n>\lbN
+    \ans@linesfalse
+    \ans@set{\small}{13pt}%
+    \ifdim\dimexpr\ht\ans@b+\dp\ans@b\relax>\dimexpr\lbH-4mm\relax \ans@set{\footnotesize}{11pt}\fi
+    \ifdim\dimexpr\ht\ans@b+\dp\ans@b\relax>\dimexpr\lbH-4mm\relax \ans@set{\scriptsize}{9pt}\fi
+    \ifdim\dimexpr\ht\ans@b+\dp\ans@b\relax>\dimexpr\lbH-2mm\relax
+      \PackageWarningNoLine{solutions}{ANSOVERFLOW box \theabox\space on page \thepage}\fi
+    \PackageWarningNoLine{solutions}{ANSCOMPACT box \theabox\space on page \thepage}%
+  \fi\fi
+  \begin{tcolorbox}[enhanced, breakable=false, arc=2mm, colback=Paper, colframe=Line,
+    left=2mm, right=2mm, top=1mm, bottom=1mm, boxrule=1pt, height=\abh{#1},
+    underlay={\ifans@lines\begin{tcbclipinterior}
+      \foreach \i in {1,...,\the\lbN}{
+        \draw[thirddot] ([xshift=3mm,yshift=-\lbO-(\i-1)*\thirdrow]interior.north west) -- ([xshift=-3mm,yshift=-\lbO-(\i-1)*\thirdrow]interior.north east);
+        \draw[thirddot] ([xshift=3mm,yshift=-\lbO-(\i-1)*\thirdrow-\thirdrow/3]interior.north west) -- ([xshift=-3mm,yshift=-\lbO-(\i-1)*\thirdrow-\thirdrow/3]interior.north east);
+        \draw[thirdsolid] ([xshift=3mm,yshift=-\lbO-(\i-1)*\thirdrow-2*\thirdrow/3]interior.north west) -- ([xshift=-3mm,yshift=-\lbO-(\i-1)*\thirdrow-2*\thirdrow/3]interior.north east);}
+      \draw[thirddot] ([xshift=3mm,yshift=-\lbO-\lbN\thirdrow]interior.north west) -- ([xshift=-3mm,yshift=-\lbO-\lbN\thirdrow]interior.north east);
+    \end{tcbclipinterior}\fi},
+    overlay={\ifans@lines
+        \node[anchor=base west, inner sep=0pt] at ([xshift=4mm,yshift=-\lbO-2*\thirdrow/3+0.7pt]interior.north west) {\usebox\ans@b};
+      \else\ifans@plain
+        \node[anchor=north west, inner sep=0pt] at ([xshift=4mm,yshift=-2.5mm]interior.north west) {\usebox\ans@b};
+      \else
+        \node[anchor=west, inner sep=0pt] at ([xshift=4mm]interior.west) {\usebox\ans@b};
+      \fi\fi}]
+  \end{tcolorbox}\ablog%
+}
+\let\answerbox\linedbox
+\renewcommand{\workbox}[1]{\ans@plaintrue\linedbox{#1}\ans@plainfalse}
+% Drawing spaces and graph grids: the answer is TikZ drawn over the box,
+% x = y = 1 cm from the bottom left of the interior; \AW, \AH = its size in cm.
+\newcommand{\setdraw}[1]{\gdef\sol@nextdraw{#1}}
+\newcommand{\sol@takedraw}{%
+  \ifx\sol@nextdraw\@undefined
+    \PackageWarningNoLine{solutions}{DRAWMISSING on page \thepage}\def\sol@draw{}%
+  \else\let\sol@draw\sol@nextdraw\global\let\sol@nextdraw\@undefined\fi}
+\newcommand{\sol@drawover}{\begin{scope}[shift={(interior.south west)}, x=1cm, y=1cm]%
+  \pgfpointdiff{\pgfpointanchor{interior}{south west}}{\pgfpointanchor{interior}{north east}}%
+  \pgfmathsetmacro{\AW}{\pgf@x/28.45274}\pgfmathsetmacro{\AH}{\pgf@y/28.45274}%
+  \sol@draw\end{scope}}
+\newcommand{\drawnote}[2][\small]{\node[anchor=north west, inner sep=0pt, text=AnsRed, font=#1,
+  align=left, text width=\dimexpr\AW cm-8mm\relax] at (0.4,{\AH-0.4}) {#2};}
+\newcommand{\solred}{\tikzset{eq/.append style={draw=AnsRed}, eqlab/.append style={draw=AnsRed},
+  eqtext/.append style={text=AnsRed}}}
+\makeatother
+% "SOLUTIONS" in red at the top centre of every page after the cover: level
+% with the running head, or 9 mm from the top where the head sits lower (A5),
+% so a long running head never runs into it
+\newdimen\solmarkdrop
+\AddToHook{shipout/foreground}{\ifnum\value{page}>1
+  \solmarkdrop=\dimexpr1in+\voffset+\topmargin+\headheight-1pt\relax
+  \ifdim\solmarkdrop>13mm \solmarkdrop=9mm \fi
+  \put(0,0){\makebox[\paperwidth][c]{\raisebox{-\solmarkdrop}[0pt][0pt]{%
+    \headingfont\footnotesize\bfseries\addfontfeatures{LetterSpace=10}\textcolor{AnsRed}{SOLUTIONS}}}}\fi}
+\makeatletter
+\renewcommand{\drawbox}[2]{%
+  \abnext
+  \sol@takedraw\begin{tcolorbox}[enhanced, overlay={\sol@drawover}, colback=white, colframe=MidGrey, boxrule=0.5pt, height=\abh{#1}]#2\end{tcolorbox}\ablog}
+\makeatother
+\begin{document}\newcommand{\anscell}[1]{\leavevmode\smash{\raisebox{-1.6pt}{\parbox{\linewidth}{\RaggedRight\hyphenpenalty10000 \exhyphenpenalty10000 \small\baselineskip11pt\color{AnsRed}\upshape #1}}}}
+\pdfbookmark[1]{Cover}{cover}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+% ---- Cover: the unit's cover art, full bleed, in colour ------------------
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture, overlay]
+  \node[anchor=north] at (current page.north) {\includegraphics[width=\paperwidth]{../../../covers/earth-solar-system.jpg}};
+  \node[anchor=north east, fill=white, draw=Ink, line width=0.6pt, rounded corners=1.2mm,
+        inner xsep=2mm, inner ysep=1.8mm, text width=30mm, font=\headingfont\footnotesize]
+    at ([xshift=-4mm, yshift=-4mm]current page.north east)
+    {\textbf{Name}\par\vspace{4mm}\hrule\vspace{2mm}\textbf{Class}\par\vspace{4mm}\hrule};
+  \node[anchor=south east, fill=white, draw=Ink, line width=0.6pt, rounded corners=1.2mm,
+        inner xsep=2.6mm, inner ysep=2mm, font=\headingfont\bfseries, align=right]
+    at ([xshift=-4mm, yshift=6mm]current page.south east)
+    {Advanced Space\\[-1pt]{\normalfont\headingfont\scriptsize Topics 1--6}\\[1pt]\textcolor{AnsRed}{Solutions}};
+\end{tikzpicture}
+\mbox{}
+\clearpage
+
+% ---- Inside cover ---------------------------------------------------------
+\thispagestyle{plain}
+{\headingfont\bfseries\fontsize{22}{26}\selectfont Advanced Space}\par\vspace{1mm}
+{\headingfont\large Topics 1--6 \textbullet\ Above the Year 7 level \textbullet\ \textcolor{AnsRed}{Solutions}}\par\vspace{1mm}
+{\small\itshape VC 2.0: VC2S8U12 \textbullet\ VC2S8U14 \textbullet\ VC2S10U12--U14 \textbullet\ VC2S10U17}\par\vspace{4mm}
+\textbf{Teacher}\ \hrulefill\par
+
+\begin{countrybox}{Acknowledgement of Country}
+This booklet was created on the unceded Country of the Wurundjeri Woi-wurrung people of the Kulin Nation. We acknowledge Elders past, present and emerging.
+\end{countrybox}
+
+\begin{infobox}{How this booklet works}
+\textbf{Advanced Space} goes deeper into the ideas of the lesson books: more powerful models, the reasoning behind them, and harder problems that bring several ideas together. Each topic builds on the lessons named under its title. Each opens with its key vocabulary, then:\par\smallskip
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}p{24mm}p{70mm}@{}}
+\textbf{Part A} & a reading with comprehension questions \\
+\textbf{Part B} & the deeper idea, worked through \\
+\textbf{Part C} & practice on your own \\
+\textbf{Part D} & a challenge that pulls the ideas together \\
+\end{tabular}
+
+\smallskip
+\begin{tabular}{@{}p{24mm}p{70mm}@{}}
+\textbf{I do} \tagicon{\icodots{1}} & a worked example (solid frame) \\
+\textbf{We do} \tagicon{\icodots{2}} & you try one with help (dashed frame) \\
+\textbf{Reading} \tagicon{\icoread} & a passage to read (thin frame) \\
+\end{tabular}
+\end{infobox}
+
+\clearpage
+\markboth{Contents}{Contents}
+{\headingfont\bfseries\LARGE Contents}\par\vspace{1mm}\noindent\rule{\linewidth}{0.6pt}\par\vspace{2mm}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{|C{1.1cm}|L{5.2cm}|C{1.7cm}|C{1.4cm}|}
+  \hline\thead{Topic} & \thead{Title} & \thead{Deepens lesson} & \thead{Page} \\ \hline
+  1 & \hyperlink{lesson.1.1}{The Moon Up Close} & 1--4 & \hyperlink{lesson.1.1}{p.\ \pageref{sec:1}} \\ \hline
+  2 & \hyperlink{lesson.2.1}{Earth's Shield and Crowded Orbits} & 1, 6 & \hyperlink{lesson.2.1}{p.\ \pageref{sec:2}} \\ \hline
+  3 & \hyperlink{lesson.3.1}{The Search for Life} & 8 & \hyperlink{lesson.3.1}{p.\ \pageref{sec:3}} \\ \hline
+  4 & \hyperlink{lesson.4.1}{Gravity and Orbits} & 9 & \hyperlink{lesson.4.1}{p.\ \pageref{sec:4}} \\ \hline
+  5 & \hyperlink{lesson.5.1}{Stars and Galaxies} & 10 & \hyperlink{lesson.5.1}{p.\ \pageref{sec:5}} \\ \hline
+  6 & \hyperlink{lesson.6.1}{Light from Space} & 10 & \hyperlink{lesson.6.1}{p.\ \pageref{sec:6}} \\ \hline
+  --- & \hyperlink{glossary}{Glossary} & & \hyperlink{glossary}{\pageref{sec:glossary}} \\ \hline
+\end{tabular}
+\renewcommand{\arraystretch}{1}
+\clearpage
+\setcounter{section}{0}\renewcommand{\lessonart}{3}
+\sectiondiv{The Moon Up Close}{Where the Moon came from \textbullet{} Why eclipses are rare \textbullet{} A growing orbit}\label{sec:1}
+\lessoncodes{Deepens Lessons 1, 2, 3 and 4 \textbullet{} VC2S8U12 \textbullet{} VC2S8H01}
+
+\vocabhead
+\begin{ctab}
+\begin{tabular}{|SW{3.4cm}|W{7.0cm}|}
+  \hline\hd & \thead{Word} & \thead{Definition (copy from the slide)} \\ \hline
+  & \scaf{\textbf{Giant Impact Hypothesis}\label{voc:giant-impact-hypothesis}} & \scaf{The idea that the Moon formed from debris thrown out when a Mars-sized body hit the young Earth.} \\ \hline
+  & \textbf{Isotope}\label{voc:isotope} & \ans{\anscell{A slightly different form of an atom of the same element, with a different mass.}} \\ \hline
+  & \textbf{Angular size}\label{voc:angular-size} & \ans{\anscell{How big an object looks in the sky; it depends on its real size and its distance.}} \\ \hline
+  & \textbf{Annular eclipse}\label{voc:annular-eclipse} & \ans{\anscell{A solar eclipse when the Moon is too far away to cover the Sun, leaving a ring of Sun around it.}} \\ \hline
+  & \textbf{Node}\label{voc:node} & \ans{\anscell{One of the two points where the Moon's tilted orbit crosses the plane of Earth's orbit.}} \\ \hline
+  & \textbf{Recession}\label{voc:recession} & \ans{\anscell{The Moon slowly moving away from Earth: about 3.8 cm a year.}} \\ \hline
+\end{tabular}
+\end{ctab}
+
+\lessonpart{A}{Reading and comprehension}{Teal}\label{read:1}
+
+\begin{readingbox}{Reading --- The Day Earth Was Hit}
+About 4.5 billion years ago, when Earth was young and still hot, a body about the size of Mars, now called Theia, crashed into it. The blow melted much of both bodies and threw a ring of molten rock and vapour into orbit. Within a few thousand years that ring had clumped together under its own gravity: the Moon. This is the \textbf{Giant Impact Hypothesis}.
+
+Two pieces of evidence support it. The Moon has almost no iron core: by the time of the impact, Earth's iron had sunk to its centre, so the debris came mostly from the rocky outer layers. And Moon rock brought back by the Apollo astronauts has the same mix of oxygen \textbf{isotopes}, slightly different forms of oxygen atom, as Earth's mantle. Rock that formed elsewhere in the solar system has a different mix.
+
+Today the Moon looks almost exactly the same size in our sky as the Sun. Its \textbf{angular size}, how big it looks, depends on both its real size and its distance. When it is a little too far away to cover the Sun completely, we see a ring of Sun around it: an \textbf{annular eclipse}. Eclipses only happen when the Moon is at a \textbf{node}, one of the two points where its tilted orbit crosses the plane of Earth's orbit.
+
+And the Moon is drifting away. Its \textbf{recession}, measured by bouncing lasers off mirrors left by the Apollo astronauts, is about 3.8\,cm a year.
+\end{readingbox}
+
+\rcreset
+\setans{About 4.5 billion years ago a Mars-sized body (Theia) hit Earth; the debris thrown into orbit clumped together to form the Moon.}\rcq{What is the Giant Impact Hypothesis?}{2.5cm}
+\setans{The Moon has almost no iron core; Moon rock has the same mix of oxygen isotopes as Earth's mantle.}\rcq{Give the two pieces of evidence for it.}{3cm}
+\setans{Its real size and its distance from us.}\rcq{What two things does a body's angular size depend on?}{2cm}
+\setans{One of the two points where the Moon's tilted orbit crosses the plane of Earth's orbit.}\rcq{What is a node?}{2cm}
+\setans{About 3.8 cm a year, measured by bouncing lasers off mirrors left by the Apollo astronauts.}\rcq{How fast is the Moon moving away, and how was this measured?}{2cm}
+
+\lessonpart{B}{Theory and examples}{Blue}\label{theory:1}
+
+\subsection{Angular Size}\label{sub:a1.1}
+
+\begin{skillbox}{Angular size}
+Two objects look the same size in the sky when $\dfrac{\text{diameter}}{\text{distance}}$ is the same for both. A bigger number means it looks bigger.
+\end{skillbox}
+
+\begin{workedex}{Do the Sun and Moon look the same size?}
+Sun: diameter 1\,392\,000\,km, distance 150\,000\,000\,km.\quad $1\,392\,000 \div 150\,000\,000 = 0.0093$\\
+Moon (average): diameter 3474\,km, distance 384\,400\,km.\quad $3474 \div 384\,400 = 0.0090$
+
+\smallskip
+\textbf{Almost equal}, so the Moon only just covers the Sun. At its average distance it is slightly too small, so an eclipse then is annular.
+\end{workedex}
+
+\begin{wedo}{Closest and farthest}
+The Moon's orbit is not a perfect circle. At its closest it is 363\,300\,km away and at its farthest 405\,500\,km. Work out diameter $\div$ distance for both, and decide which kind of eclipse (total or annular) each would give.
+\setans{Closest: $3474 \div 363\,300 = 0.0096$. This is bigger than the Sun's 0.0093, so the Moon covers the Sun: a total eclipse.\\ Farthest: $3474 \div 405\,500 = 0.0086$. This is smaller than 0.0093, so a ring of Sun shows: an annular eclipse.}\workbox{5cm}
+\end{wedo}
+
+\subsection{Why Eclipses Are Rare}\label{sub:a1.2}
+
+\begin{skillbox}{Nodes and the Saros cycle}
+The Moon's orbit is tilted about 5\textdegree{} to Earth's. Most new and full Moons pass a little above or below the line to the Sun, so there is no eclipse. An eclipse needs a new or full Moon \textbf{at a node}, which happens only during two ``eclipse seasons'' a year.\par\smallskip
+The pattern repeats every \textbf{18 years, 11 days and 8 hours}: the \textbf{Saros cycle}. After one Saros, almost the same eclipse happens again, but the extra 8 hours of Earth's spin shifts it a third of the way around the world.
+\end{skillbox}
+
+\begin{workedex}{Predicting with the Saros cycle}
+A total solar eclipse will cross Australia, including Sydney, on 22 July 2028. When is the next eclipse in the same Saros cycle?
+
+\smallskip
+Add 18 years: 22 July 2046. Add 11 days: \textbf{2 August 2046}.
+
+\smallskip
+The extra 8 hours means Earth has turned a third of a turn further, so that eclipse is seen a third of the way around the world to the west.
+\end{workedex}
+
+\begin{wedo}{The Cairns eclipse}
+A total solar eclipse was seen from Cairns on 13 November 2012. Use the Saros cycle to find the date of the next eclipse in the same cycle.
+\setans{Add 18 years: 13 November 2030.\\ Add 11 days: 24 November 2030.\\ The extra 8 hours shift it a third of the way around the world to the west.}\workbox{4.5cm}
+\end{wedo}
+
+\subsection{A Growing Orbit}\label{sub:a1.3}
+
+\begin{workedex}{Where will the Moon be in 600 million years?}
+At 3.8\,cm a year, how much further away will the Moon be in 600 million years?
+
+\smallskip
+$3.8 \times 600\,000\,000 = 2\,280\,000\,000\,\text{cm}$\\
+$2\,280\,000\,000 \div 100\,000 = 22\,800\,\text{km}$
+
+\smallskip
+\textbf{About 22\,800\,km further}: an average distance of about 407\,000\,km (if the rate stays the same).
+\end{workedex}
+
+\begin{wedo}{Will total eclipses still happen?}
+At its closest, the Moon would then be about 386\,000\,km away. Work out diameter $\div$ distance for the Moon at that distance, compare it with the Sun's 0.0093, and decide whether total eclipses of the Sun will still happen.
+\setans{$3474 \div 386\,000 = 0.0090$\\ This is smaller than the Sun's 0.0093, so even at its closest the Moon would look smaller than the Sun. It could no longer cover it completely: no more total solar eclipses, only annular ones.}\workbox{5cm}
+\end{wedo}
+
+\lessonpart{C}{Practice}{Amber}\label{prac:1}
+
+\begin{keepext}
+\task The Moon's diameter is about 0.27 of Earth's, but its mass is only about $\frac{1}{81}$ of Earth's. The Moon also has almost no iron core. Explain how both facts fit the idea that the Moon formed from rock blasted off Earth's outer layers.
+\setans{When Theia hit, Earth's iron had already sunk into its core, so the rock blasted off came mostly from the outer, rocky layers (the mantle). Rock is much less dense than iron, so a Moon made of it has a small mass for its size (1/81 of Earth's mass but 0.27 of its diameter), and almost no iron core.}\answerbox{5cm}
+\end{keepext}
+\begin{keepext}
+\task Moon rock brought back by the Apollo astronauts has exactly the same mix of oxygen atoms (the same oxygen isotopes) as rock from Earth's mantle. Rock from Mars and from meteorites has a different mix. Explain why this is evidence that the Moon formed from Earth's material.
+\setans{Each body in the solar system formed from material with its own mix of oxygen isotopes, like a fingerprint. Moon rock matches Earth's mantle exactly, while Mars and meteorites do not. So the Moon is most likely made from Earth's own material, as the Giant Impact Hypothesis says, not from a body that formed elsewhere.}\answerbox{5cm}
+\end{keepext}
+
+
+\begin{keepext}
+\task Over about 41\,000 years, the tilt of Earth's axis slowly changes between about 22\textdegree{} and 24.5\textdegree. Predict how Melbourne's summers and winters would change if the tilt were 24.5\textdegree{} instead of 23.5\textdegree. Explain.
+\setans{With a bigger tilt, Melbourne would lean further towards the Sun in summer and further away in winter. Summers would be hotter (the Sun higher, days longer) and winters colder (the Sun lower, days shorter): the seasons would be more extreme.}\answerbox{5cm}
+\end{keepext}
+\begin{keepext}
+\task The Moon's pull helps keep Earth's tilt steady. Without the Moon, scientists calculate the tilt could swing by tens of degrees. Suggest what this would do to Earth's seasons, and to living things.
+\setans{The seasons would change hugely over time: with a large tilt, summers would be extremely hot and winters extremely cold, and the poles could swing between constant sunlight and darkness. Climates would keep changing, so many living things could not adapt fast enough and would die out; life would find it much harder to survive.}\answerbox{5cm}
+\end{keepext}
+
+
+\begin{keepext}
+\task The Sun is about 400 times wider than the Moon, and about 400 times farther away. Explain why this means the Moon can just cover the Sun in a total solar eclipse.
+\setans{Angular size depends on diameter $\div$ distance. The Sun is 400 times wider but also 400 times farther away, so diameter $\div$ distance is about the same for both. They look the same size in our sky, so when they line up the Moon can just cover the Sun.}\answerbox{5cm}
+\end{keepext}
+\begin{keepext}
+\task The Moon takes 27.3 days to orbit Earth, but 29.5 days to go from one new Moon to the next. Earth moves along its own orbit during the month. Explain why the cycle of phases takes longer than one orbit.
+\setans{During the 27.3 days the Moon takes to orbit Earth, Earth also moves along its orbit around the Sun, so the direction of the Sun has changed. The Moon has to travel a little further (about 2 more days) to line up with the Sun again for the next new Moon, so the phases take 29.5 days.}\answerbox{5cm}
+\end{keepext}
+
+
+\begin{keepext}
+\task The Moon is 384\,400\,km away and moves away by 3.8\,cm a year. If that rate had always applied, how much closer was the Moon 635 million years ago? The rhythmites say it was only about 14\,000\,km closer. What does the difference tell you about the rate?
+\setans{$3.8 \times 635\,000\,000 = 2\,413\,000\,000$ cm\\ $2\,413\,000\,000 \div 100\,000 \approx 24\,100$ km closer\\ The rocks say only about 14\,000 km, so the Moon moved away more slowly in the past (on average about 2 cm a year); the rate today is faster than usual.}\workbox{5cm}
+\end{keepext}
+\begin{keepext}
+\task The hole first blasted out at Acraman was about 40\,km across, but the final crater was about 90\,km across. Suggest why the crater ended up wider than the first hole.
+\setans{After the first hole was blasted out, its steep walls were unstable. They collapsed and slumped inwards, and the rock around the rim slid down, so the crater widened to about 90 km (and later erosion widened it further).}\answerbox{5cm}
+\end{keepext}
+
+
+\lessonpart{D}{Challenge}{Violet}\label{ext:1}
+
+\task Explain why people living 600 million years from now will not see a total eclipse of the Sun, and why people (or animals!) 600 million years ago saw total eclipses more often than we do. Use numbers from this topic.
+\setans{The Moon moves away about 3.8 cm a year. In 600 million years it will be about 22\,800 km further away; even at its closest (about 386\,000 km) its diameter $\div$ distance is $3474 \div 386\,000 = 0.0090$, less than the Sun's 0.0093, so it can never cover the Sun: no total eclipses. 600 million years ago the Moon was about 14\,000 km closer (about 370\,000 km away), so $3474 \div 370\,000 = 0.0094$, bigger than the Sun's 0.0093 even at average distance, so it covered the Sun more easily and total eclipses happened more often.}\answerbox{6cm}
+
+\clearpage
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  TOPIC 2 — EARTH'S SHIELD AND CROWDED ORBITS             (deepens Lessons 1, 6)
+% ══════════════════════════════════════════════════════════════════════════════
+\setcounter{section}{1}\renewcommand{\lessonart}{6}
+\sectiondiv{Earth's Shield and Crowded Orbits}{The magnetosphere and space weather \textbullet{} The energy of debris \textbullet{} Evaluating a mission}\label{sec:2}
+\lessoncodes{Deepens Lessons 1 and 6 \textbullet{} VC2S8H03 \textbullet{} VC2S10U12}
+
+\vocabhead
+\begin{ctab}
+\begin{tabular}{|SW{3.4cm}|W{7.0cm}|}
+  \hline\hd & \thead{Word} & \thead{Definition (copy from the slide)} \\ \hline
+  & \scaf{\textbf{Magnetosphere}\label{voc:magnetosphere}} & \scaf{The region around Earth controlled by its magnetic field, which shields us from the solar wind.} \\ \hline
+  & \textbf{Dynamo effect}\label{voc:dynamo-effect} & \ans{\anscell{Moving liquid metal in a planet's core making a magnetic field.}} \\ \hline
+  & \textbf{Solar wind}\label{voc:solar-wind} & \ans{\anscell{A constant stream of charged particles blown out by the Sun at 400 to 800 km/s.}} \\ \hline
+  & \textbf{Space weather}\label{voc:space-weather} & \ans{\anscell{Changes in space caused by the Sun, such as solar storms, that can affect Earth and satellites.}} \\ \hline
+  & \textbf{Kinetic energy}\label{voc:kinetic-energy} & \ans{\anscell{The energy of movement: $\tfrac{1}{2} \times$ mass $\times$ speed$^2$.}} \\ \hline
+  & \textbf{Tragedy of the commons}\label{voc:tragedy-of-the-commons} & \ans{\anscell{When something shared is overused and damaged because no one has a reason to pay to look after it.}} \\ \hline
+\end{tabular}
+\end{ctab}
+
+\lessonpart{A}{Reading and comprehension}{Teal}\label{read:2}
+
+\begin{readingbox}{Reading --- The Night the Lights Went Out}
+Earth's outer core is liquid iron, and it is always moving. Moving metal makes a magnetic field: the \textbf{dynamo effect}. Earth's field reaches tens of thousands of kilometres into space and forms the \textbf{magnetosphere}, an invisible shield around the planet.
+
+It has a lot to shield us from. The Sun blows out a constant stream of charged particles, the \textbf{solar wind}, at 400 to 800\,km every second. Sometimes it throws off a huge burst of gas that reaches Earth a day or two later. The magnetosphere steers most of the particles around Earth, and funnels some down near the poles, where they make the air glow: the aurora. In May 2024 a strong storm made auroras visible across southern Australia.
+
+These events are called \textbf{space weather}, and they matter on the ground. On 13 March 1989 a solar storm drove electric currents into the power lines of Quebec, in Canada. The whole grid collapsed in about 90 seconds, and six million people lost power for nine hours.
+
+Space weather is one danger to satellites; debris is another. In low orbit, everything moves at about 7.5\,km every second, so even a tiny fragment carries enormous \textbf{kinetic energy}, the energy of movement. Cleaning up is expensive, and whoever pays helps every other satellite owner as much as themselves. When something is shared by everyone, no one has a reason to pay to look after it, so it gets overused and damaged. Economists call this the \textbf{tragedy of the commons}.
+\end{readingbox}
+
+\rcreset
+\setans{The moving liquid iron of the outer core: the dynamo effect.}\rcq{Where does Earth's magnetic field come from?}{2cm}
+\setans{A constant stream of charged particles from the Sun, at 400 to 800 km/s.}\rcq{What is the solar wind, and how fast does it travel?}{2cm}
+\setans{The magnetosphere funnels some of the solar wind's particles down near the poles, where they make the air glow.}\rcq{Why are auroras seen mostly near the poles?}{2.5cm}
+\setans{A solar storm drove currents into Quebec's power lines; the grid collapsed in 90 s and six million people lost power for nine hours.}\rcq{What happened in Quebec on 13 March 1989?}{2cm}
+\setans{When something is shared by everyone, no one has a reason to pay to look after it, so it gets overused and damaged.}\rcq{Explain the tragedy of the commons in your own words.}{2.5cm}
+
+\lessonpart{B}{Theory and examples}{Blue}\label{theory:2}
+
+\subsection{The Energy of a Fragment}\label{sub:a2.1}
+
+\begin{skillbox}{Kinetic energy}
+\[ \text{kinetic energy (J)} = \tfrac{1}{2} \times \text{mass (kg)} \times \text{speed (m/s)}^2 \]
+Change grams to kilograms first: divide by 1000. Square the speed before multiplying.
+\end{skillbox}
+
+\begin{workedex}{A fragment of aluminium}
+A 1.4\,g fragment of aluminium travels at 7500\,m/s. Find its kinetic energy.
+
+\smallskip
+$1.4\,\text{g} = 0.0014\,\text{kg}$\\
+$\tfrac{1}{2} \times 0.0014 \times 7500^2 = 0.0007 \times 56\,250\,000 \approx \mathbf{39\,000\ J}$
+
+\smallskip
+About the kinetic energy of a one-tonne car at 32\,km/h, delivered to a spot smaller than a fingernail.
+\end{workedex}
+
+\begin{wedo}{A lost bolt}
+A 10\,g bolt drifts away from a spacewalk at 7500\,m/s. Calculate its kinetic energy. How many times more is that than the aluminium fragment?
+\setans{$10$ g $= 0.01$ kg\\ KE $= \tfrac{1}{2} \times 0.01 \times 7500^2 = 0.005 \times 56\,250\,000 = 281\,250$ J\\ $281\,250 \div 39\,000 \approx 7.2$ times the aluminium fragment}\workbox{5cm}
+\end{wedo}
+
+\subsection{Evaluating a Mission}\label{sub:a2.2}
+
+\begin{skillbox}{Four questions for any mission}
+\textbf{1. Goal:} what was it trying to find out or do?\quad
+\textbf{2. Crewed or uncrewed,} and why?\quad
+\textbf{3. One key discovery.}\quad
+\textbf{4. One limitation} (cost, risk, what it could not do).
+\end{skillbox}
+
+\begin{workedex}{Apollo 11 (1969)}
+\textbf{Goal:} land people on the Moon and bring them home safely.\\
+\textbf{Crewed,} because the goal was to prove people could do it, and astronauts could choose and collect rocks on the spot.\\
+\textbf{Discovery:} the 21.5\,kg of rock brought back showed the Moon is about 4.5 billion years old and made of material like Earth's mantle.\\
+\textbf{Limitation:} enormously expensive and risky, and the astronauts spent only about two and a half hours outside.
+\end{workedex}
+
+\begin{wedo}{The James Webb Space Telescope (2021)}
+Answer the four questions for JWST, a 6.5\,m infrared telescope 1.5 million km from Earth.
+\setans{Goal: see the first galaxies and study the atmospheres of exoplanets, in infrared light.\\ Uncrewed: it is 1.5 million km away and must be kept below $-220$\,\textdegree C; people could not live or work there, and are not needed.\\ Discovery: it has seen some of the most distant, earliest galaxies ever found (and gases such as carbon dioxide in exoplanet atmospheres).\\ Limitation: it cost about US\$10 billion, and it is too far away to be repaired if something breaks.}\answerbox{6cm}
+\end{wedo}
+
+\lessonpart{C}{Practice}{Amber}\label{prac:2}
+
+\begin{keepext}
+\task Removing debris helps every satellite owner, but only the company that pays for it pays the cost. Explain why this makes debris hard to clean up, and suggest a rule that would share the cost fairly.
+\setans{Each company pays the whole cost of a clean-up but shares the benefit with every other satellite owner, so each waits for someone else to pay (the tragedy of the commons). Rule: every satellite owner pays a fee for each satellite launched, into a shared fund that pays for debris removal, and must remove its own satellites when they die.}\answerbox{5cm}
+\end{keepext}
+\begin{keepext}
+\task Should every country be banned from testing missiles that destroy satellites? Give one argument for, one argument against, and your own view.
+\setans{For: these tests create thousands of debris fragments (e.g. more than 1500 in 2021) that threaten every country's satellites and astronauts for years. Against: countries may argue they need such weapons for defence, and a ban is hard to check. My view: they should be banned, because the debris harms everyone and space is shared.}\answerbox{5cm}
+\end{keepext}
+
+
+\needspace{10\baselineskip}
+\task A fleck of paint of mass 0.5\,g hits a spacecraft at 10\,000\,m/s. Calculate its kinetic energy.
+\setans{$0.5$ g $= 0.0005$ kg\\ KE $= \tfrac{1}{2} \times 0.0005 \times 10\,000^2 = 0.00025 \times 100\,000\,000 = 25\,000$ J}\workbox{4.5cm}
+
+\needspace{10\baselineskip}
+\task Mars has no global magnetic field and has lost most of its air to the solar wind. Earth has both. Explain what Earth's magnetic field does for life on Earth, and what might happen if it weakened.
+\setans{Earth's magnetic field (the magnetosphere) steers most of the solar wind's charged particles around Earth. This protects the atmosphere from being stripped away, as happened on Mars, and shields living things from harmful radiation. If it weakened, more particles would reach the atmosphere, slowly removing air and water, and more radiation would reach the surface, harming living things and damaging satellites and power grids.}\answerbox{5cm}
+
+\lessonpart{D}{Challenge}{Violet}\label{ext:2}
+
+\task Explain why the Kessler syndrome could make a crowded orbit unusable even if no one launched anything new. Then propose one rule every country launching satellites should follow, and explain why it would be hard to get every country to agree.
+\setans{In a crowded orbit, each collision breaks objects into many fragments, and those fragments hit other objects, making even more. The chain reaction keeps going by itself, so the debris keeps multiplying even with no new launches, until the orbit is too dangerous to use. Rule: every satellite must be steered down to burn up within five years of the end of its mission. It is hard to get every country to agree, because it adds cost (extra fuel) and each country wants to use space cheaply, while the benefit is shared by all.}\answerbox{6cm}
+
+\clearpage
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  TOPIC 3 — THE SEARCH FOR LIFE                                   (Lesson 8)
+% ══════════════════════════════════════════════════════════════════════════════
+\setcounter{section}{2}\renewcommand{\lessonart}{8}
+\sectiondiv{The Search for Life}{What life needs \textbullet{} Where to look \textbullet{} Finding other worlds}\label{sec:3}
+\lessoncodes{Lesson 8 \textbullet{} VC2S10U12 \textbullet{} VC2S8I05}
+
+\vocabhead
+\begin{ctab}
+\begin{tabular}{|SW{3.4cm}|W{7.0cm}|}
+  \hline\hd & \thead{Word} & \thead{Definition (copy from the slide)} \\ \hline
+  & \scaf{\textbf{Astrobiology}\label{voc:astrobiology}} & \scaf{The science of where life could exist beyond Earth, and how we could detect it.} \\ \hline
+  & \textbf{Extremophile}\label{voc:extremophile} & \ans{\anscell{A living thing that thrives in extreme conditions: boiling water, ice, acid.}} \\ \hline
+  & \textbf{Habitable zone}\label{voc:habitable-zone} & \ans{\anscell{The band of distances from a star where a planet’s surface could have liquid water.}} \\ \hline
+  & \textbf{Tidal heating}\label{voc:tidal-heating} & \ans{\anscell{Heat made inside a moon as its planet’s gravity squeezes and flexes it.}} \\ \hline
+  & \textbf{Exoplanet}\label{voc:exoplanet} & \ans{\anscell{A planet that orbits a star other than the Sun.}} \\ \hline
+  & \textbf{Transit method}\label{voc:transit-method} & \ans{\anscell{Finding a planet by the dip in a star’s light as the planet passes in front of it.}} \\ \hline
+\end{tabular}
+\end{ctab}
+\newpage
+\begin{ctab}
+\begin{tabular}{|SW{3.4cm}|W{7.0cm}|}
+  \hline\hd & \thead{Word} & \thead{Definition (copy from the slide)} \\ \hline
+  & \textbf{Biosignature}\label{voc:biosignature} & \ans{\anscell{A gas, or mix of gases, that only living things could keep making.}} \\ \hline
+\end{tabular}
+\end{ctab}
+
+\lessonpart{A}{Reading and comprehension}{Teal}\label{read:3}
+
+\begin{readingbox}{Reading --- Life in Strange Places}
+\textbf{Astrobiology} asks a simple question: are we alone? To answer it, scientists start with the only life they know. Life on Earth needs liquid water to dissolve the chemicals of life, carbon-based chemistry, a source of energy, and conditions that stay steady for a long time.
+
+For years scientists thought life also needed sunlight and gentle temperatures. Then they found \textbf{extremophiles}: living things that thrive in boiling water around deep-sea vents, in Antarctic ice, in acid, and even in the radiation inside nuclear reactors. Around the vents, whole communities live with no sunlight at all, using energy from chemicals in the water.
+
+That changed where we look. Earth sits in the Sun's \textbf{habitable zone}, the band of distances where a planet's surface is neither too hot nor too cold for liquid water. But Jupiter's moon Europa and Saturn's moon Enceladus, far outside it, hide oceans under their ice, kept liquid by \textbf{tidal heating}: their parent planet's gravity squeezes and flexes them, warming their insides.
+
+Beyond the solar system, more than 6000 \textbf{exoplanets}, planets around other stars, have been found. Most were found by the \textbf{transit method}: when a planet passes in front of its star, the star dims very slightly. Telescopes such as JWST can now read the gases in some exoplanet atmospheres, looking for a \textbf{biosignature}, a gas or mix of gases that only life could keep making.
+\end{readingbox}
+
+\rcreset
+\setans{Liquid water, carbon-based chemistry, a source of energy, and conditions that stay steady for a long time.}\rcq{List the four things life on Earth needs.}{2.5cm}
+\setans{Living things that thrive in extreme conditions: e.g. boiling water at deep-sea vents and Antarctic ice (or acid).}\rcq{What are extremophiles? Give two places they live.}{2.5cm}
+\setans{Jupiter's gravity squeezes and flexes it (tidal heating), warming its insides so the ocean under the ice stays liquid.}\rcq{Why can Europa have liquid water although it is far outside the habitable zone?}{2.5cm}
+\setans{When the planet passes in front of its star, the star's light dims very slightly.}\rcq{How does the transit method detect a planet?}{2cm}
+\setans{A gas, or mix of gases, that only living things could keep making.}\rcq{What is a biosignature?}{2cm}
+
+\lessonpart{B}{Theory and examples}{Blue}\label{theory:3}
+
+\subsection{The Habitable Zone}\label{sub:a3.1}
+
+\begin{skillbox}{The Sun's habitable zone}
+For a star like the Sun the habitable zone runs from roughly 0.95\,AU to 1.7\,AU (estimates vary). Too close and water boils away; too far and it freezes. A planet also needs enough air: without air pressure, liquid water boils away even when it is cold.
+\end{skillbox}
+
+\begin{workedex}{Venus}
+Venus is 0.72\,AU from the Sun. Could it have liquid water on its surface?
+
+\smallskip
+0.72\,AU is inside the inner edge (0.95\,AU), so Venus gets too much energy from the Sun.
+
+\smallskip
+\textbf{No}: its thick carbon dioxide air traps the heat, and the surface is about 465\,\textdegree C. Any oceans it once had boiled away.
+\end{workedex}
+
+\begin{wedo}{Mars}
+Mars is 1.52\,AU from the Sun and its air is about 1\% as thick as Earth's. It has dried-up river channels and lake beds. Is Mars in the habitable zone, and why is there no liquid water on its surface today?
+\setans{Yes: 1.52 AU is inside the habitable zone (0.95 to 1.7 AU). But its air is only about 1\% as thick as Earth's, so the air pressure is so low that any liquid water boils away (or freezes). The river channels and lake beds show it had liquid water long ago, when its air was thicker.}\answerbox{5cm}
+\end{wedo}
+
+\subsection{Where to Look}\label{sub:a3.2}\abpar
+\begin{ctab}
+\begin{tabular}{|L{1.9cm}|L{7.3cm}|}
+  \hline\thead{Target} & \thead{Why it is promising} \\ \hline
+  Mars & river channels, deltas and lake beds show liquid water billions of years ago; the Perseverance rover has collected rock samples for return to Earth \\ \hline
+  Europa (Jupiter) & a global salty ocean under 10--30\,km of ice, kept warm by tidal heating; Europa Clipper (launched 2024) will fly past it 49 times \\ \hline
+  Enceladus (Saturn) & jets of water spray from cracks in its ice; the Cassini probe found hydrogen, carbon dioxide and carbon-based molecules in them \\ \hline
+\end{tabular}
+\end{ctab}
+
+\begin{workedex}{A scientific argument: life on Europa?}
+\textbf{Conditions:} liquid water, energy from tidal heating, and probably minerals from the rocky sea floor.\\
+\textbf{Earth analogue:} deep-sea vent communities live with no sunlight, on chemical energy.\\
+\textbf{Missing evidence:} no one has sampled the ocean, so we do not know if it holds carbon-based molecules or life.\\
+\textbf{How to get it:} fly through plumes or land and drill through the ice, and test for carbon-based molecules.
+\end{workedex}
+
+\begin{wedo}{A scientific argument: life on Enceladus?}
+Use the same four headings to argue whether life might exist in the ocean of Enceladus.
+\setans{Conditions: Enceladus has a liquid-water ocean under its ice, kept warm by tidal heating, with minerals from its rocky core.\\ Earth analogue: communities at deep-sea vents live with no sunlight, using energy from chemicals in the water.\\ Missing evidence: no one has tested whether the ocean holds carbon-based molecules or life.\\ How to get it: fly a probe through the plumes of water it sprays into space (or land and drill) and test the samples for carbon-based molecules.}\answerbox{6cm}
+\end{wedo}
+
+\subsection{Finding Other Worlds}\label{sub:a3.3}
+
+\begin{skillbox}{How big is the dip?}
+When a planet transits its star, the fraction of the star's light it blocks is
+\[ \text{dip} = \left(\frac{\text{planet diameter}}{\text{star diameter}}\right)^2 \]
+\textbf{Biosignatures:} oxygen and methane destroy each other, so finding both in one atmosphere means something keeps making them. On Earth, that is life.
+\end{skillbox}
+
+\begin{workedex}{Jupiter in front of the Sun}
+Jupiter is about $\tfrac{1}{10}$ of the Sun's diameter. How big a dip would an alien astronomer see?
+
+\smallskip
+$\left(\tfrac{1}{10}\right)^2 = \tfrac{1}{100} = 1\%$
+
+\smallskip
+\textbf{The Sun would dim by 1\%} for the few hours Jupiter took to cross it.
+\end{workedex}
+
+\begin{wedo}{Earth in front of the Sun}
+Earth is $\tfrac{1}{109}$ of the Sun's diameter. Calculate the dip as a percentage, and explain why Earth-sized planets are hard to find.
+\setans{Dip $= \left(\tfrac{1}{109}\right)^2 = \tfrac{1}{11\,881} \approx 0.000084 = 0.0084\%$\\ Earth-sized planets block less than one ten-thousandth of their star's light, so the dip is tiny and very hard to measure.}\workbox{4.5cm}
+\end{wedo}
+
+\lessonpart{C}{Practice}{Amber}\label{prac:3}
+
+\task Explain why carbon is so well suited to the chemistry of life.
+\setans{A carbon atom can form four strong bonds, joining to other carbon atoms and to many other kinds of atom. It can build long chains, rings and very large, complex molecules (such as proteins and DNA), which life needs to store information and carry out its chemistry.}\answerbox{5cm}
+
+\needspace{10\baselineskip}
+\task Explain how the discovery of extremophiles changed where scientists look for life beyond Earth.
+\setans{Scientists used to look only for places with sunlight and gentle temperatures, like Earth's surface. Extremophiles showed life can thrive in boiling water, ice, acid and darkness, using chemical energy. So scientists now also look in icy moons with hidden oceans (Europa, Enceladus), under the surface of Mars, and on planets outside the habitable zone.}\answerbox{5cm}
+
+\needspace{10\baselineskip}
+\task A star dims by 0.04\% when a planet passes in front of it. The star is the same size as the Sun (109 Earth diameters across). How many Earth diameters across is the planet?
+\setans{Dip $= 0.04\% = 0.0004$\\ $\left(\tfrac{d}{109}\right)^2 = 0.0004$, so $\tfrac{d}{109} = 0.02$\\ $d = 0.02 \times 109 \approx 2.2$ Earth diameters across}\workbox{5cm}
+
+\needspace{10\baselineskip}
+\task The Drake equation estimates how many civilisations in our galaxy we could detect: multiply new stars a year (3) by the fraction with planets (1), Earth-like planets per system (0.1), the fraction where life starts (1), where intelligence develops (0.1), and where it sends signals (0.1), and by how long it keeps sending them (10\,000 years). Calculate the answer, and explain why it is only an estimate.
+\setans{$3 \times 1 \times 0.1 \times 1 \times 0.1 \times 0.1 \times 10\,000 = 30$ civilisations\\ It is only an estimate because most of the numbers (how often life starts, intelligence develops, or signals are sent, and for how long) are guesses: we only know one example, Earth.}\workbox{5cm}
+
+\lessonpart{D}{Challenge}{Violet}\label{ext:3}
+
+\task The galaxy is billions of years old and has hundreds of billions of stars, yet we have never detected a signal from another civilisation. This is the Fermi paradox. Describe two possible explanations, and say which you find most convincing and why.
+\setans{1. Distances are so huge that signals are very weak and take thousands of years to arrive; we have only listened carefully for a few decades and to a tiny part of the sky. 2. Intelligent life may be very rare, or civilisations may not last long, so few exist at the same time as us. (Or they may not use radio.) Most convincing: the first, because we have searched so little of the galaxy for so short a time that silence is not surprising.}\answerbox{6cm}
+
+\clearpage
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  TOPIC 4 — GRAVITY AND ORBITS                                    (Lesson 9)
+% ══════════════════════════════════════════════════════════════════════════════
+\setcounter{section}{3}\renewcommand{\lessonart}{9}
+\sectiondiv{Gravity and Orbits}{Newton's law of gravitation \textbullet{} Falling around Earth \textbullet{} Kepler's third law}\label{sec:4}
+\lessoncodes{Lesson 9 \textbullet{} VC2S8U14 \textbullet{} VC2S10U17}
+
+\vocabhead
+\begin{ctab}
+\begin{tabular}{|SW{3.4cm}|W{7.0cm}|}
+  \hline\hd & \thead{Word} & \thead{Definition (copy from the slide)} \\ \hline
+  & \scaf{\textbf{Gravitational force}\label{voc:gravitational-force}} & \scaf{The pull between any two objects that have mass.} \\ \hline
+  & \textbf{Inverse square law}\label{voc:inverse-square-law} & \ans{\anscell{Double the distance and the force drops to a quarter; triple it and it drops to a ninth.}} \\ \hline
+  & \textbf{Free fall}\label{voc:free-fall} & \ans{\anscell{Falling with only gravity acting.}} \\ \hline
+  & \textbf{Orbital period}\label{voc:orbital-period} & \ans{\anscell{The time an object takes to go round its orbit once.}} \\ \hline
+  & \textbf{Geostationary orbit}\label{voc:geostationary-orbit} & \ans{\anscell{An orbit 35 786 km up that takes exactly one day, so it stays over one spot.}} \\ \hline
+  & \textbf{Escape velocity}\label{voc:escape-velocity} & \ans{\anscell{The speed needed to leave a planet’s gravity for good.}} \\ \hline
+\end{tabular}
+\end{ctab}
+
+\lessonpart{A}{Reading and comprehension}{Teal}\label{read:4}
+
+\begin{readingbox}{Reading --- Newton's Cannonball}
+Isaac Newton realised that the force pulling an apple to the ground is the same force that holds the Moon in orbit. Every object with mass pulls on every other object with mass: the \textbf{gravitational force}. The pull gets weaker quickly with distance. Double the distance and the force drops to a quarter: the \textbf{inverse square law}.
+
+To show why the Moon does not fall down, Newton imagined a cannon on top of an impossibly tall mountain, firing sideways. Fire slowly and the ball curves down and lands nearby. Fire faster and it lands further away. Fire fast enough, and as the ball falls, the curved Earth drops away beneath it just as fast. The ball keeps falling and never lands: it is in orbit.
+
+So an orbiting object is in \textbf{free fall}: always falling towards Earth, but moving sideways so fast that it keeps missing. That is why astronauts on the International Space Station float. Gravity there is still about 90\% as strong as on the ground, but the astronauts and the station are falling together.
+
+The time an object takes to go round once is its \textbf{orbital period}. The higher the orbit, the slower the speed and the longer the period. At 35\,786\,km up, a satellite takes exactly one day, so it stays above the same spot on Earth: a \textbf{geostationary orbit}. Go fast enough, and you never come back at all: the \textbf{escape velocity}.
+\end{readingbox}
+
+\rcreset
+\setans{The force pulling an apple to the ground is the same force that holds the Moon in orbit.}\rcq{What did Newton realise about the apple and the Moon?}{2cm}
+\setans{It drops to a quarter.}\rcq{What happens to the gravitational force when the distance doubles?}{1.5cm}
+\setans{As it falls, the curved Earth drops away beneath it just as fast, so it keeps falling but never lands.}\rcq{Why does a fast enough cannonball never land?}{2.5cm}
+\setans{They are in free fall: they and the station are falling together, so they float relative to the station.}\rcq{Why do astronauts on the ISS float, if gravity there is still strong?}{2.5cm}
+\setans{It takes exactly one day, so the satellite stays above the same spot on Earth.}\rcq{What is special about a geostationary orbit?}{2cm}
+
+\lessonpart{B}{Theory and examples}{Blue}\label{theory:4}
+
+\subsection{Newton's Law of Gravitation}\label{sub:a4.1}
+
+\begin{skillbox}{Newton's law of universal gravitation}
+\[ F = \frac{G\, m_1\, m_2}{r^2} \]
+$F$ is the force (N), $m_1$ and $m_2$ the two masses (kg), $r$ the distance between their centres (m), and $G = 6.67 \times 10^{-11}$ a constant.\par
+Double one mass: the force doubles. Double the distance: the force is divided by $2^2 = 4$. Gravity only ever pulls.
+\end{skillbox}
+
+\begin{workedex}{Twice as far}
+Two asteroids pull on each other with a force of 800\,N. They drift to twice the distance apart. What is the force now?
+
+\smallskip
+Distance $\times 2$, so the force is divided by $2^2 = 4$.\quad $800 \div 4 = 200\,\text{N}$
+
+\smallskip
+\textbf{The force is 200\,N.}
+\end{workedex}
+
+\begin{wedo}{Three times as far}
+The two asteroids then drift to three times their original distance. What is the force now? What if, instead, one asteroid had twice the mass, at the original distance?
+\setans{Three times the distance: force $\div 3^2 = \div 9$, so $800 \div 9 \approx 89$ N\\ Twice the mass at the original distance: force doubles, so $800 \times 2 = 1600$ N}\workbox{4.5cm}
+\end{wedo}
+
+\subsection{Falling Around Earth}\label{sub:a4.2}\abpar
+\begin{ctab}
+\begin{tabular}{|L{2.6cm}|C{2.3cm}|C{2.0cm}|C{1.9cm}|}
+  \hline\thead{Orbit} & \thead{Height} & \thead{Speed} & \thead{Period} \\ \hline
+  Low (ISS) & about 420\,km & 7.7\,km/s & about 92\,min \\ \hline
+  Medium (GPS) & 20\,200\,km & 3.9\,km/s & 12\,h \\ \hline
+  Geostationary & 35\,786\,km & 3.1\,km/s & 24\,h \\ \hline
+\end{tabular}
+\end{ctab}
+
+\begin{workedex}{Weight on the ISS}
+An astronaut weighs 700\,N on the ground, 6371\,km from Earth's centre. The ISS is 408\,km up. What is the astronaut's weight there?
+
+\smallskip
+Distance from the centre: $6371 + 408 = 6779\,\text{km}$\\
+Force ratio: $\left(\tfrac{6371}{6779}\right)^2 = 0.883$\\
+Weight: $700 \times 0.883 = \mathbf{618\ N}$, about 88\% of the weight on the ground.
+\end{workedex}
+
+\begin{wedo}{A student on the ISS}
+A student weighs 500\,N on the ground. Using the same force ratio, 0.883, find the student's weight on the ISS, and explain why they would still float.
+\setans{Weight $= 500 \times 0.883 \approx 442$ N\\ They float because they and the ISS are falling together in free fall, so nothing pushes back on them.}\workbox{4.5cm}
+\end{wedo}
+
+\lessonpart{C}{Practice}{Amber}\label{prac:4}
+
+\task A student says: ``Gravity can push things apart.'' Explain why this is wrong.
+\setans{Gravity is a force of attraction between any two objects with mass: it only ever pulls them together, never pushes them apart. Anything pushing objects apart must be a different force (e.g. a push, or a magnetic force).}\answerbox{5cm}
+
+\needspace{10\baselineskip}
+\task Using the orbit table (ISS: 7.7\,km/s, 92\,min; GPS: 3.9\,km/s, 12\,h; geostationary: 3.1\,km/s, 24\,h), describe how speed and period change with height.
+\setans{The higher the orbit, the slower the speed and the longer the period: the ISS (low) moves at 7.7 km/s and takes 92 min; GPS (higher) 3.9 km/s and 12 h; geostationary (highest) 3.1 km/s and 24 h.}\answerbox{5cm}
+
+\needspace{10\baselineskip}
+\task Explain why a weather satellite in geostationary orbit seems to stay in the same place in the sky.
+\setans{A geostationary satellite orbits 35\,786 km up, where one orbit takes exactly 24 hours, the same time Earth takes to spin once, in the same direction. So it moves round in step with the ground below and stays above the same spot.}\answerbox{5cm}
+
+\begin{keepext}
+\task Kepler's third law links a planet's distance from the Sun, $a$ in AU, to the time it takes to orbit, $T$ in years: $T^2 = a^3$. Mars is 1.52\,AU from the Sun. Calculate how long a year on Mars is, in Earth years.
+\setans{$T^2 = 1.52^3 = 3.51$\\ $T = \sqrt{3.51} \approx 1.87$ years}\workbox{5cm}
+\end{keepext}
+\begin{keepext}
+\task Use $T^2 = a^3$ to find how long Jupiter (5.20\,AU) takes to orbit the Sun. Then explain why the outer planets seem to move so slowly against the stars.
+\setans{$T^2 = 5.20^3 = 140.6$\\ $T = \sqrt{140.6} \approx 11.9$ years\\ The outer planets take many years to go round once, and are far away, so they move only a small distance against the stars each night.}\workbox{5cm}
+\end{keepext}
+
+
+\lessonpart{D}{Challenge}{Violet}\label{ext:4}
+
+\task Escape velocity is 11.2\,km/s from Earth but only 2.4\,km/s from the Moon. Gas particles in a warm atmosphere move at about 0.5 to 2\,km/s, and a few move much faster. Use these numbers to explain why the Moon has no air but Earth does.
+\setans{Most gas particles move at 0.5 to 2 km/s, and a few much faster. On Earth, escape velocity is 11.2 km/s, so almost no particles move fast enough to escape: Earth keeps its air. On the Moon it is only 2.4 km/s, so the fastest particles escape, and over time, as others speed up to replace them, the whole atmosphere leaks away. So the Moon has no air.}\answerbox{6cm}
+
+\clearpage
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  TOPIC 5 — STARS AND GALAXIES                                    (Lesson 10)
+% ══════════════════════════════════════════════════════════════════════════════
+\setcounter{section}{4}\renewcommand{\lessonart}{10}
+\sectiondiv{Stars and Galaxies}{Light-years \textbullet{} The colours of stars \textbullet{} The life of a star}\label{sec:5}
+\lessoncodes{Lesson 10 \textbullet{} VC2S10U13}
+
+\vocabhead
+\begin{ctab}
+\begin{tabular}{|SW{3.4cm}|W{7.0cm}|}
+  \hline\hd & \thead{Word} & \thead{Definition (copy from the slide)} \\ \hline
+  & \scaf{\textbf{Light-year}\label{voc:light-year}} & \scaf{The distance light travels in one year: about 9.46 trillion km. A distance, not a time.} \\ \hline
+  & \textbf{Galaxy}\label{voc:galaxy} & \ans{\anscell{A huge system of billions of stars, gas and dust, held together by gravity.}} \\ \hline
+  & \textbf{Spectral class}\label{voc:spectral-class} & \ans{\anscell{A group of stars with similar temperatures: O, B, A, F, G, K, M.}} \\ \hline
+  & \textbf{Nebula}\label{voc:nebula} & \ans{\anscell{A cloud of gas and dust in space where stars are born.}} \\ \hline
+  & \textbf{Main sequence}\label{voc:main-sequence} & \ans{\anscell{The long, steady part of a star’s life, when it fuses hydrogen.}} \\ \hline
+  & \textbf{Red giant}\label{voc:red-giant} & \ans{\anscell{A huge, cool, bright star near the end of its life.}} \\ \hline
+\end{tabular}
+\end{ctab}
+\newpage
+\begin{ctab}
+\begin{tabular}{|SW{3.4cm}|W{7.0cm}|}
+  \hline\hd & \thead{Word} & \thead{Definition (copy from the slide)} \\ \hline
+  & \textbf{White dwarf}\label{voc:white-dwarf} & \ans{\anscell{The small, hot core left behind by a star like the Sun.}} \\ \hline
+\end{tabular}
+\end{ctab}
+
+\lessonpart{A}{Reading and comprehension}{Teal}\label{read:5}
+
+\begin{readingbox}{Reading --- Looking Back in Time}
+Light is the fastest thing there is, but space is so big that even light takes years to cross it. Astronomers measure distances to stars in \textbf{light-years}, the distance light travels in a year. The nearest star after the Sun, Proxima Centauri, is 4.2 light-years away. When you look at it, you see light that left it more than four years ago: every telescope is a time machine.
+
+The Sun is one of a few hundred billion stars in the Milky Way, our \textbf{galaxy}, a spinning disc about 100\,000 light-years across. From the Southern Hemisphere we can also see two small galaxies with the naked eye, the Magellanic Clouds, known to Aboriginal peoples for thousands of years. The nearest big galaxy, Andromeda, is 2.5 million light-years away.
+
+Stars are not all alike. Their colour tells their temperature: the hottest are blue-white and the coolest are red. Astronomers sort them into a \textbf{spectral class} by temperature, from hot O stars to cool M stars. The Sun is a yellow G star.
+
+Stars also have lives. Every star is born in a \textbf{nebula}, a cloud of gas and dust, when gravity pulls a clump together until fusion starts in its core. For most of its life a star steadily fuses hydrogen: it is on the \textbf{main sequence}. When a star like the Sun runs low on hydrogen, it swells into a \textbf{red giant}, then puffs off its outer layers, leaving a small, hot core: a \textbf{white dwarf}.
+\end{readingbox}
+
+\rcreset
+\setans{A distance: how far light travels in one year.}\rcq{Is a light-year a time or a distance? Explain.}{2cm}
+\setans{Light that left the star 4.2 years ago: the star as it was then.}\rcq{When you see Proxima Centauri tonight, what are you actually seeing?}{2cm}
+\setans{About 100\,000 light-years across.}\rcq{How wide is the Milky Way?}{1.5cm}
+\setans{Its temperature.}\rcq{What does a star's colour tell you?}{1.5cm}
+\setans{Nebula $\rightarrow$ main sequence $\rightarrow$ red giant $\rightarrow$ white dwarf.}\rcq{List the stages in the life of a star like the Sun.}{2.5cm}
+
+\lessonpart{B}{Theory and examples}{Blue}\label{theory:5}
+
+\subsection{Light-years}\label{sub:a5.1}
+
+\begin{workedex}{How far is Proxima Centauri in kilometres?}
+Proxima Centauri is 4.2 light-years away, and 1 light-year is $9.46 \times 10^{12}$\,km.
+
+\smallskip
+$4.2 \times 9.46 \times 10^{12} = 3.97 \times 10^{13}\,\text{km}$
+
+\smallskip
+\textbf{About 40 trillion km.} At the speed of the fastest space probe so far (about 190\,km/s), the trip would still take about 6600 years.
+\end{workedex}
+
+\begin{wedo}{Sirius}
+Sirius, the brightest star in the night sky, is 8.6 light-years away. How far is that in kilometres? When did the light you see tonight leave it?
+\setans{$8.6 \times 9.46 \times 10^{12} \approx 8.1 \times 10^{13}$ km (about 81 trillion km)\\ The light left Sirius 8.6 years ago (around 2018).}\workbox{4.5cm}
+\end{wedo}
+
+\subsection{The Colours of Stars}\label{sub:a5.2}\abpar
+\begin{ctab}
+\begin{tabular}{|C{1.1cm}|L{2.2cm}|L{2.8cm}|L{2.6cm}|}
+  \hline\thead{Class} & \thead{Colour} & \thead{Surface temperature} & \thead{Example} \\ \hline
+  O & blue & above 30\,000\,\textdegree C & Zeta Puppis \\ \hline
+  B & blue-white & 10\,000--30\,000\,\textdegree C & Rigel \\ \hline
+  A & white & 7500--10\,000\,\textdegree C & Sirius \\ \hline
+  F & yellow-white & 6000--7500\,\textdegree C & Procyon \\ \hline
+  G & yellow & 5200--6000\,\textdegree C & the Sun \\ \hline
+  K & orange & 3700--5200\,\textdegree C & Arcturus \\ \hline
+  M & red & below 3700\,\textdegree C & Proxima Centauri \\ \hline
+\end{tabular}
+\end{ctab}
+
+\begin{workedex}{Hottest to coolest}
+Put Rigel, the Sun and Proxima Centauri in order from hottest to coolest.
+
+\smallskip
+Rigel is class B (10\,000--30\,000\,\textdegree C), the Sun is class G (5200--6000\,\textdegree C), Proxima is class M (below 3700\,\textdegree C).
+
+\smallskip
+\textbf{Rigel, then the Sun, then Proxima Centauri.} Blue-white is hottest; red is coolest.
+\end{workedex}
+
+\begin{wedo}{Three bright stars}
+Betelgeuse is red (class M), Sirius is white (class A) and Arcturus is orange (class K). Put them in order from hottest to coolest, and give a temperature range for each.
+\setans{Sirius (class A, white): about 7500--10\,000\,\textdegree C. Arcturus (class K, orange): about 3700--5200\,\textdegree C. Betelgeuse (class M, red): below about 3700\,\textdegree C. Hottest to coolest: Sirius, Arcturus, Betelgeuse.}\answerbox{5cm}
+\end{wedo}
+
+\subsection{The Life of a Star}\label{sub:a5.3}
+
+\begin{center}
+\begin{fitbox}\begin{tikzpicture}[font=\small, >={Stealth[length=4pt]},
+  st/.style={draw=Ink, line width=0.7pt, rounded corners=1.2mm, minimum height=0.75cm, align=center, inner xsep=1.5mm}]
+  \node[st] (n) at (0,0) {Nebula};
+  \node[st] (p) at (2.05,0) {Protostar};
+  \node[st] (m) at (4.25,0) {Main\\sequence};
+  \node[st] (r) at (6.6,0.75) {Red giant};
+  \node[st] (w) at (9.1,0.75) {White\\dwarf};
+  \node[st] (s) at (6.6,-0.75) {Red\\supergiant};
+  \node[st] (x) at (9.1,-0.75) {Supernova};
+  \draw[->, line width=0.7pt] (n) -- (p); \draw[->, line width=0.7pt] (p) -- (m);
+  \draw[->, line width=0.7pt] (m) -- (r); \draw[->, line width=0.7pt] (r) -- (w);
+  \draw[->, line width=0.7pt] (m) -- (s); \draw[->, line width=0.7pt] (s) -- (x);
+\end{tikzpicture}\end{fitbox}
+\figcap{The life of a star depends on its mass. Stars like the Sun take the top path; stars of more than about 8 Suns take the bottom path, and end as a neutron star or a black hole.}
+\end{center}
+
+\begin{workedex}{The future of the Sun}
+The Sun is a main-sequence star about halfway through its hydrogen. What will happen to it?
+
+\smallskip
+In about 5 billion years its core runs low on hydrogen, and it swells into a \textbf{red giant}, probably swallowing Mercury and Venus.
+
+\smallskip
+It then puffs off its outer layers as a glowing cloud, and its hot core is left as a \textbf{white dwarf} about the size of Earth.
+\end{workedex}
+
+\begin{wedo}{A heavy star}
+A star has 20 times the mass of the Sun. Describe what will happen to it after the main sequence.
+\setans{When it runs low on hydrogen it swells into a red supergiant. Its core then collapses and the star explodes as a supernova, blasting its outer layers into space. The core left behind becomes a neutron star, or a black hole.}\answerbox{5cm}
+\end{wedo}
+
+\lessonpart{C}{Practice}{Amber}\label{prac:5}
+
+\task Andromeda is 2.5 million light-years away. Explain what this tells you about the light we see from it today.
+\setans{The light we see today left Andromeda 2.5 million years ago, so we see the galaxy as it was then, not as it is now.}\answerbox{5cm}
+
+\needspace{10\baselineskip}
+\task A star glows orange. Using the spectral classes (O blue, B blue-white, A white, F yellow-white, G yellow, K orange, M red), state its class, and whether it is hotter or cooler than the Sun.
+\setans{Class K. It is cooler than the Sun (a yellow G star).}\answerbox{5cm}
+
+\needspace{10\baselineskip}
+\task Explain why a star like the Sun does not end in a supernova.
+\setans{Only stars with much more mass than the Sun end in a supernova. A star like the Sun is not massive enough: after its red giant stage, it gently puffs off its outer layers and its core is left as a white dwarf.}\answerbox{5cm}
+
+Lesson 7 asked how reliable knowledge passed on without writing can be. These two questions go further.
+
+\begin{keepext}
+\task Gunditjmara tradition tells of an ancestral being who became the volcano Budj Bim in western Victoria. Scientists have dated eruptions there to about 37\,000 years ago. If the story records the eruption, how old is the story? Explain why scientists are careful before claiming it does.
+\setans{About 37\,000 years old. Scientists are careful because a story can change over time, there have been several eruptions in the area, and the link is hard to prove; they need independent evidence that the details in the story match that eruption.}\answerbox{5cm}
+\end{keepext}
+\begin{keepext}
+\task Stories from around Australia's coast describe land that is now under the sea. Sea level rose after the last ice age and reached today's level about 7000 years ago. Explain how scientists could test whether the stories describe real coastlines.
+\setans{Map where the coast was at different times as the sea rose (using sea-floor depths and dates for sea level). Compare the places and features in each story (islands, rivers, rocks now under the sea) with the old coastlines. If the stories match the shape of the coast at a time before about 7000 years ago, and different groups' stories agree, the stories are likely to describe real coastlines.}\answerbox{5cm}
+\end{keepext}
+
+
+\lessonpart{D}{Challenge}{Violet}\label{ext:5}
+
+\task An H--R diagram plots a star's brightness (up the side) against its temperature (along the bottom, with \emph{hot on the left}). Most stars lie on a diagonal band, the main sequence. Red giants sit at the top right; white dwarfs at the bottom left. Explain why a red giant can be very bright even though it is cool, and why a white dwarf is dim even though it is hot.
+\setans{How bright a star is depends on its temperature and its size (surface area). A red giant is cool, so each square metre gives off little light, but it is huge, with an enormous surface, so in total it is very bright. A white dwarf is very hot, so each square metre is bright, but it is tiny (about the size of Earth), so in total it gives off little light.}\answerbox{6cm}
+
+\clearpage
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  TOPIC 6 — LIGHT FROM SPACE                         (deepens Lesson 10)
+% ══════════════════════════════════════════════════════════════════════════════
+\setcounter{section}{5}\renewcommand{\lessonart}{10}
+\sectiondiv{Light from Space}{The electromagnetic spectrum \textbullet{} Telescopes \textbullet{} Reading starlight}\label{sec:6}
+\lessoncodes{Deepens Lesson 10 \textbullet{} VC2S10U14}
+
+\vocabhead
+\begin{ctab}
+\begin{tabular}{|SW{3.4cm}|W{7.0cm}|}
+  \hline\hd & \thead{Word} & \thead{Definition (copy from the slide)} \\ \hline
+  & \scaf{\textbf{Electromagnetic spectrum}\label{voc:electromagnetic-spectrum}} & \scaf{The whole family of light waves, from radio waves to gamma rays.} \\ \hline
+  & \textbf{Wavelength}\label{voc:wavelength} & \ans{\anscell{The distance from one wave crest to the next.}} \\ \hline
+  & \textbf{Reflecting telescope}\label{voc:reflecting-telescope} & \ans{\anscell{A telescope that gathers light with a large curved mirror.}} \\ \hline
+  & \textbf{Radio telescope}\label{voc:radio-telescope} & \ans{\anscell{A dish or field of antennas that collects radio waves from space.}} \\ \hline
+  & \textbf{Spectroscopy}\label{voc:spectroscopy} & \ans{\anscell{Spreading light into a spectrum to find out what a star or gas is made of.}} \\ \hline
+  & \textbf{Absorption line}\label{voc:absorption-line} & \ans{\anscell{A thin dark line in a spectrum where a gas has absorbed one particular colour.}} \\ \hline
+\end{tabular}
+\end{ctab}
+\newpage
+\begin{ctab}
+\begin{tabular}{|SW{3.4cm}|W{7.0cm}|}
+  \hline\hd & \thead{Word} & \thead{Definition (copy from the slide)} \\ \hline
+  & \textbf{Redshift}\label{voc:redshift} & \ans{\anscell{The whole pattern of lines shifted towards red: the object is moving away from us.}} \\ \hline
+\end{tabular}
+\end{ctab}
+
+\lessonpart{A}{Reading and comprehension}{Teal}\label{read:6}
+
+\begin{readingbox}{Reading --- Seeing the Invisible}
+Our eyes see only a thin slice of the light that reaches us from space. Visible light is one part of the \textbf{electromagnetic spectrum}, a family of waves that all travel at the speed of light but have different \textbf{wavelengths}, the distance from one wave crest to the next. Radio waves can be kilometres long; gamma rays are smaller than an atom.
+
+Different objects shine in different parts of the spectrum, so astronomers build different telescopes. Big optical telescopes are \textbf{reflecting telescopes}, which gather light with a curved mirror. A \textbf{radio telescope} is a dish or a field of antennas that collects radio waves. The Parkes dish in New South Wales is one; the SKA-Low, being built on Wajarri Yamaji Country in Western Australia, will be the biggest of all. The site was chosen because it is one of the most radio-quiet places on Earth.
+
+Light carries more than a picture. Spreading starlight into a rainbow, called \textbf{spectroscopy}, shows thin dark lines where gases in the star's atmosphere have absorbed particular colours. Each element makes its own pattern of \textbf{absorption lines}, like a barcode, so astronomers can tell what a star is made of without going there. If the whole pattern is shifted towards the red end, the star or galaxy is moving away from us: a \textbf{redshift}.
+\end{readingbox}
+
+\rcreset
+\setans{They all travel at the speed of light; they differ in wavelength.}\rcq{What do all electromagnetic waves have in common, and how do they differ?}{2.5cm}
+\setans{With a large curved mirror.}\rcq{How does a reflecting telescope gather light?}{1.5cm}
+\setans{It is one of the most radio-quiet places on Earth.}\rcq{Why was Wajarri Yamaji Country chosen for the SKA-Low?}{2cm}
+\setans{Thin dark lines in a spectrum where gases absorbed particular colours; they show what a star is made of.}\rcq{What are absorption lines, and what can they tell us?}{2.5cm}
+\setans{The galaxy is moving away from us.}\rcq{What does a redshift tell you about a galaxy?}{1.5cm}
+
+\lessonpart{B}{Theory and examples}{Blue}\label{theory:6}
+
+\subsection{The Electromagnetic Spectrum}\label{sub:a6.1}\abpar
+\begin{ctab}
+\begin{tabular}{|L{2.0cm}|L{2.6cm}|L{4.6cm}|}
+  \hline\thead{Region} & \thead{Wavelength} & \thead{Used in astronomy to study} \\ \hline
+  Radio & mm to km & pulsars, hydrogen gas, galaxies (Parkes, SKA) \\ \hline
+  Microwave & about 1\,mm & the afterglow of the Big Bang \\ \hline
+  Infrared & 1\,\textmu m to 1\,mm & dusty star-forming clouds, exoplanet air (JWST) \\ \hline
+  Visible & 400--700\,nm & stars, planets, galaxies \\ \hline
+  Ultraviolet & 10--400\,nm & the hottest stars \\ \hline
+  X-ray & 0.01--10\,nm & gas falling into black holes \\ \hline
+  Gamma ray & below 0.01\,nm & supernovae and gamma-ray bursts \\ \hline
+\end{tabular}
+\end{ctab}
+
+\begin{workedex}{Why JWST sees in infrared}
+The first galaxies are so far away that their light has been stretched (redshifted) on its long journey, from visible light into infrared.
+
+\smallskip
+Earth's air absorbs much infrared, and warm things glow in it. JWST sits in space, 1.5 million km away, behind a sunshield that keeps it below $-220$\,\textdegree C.
+
+\smallskip
+\textbf{So an infrared telescope in space, kept very cold, can see the first galaxies.}
+\end{workedex}
+
+\begin{wedo}{Why the SKA-Low is in remote Western Australia}
+Radio telescopes are swamped by signals from phones, TV and radio. Explain why the SKA-Low was built in a remote place, and why it does not need to be in space.
+\setans{Phones, TV and radio give out radio waves that would swamp the faint signals from space, so the telescope must be far from people and towns, in a radio-quiet place. Radio waves pass easily through Earth's atmosphere, so it does not need to be in space.}\answerbox{5cm}
+\end{wedo}
+
+\subsection{Reading Starlight}\label{sub:a6.2}
+
+\begin{center}
+\begin{fitbox}\begin{tikzpicture}[font=\scriptsize]
+  \draw[Ink, line width=0.6pt] (0,0) rectangle (9,0.6); \node[anchor=east] at (-0.1,0.3) {Star};
+  \foreach \x in {1.1,2.6,3.0,5.6,7.4}{\draw[Ink, line width=1.6pt] (\x,0) -- (\x,0.6);}
+  \draw[Ink, line width=0.6pt] (0,-1.0) rectangle (9,-0.4); \node[anchor=east] at (-0.1,-0.7) {Hydrogen};
+  \foreach \x in {1.1,5.6,7.4}{\draw[Ink, line width=1.6pt] (\x,-1.0) -- (\x,-0.4);}
+  \draw[Ink, line width=0.6pt] (0,-2.0) rectangle (9,-1.4); \node[anchor=east] at (-0.1,-1.7) {Sodium};
+  \foreach \x in {2.6,3.0}{\draw[Ink, line width=1.6pt] (\x,-2.0) -- (\x,-1.4);}
+  \node[anchor=north west] at (0,-2.05) {blue end};
+  \node[anchor=north east] at (9,-2.05) {red end};
+\end{tikzpicture}\end{fitbox}
+\figcap{A simplified spectrum: every line in the star's spectrum matches hydrogen or sodium.}
+\end{center}
+
+\begin{workedex}{What is the star made of?}
+Compare the star's dark lines with each element's barcode.
+
+\smallskip
+The lines at 1.1, 5.6 and 7.4 match \textbf{hydrogen}; the pair at 2.6 and 3.0 match \textbf{sodium}.
+
+\smallskip
+\textbf{The star's atmosphere contains hydrogen and sodium.} Every line is accounted for.
+\end{workedex}
+
+\begin{wedo}{A shifted pattern}
+The light from a distant galaxy shows exactly the hydrogen pattern, but every line is shifted towards the red end. What does this tell you about the galaxy? What would a shift towards the blue end mean?
+\setans{The pattern of lines shows the galaxy contains hydrogen. The shift towards red means the galaxy is moving away from us. A shift towards the blue end would mean it is moving towards us.}\answerbox{5cm}
+\end{wedo}
+
+\lessonpart{C}{Practice}{Amber}\label{prac:6}
+
+\task Name the region of the electromagnetic spectrum used to study gas falling into black holes, and the region the SKA uses to map galaxies.
+\setans{X-rays for gas falling into black holes; radio waves for the SKA.}\answerbox{2cm}
+
+\needspace{10\baselineskip}
+\task Explain the difference between a refracting telescope (which uses lenses) and a reflecting telescope, and why all the biggest optical telescopes are reflectors.
+\setans{A refracting telescope bends light through glass lenses; a reflecting telescope gathers light with a curved mirror. Big lenses are very heavy, sag under their own weight, can only be held at their edges and split light into colours. A mirror can be supported from behind and made very large (even in segments), so all the biggest telescopes are reflectors.}\answerbox{5cm}
+
+\needspace{10\baselineskip}
+\task Give two reasons for putting a telescope in space rather than on the ground.
+\setans{1. Above the atmosphere, the view is not blurred by moving air or blocked by clouds, and there is no light pollution. 2. Earth's air absorbs some kinds of light (much infrared, ultraviolet and X-rays), so those can only be studied from space.}\answerbox{5cm}
+
+\lessonpart{D}{Challenge}{Violet}\label{ext:6}
+
+\task In 2019 the Event Horizon Telescope linked radio dishes across the world into one ``virtual telescope'' as wide as Earth, and took the first picture of the shadow of a black hole. Explain why linking dishes far apart lets astronomers see much finer detail than one dish could, and why every dish needed a precise atomic clock.
+\setans{How much detail a telescope can see depends on its width: the wider it is, the finer the detail. Linking dishes far apart and combining their signals makes them act like one dish as wide as the distance between them, almost as wide as Earth, so it sees far finer detail than one dish. To combine the signals, astronomers must know exactly when each wave arrived at each dish, to tiny fractions of a second, so every dish needed a precise atomic clock to time its recordings.}\answerbox{6cm}
+
+\clearpage\markboth{Glossary}{Glossary}\hypertarget{glossary}{}\pdfbookmark[1]{Glossary}{glossarybm}
+{\headingfont\bfseries\LARGE Glossary}\label{sec:glossary}\par\vspace{1mm}\noindent\rule{\linewidth}{0.6pt}\par
+{\small Every key word in this booklet and the page it is introduced on.}\par\smallskip
+\renewcommand{\arraystretch}{1.3}
+\expandafter\ifx\csname ifnowh\endcsname\relax\expandafter\newif\csname ifnowh\endcsname\fi\providecommand{\hd}{\global\nowhtrue}
+\newcolumntype{G}{@{}>{}c<{\ifnowh\else\rule[-0.5\glrow]{0pt}{\glrow}\fi\global\nowhfalse}@{\hspace{\tabcolsep}}}
+\newcolumntype{Q}{|G>{\RaggedRight}m{34mm}|m{9mm}|m{\dimexpr\linewidth-43mm-6\tabcolsep-4\arrayrulewidth-1pt\relax}|}
+\newcommand{\glhead}{\hline\hd & \rule{0pt}{4mm}\headingfont\bfseries Word & \headingfont\bfseries Page & \headingfont\bfseries In my own words \\ \hline}
+\newlength\glrow \newlength\glA \newlength\glB \newlength\glH \newlength\glh \newcount\glk \newcount\glc \newcount\glt
+\setlength\glrow{0pt}\setbox0\hbox{\begin{tabular}{Q}\glhead\end{tabular}}\setlength\glH{\dimexpr\ht0+\dp0\relax}
+\penalty10000 \setlength\glA{\dimexpr\pagegoal-\pagetotal-\LTpre-\glH-1.5mm\relax}\setlength\glB{\dimexpr\textheight-\glH-1.5mm\relax}
+\def\gltry#1{\setlength\glh{\dimexpr#1/\glk-1sp\relax}\ifdim\glh>\glrow \glc=\glA \divide\glc by \glh \glt=\glB \divide\glt by \glh \multiply\glt by 4 \advance\glc by \glt \ifnum\glc<39 \else\setlength\glrow{\glh}\fi\fi}
+\glk=0 \loop\advance\glk by 1 \gltry\glA\gltry\glB\ifnum\glk<39 \repeat
+\addtolength\glrow{-\arrayrulewidth}
+\begin{longtable}{Q}
+\glhead \endhead
+  & Absorption line & \pageref{voc:absorption-line} & \ans{\anscell{A dark line in a spectrum where an element absorbs light.}} \\ \hline
+  & Angular size & \pageref{voc:angular-size} & \ans{\anscell{How big an object looks, measured as an angle.}} \\ \hline
+  & Annular eclipse & \pageref{voc:annular-eclipse} & \ans{\anscell{The Moon looks too small to cover the Sun, leaving a ring.}} \\ \hline
+  & Astrobiology & \pageref{voc:astrobiology} & \ans{\anscell{The science of life beyond Earth.}} \\ \hline
+  & Biosignature & \pageref{voc:biosignature} & \ans{\anscell{A gas only living things could keep making.}} \\ \hline
+  & Dynamo effect & \pageref{voc:dynamo-effect} & \ans{\anscell{Moving molten metal in a core makes a magnetic field.}} \\ \hline
+  & Electromagnetic spectrum & \pageref{voc:electromagnetic-spectrum} & \ans{\anscell{All kinds of light, from radio waves to gamma rays.}} \\ \hline
+  & Escape velocity & \pageref{voc:escape-velocity} & \ans{\anscell{Speed needed to leave a planet's gravity for good.}} \\ \hline
+  & Exoplanet & \pageref{voc:exoplanet} & \ans{\anscell{A planet orbiting another star.}} \\ \hline
+  & Extremophile & \pageref{voc:extremophile} & \ans{\anscell{A living thing that thrives in extreme conditions.}} \\ \hline
+  & Free fall & \pageref{voc:free-fall} & \ans{\anscell{Falling with only gravity acting.}} \\ \hline
+  & Galaxy & \pageref{voc:galaxy} & \ans{\anscell{Billions of stars, gas and dust held by gravity.}} \\ \hline
+  & Geostationary orbit & \pageref{voc:geostationary-orbit} & \ans{\anscell{One orbit a day, staying over one spot.}} \\ \hline
+  & Giant Impact Hypothesis & \pageref{voc:giant-impact-hypothesis} & \ans{\anscell{The Moon formed when a Mars-sized body hit Earth.}} \\ \hline
+  & Gravitational force & \pageref{voc:gravitational-force} & \ans{\anscell{The pull between objects with mass.}} \\ \hline
+  & Habitable zone & \pageref{voc:habitable-zone} & \ans{\anscell{Distances where liquid water could exist on a planet.}} \\ \hline
+  & Inverse square law & \pageref{voc:inverse-square-law} & \ans{\anscell{Double the distance, a quarter of the force.}} \\ \hline
+  & Isotope & \pageref{voc:isotope} & \ans{\anscell{Atoms of one element with different masses.}} \\ \hline
+  & Kinetic energy & \pageref{voc:kinetic-energy} & \ans{\anscell{Energy of movement.}} \\ \hline
+  & Light-year & \pageref{voc:light-year} & \ans{\anscell{Distance light travels in a year.}} \\ \hline
+  & Magnetosphere & \pageref{voc:magnetosphere} & \ans{\anscell{The region a planet's magnetic field protects.}} \\ \hline
+  & Main sequence & \pageref{voc:main-sequence} & \ans{\anscell{The long, steady hydrogen-fusing life of a star.}} \\ \hline
+  & Nebula & \pageref{voc:nebula} & \ans{\anscell{A cloud of gas and dust where stars are born.}} \\ \hline
+  & Node & \pageref{voc:node} & \ans{\anscell{Where the Moon's orbit crosses Earth's orbit plane.}} \\ \hline
+  & Orbital period & \pageref{voc:orbital-period} & \ans{\anscell{Time for one trip around an orbit.}} \\ \hline
+  & Radio telescope & \pageref{voc:radio-telescope} & \ans{\anscell{A dish that collects radio waves from space.}} \\ \hline
+  & Recession & \pageref{voc:recession} & \ans{\anscell{The Moon slowly moving away from Earth.}} \\ \hline
+  & Red giant & \pageref{voc:red-giant} & \ans{\anscell{A huge, cool, bright star near its end.}} \\ \hline
+  & Redshift & \pageref{voc:redshift} & \ans{\anscell{Light stretched to longer wavelengths as a source moves away.}} \\ \hline
+  & Reflecting telescope & \pageref{voc:reflecting-telescope} & \ans{\anscell{A telescope that uses a curved mirror.}} \\ \hline
+  & Solar wind & \pageref{voc:solar-wind} & \ans{\anscell{Charged particles streaming out from the Sun.}} \\ \hline
+  & Space weather & \pageref{voc:space-weather} & \ans{\anscell{Changes in space caused by the Sun's activity.}} \\ \hline
+  & Spectral class & \pageref{voc:spectral-class} & \ans{\anscell{A star group by temperature: O B A F G K M.}} \\ \hline
+  & Spectroscopy & \pageref{voc:spectroscopy} & \ans{\anscell{Splitting light into a spectrum to study it.}} \\ \hline
+  & Tidal heating & \pageref{voc:tidal-heating} & \ans{\anscell{Heat from a moon being squeezed by gravity.}} \\ \hline
+  & Tragedy of the commons & \pageref{voc:tragedy-of-the-commons} & \ans{\anscell{A shared resource ruined by everyone overusing it.}} \\ \hline
+  & Transit method & \pageref{voc:transit-method} & \ans{\anscell{Finding planets by dips in starlight.}} \\ \hline
+  & Wavelength & \pageref{voc:wavelength} & \ans{\anscell{The distance between one wave crest and the next.}} \\ \hline
+  & White dwarf & \pageref{voc:white-dwarf} & \ans{\anscell{The small, hot core left by a star like the Sun.}} \\ \hline
+\end{longtable}
+\padtofour
+\end{document}

@@ -1,0 +1,2054 @@
+% ============================================================
+%  The Particle Model — Lesson Booklet (one section per lesson: A Reading · B Theory · C Practice · D Above level)
+%  Year 7 (Year 8 extension)  |  Victorian Curriculum F–10 Version 2.0
+%  Compile with: xelatex three times, then python3 fill.py Particle_Model_Lesson_Booklet_Yr7
+% ============================================================
+\documentclass[11pt,a5paper,twoside]{article}
+\newcommand{\wrcoverfile}{../../../covers/earth-solar-system.jpg}\newcommand{\unitname}{Space}\newcommand{\unitcaps}{SPACE}
+
+% ── Fonts (compile with LuaLaTeX) ────────────────────────────────────────────
+\usepackage{fontspec}
+% Bundled fonts (in ./fonts/) so the document compiles anywhere with XeLaTeX/LuaLaTeX
+\setmainfont{Lato}[                   % body — humanist sans (stands in for deck's Inter)
+  Path=../fonts/, Extension=.ttf, Ligatures=TeX,
+  UprightFont=Lato-Regular, ItalicFont=Lato-Italic,
+  BoldFont=Lato-Bold, BoldItalicFont=Lato-BoldItalic ]
+\newfontfamily\headingfont{Poppins}[  % display/headings — matches the slide decks
+  Path=../fonts/, Extension=.ttf, Ligatures=TeX,
+  UprightFont=Poppins-Regular, ItalicFont=Poppins-Italic,
+  BoldFont=Poppins-Bold, BoldItalicFont=Poppins-BoldItalic ]
+\setlength{\headheight}{22pt}
+
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage[a5paper, inner=17mm, outer=13mm, top=19mm, bottom=17mm, headheight=14pt, headsep=4mm, footskip=8mm]{geometry}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, shapes.geometric, calc, positioning, decorations.pathreplacing}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins, breakable, raster}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{multicol}
+\usepackage{amsmath}
+\usepackage{needspace}
+% TikZ diagram macros are embedded below (just before \begin{document}) for easy editing.
+\usepackage{longtable}
+\usepackage{graphicx}
+\usepackage{pifont}
+\usepackage{lastpage}
+\usepackage{calc}
+\usepackage{mdframed}
+\usepackage{setspace}
+\usepackage{ragged2e}
+% PDF bookmarks: one per lesson (made in \sectiondiv) plus the cover and
+% contents, and links from the contents table to each lesson.
+% implicit=false: hyperref adds no anchors of its own (an anchor on each
+% list item nudged lists down 1.5 mm, which would undo the page fill).
+% hidelinks keeps the links invisible, so the printed pages are unchanged.
+\usepackage[implicit=false, hidelinks,
+  pdftitle={Space — Lesson Booklet (Solutions)},
+  pdfsubject={Years 7–8 Science, Victorian Curriculum F–10 v2.0}]{hyperref}
+\usepackage{bookmark} % writes the outline itself, which implicit=false switches off in hyperref
+% hyperref 7.01 with implicit=false leaves \Hy@PageAnchorSlide undefined, which
+% throws at \end{document} and stops fill.py (it builds with -halt-on-error).
+\makeatletter\providecommand\Hy@PageAnchorSlide{}\makeatother
+
+% ── Colour Palette ───────────────────────────────────────────────────────────
+% Remapped to the slide-deck palette (names kept so body + diagrams cascade)
+\definecolor{NavyBlue}   {HTML}{16305C}
+\definecolor{MidBlue}    {HTML}{2E6FE0}
+\definecolor{LightBlue}  {HTML}{E8F1FF}
+\definecolor{TealGreen}  {HTML}{0F6E63}
+\definecolor{LightGreen} {HTML}{E0F7F3}
+\definecolor{GoldDark}   {HTML}{C77F12}
+\definecolor{GoldLight}  {HTML}{FFF3DC}
+\definecolor{PurpleDark} {HTML}{5B3FC0}
+\definecolor{PurpleLight}{HTML}{EFE9FF}
+\definecolor{OrangeDark} {HTML}{C9483D}
+\definecolor{OrangeLight}{HTML}{FFE9E6}
+\definecolor{MidGrey}    {HTML}{AEBED4}
+\definecolor{LightGrey}  {HTML}{F2F5FA}
+\definecolor{DarkGrey}   {HTML}{3A4759}
+\definecolor{TableHead}  {HTML}{16305C}
+\definecolor{RowAlt}     {HTML}{EEF4FF}
+% Bright accent tints (deck) for bars, rules and chips
+\definecolor{Blue}   {HTML}{2E6FE0}
+\definecolor{Teal}   {HTML}{18A999}
+\definecolor{Amber}  {HTML}{F5A623}
+\definecolor{Coral}  {HTML}{FF6B5E}
+\definecolor{Violet} {HTML}{7C5CE0}
+\definecolor{Sky}    {HTML}{4DA3FF}
+\definecolor{Ink}    {HTML}{16223A}
+\definecolor{Line}   {HTML}{DDE5F0}
+\definecolor{Paper}  {HTML}{FBFCFE}
+
+% ── Page Style ───────────────────────────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{NavyBlue}\leaders\hrule height \headrulewidth\hfill}}
+\fancyhead[L]{\headingfont\small\color{NavyBlue}The Particle Model}
+\fancyhead[R]{\headingfont\small\color{DarkGrey}Year 7 \textbar{} Victorian Curriculum F--10 v2.0}
+\fancyfoot[C]{\headingfont\small\color{DarkGrey}\thepage\ \textbar{} \pageref{LastPage}}
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyfoot[C]{\headingfont\small\color{DarkGrey}\thepage\ \textbar{} \pageref{LastPage}}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+% ── Section Formatting ───────────────────────────────────────────────────────
+\titleformat{\section}
+  {\headingfont\color{NavyBlue}\Large\bfseries}
+  {}{0em}{}
+  [{\color{Teal}\rule[0.6ex]{2.2em}{3pt}}{\color{Line}\rule[0.6ex]{\dimexpr\linewidth-2.2em\relax}{1pt}}]
+\titlespacing{\section}{0pt}{18pt}{8pt}
+
+\titleformat{\subsection}
+  {\headingfont\color{MidBlue}\large\bfseries}
+  {\thesubsection}{0.6em}{}
+\titlespacing{\subsection}{0pt}{12pt}{4pt}
+
+\titleformat{\subsubsection}
+  {\headingfont\color{NavyBlue}\normalsize\bfseries}
+  {}{0em}{}
+\titlespacing{\subsubsection}{0pt}{8pt}{2pt}
+
+% Deck-style eyebrow / kicker (optional use)
+\newcommand{\kicker}[2][Teal]{%
+  {\headingfont\bfseries\footnotesize\color{#1}%
+   \textcolor{#1}{\rule[0.18ex]{1.6em}{2.2pt}}\hspace{0.5em}\MakeUppercase{#2}\par}%
+  \vspace{2pt}}
+
+% ── Custom tcolorbox Environments ────────────────────────────────────────────
+
+% Section divider banner
+\newtcolorbox{sectionbanner}[2]{
+  enhanced, breakable=false,
+  colback=NavyBlue, colframe=NavyBlue,
+  fontupper=\color{white}\bfseries\large,
+  left=4mm, right=4mm, top=3mm, bottom=3mm,
+  title={\color{white}\Huge\bfseries #1},
+  attach boxed title to top left={yshift=-2mm, xshift=4mm},
+  boxed title style={colback=NavyBlue, colframe=NavyBlue},
+  after upper={\par\smallskip\normalfont\normalsize\color{white!80!NavyBlue}\textit{#2}}
+}
+
+% Key info box (blue)
+\newtcolorbox{infobox}[1]{
+  breakable, arc=2.5mm, boxrule=0.5pt,
+  colback=LightBlue, colframe=Blue!40,
+  fonttitle=\headingfont\bfseries, coltitle=MidBlue,
+  title={#1},
+  left=4mm, right=3.5mm, top=2.5mm, bottom=2.5mm
+}
+
+% Scaffold box (yellow)
+\newtcolorbox{scaffold}[1]{
+  breakable, arc=2.5mm, boxrule=0.5pt,
+  colback=GoldLight, colframe=Amber!40,
+  fonttitle=\headingfont\bfseries, coltitle=GoldDark,
+  title={#1},
+  left=4mm, right=3.5mm, top=2.5mm, bottom=2.5mm
+}
+
+% Worked example box
+\newtcolorbox{workedexbox}[1]{
+  breakable, arc=2.5mm, boxrule=0.5pt,
+  colback=white, colframe=Amber!50,
+  fonttitle=\headingfont\bfseries, coltitle=GoldDark,
+  title={#1},
+  left=4mm, right=3.5mm, top=2.5mm, bottom=2.5mm
+}
+% Worked examples: \begin{workedex}{title} -> "Worked Example N.M --- title",
+% auto-numbered per section and labelled we:N.M. Never type the number.
+\newcounter{wenum}[section]
+\renewcommand{\thewenum}{\thesection.\arabic{wenum}}
+\newenvironment{workedex}[1]
+  {\refstepcounter{wenum}\label{we:\thewenum}\begin{workedexbox}{Worked Example \thewenum\ --- #1}}
+  {\end{workedexbox}}
+
+% We do: straight after each worked example, a near-identical question the
+% class works through together, with its own writing space. Numbered to
+% match the worked example above it and labelled wd:N.M.
+%   \begin{wedo}{title} question ... \answerbox{h} \end{wedo}
+\newtcolorbox{wedobox}[1]{
+  enhanced, breakable=false, arc=2.5mm, boxrule=0.5pt,
+  colback=white, colframe=TealGreen!55,
+  fonttitle=\headingfont\bfseries, coltitle=TealGreen!75!black,
+  title={#1},
+  left=4mm, right=3.5mm, top=2.5mm, bottom=2.5mm
+}
+\newenvironment{wedo}[1]
+  {\par\needspace{9\baselineskip}\begin{wedobox}{We do \thewenum\ --- #1}\label{wd:\thewenum}\ignorespaces}
+  {\end{wedobox}}
+
+% Year 7 box (blue)
+\newtcolorbox{yr7box}{
+  breakable, arc=2.5mm, boxrule=0.5pt,
+  colback=LightBlue, colframe=Blue!40,
+  left=4mm, right=3.5mm, top=2.5mm, bottom=2.5mm
+}
+
+% Year 8 extension box (violet)
+\newtcolorbox{yr8box}{
+  breakable, arc=2.5mm, boxrule=0.5pt,
+  colback=PurpleLight, colframe=Violet!40,
+  left=4mm, right=3.5mm, top=2.5mm, bottom=2.5mm
+}
+
+% Answer lines box
+\newcommand{\answerbox}[1]{%
+  \begin{tcolorbox}[
+    enhanced, breakable, arc=2mm,
+    colback=Paper, colframe=Line,
+    left=2mm, right=2mm, top=1mm, bottom=1mm,
+    boxrule=1pt,
+    height=#1
+  ]
+  \end{tcolorbox}%
+}
+
+% Experiment header
+\newtcolorbox{expheader}[3]{
+  breakable=false, arc=2.5mm,
+  colback=RowAlt, colframe=Amber!50, boxrule=0.5pt,
+  fonttitle=\headingfont\bfseries\large, coltitle=NavyBlue,
+  title={Experiment #1: #2},
+  left=4mm, right=3.5mm, top=2.5mm, bottom=2.5mm,
+  after upper={\par\smallskip
+    {\headingfont\bfseries\color{GoldDark}Aim:}\ \textit{#3}},
+}
+
+% Reading comprehension passage box (green)
+\newtcolorbox{readingbox}[1]{
+  breakable, arc=2.5mm, boxrule=0.5pt,
+  colback=white, colframe=Teal!50,
+  fonttitle=\headingfont\bfseries, coltitle=TealGreen,
+  title={#1},
+  left=4mm, right=3.5mm, top=2.5mm, bottom=2.5mm,
+  fontupper=\normalsize
+}
+
+% Skill-builder box (for beginner scaffolding)
+\newtcolorbox{skillbox}[1]{
+  breakable, arc=2.5mm, boxrule=0.5pt,
+  colback=RowAlt, colframe=Blue!40,
+  fonttitle=\headingfont\bfseries, coltitle=MidBlue,
+  title={#1},
+  left=4mm, right=3.5mm, top=2.5mm, bottom=2.5mm
+}
+
+% ── Custom Commands ───────────────────────────────────────────────────────────
+
+% Question: \question{marks}{text}  (marks can be empty)
+% Numbered automatically as Q<section>.<n>, reset every section.
+% Do NOT write numbers by hand.
+\newcounter{qnum}[section]
+\renewcommand{\theqnum}{\thesection.\arabic{qnum}}
+\newcommand{\question}[2]{%
+  \refstepcounter{qnum}%
+  \needspace{3\baselineskip}%
+  \medskip
+  \noindent\label{q:\theqnum}\textbf{Q\theqnum}\ifx&#1&\else\ \textcolor{DarkGrey}{(#1 mark\ifnum#1=1\else s\fi)}\fi\quad #2%
+  \medskip
+}
+
+% Inline marks note
+\newcommand{\markscount}[1]{\hfill\textcolor{DarkGrey}{\textit{(#1 mark\ifnum#1=1\else s\fi)}}}
+
+% ── Practice set counter and question macros ─────────────────────────────────
+\newcounter{pqnum}
+\newcommand{\practiceset}[1]{%
+  \needspace{6\baselineskip}
+  \setcounter{pqnum}{0}%
+  \vspace{6pt}
+  {\headingfont\bfseries\large\color{GoldDark} Practice Set --- #1}\\[-2pt]
+  {\color{Amber}\rule{\linewidth}{1pt}}\\[2pt]
+}
+% \pq{question text}{working box height}
+\newcommand{\pq}[2]{%
+  \stepcounter{pqnum}%
+  \needspace{4\baselineskip}
+  \vspace{5pt}
+  \noindent\textbf{\thepqnum.}\quad #1\abpar
+  \vspace{2pt}
+  \answerbox{#2}
+}
+% Two short questions side by side, each with its own box
+\newcommand{\pqpair}[4]{%
+  \needspace{4\baselineskip}
+  \vspace{5pt}
+  \noindent
+  \begin{minipage}[t]{0.48\linewidth}
+    \stepcounter{pqnum}\textbf{\thepqnum.}\quad #1\par\vspace{2pt}
+    \begin{tcolorbox}[enhanced,arc=2mm,colback=Paper,colframe=Line,left=2mm,right=2mm,
+      top=1mm,bottom=1mm,boxrule=1pt,height=#2]\end{tcolorbox}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.48\linewidth}
+    \stepcounter{pqnum}\textbf{\thepqnum.}\quad #3\par\vspace{2pt}
+    \begin{tcolorbox}[enhanced,arc=2mm,colback=Paper,colframe=Line,left=2mm,right=2mm,
+      top=1mm,bottom=1mm,boxrule=1pt,height=#4]\end{tcolorbox}
+  \end{minipage}
+}
+
+% ── Comprehension question macro (compact, lined) ────────────────────────────
+\newcounter{rcnum}
+\newcommand{\rcreset}{\setcounter{rcnum}{0}}
+\newcommand{\rcq}[2]{%
+  \stepcounter{rcnum}%
+  \needspace{3\baselineskip}
+  \vspace{4pt}
+  \noindent\textbf{C\thercnum.}\quad #1\abpar
+  \vspace{2pt}
+  \linedbox{#2}
+}
+
+% Section divider (big numbered banner): \sectiondiv{title}{summary}
+%
+% This IS the section: it steps the real section counter, so subsections,
+% tasks, questions and figures inside it are numbered N.M automatically.
+% Put \label{sec:N} straight after it. Never hand-type a section number.
+\newcommand{\sectiondiv}[2]{%
+  \needspace{5\baselineskip}%
+  \refstepcounter{section}%
+  % PDF bookmark for the lesson; its anchor, lesson.N.1, is what the contents table links to
+  \pdfbookmark[1]{Lesson \thesection{} — #1}{lesson.\thesection}%
+  \begin{tcolorbox}[
+    enhanced, breakable=false, arc=3.5mm,
+    colback=NavyBlue, colframe=NavyBlue, boxrule=0pt,
+    sidebyside, sidebyside align=center,
+    lefthand width=2.4cm,
+    left=2mm, right=4mm, top=4mm, bottom=4mm
+  ]
+    \begin{center}
+      {\headingfont\bfseries\color{white!35!NavyBlue}\fontsize{50}{50}\selectfont \thesection}
+    \end{center}
+    \tcblower
+    {\headingfont\bfseries\color{white}\LARGE #1}\\[3pt]
+    {\itshape\color{white!75!NavyBlue}\small #2}
+  \end{tcolorbox}%
+}
+
+% Tasks: \task, \task[a] (part a of a NEW task), \taskpart{b} (next part
+% of the same task), \exttask (Year 8 "Extension" — same counter).
+% Numbered Task <section>.<n>, reset every section. Do NOT type numbers.
+% Every task, question and figure also gets an automatic label
+% (task:1.7b, q:2.4, fig:1.2, fig:E2.1) so page refs come from the .aux.
+\newcounter{tasknum}[section]
+\renewcommand{\thetasknum}{\thesection.\arabic{tasknum}}
+\NewDocumentCommand{\task}{o}{\refstepcounter{tasknum}\label{task:\thetasknum\IfValueT{#1}{#1}}\textbf{Task \thetasknum\IfValueT{#1}{#1}}}
+\newcommand{\taskpart}[1]{\label{task:\thetasknum#1}\textbf{Task \thetasknum#1}}
+\newcommand{\exttask}{\refstepcounter{tasknum}\label{task:\thetasknum}\textbf{Extension \thetasknum}}
+
+% Figure captions: \figcap[fig:label]{caption} -> "Figure N.M --- caption"
+% \expfigcap{caption} -> "Figure EN.M" (experiment pages). Both auto-numbered.
+\newcounter{fignum}[section]
+\renewcommand{\thefignum}{\thesection.\arabic{fignum}}
+\newcounter{expfignum}[section]
+\renewcommand{\theexpfignum}{E\thesection.\arabic{expfignum}}
+\newcommand{\figcap}[2][]{\abpar%
+  \begin{center}
+    \refstepcounter{fignum}\label{fig:\thefignum}\if\relax\detokenize{#1}\relax\else\label{#1}\fi
+    \small\itshape\color{DarkGrey} Figure \thefignum\ --- #2
+  \end{center}%
+}
+\newcommand{\expfigcap}[1]{%
+  \begin{center}
+    \refstepcounter{expfignum}\label{fig:\theexpfignum}%
+    \small\itshape\color{DarkGrey} Figure \theexpfignum\ --- #1
+  \end{center}%
+}
+
+% Diagram include
+\newcommand{\diagramfig}[3]{%  {filename}{width fraction}{caption}
+  \begin{center}
+    \includegraphics[width=#2\linewidth]{#1}\\[4pt]
+    \small\itshape\color{DarkGrey} #3
+  \end{center}%
+}
+
+% Table column types
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\Centering\arraybackslash}p{#1}}
+
+% Table header colour
+\newcommand{\thead}[1]{\cellcolor{TableHead}\color{white}\bfseries #1}
+\newcommand{\talt}{\rowcolor{RowAlt}}
+\newcommand{\tmid}{\rowcolor{MidGrey}}
+
+% Inline year tags
+\newcommand{\tagyr}[1]{%
+  \tikz[baseline=-0.5ex]\node[
+    rounded corners=2pt,
+    fill=#1!20, draw=#1, text=#1,
+    inner xsep=4pt, inner ysep=1pt,
+    font=\scriptsize\bfseries
+  ]{Yr #1 only};}
+
+% Draw answer lines
+\newcommand{\anslines}[1]{%
+  \vspace{2pt}%
+  \foreach \n in {1,...,#1}{%
+    \par\noindent\rule{\linewidth}{0.3pt}\vspace{3pt}%
+  }%
+}
+
+% ── Document ─────────────────────────────────────────────────────────────────
+% ── Optional-lesson note, shown under the lesson banner ──────────────────────
+\newcommand{\optionalnote}[1]{%
+  % the title is a bold lead-in on the first line rather than a title bar,
+  % which keeps Lesson 11's reading on the lesson's first page
+  \begin{tcolorbox}[enhanced, breakable=false, arc=2.5mm, boxrule=0.5pt,
+    colback=PurpleLight, colframe=Violet!50,
+    left=4mm, right=3.5mm, top=2mm, bottom=2mm]
+  {\headingfont\bfseries\color{PurpleDark}Optional lesson \textbullet{} Year 8 extension.}\enspace #1
+  \end{tcolorbox}\vspace{2pt}}
+
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  LESSON STRUCTURE (lesson booklet, Oct 2026)
+%  Every lesson runs in the same four parts, in this order:
+%    \lessonpart{A}{Reading and comprehension}{Teal}   \label{read:N}
+%    \lessonpart{B}{Theory and examples}{Blue}         \label{theory:N}
+%    \lessonpart{C}{Practice}{Amber}                    \label{prac:N}
+%    \lessonpart{D}{Above level}{Violet}                \label{ext:N}
+%  Above-level / higher-order questions live ONLY in Part D, at the end.
+% ══════════════════════════════════════════════════════════════════════════════
+\newcommand{\lessonpart}[3]{%
+  \par\if#1A\needspace{10\baselineskip}\vspace{10pt}\else
+    \if#1C\notesfill\fi\clearpage\fi
+  \begin{tcolorbox}[enhanced, breakable=false, arc=2mm, boxrule=0pt,
+    colback=#3!14, borderline west={4pt}{0pt}{#3},
+    left=4mm, right=3mm, top=1.6mm, bottom=1.6mm]
+  {\headingfont\bfseries\color{#3!60!black}\large Part #1 \textbullet{} #2}
+  \end{tcolorbox}\vspace{2pt}}
+
+% Key vocabulary at the start of each lesson: students copy each definition
+% from the vocabulary slide in the lesson's starter. First row = red scaffold.
+\newcommand{\vocabhead}{%
+  \par\vspace{6pt}%
+  \begin{tcolorbox}[enhanced, breakable=false, arc=2mm, boxrule=0pt,
+    colback=NavyBlue!10, borderline west={4pt}{0pt}{NavyBlue},
+    left=4mm, right=3mm, top=1.6mm, bottom=1.6mm]
+  {\headingfont\bfseries\color{NavyBlue}\large Key vocabulary}
+  \end{tcolorbox}\vspace{2pt}%
+  \noindent Copy the definition of each word from the slide. The first one has been done for you.\par}
+
+% Curriculum codes under a lesson banner
+\newcommand{\lessoncodes}[1]{%
+  {\small\headingfont\color{DarkGrey}Victorian Curriculum 2.0:\ \textbf{#1}}\par\vspace{4pt}}
+
+% Two short tasks side by side, each with its own working box
+% \taskpair{text}{box height}{text}{box height}
+% The two boxes line up: the shorter question is padded by the difference in
+% text height (measured in a scratch box, task counter restored, no label).
+\newsavebox\tpbox
+\newlength\tpA \newlength\tpB
+\newcount\tpsaved
+\newcommand\tpmeasure[2]{%
+  \tpsaved=\value{tasknum}%
+  \sbox\tpbox{\vbox{\hsize=0.485\linewidth \linewidth=\hsize \parskip=0pt
+    \renewcommand\label[1]{}\task #1\par}}%
+  \setlength{#2}{\dimexpr\ht\tpbox+\dp\tpbox\relax}%
+  \setcounter{tasknum}{\tpsaved}}
+\newcommand{\taskpair}[4]{%
+  \par\needspace{9\baselineskip}\vspace{4pt}%
+  \tpmeasure{#1}{\tpA}\tpmeasure{#3}{\tpB}%
+  \noindent
+  \edef\abgrp{\number\numexpr\value{abox}+1\relax}%
+  \begin{minipage}[t]{0.485\linewidth}
+    \task #1\par\ifdim\tpB>\tpA\vspace{\dimexpr\tpB-\tpA\relax}\fi\vspace{2pt}\answerbox{#2}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.485\linewidth}
+    \task #3\par\ifdim\tpA>\tpB\vspace{\dimexpr\tpA-\tpB\relax}\fi\vspace{2pt}\answerbox{#4}
+  \end{minipage}\par\gdef\abgrp{0}\vspace{4pt}}
+% Two parts of one question side by side, with their answer boxes level:
+% \ptpair{a}{part (a) text}{box height}{b}{part (b) text}{box height}.
+% The shorter part's text gets space below it to match the longer one.
+\newcommand\ptmeasure[3]{%
+  \sbox\tpbox{\vbox{\hsize=0.485\linewidth \linewidth=\hsize \parskip=0pt \pt{#1}#2\par}}%
+  \setlength{#3}{\dimexpr\ht\tpbox+\dp\tpbox\relax}}
+\newcommand{\ptpair}[6]{%
+  \ptmeasure{#1}{#2}{\tpA}\ptmeasure{#4}{#5}{\tpB}%
+  \par\noindent
+  \edef\abgrp{\number\numexpr\value{abox}+1\relax}%
+  \begin{minipage}[t]{0.485\linewidth}
+    \pt{#1}#2\par\ifdim\tpB>\tpA\vspace{\dimexpr\tpB-\tpA\relax}\fi\answerbox{#3}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.485\linewidth}
+    \pt{#4}#5\par\ifdim\tpA>\tpB\vspace{\dimexpr\tpA-\tpB\relax}\fi\answerbox{#6}
+  \end{minipage}\par\gdef\abgrp{0}}
+
+% Answer boxes never split across a page (a half box on its own page is useless)
+% ── Page filling ────────────────────────────────────────────────────────────
+% Every writing box gets an id. Its page is logged to \jobname.abp; fill.py
+% measures the empty space left at the foot of each page and shares it out
+% among that page's boxes via \jobname.abx (\abset{id}{extra}). Side-by-side
+% boxes share a group so they grow together.
+\newcounter{abox}
+\newwrite\abpos \immediate\openout\abpos=\jobname.abp
+\newcommand{\abset}[2]{\expandafter\gdef\csname abx@#1\endcsname{#2}}
+\InputIfFileExists{Space_Lesson_Booklet_Yr7_A5_Book1.abx}{}{}
+\def\abgrp{0}
+\newcommand{\abnext}{\stepcounter{abox}%
+  \edef\abcur{\ifcsname abx@\theabox\endcsname\csname abx@\theabox\endcsname\else 0pt\fi}}
+\newcommand{\ablog}{\edef\abtmp{\noexpand\write\abpos{\theabox\space\abgrp\space\noexpand\thepage}}\abtmp}
+\newcommand{\abh}[1]{\dimexpr#1+\abcur\relax}
+\renewcommand{\answerbox}[1]{%
+  \abnext
+  \begin{tcolorbox}[enhanced, breakable=false, arc=2mm, colback=Paper, colframe=Line,
+    left=2mm, right=2mm, top=1mm, bottom=1mm, boxrule=1pt, height=\abh{#1}]
+  \end{tcolorbox}\ablog%
+}
+% \linedbox{height}: an answer box ruled in dotted thirds. Lines are \thirdrow/3 apart and run dotted, dotted,
+% solid (the baseline), repeating, and end on one dotted line. The number of
+% rows is worked out from the box's final height, so the ruling still fills the
+% box after fill.py has grown it; the rows are centred in the box.
+\newlength\thirdrow \setlength\thirdrow{9mm}
+\tikzset{thirdsolid/.style={draw=DarkGrey!70, line width=0.5pt},
+         thirddot/.style={draw=DarkGrey!70, line width=0.6pt, dash pattern=on 0.9pt off 1.6pt}}
+\newlength\lbH \newlength\lbO \newcount\lbN
+\newcommand{\linedbox}[1]{%
+  \abnext
+  % interior height = box height less the 1pt frame top and bottom
+  \setlength\lbH{\dimexpr\abh{#1}-2pt\relax}%
+  % whole rows that fit with at least 3 mm spare top and bottom (at least one)
+  \lbN=\numexpr(\dimexpr\lbH-6mm-\thirdrow/2\relax)/\thirdrow\relax
+  \ifnum\lbN<1 \lbN=1 \fi
+  \setlength\lbO{\dimexpr(\lbH-\lbN\thirdrow)/2\relax}%
+  \begin{tcolorbox}[enhanced, breakable=false, arc=2mm, colback=Paper, colframe=Line,
+    left=2mm, right=2mm, top=1mm, bottom=1mm, boxrule=1pt, height=\abh{#1},
+    underlay={\begin{tcbclipinterior}
+      \foreach \i in {1,...,\the\lbN}{
+        \draw[thirddot] ([xshift=3mm,yshift=-\lbO-(\i-1)*\thirdrow]interior.north west) -- ([xshift=-3mm,yshift=-\lbO-(\i-1)*\thirdrow]interior.north east);
+        \draw[thirddot] ([xshift=3mm,yshift=-\lbO-(\i-1)*\thirdrow-\thirdrow/3]interior.north west) -- ([xshift=-3mm,yshift=-\lbO-(\i-1)*\thirdrow-\thirdrow/3]interior.north east);
+        \draw[thirdsolid] ([xshift=3mm,yshift=-\lbO-(\i-1)*\thirdrow-2*\thirdrow/3]interior.north west) -- ([xshift=-3mm,yshift=-\lbO-(\i-1)*\thirdrow-2*\thirdrow/3]interior.north east);}
+      \draw[thirddot] ([xshift=3mm,yshift=-\lbO-\lbN\thirdrow]interior.north west) -- ([xshift=-3mm,yshift=-\lbO-\lbN\thirdrow]interior.north east);
+    \end{tcbclipinterior}}]
+  \end{tcolorbox}\ablog%
+}
+% Every written-response box is ruled the same way (Part A comprehension, We do,
+% Part C tasks and Part D extensions, including side-by-side pairs). Space for
+% mathematical working uses \workbox{height} instead and stays plain, as do
+% \drawbox and the write-in tables.
+\let\workbox\answerbox   % plain box: mathematical working (calculations) stays unruled
+\let\answerbox\linedbox
+% \drawbox{height}{contents}: white box for a diagram or drawing
+\newcommand{\drawbox}[2]{%
+  \abnext
+  \begin{tcolorbox}[colback=white, colframe=MidGrey, boxrule=0.5pt, height=\abh{#1}]#2\end{tcolorbox}\ablog}
+% Notes box at the end of Part B: fills whatever is left of the page (if worth it)
+\newcommand{\notesfill}{\par
+  \ifdim\dimexpr\pagegoal-\pagetotal\relax>3.2cm
+    \vspace*{\fill}%
+    \begin{tcolorbox}[enhanced, breakable=false, arc=2mm, colback=Paper, colframe=Line,
+      left=2mm, right=2mm, top=1mm, bottom=1mm, boxrule=1pt,
+      height=\dimexpr\pagegoal-\pagetotal-1.0cm\relax]
+      {\small\headingfont\color{DarkGrey}Notes}
+    \end{tcolorbox}%
+  \fi}
+
+
+
+% Centred table: wrap every content table in \begin{ctab} ... \end{ctab}
+% (figures already centre themselves inside their \diag... macros)
+% ctab also registers write-in tables (S column) for page filling: the extra
+% height is per row, logged with the row count.
+\newenvironment{ctab}{\abpar\smallskip\begingroup\centering
+  \abnext\let\tbcur\abcur\global\wtrows0 }{\par
+  \ifnum\wtrows>0 \edef\abtmp{\noexpand\write\abpos{\theabox\space\abgrp\space\noexpand\thepage\space\the\wtrows}}\abtmp\fi
+  \endgroup\smallskip}
+
+% ── Booklet formatting rules (Oct 2026) ─────────────────────────────────────
+% 1. No marks are shown anywhere in the booklet.
+\renewcommand{\markscount}[1]{}
+% 2. A task's heading sits on its own line; its text starts on the next
+%    line, left aligned. Parts (a), (b)… each start a new line: use \pt{a}.
+\RenewDocumentCommand{\task}{o}{\par\noindent\refstepcounter{tasknum}\label{task:\thetasknum\IfValueT{#1}{#1}}\textbf{Task \thetasknum\IfValueT{#1}{#1}}\par\nobreak\noindent\ignorespaces}
+\renewcommand{\taskpart}[1]{\par\noindent\label{task:\thetasknum#1}\textbf{Task \thetasknum#1}\par\nobreak\noindent\ignorespaces}
+\renewcommand{\exttask}{\par\noindent\refstepcounter{tasknum}\label{task:\thetasknum}\textbf{Extension \thetasknum}\par\nobreak\noindent\ignorespaces}
+\newcommand{\pt}[1]{\par\noindent\textbf{(#1)}\ \ignorespaces}
+% Workstation pages (Experiment 1): numbered method steps with a hanging
+% indent, and a one-line safety reminder under the materials list.
+\newcommand{\wsstep}[1]{\par\noindent\hangindent=1.6em\hangafter=1\makebox[1.6em][l]{\textbf{#1}}\ignorespaces}
+\newcommand{\wssafety}[1]{\par\smallskip{\small\textcolor{ScaffoldRed}{\headingfont\bfseries Safety:}\ #1}\par}
+% 3. Tables have vertical rules between columns and down both sides
+%    (write | between and around the columns, e.g. {|L{3cm}|C{2cm}|}).
+%    Keep the normal padding at the outer edges (no @{} there): colortbl paints
+%    header colour one \tabcolsep past each edge, so trimming the padding makes
+%    the header overhang the grid.
+\arrayrulecolor{MidGrey}
+\setlength{\arrayrulewidth}{0.6pt}
+% 4. Write-in tables: W/Z are left/centred columns that centre text
+%    vertically; put the S column first (see below).
+\newcolumntype{W}[1]{>{\RaggedRight\arraybackslash}m{#1}}
+\newcolumntype{Z}[1]{>{\Centering\arraybackslash}m{#1}}
+\def\tbcur{0pt}
+\newcount\wtrows
+\newcommand{\whbase}{1.5cm}
+\newcommand{\wh}{\global\advance\wtrows1 \rule[\dimexpr-\whbase/2-\tbcur/2\relax]{0pt}{\dimexpr\whbase+\tbcur\relax}}
+% S = zero-width first column that makes every row of a write-in table
+% at least 1.5 cm tall with its text vertically centred. Start each data
+% row with "&"; start the header row with "\hd &" so it stays slim.
+\newif\ifnowh
+\newcolumntype{S}{@{}>{}c<{\ifnowh\else\wh\fi\global\nowhfalse}@{\hspace{\tabcolsep}}}
+\newcommand{\hd}{\global\nowhtrue}
+% 5. The first row of a multi-row write-in table is a worked scaffold in red.
+\definecolor{ScaffoldRed}{HTML}{C0392B}
+\newcommand{\scaf}[1]{\textcolor{ScaffoldRed}{\itshape #1}}
+% 6. Tables are a light grid (rules between rows and columns) on white —
+%    row shading is off, because colortbl paints shading over column rules.
+\renewcommand{\talt}{}
+\renewcommand{\tmid}{}
+% ══════════════════════════════════════════════════════════════════════════════
+%  DIAGRAM DEFINITIONS — The Particle Model
+%  Self-contained TikZ macros, no external image files. Each \diag... macro is
+%  called from the body by name.
+% ══════════════════════════════════════════════════════════════════════════════
+\usetikzlibrary{arrows.meta,calc,positioning,patterns,backgrounds}
+\tikzset{
+  thin arrow/.style={-{Stealth[length=6pt,width=4pt]}, line width=1.4pt},
+}
+
+% ── Lesson 1: the same three jars holding a solid, a liquid and a gas ───────────
+% The solid keeps its own shape, the liquid takes the jar's shape with a flat top,
+% the gas fills the whole jar. No particles yet: those arrive in Lesson 4.
+\newcommand{\jar}[1]{% jar outline with its base at (#1,0)
+  \draw[line width=1.2pt, Ink] (#1-1.25,2.9) -- (#1-1.25,0.15) arc (180:270:0.15)
+    -- (#1+1.1,0) arc (270:360:0.15) -- (#1+1.25,2.9);}
+\newcommand{\diagStates}{%
+\begin{center}
+\begin{tikzpicture}[font=\small, x=1cm, y=1cm]
+  % solid: a block sitting in the corner
+  \fill[GoldLight] (-0.95,0.02) rectangle (0.15,1.25);
+  \draw[GoldDark, line width=1.1pt] (-0.95,0.02) rectangle (0.15,1.25);
+  \jar{0}
+  \node[font=\bfseries, text=NavyBlue] at (0,-0.45) {Solid};
+  \node[align=center, font=\footnotesize, text=DarkGrey] at (0,-1.05) {keeps its own shape\\and volume};
+  % liquid: takes the jar's shape, flat top
+  \begin{scope}[xshift=4.2cm]
+    \fill[Sky!35] (-1.25,0.15) arc (180:270:0.15) -- (1.1,0) arc (270:360:0.15) -- (1.25,1.1) -- (-1.25,1.1) -- cycle;
+    \draw[MidBlue, line width=1.1pt] (-1.25,1.1) -- (1.25,1.1);
+    \jar{0}
+    \node[font=\bfseries, text=NavyBlue] at (0,-0.45) {Liquid};
+    \node[align=center, font=\footnotesize, text=DarkGrey] at (0,-1.05) {takes the jar's shape,\\keeps its volume};
+  \end{scope}
+  % gas: fills the whole (sealed) jar
+  \begin{scope}[xshift=8.4cm]
+    \fill[Violet!16] (-1.25,0.15) arc (180:270:0.15) -- (1.1,0) arc (270:360:0.15) -- (1.25,2.9) -- (-1.25,2.9) -- cycle;
+    \draw[line width=2.2pt, DarkGrey] (-1.4,2.9) -- (1.4,2.9);
+    \jar{0}
+    \node[font=\scriptsize, text=DarkGrey, anchor=south] at (0,2.95) {lid};
+    \node[font=\bfseries, text=NavyBlue] at (0,-0.45) {Gas};
+    \node[align=center, font=\footnotesize, text=DarkGrey] at (0,-1.05) {spreads out to fill\\the whole jar};
+  \end{scope}
+\end{tikzpicture}
+\end{center}}
+
+% ── Lesson 1, Worked Example 1.2 and We do 1.2: the same syringe, before and after
+\newcommand{\diagSyringe}[3]{% {start mL}{end mL}{contents: gas|liquid}
+\begin{center}\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[font=\scriptsize, x=0.11cm, y=1cm]
+  \foreach \row/\vol/\lab in {0/#1/before, -1.15/#2/after}{
+    \begin{scope}[yshift=\row cm]
+      \ifx#3g\fill[Violet!16] (0,0) rectangle (\vol,0.7);\else\fill[Sky!35] (0,0) rectangle (\vol,0.7);\fi
+      \draw[line width=1pt, Ink] (0,0) rectangle (60,0.7);
+      \draw[line width=1pt, Ink] (0,0.25) -- (-4,0.25) (0,0.45) -- (-4,0.45);
+      \fill[Ink] (-5.5,0.15) rectangle (-4,0.55);
+      \foreach \t in {0,10,...,60}{\draw[Ink] (\t,0.7) -- (\t,0.85); \node[anchor=south, font=\tiny] at (\t,0.82) {\t};}
+      \fill[DarkGrey] (\vol,0.04) rectangle (\vol+1.6,0.66);
+      \draw[line width=2pt, DarkGrey] (\vol+1.6,0.35) -- (\vol+26,0.35);
+      \draw[line width=2pt, DarkGrey] (\vol+26,0.05) -- (\vol+26,0.65);
+      \node[anchor=east, font=\scriptsize\bfseries, text=DarkGrey] at (-7,0.35) {\lab};
+    \end{scope}}
+  \node[font=\tiny, text=DarkGrey, anchor=west] at (61,0.35) {mL};
+  \node[font=\tiny, text=DarkGrey, anchor=north] at (-4.75,-1.2) {sealed tip};
+\end{tikzpicture}}
+\end{center}}
+
+% needspace.sty reserves room by planting a penalty -100 with 9 lines of
+% temporary stretch. On a page that can't be filled tightly that fake break
+% always wins, so a We do that fitted was pushed over and left half a page
+% empty. This version breaks only when the room really isn't there, and
+% ragged bottom lets every other page run on until something won't fit;
+% fill.py then grows the writing boxes into what is left at the foot.
+\renewcommand{\needspace}[1]{\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<\dimexpr#1\relax\newpage\fi}
+\raggedbottom
+% Part D sits in a breakable yr8box, where \needspace can't see the page (the box
+% is built off the page first). Wrap each extension in keepext so it is one
+% unsplittable block: the yr8box then breaks between extensions, never inside one.
+\newenvironment{keepext}{\par\begin{tcolorbox}[blankest, breakable=false]}{\end{tcolorbox}\par}
+\usetikzlibrary{patterns}
+
+\usetikzlibrary{arrows.meta, calc}
+% Moon phases (from the A4 master), in ink.
+\colorlet{moonshadow}{black!80}\colorlet{moonlit}{white}\colorlet{moonink}{Ink}
+\newcommand{\moonR}{0.55}
+\newcommand{\moonGap}{1.45}
+\newcommand{\moonphase}[4]{%
+  \begin{scope}[shift={(#1*\moonGap,0)}]
+    \fill[moonshadow] (0,0) circle[radius=\moonR cm];
+    \begin{scope}[xscale=#2]
+      \fill[moonlit] (0,\moonR) arc[start angle=90, end angle=-90, radius=\moonR cm]
+        arc[start angle=-90, end angle=90, x radius=#3*\moonR cm, y radius=\moonR cm] -- cycle;
+    \end{scope}
+    \draw[moonshadow, line width=0.4pt] (0,0) circle[radius=\moonR cm];
+    \node[moonink, font=\scriptsize, align=center, anchor=north] at (0,-\moonR-0.14) {#4};
+  \end{scope}}
+\providecommand{\lessonart}{\thesection}
+
+\providecommand{\unitname}{Space}\providecommand{\unitcaps}{SPACE}
+% ══════════════════════════════════════════════════════════════════════════════
+%  2027 WORKBOOK STYLE — A5 LESSON BOOKLET (added by make_a5.py)
+%  Same look as the Space A5 trial and the A4 experiment booklets: colour
+%  cover, black-and-white inside, Outfit headings, a lesson opener band with
+%  the lesson's ink symbol, boxes told apart by frame and icon:
+%    I do ● solid · We do ●● dashed · You do ●●● heavy · key idea / reading ◆
+%    thin · Above level ▲ double · Country ◎ dotted
+%  The body still names the master's colours; they are mapped to ink here.
+% ══════════════════════════════════════════════════════════════════════════════
+\usepackage{pdflscape}
+\usetikzlibrary{patterns}
+
+% A picture wider than the A5 text block is scaled down to fit it.
+\newsavebox\fitb
+\newenvironment{fitbox}{\begin{lrbox}{\fitb}}{\end{lrbox}%
+  \ifdim\wd\fitb>\linewidth\resizebox{\linewidth}{!}{\usebox\fitb}\else\usebox\fitb\fi}
+
+% ── Fonts: Outfit for headings ──────────────────────────────────────────────
+\renewfontfamily\headingfont{Outfit}[
+  Path=../fonts/, Extension=.ttf, Ligatures=TeX,
+  UprightFont=Outfit-Regular, BoldFont=Outfit-SemiBold,
+  ItalicFont=Outfit-Regular, ItalicFeatures={FakeSlant=0.18},
+  BoldItalicFont=Outfit-SemiBold, BoldItalicFeatures={FakeSlant=0.18} ]
+
+% ── Black and white inside ──────────────────────────────────────────────────
+\definecolor{Ink}{HTML}{111111}
+\colorlet{NavyBlue}{Ink}\colorlet{MidBlue}{Ink}\colorlet{TealGreen}{Ink}
+\colorlet{GoldDark}{Ink}\colorlet{PurpleDark}{Ink}\colorlet{OrangeDark}{Ink}
+\colorlet{TableHead}{Ink}
+\colorlet{Blue}{Ink}\colorlet{Teal}{Ink}\colorlet{Amber}{Ink}\colorlet{Coral}{Ink}
+\colorlet{Violet}{Ink}\colorlet{Sky}{Ink}
+\colorlet{LightBlue}{white}\colorlet{LightGreen}{white}\colorlet{GoldLight}{white}
+\colorlet{PurpleLight}{white}\colorlet{OrangeLight}{white}\colorlet{RowAlt}{white}
+\colorlet{LightGrey}{white}\colorlet{Paper}{white}
+\colorlet{DarkGrey}{black!72}\colorlet{MidGrey}{black!45}\colorlet{Line}{black!45}
+\arrayrulecolor{black!60}
+% Particle kinds stay distinguishable without colour: white, light grey,
+% dotted and dark.
+\tikzset{
+  pA/.style={circle, fill=white, draw=Ink, line width=0.6pt, minimum size=3.2mm, inner sep=0pt},
+  pB/.style={circle, fill=black!35, draw=Ink, line width=0.6pt, minimum size=3.2mm, inner sep=0pt},
+  pC/.style={circle, preaction={fill=white}, pattern=dots, draw=Ink, line width=0.6pt, minimum size=3.2mm, inner sep=0pt},
+  pD/.style={circle, fill=black!75, draw=Ink, line width=0.6pt, minimum size=3.2mm, inner sep=0pt}}
+
+% ── Page style: mirrored, running head on the outside ───────────────────────
+\fancypagestyle{fancy}{\fancyhf{}%
+  \renewcommand{\headrulewidth}{0.4pt}%
+  \renewcommand{\headrule}{\hbox to\headwidth{\color{Ink}\leaders\hrule height \headrulewidth\hfill}}%
+  \fancyhead[LE]{\headingfont\footnotesize \unitname}%
+  \fancyhead[RO]{\headingfont\footnotesize\leftmark}%
+  \fancyfoot[LE,RO]{\headingfont\footnotesize\thepage}}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}%
+  \fancyfoot[LE,RO]{\headingfont\footnotesize\thepage}}
+\fancypagestyle{opener}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}%
+  \fancyfoot[LE,RO]{\headingfont\footnotesize\thepage}}
+\pagestyle{fancy}\markboth{}{}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\titleformat{\subsection}{\headingfont\large\bfseries}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\headingfont\normalsize\bfseries}{}{0em}{}
+
+% ── Lesson opener band (replaces the navy section banner) ────────────────────
+\renewcommand{\sectiondiv}[2]{%
+  \clearpage\thispagestyle{opener}%
+  \refstepcounter{section}\markboth{\thesection\ \textbullet\ #1}{\thesection\ \textbullet\ #1}%
+  \pdfbookmark[1]{Lesson \thesection{} — #1}{lesson.\thesection}\hypertarget{lesson.\thesection.1}{}%
+  \noindent\begin{minipage}[b]{\dimexpr\linewidth-36mm\relax}
+    {\headingfont\bfseries\scriptsize\addfontfeatures{LetterSpace=14}\unitcaps\ \textbullet\ LESSON}\par\vspace{1mm}
+    {\headingfont\bfseries\fontsize{40}{40}\selectfont\thesection}\par\vspace{1.5mm}
+    {\headingfont\bfseries\fontsize{15}{18}\selectfont\RaggedRight #1\par}\vspace{1mm}
+    {\footnotesize\itshape\RaggedRight #2\par}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{34mm}\includegraphics[width=34mm]{../art/l\lessonart-ink.pdf}\end{minipage}\par
+  \vspace{2.5mm}\noindent\rule{\linewidth}{1.6pt}\par\vspace{1mm}}
+\renewcommand{\lessoncodes}[1]{{\small\itshape VC 2.0: #1}\par\vspace{2pt}}
+
+% Lesson parts: a heading and a rule; B, C and D start a new page.
+\renewcommand{\lessonpart}[3]{%
+  \par\if#1A\needspace{10\baselineskip}\vspace{8pt}\else
+    \if#1C\notesfill\fi\clearpage\fi
+  {\headingfont\bfseries\Large Part #1 \textbullet\ #2}\par\vspace{0.5mm}\noindent\rule{\linewidth}{0.6pt}\par\vspace{1mm}}
+\renewcommand{\vocabhead}{%
+  \par\vspace{4pt}{\headingfont\bfseries\Large Key vocabulary}\par\vspace{1pt}%
+  \noindent{\small Copy the meaning of each word from the slide. The first one has been done for you.}\par}
+\renewcommand{\thead}[1]{\headingfont\bfseries #1}
+
+% ── Box system ──────────────────────────────────────────────────────────────
+\newcommand{\icodots}[1]{\tikz[baseline=-0.6ex]{\foreach \k in {1,...,#1}{\fill[white] (\k*1.9mm,0) circle (0.7mm);}}}
+\newcommand{\icokey}{\tikz[baseline=-0.6ex]{\fill[white] (0,0.9mm)--(0.9mm,0)--(0,-0.9mm)--(-0.9mm,0)--cycle;}}
+\newcommand{\icoup}{\tikz[baseline=-0.6ex]{\fill[white] (-1mm,-0.8mm)--(1mm,-0.8mm)--(0,1mm)--cycle;}}
+\newcommand{\icocountry}{\tikz[baseline=-0.6ex]{\draw[white,line width=0.5pt] (0,0) circle (1mm); \fill[white] (0,0) circle (0.45mm);}}
+\newcommand{\icoread}{\tikz[baseline=-0.6ex]{\draw[white,line width=0.6pt] (-1.1mm,-0.8mm) rectangle (1.1mm,0.8mm); \draw[white,line width=0.5pt] (0,-0.8mm) -- (0,0.8mm);}}
+\newcommand{\tagicon}[1]{\tikz[baseline=-0.6ex]\node[fill=Ink, rounded corners=0.8mm, inner xsep=1.2mm, inner ysep=1mm]{#1};}
+\tcbset{wbbase/.style={enhanced, colback=white, arc=1.2mm,
+    left=3mm, right=3mm, top=4.2mm, bottom=2.4mm, before skip=10pt, after skip=7pt,
+    attach boxed title to top left={xshift=3mm, yshift=-2.4mm},
+    boxed title style={colback=Ink, colframe=Ink, arc=0.8mm, boxrule=0pt,
+                       left=1.6mm, right=1.8mm, top=0.6mm, bottom=0.6mm},
+    fonttitle=\headingfont\bfseries\footnotesize, coltitle=white}}
+\renewtcolorbox{workedexbox}[1]{wbbase, breakable=false, colframe=Ink, boxrule=1pt,
+  title={\icodots{1}\ I do \textbullet\ #1}}
+\renewenvironment{workedex}[1]
+  {\refstepcounter{wenum}\label{we:\thewenum}\begin{workedexbox}{Worked example \thewenum\ --- #1}}
+  {\end{workedexbox}}
+\renewtcolorbox{wedobox}[1]{wbbase, breakable=false, frame hidden,
+  borderline={1.1pt}{0pt}{Ink, dash pattern=on 4pt off 2.6pt},
+  title={\icodots{2}\ #1}}
+\renewenvironment{wedo}[1]
+  {\par\begin{wedobox}{We do \thewenum\ --- #1}\label{wd:\thewenum}\ignorespaces}
+  {\end{wedobox}}
+\renewtcolorbox{yr7box}{wbbase, breakable, colframe=Ink, boxrule=2.4pt, top=5mm,
+  title={\icodots{3}\ You do \textbullet\ Check your understanding}}
+\renewtcolorbox{yr8box}{wbbase, breakable, frame hidden,
+  borderline={0.6pt}{0pt}{Ink}, borderline={0.6pt}{1.6pt}{Ink},
+  title={\icoup\ Above level \textbullet\ Year 8 extension}}
+\renewtcolorbox{infobox}[1]{wbbase, breakable, colframe=Ink, boxrule=0.5pt, title={\icokey\ #1}}
+\renewtcolorbox{scaffold}[1]{wbbase, breakable, colframe=Ink, boxrule=0.5pt, title={\icokey\ #1}}
+\renewtcolorbox{skillbox}[1]{wbbase, breakable, colframe=Ink, boxrule=0.5pt, title={\icokey\ #1}}
+\renewtcolorbox{readingbox}[1]{wbbase, breakable, colframe=Ink, boxrule=0.5pt, title={\icoread\ #1}}
+\renewtcolorbox{expheader}[3]{wbbase, breakable=false, colframe=Ink, boxrule=1pt,
+  title={\icokey\ Experiment #1: #2},
+  after upper={\par\smallskip{\headingfont\bfseries Aim:}\ \textit{#3}}}
+\newtcolorbox{countrybox}[1]{wbbase, breakable, frame hidden,
+  borderline={1.4pt}{0pt}{Ink, line cap=round, dash pattern=on 0pt off 2.4pt},
+  title={\icocountry\ #1}}
+
+% ── Padding to a multiple of 4 (copier booklet mode) ────────────────────────
+\newcommand{\notespage}{\clearpage\markboth{Notes}{Notes}%
+  {\headingfont\bfseries\Large Notes}\par\vspace{3mm}%
+  \noindent\begin{tikzpicture}\foreach \y in {0,...,17}{\draw[black!35, line width=0.4pt] (0,-\y*9mm) -- (\linewidth,-\y*9mm);}\end{tikzpicture}}
+\newcount\padleft
+\newcommand{\padtofour}{\clearpage
+  \pgfmathtruncatemacro\pagesused{\the\value{page}-1}%
+  \pgfmathtruncatemacro\padn{mod(4-mod(\pagesused,4),4)}%
+  \padleft=\padn\relax
+  \loop\ifnum\padleft>0 \notespage\advance\padleft by -1 \repeat
+  \clearpage}
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  EARTH IN OUR SOLAR SYSTEM — COVER
+%  The unit's cover art (covers/earth-solar-system.jpg), full bleed. The A5 lesson
+%  booklet sets \wrcoverfile one folder deeper.
+% ══════════════════════════════════════════════════════════════════════════════
+\providecommand{\wrcoverfile}{../../covers/earth-solar-system.jpg}
+\newcommand{\wrcover}{%
+\begin{tikzpicture}[remember picture, overlay]
+  \node[anchor=north] at (current page.north) {\includegraphics[width=\paperwidth]{\wrcoverfile}};
+\end{tikzpicture}}
+% ── A5: every question full page width (stacked, never side by side) ───────
+\renewcommand{\taskpair}[4]{%
+  \par\needspace{6\baselineskip}\vspace{2pt}%
+  \task #1\abpar\vspace{2pt}\answerbox{#2}%
+  \par\needspace{6\baselineskip}%
+  \task #3\abpar\vspace{2pt}\answerbox{#4}\par\vspace{2pt}}
+\renewcommand{\ptpair}[6]{%
+  \pt{#1}#2\abpar\answerbox{#3}%
+  \pt{#4}#5\abpar\answerbox{#6}}
+\renewcommand{\pqpair}[4]{%
+  \needspace{4\baselineskip}\vspace{5pt}%
+  \stepcounter{pqnum}\noindent\textbf{\thepqnum.}\quad #1\par\vspace{2pt}
+  \begin{tcolorbox}[enhanced,arc=2mm,colback=Paper,colframe=Line,left=2mm,right=2mm,
+    top=1mm,bottom=1mm,boxrule=1pt,height=#2]\end{tcolorbox}
+  \stepcounter{pqnum}\noindent\textbf{\thepqnum.}\quad #3\par\vspace{2pt}
+  \begin{tcolorbox}[enhanced,arc=2mm,colback=Paper,colframe=Line,left=2mm,right=2mm,
+    top=1mm,bottom=1mm,boxrule=1pt,height=#4]\end{tcolorbox}}
+\makeatletter
+% ── Keep-together rules (A5 booklets, Dec 2026; added by a5_finish.py) ─────
+% \abpar ends the paragraph before a writing box or table without letting it
+% break across a page, and \abnb then forbids a page break before the box or
+% table - unless the last thing set was itself a box, a table or a framed box
+% (I do, We do, reading ...), so a question stays with its box and a task with
+% its table, but two boxes in a row may still part. Every box and table starts
+% with \abnext, so it gets both.
+\newif\ifabboxlast
+\AddToHook{para/begin}{\global\abboxlastfalse}
+\newcommand{\abnb}{\ifvmode\ifabboxlast\else\nobreak\fi\fi}
+\newcommand{\abpar}{\ifhmode\begingroup\interlinepenalty10000 \clubpenalty10000 \widowpenalty10000 \par\endgroup\fi\abnb}
+\let\abnextplain\abnext
+\renewcommand{\abnext}{\abpar\abnextplain\global\ablogpendingtrue}
+% A box logs its page for fill_a5.py from inside itself (it used to log just
+% after it, and a page break under the box could carry the log over).
+\newif\ifablogpending
+\let\ablogplain\ablog
+\tcbset{every box/.append style={before upper={\ifablogpending\global\ablogpendingfalse\ablogplain\fi}}}
+\renewcommand{\ablog}{\ifablogpending\global\ablogpendingfalse\ablogplain\fi\global\abboxlasttrue}
+\AddToHook{env/ctab/end}{\global\ablogpendingfalse}
+\AddToHook{env/ctab/after}{\global\abboxlasttrue}
+% Notes box: fills whatever is left of the page (if worth it)
+\providecommand{\notesfill}{\par
+  \ifdim\dimexpr\pagegoal-\pagetotal\relax>3.2cm
+    \vspace*{\fill}%
+    \begin{tcolorbox}[enhanced, breakable=false, arc=1.2mm, colback=white, colframe=black!45,
+      left=2mm, right=2mm, top=1mm, bottom=1mm, boxrule=0.8pt,
+      height=\dimexpr\pagegoal-\pagetotal-1.0cm\relax]
+      {\small\headingfont\color{black!60}Notes}
+    \end{tcolorbox}%
+  \fi}
+\@for\abenv:=workedexbox,wedobox,idobox,youdobox,readingbox,keybox,countrybox,abovebox,infobox,scaffold,skillbox,yr7box,expheader,keepext\do{%
+  \AddToHook{env/\abenv/after}{\global\abboxlasttrue}}
+\makeatother
+
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  SOLUTIONS COPY (added by tools/make_solutions.py): answers in red, written on
+%  the ruled lines of each box; same boxes, same pages as the student copy.
+% ══════════════════════════════════════════════════════════════════════════════
+\definecolor{AnsRed}{HTML}{D0021B}
+\newcommand{\ans}[1]{\leavevmode\hyphenpenalty10000 \exhyphenpenalty10000 \color{AnsRed}\upshape #1}
+\newcommand{\anstop}[1]{\leavevmode\smash{\parbox[t]{\linewidth}{\RaggedRight\hyphenpenalty10000 \exhyphenpenalty10000 \scriptsize\color{AnsRed}\upshape #1}}}
+\newcommand{\ansmid}[1]{\leavevmode\smash{\raisebox{-1.6pt}{\parbox{\linewidth}{\RaggedRight\hyphenpenalty10000 \exhyphenpenalty10000 \scriptsize\baselineskip7.4pt\color{AnsRed}\upshape #1}}}}
+\newcommand{\anstopc}[1]{\leavevmode\smash{\parbox[t]{\linewidth}{\Centering\hyphenpenalty10000 \exhyphenpenalty10000 \scriptsize\color{AnsRed}\upshape #1}}}
+\makeatletter
+% answers queue up (a \taskpair or \ptpair takes two); each box takes the next
+% (each answer is wrapped in \ans@item, so popping one never strips the
+% braces from the next)
+\gdef\ans@q{}
+\let\ans@item\@gobble
+\newcommand{\setans}[1]{\g@addto@macro\ans@q{\ans@item{#1}}}
+\def\ans@pop\ans@item#1#2\@nil{\def\ans@text{#1}\gdef\ans@q{#2}}
+\newsavebox\ans@b
+\newcount\ans@n
+\newlength\ans@W
+\newif\ifans@lines
+\newif\ifans@plain
+\newcommand{\ans@set}[2]{\setbox\ans@b\vtop{\color@begingroup\hsize\ans@W \linewidth\hsize
+  \parindent0pt \parskip0pt \RaggedRight \hyphenpenalty10000 \exhyphenpenalty10000 #1\baselineskip#2\relax
+  \ifans@lines\lineskiplimit-\maxdimen\lineskip0pt\fi
+  \leavevmode\color{AnsRed}\ans@text\par\color@endgroup}%
+  \global\ans@n=\numexpr(\dimexpr\dp\ans@b-1.5pt\relax)/\dimexpr#2\relax+1\relax}
+\renewcommand{\linedbox}[1]{%
+  \abnext
+  \setlength\lbH{\dimexpr\abh{#1}-2pt\relax}%
+  \lbN=\numexpr(\dimexpr\lbH-6mm-\thirdrow/2\relax)/\thirdrow\relax
+  \ifnum\lbN<1 \lbN=1 \fi
+  \setlength\lbO{\dimexpr(\lbH-\lbN\thirdrow)/2\relax}%
+  \ifx\ans@q\@empty
+    \PackageWarningNoLine{solutions}{ANSMISSING box \theabox\space on page \thepage}\def\ans@text{}%
+  \else\expandafter\ans@pop\ans@q\@nil\fi
+  \setlength\ans@W{\dimexpr\linewidth-2pt-12mm\relax}% 4 mm in from each side of the interior
+  \ifans@plain
+    \ans@linesfalse
+    \ans@set{\normalsize}{\normalbaselineskip}%
+    \ifdim\dimexpr\ht\ans@b+\dp\ans@b\relax>\dimexpr\lbH-5mm\relax
+      \ans@set{\small}{13pt}\fi
+    \ifdim\dimexpr\ht\ans@b+\dp\ans@b\relax>\dimexpr\lbH-5mm\relax
+      \ans@set{\footnotesize}{11pt}\fi
+    \ifdim\dimexpr\ht\ans@b+\dp\ans@b\relax>\dimexpr\lbH-4mm\relax
+      \PackageWarningNoLine{solutions}{ANSOVERFLOW box \theabox\space on page \thepage}\fi
+  \else
+  \ans@linestrue
+  \ans@set{\normalsize}{\thirdrow}%
+  \ifnum\ans@n>\lbN \ans@set{\small}{\thirdrow}\fi
+  \ifnum\ans@n>\lbN
+    \ans@linesfalse
+    \ans@set{\small}{13pt}%
+    \ifdim\dimexpr\ht\ans@b+\dp\ans@b\relax>\dimexpr\lbH-4mm\relax \ans@set{\footnotesize}{11pt}\fi
+    \ifdim\dimexpr\ht\ans@b+\dp\ans@b\relax>\dimexpr\lbH-4mm\relax \ans@set{\scriptsize}{9pt}\fi
+    \ifdim\dimexpr\ht\ans@b+\dp\ans@b\relax>\dimexpr\lbH-2mm\relax
+      \PackageWarningNoLine{solutions}{ANSOVERFLOW box \theabox\space on page \thepage}\fi
+    \PackageWarningNoLine{solutions}{ANSCOMPACT box \theabox\space on page \thepage}%
+  \fi\fi
+  \begin{tcolorbox}[enhanced, breakable=false, arc=2mm, colback=Paper, colframe=Line,
+    left=2mm, right=2mm, top=1mm, bottom=1mm, boxrule=1pt, height=\abh{#1},
+    underlay={\ifans@lines\begin{tcbclipinterior}
+      \foreach \i in {1,...,\the\lbN}{
+        \draw[thirddot] ([xshift=3mm,yshift=-\lbO-(\i-1)*\thirdrow]interior.north west) -- ([xshift=-3mm,yshift=-\lbO-(\i-1)*\thirdrow]interior.north east);
+        \draw[thirddot] ([xshift=3mm,yshift=-\lbO-(\i-1)*\thirdrow-\thirdrow/3]interior.north west) -- ([xshift=-3mm,yshift=-\lbO-(\i-1)*\thirdrow-\thirdrow/3]interior.north east);
+        \draw[thirdsolid] ([xshift=3mm,yshift=-\lbO-(\i-1)*\thirdrow-2*\thirdrow/3]interior.north west) -- ([xshift=-3mm,yshift=-\lbO-(\i-1)*\thirdrow-2*\thirdrow/3]interior.north east);}
+      \draw[thirddot] ([xshift=3mm,yshift=-\lbO-\lbN\thirdrow]interior.north west) -- ([xshift=-3mm,yshift=-\lbO-\lbN\thirdrow]interior.north east);
+    \end{tcbclipinterior}\fi},
+    overlay={\ifans@lines
+        \node[anchor=base west, inner sep=0pt] at ([xshift=4mm,yshift=-\lbO-2*\thirdrow/3+0.7pt]interior.north west) {\usebox\ans@b};
+      \else\ifans@plain
+        \node[anchor=north west, inner sep=0pt] at ([xshift=4mm,yshift=-2.5mm]interior.north west) {\usebox\ans@b};
+      \else
+        \node[anchor=west, inner sep=0pt] at ([xshift=4mm]interior.west) {\usebox\ans@b};
+      \fi\fi}]
+  \end{tcolorbox}\ablog%
+}
+\let\answerbox\linedbox
+\renewcommand{\workbox}[1]{\ans@plaintrue\linedbox{#1}\ans@plainfalse}
+% Drawing spaces and graph grids: the answer is TikZ drawn over the box,
+% x = y = 1 cm from the bottom left of the interior; \AW, \AH = its size in cm.
+\newcommand{\setdraw}[1]{\gdef\sol@nextdraw{#1}}
+\newcommand{\sol@takedraw}{%
+  \ifx\sol@nextdraw\@undefined
+    \PackageWarningNoLine{solutions}{DRAWMISSING on page \thepage}\def\sol@draw{}%
+  \else\let\sol@draw\sol@nextdraw\global\let\sol@nextdraw\@undefined\fi}
+\newcommand{\sol@drawover}{\begin{scope}[shift={(interior.south west)}, x=1cm, y=1cm]%
+  \pgfpointdiff{\pgfpointanchor{interior}{south west}}{\pgfpointanchor{interior}{north east}}%
+  \pgfmathsetmacro{\AW}{\pgf@x/28.45274}\pgfmathsetmacro{\AH}{\pgf@y/28.45274}%
+  \sol@draw\end{scope}}
+\newcommand{\drawnote}[2][\small]{\node[anchor=north west, inner sep=0pt, text=AnsRed, font=#1,
+  align=left, text width=\dimexpr\AW cm-8mm\relax] at (0.4,{\AH-0.4}) {#2};}
+\newcommand{\solred}{\tikzset{eq/.append style={draw=AnsRed}, eqlab/.append style={draw=AnsRed},
+  eqtext/.append style={text=AnsRed}}}
+\makeatother
+% "SOLUTIONS" in red at the top centre of every page after the cover: level
+% with the running head, or 9 mm from the top where the head sits lower (A5),
+% so a long running head never runs into it
+\newdimen\solmarkdrop
+\AddToHook{shipout/foreground}{\ifnum\value{page}>1
+  \solmarkdrop=\dimexpr1in+\voffset+\topmargin+\headheight-1pt\relax
+  \ifdim\solmarkdrop>13mm \solmarkdrop=9mm \fi
+  \put(0,0){\makebox[\paperwidth][c]{\raisebox{-\solmarkdrop}[0pt][0pt]{%
+    \headingfont\footnotesize\bfseries\addfontfeatures{LetterSpace=10}\textcolor{AnsRed}{SOLUTIONS}}}}\fi}
+\makeatletter
+\renewcommand{\drawbox}[2]{%
+  \abnext
+  \sol@takedraw\begin{tcolorbox}[enhanced, overlay={\sol@drawover}, colback=white, colframe=MidGrey, boxrule=0.5pt, height=\abh{#1}]#2\end{tcolorbox}\ablog}
+\makeatother
+\begin{document}\newcommand{\anscell}[1]{\leavevmode\smash{\raisebox{-1.6pt}{\parbox{\linewidth}{\RaggedRight\hyphenpenalty10000 \exhyphenpenalty10000 \small\baselineskip11pt\color{AnsRed}\upshape #1}}}}
+\pdfbookmark[1]{Cover}{cover}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+% ---- Cover: the unit's cover art, full bleed, in colour ------------------
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture, overlay]
+  \node[anchor=north] at (current page.north) {\includegraphics[width=\paperwidth]{../../../covers/earth-solar-system.jpg}};
+  \node[anchor=north east, fill=white, draw=Ink, line width=0.6pt, rounded corners=1.2mm,
+        inner xsep=2mm, inner ysep=1.8mm, text width=30mm, font=\headingfont\footnotesize]
+    at ([xshift=-4mm, yshift=-4mm]current page.north east)
+    {\textbf{Name}\par\vspace{4mm}\hrule\vspace{2mm}\textbf{Class}\par\vspace{4mm}\hrule};
+  \node[anchor=south east, fill=white, draw=Ink, line width=0.6pt, rounded corners=1.2mm,
+        inner xsep=2.6mm, inner ysep=2mm, font=\headingfont\bfseries, align=right]
+    at ([xshift=-4mm, yshift=6mm]current page.south east)
+    {Lesson Booklet 1\\[-1pt]{\normalfont\headingfont\scriptsize Lessons 1--4}\\[1pt]\textcolor{AnsRed}{Solutions}};
+\end{tikzpicture}
+\mbox{}
+\clearpage
+
+% ---- Inside cover ---------------------------------------------------------
+\thispagestyle{plain}
+{\headingfont\bfseries\fontsize{22}{26}\selectfont Space}\par\vspace{1mm}
+{\headingfont\large Lesson Booklet 1 \textbullet\ Lessons 1--4 \textbullet\ Year 7 \textbullet\ \textcolor{AnsRed}{Solutions}}\par\vspace{1mm}
+{\small\itshape VC 2.0: VC2S8U11 \textbullet\ VC2S8U12 \textbullet\ VC2S8I01--I08 \textbullet\ VC2S8H01--H04}\par\vspace{4mm}
+\textbf{Teacher}\ \hrulefill\par
+
+\begin{countrybox}{Acknowledgement of Country}
+This booklet was created on the unceded Country of the Wurundjeri Woi-wurrung people of the Kulin Nation. We acknowledge Elders past, present and emerging.
+\end{countrybox}
+
+\begin{infobox}{How this booklet works}
+One section for each lesson. Each opens with its key vocabulary, then:\par\smallskip
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}p{24mm}p{70mm}@{}}
+\textbf{Part A} & a reading with comprehension questions \\
+\textbf{Part B} & the ideas, worked through \\
+\textbf{Part C} & practice on your own \\
+\end{tabular}
+
+\smallskip
+\begin{tabular}{@{}p{24mm}p{70mm}@{}}
+\textbf{I do} \tagicon{\icodots{1}} & your teacher works an example (solid frame) \\
+\textbf{We do} \tagicon{\icodots{2}} & you try one together (dashed frame) \\
+\textbf{Reading} \tagicon{\icoread} & a passage to read (thin frame) \\
+\end{tabular}
+
+\smallskip
+Two lesson books. The two experiments share Lessons 2 and 5 and are in the \textbf{Experiment Booklet}. Finished your lesson work and want to go further? Ask your teacher about \textbf{Advanced Space}.
+\end{infobox}
+
+\clearpage
+\markboth{Contents}{Contents}
+{\headingfont\bfseries\LARGE Contents}\par\vspace{1mm}\noindent\rule{\linewidth}{0.6pt}\par\vspace{2mm}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{|C{1.1cm}|L{6.0cm}|C{2.4cm}|}
+  \hline\thead{Lesson} & \thead{Title} & \thead{Page} \\ \hline
+  1 & \hyperlink{lesson.1.1}{Earth, Moon and Sun} & \hyperlink{lesson.1.1}{p.\ \pageref{sec:1}} \\ \hline
+  2 & \hyperlink{lesson.2.1}{Day, Night and Seasons} \newline{\footnotesize\itshape + Experiment: The Angle of Sunlight (Experiment Booklet)} & \hyperlink{lesson.2.1}{p.\ \pageref{sec:2}} \\ \hline
+  3 & \hyperlink{lesson.3.1}{The Moon: Phases and Tides} & \hyperlink{lesson.3.1}{p.\ \pageref{sec:3}} \\ \hline
+  4 & \hyperlink{lesson.4.1}{Reading the Rocks (optional)} & \hyperlink{lesson.4.1}{p.\ \pageref{sec:4}} \\ \hline
+  5 & \textit{Our Solar System} \newline{\footnotesize\itshape + Experiment: Impact Craters (Experiment Booklet)} & Book 2 \\ \hline
+  6 & \textit{Space Technology and Sustainability} & Book 2 \\ \hline
+  7 & \textit{Aboriginal and Torres Strait Islander Astronomy} & Book 2 \\ \hline
+  8--10 & \textit{The search for life; gravity and orbits; stars and galaxies} & Advanced Space \\ \hline
+  --- & \hyperlink{glossary}{Glossary} & \hyperlink{glossary}{\pageref{sec:glossary}} \\ \hline
+\end{tabular}
+\renewcommand{\arraystretch}{1}
+\clearpage
+% ══════════════════════════════════════════════════════════════════════════════
+%  SPACE — A5 LESSON BOOK 1, LESSONS 1–4
+%  Written for the 2027 workbook style (Dec 2026) from Space_Unit_Booklet_Yr7_8.tex
+%  (same ideas and data, restructured into Parts A–D; facts checked again).
+%  Part D of each lesson moves to Advanced Space (a5_levels.py).
+%  Built by make_a5.py. Lesson numbers = the unit's planner (planner-data.json).
+% ══════════════════════════════════════════════════════════════════════════════
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  LESSON 1 — EARTH, MOON AND SUN
+% ══════════════════════════════════════════════════════════════════════════════
+\setcounter{section}{0}
+\sectiondiv{Earth, Moon and Sun}{How big, how far \textbullet{} Earth's layers \textbullet{} The Moon \textbullet{} The Sun and its light}\label{sec:1}
+\lessoncodes{VC2S8U12 \textbullet{} VC2S8I04}
+
+\vocabhead
+\begin{ctab}
+\begin{tabular}{|SW{3.4cm}|W{7.0cm}|}
+  \hline\hd & \thead{Word} & \thead{Definition (copy from the slide)} \\ \hline
+  & \scaf{\textbf{Diameter}\label{voc:diameter}} & \scaf{The distance straight across a circle or sphere, through its centre.} \\ \hline
+  & \textbf{Scale model}\label{voc:scale-model} & \ans{\anscell{A model where every size and distance is shrunk by the same amount.}} \\ \hline
+  & \textbf{Satellite}\label{voc:satellite} & \ans{\anscell{An object that travels around a bigger one. The Moon is Earth’s natural satellite.}} \\ \hline
+  & \textbf{Crust}\label{voc:crust} & \ans{\anscell{Earth’s thin, solid, rocky outer layer.}} \\ \hline
+  & \textbf{Mantle}\label{voc:mantle} & \ans{\anscell{The thick layer of hot rock under the crust, which flows very slowly.}} \\ \hline
+  & \textbf{Core}\label{voc:core} & \ans{\anscell{Earth’s metal centre: a liquid outer core around a solid inner core.}} \\ \hline
+\end{tabular}
+\end{ctab}
+\newpage
+\begin{ctab}
+\begin{tabular}{|SW{3.4cm}|W{7.0cm}|}
+  \hline\hd & \thead{Word} & \thead{Definition (copy from the slide)} \\ \hline
+  & \textbf{Nuclear fusion}\label{voc:nuclear-fusion} & \ans{\anscell{Joining tiny particles together, which releases huge amounts of energy. It powers the Sun.}} \\ \hline
+\end{tabular}
+\end{ctab}
+
+% ─── PART A ───────────────────────────────────────────────────────────────────
+\lessonpart{A}{Reading and comprehension}{Teal}\label{read:1}
+
+\begin{readingbox}{Reading --- A Tennis Ball and a Long Walk}
+Look up on a clear day and the Sun and the Moon seem about the same size. They are not even close. The Sun's \textbf{diameter}, the distance straight across it, is about 109 times Earth's. The Moon's is only about a quarter of Earth's.
+
+Numbers that big are hard to picture, so scientists use a \textbf{scale model}: every size and distance shrunk by the same amount. Make Earth a tennis ball, 6.7\,cm across. The Moon is then a marble 1.8\,cm across, sitting about 2\,m away. The Sun is a ball 7.5\,m across, more than the height of a house, and it sits 800\,m down the road. Almost everything in between is empty space.
+
+The Moon is Earth's only natural \textbf{satellite}, an object that travels around a bigger one. It makes no light of its own: the Moon shines only because it reflects sunlight.
+
+Earth itself is built in layers. We live on the thin rocky \textbf{crust}. Under it is the thick, hot \textbf{mantle}, and at the centre is the metal \textbf{core}, as hot as the surface of the Sun.
+
+The Sun is a star, a huge ball of hot gas. Deep in its core, \textbf{nuclear fusion} joins tiny hydrogen particles together to make helium, and releases the energy that reaches us as light and heat. That light takes over eight minutes to cross the gap to Earth.
+\end{readingbox}
+
+\rcreset
+\setans{About 109 times.}\rcq{About how many times wider is the Sun than Earth?}{1.5cm}
+\setans{A model with every size and distance shrunk by the same amount; real sizes are too big to picture.}\rcq{What is a scale model, and why do scientists use one for the solar system?}{2.5cm}
+\setans{About 800 m down the road.}\rcq{In the tennis-ball model, how far away is the Sun?}{1.5cm}
+\setans{It reflects sunlight.}\rcq{Why does the Moon shine, if it makes no light of its own?}{2cm}
+\setans{Crust, mantle, core.}\rcq{Name Earth's three main layers, starting from the outside.}{2cm}
+\setans{Nuclear fusion joins hydrogen into helium, releasing energy as light and heat.}\rcq{What happens in the Sun's core, and what does it release?}{2.5cm}
+
+% ─── PART B ───────────────────────────────────────────────────────────────────
+\lessonpart{B}{Theory and examples}{Blue}\label{theory:1}
+
+\subsection{How Big, How Far}\label{sub:1.1}\abpar
+\begin{ctab}
+\begin{tabular}{|L{1.7cm}|C{2.5cm}|C{4.6cm}|}
+  \hline\thead{Object} & \thead{Diameter (km)} & \thead{Average distance from Earth} \\ \hline
+  Moon & 3474 & 384\,400\,km \\ \hline
+  Earth & 12\,742 & --- \\ \hline
+  Sun & 1\,392\,000 & 150\,000\,000\,km \\ \hline
+\end{tabular}
+\end{ctab}
+
+\begin{center}
+\begin{fitbox}\begin{tikzpicture}[font=\small]
+  \useasboundingbox (-1.2,-1.5) rectangle (6.6,1.5);
+  \begin{scope}
+    \clip (-1.2,-1.5) rectangle (6.6,1.5);
+    \fill[black!12] (-4.45,0) circle (5.45cm);
+    \draw[Ink, line width=0.8pt] (-4.45,0) circle (5.45cm);
+  \end{scope}
+  \node[font=\headingfont\bfseries] at (-0.35,0) {Sun};
+  \fill[Ink] (3.0,0) circle (0.5mm);
+  \fill[Ink] (4.0,0) circle (0.16mm);
+  \draw[Ink, line width=0.4pt] (3.0,0.08) -- (3.0,0.7) node[above] {Earth};
+  \draw[Ink, line width=0.4pt] (4.0,0.08) -- (4.0,-0.7) node[below] {Moon};
+\end{tikzpicture}\end{fitbox}
+\figcap{Sizes to scale: if Earth is a dot 1\,mm across, the Sun is a ball 109\,mm across. (Distances are not to scale.)}
+\end{center}
+
+\begin{skillbox}{How many times bigger?}
+To find how many times bigger one thing is than another, \textbf{divide} the bigger number by the smaller one. Both numbers must be in the same unit.
+\end{skillbox}
+
+\begin{workedex}{How many times wider is the Sun than Earth?}
+Sun: 1\,392\,000\,km. Earth: 12\,742\,km. Same unit, so divide.
+
+\smallskip
+$1\,392\,000 \div 12\,742 = 109.2$
+
+\smallskip
+\textbf{The Sun is about 109 times wider than Earth.} About 109 Earths would fit side by side across it.
+\end{workedex}
+
+\begin{wedo}{How many times wider is Earth than the Moon?}
+Earth: 12\,742\,km. Moon: 3474\,km. Show your working and round to one decimal place.
+\setans{$12\,742 \div 3474 = 3.67\ldots$\\ Earth is about 3.7 times wider than the Moon.}\workbox{4cm}
+\end{wedo}
+
+\subsection{Earth's Layers}\label{sub:1.2}\abpar
+\begin{center}
+\begin{fitbox}\begin{tikzpicture}[font=\small,
+    lead/.style={draw=Ink, line width=0.5pt, -{Stealth[length=4pt,width=3pt]}}]
+  \fill[white] (0,0) circle (2.3cm); \draw[Ink, line width=0.9pt] (0,0) circle (2.3cm);
+  \fill[black!12] (0,0) circle (2.12cm); \draw[Ink, line width=0.5pt] (0,0) circle (2.12cm);
+  \fill[black!35] (0,0) circle (1.15cm); \draw[Ink, line width=0.5pt] (0,0) circle (1.15cm);
+  \fill[black!65] (0,0) circle (0.45cm);
+  \draw[lead] (3.4,2.0) node[right] {Crust: solid rock, 5--70\,km thick} -- (1.75,1.43);
+  \draw[lead] (3.4,1.0) node[right] {Mantle: hot, slowly flowing rock} -- (1.55,0.7);
+  \draw[lead] (3.4,0.0) node[right] {Outer core: liquid iron and nickel} -- (0.8,-0.1);
+  \draw[lead] (3.4,-1.0) node[right] {Inner core: solid iron and nickel} -- (0.15,-0.2);
+\end{tikzpicture}\end{fitbox}
+\figcap{Earth's four layers (thicknesses not to scale).}
+\abpar\end{center}\abpar
+\begin{ctab}
+\begin{tabular}{|L{1.9cm}|L{2.1cm}|L{5.0cm}|}
+  \hline\thead{Layer} & \thead{State} & \thead{Facts} \\ \hline
+  Crust & solid rock & 5--70\,km thick; thinnest under the oceans \\ \hline
+  Mantle & hot rock that flows very slowly & about 2900\,km thick; its slow currents move the plates of the crust \\ \hline
+  Outer core & liquid iron and nickel & the moving metal makes Earth's magnetic field \\ \hline
+  Inner core & solid iron and nickel & about 5400\,\textdegree C; solid because of the huge pressure \\ \hline
+\end{tabular}
+\end{ctab}
+
+\begin{workedex}{How thin is the crust?}
+Make a scale model of Earth where 1\,cm stands for 1000\,km. Earth's radius, 6371\,km, becomes 6.4\,cm. How thick is a crust 35\,km thick in the model?
+
+\smallskip
+$35 \div 1000 = 0.035\,\text{cm} = 0.35\,\text{mm}$
+
+\smallskip
+\textbf{The crust is thinner than half a millimetre}: thinner than the skin on an apple.
+\end{workedex}
+
+\begin{wedo}{How thick is the mantle?}
+In the same model (1\,cm stands for 1000\,km), how thick is the mantle, which is 2900\,km thick? Compare it with the crust.
+\setans{$2900 \div 1000 = 2.9$ cm thick\\ The crust is only 0.035 cm, so the mantle is about $2.9 \div 0.035 \approx 83$ times thicker.}\workbox{4cm}
+\end{wedo}
+
+\subsection{The Moon}\label{sub:1.3}
+
+\begin{skillbox}{Moon facts}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{2.6cm}p{7.0cm}@{}}
+\textbf{Diameter} & 3474\,km, about a quarter of Earth's \\
+\textbf{Distance} & 384\,400\,km on average \\
+\textbf{One orbit} & 27.3 days, and it spins once in exactly the same time \\
+\textbf{Surface} & fine rock dust and craters; no air and no liquid water \\
+\textbf{Temperature} & from $-173$\,\textdegree C at night to $+127$\,\textdegree C in the day \\
+\end{tabular}
+\end{skillbox}
+
+Because the Moon spins once in the time it takes to go round Earth once, the same face always points at us. This is called \textbf{tidal locking}. The side we never see is the \emph{far side}, not a ``dark side'': it gets just as much sunlight.
+
+The Moon has two kinds of ground. The bright \textbf{highlands} are its original crust and are covered in craters. The dark \textbf{maria} (say \emph{MAR-ee-uh}) are flat plains made later, when lava flooded huge impact basins and set smooth.
+
+\begin{workedex}{Which surface is older?}
+The highlands are covered in craters. The maria have only a few. Which is older?
+
+\smallskip
+Craters pile up over time, so the longer a surface has existed, the more craters it collects.
+
+\smallskip
+\textbf{The highlands are older.} The maria are younger: lava covered the old craters, and the new surface has had less time to be hit.
+\end{workedex}
+
+\begin{wedo}{Counting craters}
+A photograph of two regions on the Moon, each the same size, shows 140 craters in region A and 18 craters in region B. Which region is older? Explain how you know.
+\setans{Region A is older. Craters pile up over time, so the surface that has existed longest has had more time to be hit and has collected more craters (140 against 18).}\answerbox{5cm}
+\end{wedo}
+
+\subsection{The Sun and Its Light}\label{sub:1.4}\abpar
+\begin{ctab}
+\begin{tabular}{|L{2.6cm}|L{6.6cm}|}
+  \hline\thead{Layer of the Sun} & \thead{What happens there} \\ \hline
+  Core & nuclear fusion joins hydrogen into helium; about 15 million \textdegree C \\ \hline
+  Radiative zone & energy travels outwards as light, very slowly \\ \hline
+  Convective zone & hot gas rises and cooler gas sinks, carrying energy up \\ \hline
+  Photosphere & the visible surface, about 5500\,\textdegree C; sunspots form here \\ \hline
+  Chromosphere and corona & the Sun's thin outer atmosphere; the corona is over a million \textdegree C \\ \hline
+\end{tabular}
+\end{ctab}
+
+\begin{skillbox}{Time, distance and speed}
+\[ \text{time} = \frac{\text{distance}}{\text{speed}} \]
+Light travels about 300\,000\,km every second. Give a time in seconds, then change it to minutes and seconds if it is longer than 60\,s.
+\end{skillbox}
+
+\begin{workedex}{How long does sunlight take to reach us?}
+Distance: 150\,000\,000\,km. Speed of light: 300\,000\,km/s.
+
+\smallskip
+$\text{time} = 150\,000\,000 \div 300\,000 = 500\,\text{s}$
+
+\smallskip
+$500\,\text{s} = 8 \times 60 + 20$, so \textbf{8 minutes 20 seconds}. The Sun we see is the Sun as it was 8 minutes ago.
+\end{workedex}
+
+\begin{wedo}{Light from the Moon}
+The Moon is 384\,400\,km away. How long does light reflected from the Moon take to reach Earth? Give your answer in seconds, to two decimal places.
+\setans{time $=$ distance $\div$ speed\\ $= 384\,400 \div 300\,000 = 1.28$ s}\workbox{4cm}
+\end{wedo}
+
+% ─── PART C ───────────────────────────────────────────────────────────────────
+\lessonpart{C}{Practice}{Amber}\label{prac:1}
+
+\task Label Earth's four layers. Use the word bank: \emph{crust \textbullet{} mantle \textbullet{} outer core \textbullet{} inner core}.
+\begin{center}
+\begin{fitbox}\begin{tikzpicture}[lead/.style={draw=Ink, line width=0.5pt, -{Stealth[length=4pt,width=3pt]}}]
+  \fill[white] (0,0) circle (2.0cm); \draw[Ink, line width=0.9pt] (0,0) circle (2.0cm);
+  \fill[black!12] (0,0) circle (1.84cm); \draw[Ink, line width=0.5pt] (0,0) circle (1.84cm);
+  \fill[black!35] (0,0) circle (1.0cm); \draw[Ink, line width=0.5pt] (0,0) circle (1.0cm);
+  \fill[black!65] (0,0) circle (0.4cm);
+  \draw[lead] (3.0,1.9) -- (1.5,1.25);  \draw[Ink, line width=0.5pt] (3.05,1.9) -- (6.2,1.9);
+  \draw[lead] (3.0,0.9) -- (1.35,0.62); \draw[Ink, line width=0.5pt] (3.05,0.9) -- (6.2,0.9);
+  \draw[lead] (3.0,-0.1) -- (0.72,-0.1); \draw[Ink, line width=0.5pt] (3.05,-0.1) -- (6.2,-0.1);
+  \draw[lead] (3.0,-1.1) -- (0.12,-0.2); \draw[Ink, line width=0.5pt] (3.05,-1.1) -- (6.2,-1.1);
+\end{tikzpicture}\end{fitbox}
+\end{center}
+
+\needspace{10\baselineskip}
+\task The Sun is 1\,392\,000\,km across and the Moon is 3474\,km across. How many Moons would fit side by side across the Sun? Show your working.
+\setans{$1\,392\,000 \div 3474 \approx 400.7$\\ About 400 Moons would fit across the Sun.}\workbox{4cm}
+
+\needspace{10\baselineskip}
+\task Jupiter is 5.2 times as far from the Sun as Earth is. Sunlight takes 500\,s to reach Earth. How long does it take to reach Jupiter? Give your answer in minutes and seconds.
+\setans{$5.2 \times 500 = 2600$ s\\ $2600 = 43 \times 60 + 20$\\ 43 minutes 20 seconds}\workbox{4.5cm}
+
+\needspace{10\baselineskip}
+\task The Moon takes 27.3 days to orbit Earth and 27.3 days to spin once. Explain why we always see the same face of the Moon.
+\setans{The Moon turns once on its axis in exactly the same time it takes to go once around Earth (27.3 days). So as it moves around Earth, it turns just enough to keep the same side facing us; we never see the far side from Earth.}\answerbox{5cm}
+
+\needspace{10\baselineskip}
+\task The Moon has no air. Its temperature swings from $-173$\,\textdegree C at night to $+127$\,\textdegree C in the day. Explain how having no air causes such a big swing.
+\setans{With no air to trap heat, the Sun heats the ground strongly in the day (nothing blocks the sunlight), and at night the heat escapes straight into space. Air on Earth acts like a blanket, holding heat in at night and shading in the day, so the temperature changes much less.}\answerbox{5cm}
+
+\needspace{10\baselineskip}
+\task Match each layer of the Sun to what happens there.
+\begin{ctab}
+\begin{tabular}{|SW{3.2cm}|W{7.0cm}|}
+  \hline\hd & \thead{Layer} & \thead{What happens there} \\ \hline
+  & \scaf{Core} & \scaf{Nuclear fusion joins hydrogen into helium and releases energy.} \\ \hline
+  & Convective zone & \ans{\anscell{Hot gas rises, cools and sinks, carrying energy out to the surface.}} \\ \hline
+  & Photosphere & \ans{\anscell{The visible surface: it gives off the light we see.}} \\ \hline
+  & Corona & \ans{\anscell{The thin, very hot outer atmosphere, seen in a total solar eclipse.}} \\ \hline
+\end{tabular}
+\end{ctab}
+\newpage
+
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  LESSON 2 — DAY, NIGHT AND SEASONS
+% ══════════════════════════════════════════════════════════════════════════════
+\setcounter{section}{1}
+\sectiondiv{Day, Night and Seasons}{Rotation and revolution \textbullet{} Why tilt makes seasons \textbullet{} Solstices and equinoxes}\label{sec:2}
+\lessoncodes{VC2S8U12 \textbullet{} VC2S8I02 \textbullet{} VC2S8I04 \textbullet{} VC2S8I05}
+
+\vocabhead
+\begin{ctab}
+\begin{tabular}{|SW{3.4cm}|W{7.0cm}|}
+  \hline\hd & \thead{Word} & \thead{Definition (copy from the slide)} \\ \hline
+  & \scaf{\textbf{Rotation}\label{voc:rotation}} & \scaf{Spinning on an axis. Earth rotates once every 24 hours.} \\ \hline
+  & \textbf{Revolution}\label{voc:revolution} & \ans{\anscell{One complete trip around another object. Earth revolves around the Sun once a year.}} \\ \hline
+  & \textbf{Axis}\label{voc:axis} & \ans{\anscell{The imaginary line through the North and South Poles that Earth spins around.}} \\ \hline
+  & \textbf{Axial tilt}\label{voc:axial-tilt} & \ans{\anscell{How far Earth’s axis leans over: 23.5°.}} \\ \hline
+  & \textbf{Hemisphere}\label{voc:hemisphere} & \ans{\anscell{Half of Earth: the Northern or the Southern Hemisphere.}} \\ \hline
+  & \textbf{Solstice}\label{voc:solstice} & \ans{\anscell{The longest or shortest day of the year, when the midday Sun is highest or lowest.}} \\ \hline
+\end{tabular}
+\end{ctab}
+\newpage
+\begin{ctab}
+\begin{tabular}{|SW{3.4cm}|W{7.0cm}|}
+  \hline\hd & \thead{Word} & \thead{Definition (copy from the slide)} \\ \hline
+  & \textbf{Equinox}\label{voc:equinox} & \ans{\anscell{One of two days a year when day and night are about the same length everywhere.}} \\ \hline
+\end{tabular}
+\end{ctab}
+
+% ─── PART A ───────────────────────────────────────────────────────────────────
+\lessonpart{A}{Reading and comprehension}{Teal}\label{read:2}
+
+\begin{readingbox}{Reading --- Why Is December Hot?}
+Ask people why Melbourne is hot in December and many will say: ``Because Earth is closer to the Sun.'' It sounds sensible. It is also wrong. Earth is closest to the Sun in early January, and farthest away in early July, but the difference is small, and July is the middle of our winter.
+
+Earth makes two kinds of movement. It spins on its \textbf{axis}, an imaginary line through the North and South Poles. One \textbf{rotation} takes 24 hours and gives us day and night. Earth also travels around the Sun. One \textbf{revolution} takes 365.25 days: a year.
+
+The real cause of the seasons is Earth's \textbf{axial tilt}. Earth's axis leans over by 23.5\textdegree, and it always leans the same way as Earth travels around the Sun. For half of the year our \textbf{hemisphere}, the southern half of Earth, leans towards the Sun. The Sun climbs high in the sky, its light hits the ground more directly, and the days are long. That is summer. Six months later we lean away: the Sun stays low, the days are short, and it is winter.
+
+The longest and shortest days of the year are the \textbf{solstices}. Halfway between them come the \textbf{equinoxes}, when day and night are about the same length everywhere on Earth.
+\end{readingbox}
+
+\rcreset
+\setans{Early January: summer in Melbourne.}\rcq{When is Earth closest to the Sun, and what season is it in Melbourne then?}{2cm}
+\setans{Rotation is spinning on its axis (24 hours); revolution is one trip around the Sun (365.25 days).}\rcq{What is the difference between a rotation and a revolution? Give how long each takes.}{2.5cm}
+\setans{23.5\textdegree.}\rcq{By how many degrees is Earth's axis tilted?}{1.5cm}
+\setans{The Sun is higher in the sky, so its light hits the ground more directly; the days are longer.}\rcq{Give two things that happen when our hemisphere leans towards the Sun.}{2.5cm}
+\setans{Day and night are about the same length everywhere on Earth.}\rcq{What is special about the length of day and night at an equinox?}{2cm}
+
+% ─── PART B ───────────────────────────────────────────────────────────────────
+\lessonpart{B}{Theory and examples}{Blue}\label{theory:2}
+
+\subsection{Day and Night}\label{sub:2.1}
+
+\begin{center}
+\begin{fitbox}\begin{tikzpicture}[font=\small]
+  \foreach \y in {1.4,0.7,0,-0.7,-1.4}{\draw[Ink, line width=0.8pt, -{Stealth[length=5pt]}] (-4.2,\y) -- (-2.2,\y);}
+  \node[font=\headingfont\bfseries, anchor=west] at (-4.2,1.9) {Sunlight};
+  \fill[white] (0,0) circle (1.6cm);
+  \fill[black!70] (0,1.6) arc (90:-90:1.6) -- cycle;
+  \draw[Ink, line width=0.9pt] (0,0) circle (1.6cm);
+  \node at (-0.8,0) {day}; \node[white] at (0.8,0) {night};
+  \fill[Ink] (0,0) circle (0.6mm);
+  \draw[Ink, line width=0.9pt, -{Stealth[length=5pt]}] (30:1.95) arc (30:-30:1.95);
+  \node[anchor=west, align=left] at (2.3,0) {Earth rotates\\once every\\24 hours};
+  \node[font=\scriptsize] at (0,-1.95) {looking down on the South Pole};
+\end{tikzpicture}\end{fitbox}
+\figcap{The half of Earth facing the Sun has day; the other half has night.}
+\end{center}
+
+\begin{skillbox}{Rotation and revolution}
+\textbf{Rotation:} Earth spins on its axis once every 24 hours, from west to east. This gives day and night, and makes the Sun \emph{appear} to rise in the east and set in the west.\par
+\textbf{Revolution:} Earth travels once around the Sun every 365.25 days. This is one year.
+\end{skillbox}
+
+\begin{workedex}{Why does the Sun rise in the east?}
+The Sun does not move across our sky: we do.
+
+\smallskip
+Earth rotates from west to east, so each morning our part of Earth turns towards the Sun from the eastern side. The Sun comes into view over the \textbf{eastern} horizon.
+
+\smallskip
+As Earth keeps turning, the Sun seems to cross the sky, and in the evening our side turns away: it sets in the \textbf{west}.
+\end{workedex}
+
+\begin{wedo}{Half a turn}
+At noon, Melbourne faces straight towards the Sun. How long until Melbourne faces straight away from the Sun, and what time will it be then? Explain.
+\setans{12 hours: Earth rotates once (a full turn) every 24 hours, so half a turn takes 12 hours. It will be midnight, and Melbourne will be on the night side.}\answerbox{5cm}
+\end{wedo}
+
+\subsection{Why We Have Seasons}\label{sub:2.2}
+
+\begin{center}
+\begin{fitbox}\begin{tikzpicture}[font=\small, x=1cm, y=1cm]
+  \def\R{1.7}
+  \foreach \y in {1.2,0.4,-0.4,-1.2}{\draw[Ink, line width=0.8pt, -{Stealth[length=4pt]}] (-4.6,\y) -- (-2.3,\y);}
+  \node[font=\headingfont\bfseries, anchor=west] at (-4.6,1.65) {Sunlight};
+  \draw[black!45, dashed, line width=0.5pt] (-2.1,0) -- (3.3,0);
+  \node[font=\scriptsize, anchor=west, black!70] at (2.0,0.2) {orbit};
+  \draw[black!45, dashed, line width=0.5pt] (0,-2.4) -- (0,2.4);
+  \fill[white] (0,0) circle (\R);
+  \fill[black!70] (0,\R) arc (90:-90:\R) -- cycle;
+  \draw[Ink, line width=0.9pt] (0,0) circle (\R);
+  \begin{scope}\clip (0,-\R) rectangle (\R,\R);
+    \draw[white, dashed, line width=0.8pt] (-23.5:\R) -- (156.5:\R);\end{scope}
+  \begin{scope}\clip (-\R,-\R) rectangle (0,\R);
+    \draw[black!55, dashed, line width=0.8pt] (-23.5:\R) -- (156.5:\R);\end{scope}
+  \node[font=\scriptsize, anchor=west] at (-23.5:\R) {\,equator};
+  \draw[Ink, line width=1.4pt] (66.5:2.3) -- (246.5:2.3);
+  \node[font=\headingfont\bfseries, anchor=south west] at (66.5:2.35) {N};
+  \node[font=\headingfont\bfseries, anchor=north east] at (246.5:2.35) {S};
+  \draw[Ink, line width=0.8pt] (90:1.1) arc (90:66.5:1.1);
+  \node[fill=white, inner sep=1pt, font=\scriptsize\bfseries] at (78:1.45) {23.5\textdegree};
+  \node[font=\scriptsize, align=center] at (0,-2.75) {December: the South Pole leans towards the Sun};
+\end{tikzpicture}\end{fitbox}
+\figcap{Earth's axis leans 23.5\textdegree. In December the Southern Hemisphere leans towards the Sun.}
+\end{center}
+
+\begin{skillbox}{Two reasons summer is hot}
+When our hemisphere leans \textbf{towards} the Sun:\par
+1. The Sun is \textbf{higher in the sky}, so its light hits the ground more directly. The same light is spread over a smaller area, so each square metre gets more energy. (Experiment 1 measures this.)\par
+2. The \textbf{days are longer}, so the ground is heated for more hours.
+\end{skillbox}
+
+\begin{workedex}{Why is it summer in Australia in December?}
+In December the Southern Hemisphere leans towards the Sun.
+
+\smallskip
+So in Australia the Sun is high in the sky at midday: its light is concentrated on a small area of ground. The days are long, so the ground heats for longer.
+
+\smallskip
+\textbf{More direct sunlight for more hours makes it summer.} Distance has nothing to do with it: Earth is actually closest to the Sun in January.
+\end{workedex}
+
+\begin{wedo}{Canada in July}
+In July it is summer in Canada and winter in Australia. Use the tilt of Earth's axis to explain why.
+\setans{Earth's axis is tilted by 23.5\textdegree\ and always leans the same way. In July the Northern Hemisphere (Canada) leans towards the Sun: the Sun is high, light is direct and days are long, so it is summer. The Southern Hemisphere (Australia) leans away: the Sun is low and days are short, so it is winter.}\answerbox{5cm}
+\end{wedo}
+
+\subsection{Solstices and Equinoxes}\label{sub:2.3}\abpar
+\begin{ctab}
+\begin{tabular}{|L{2.7cm}|C{2.1cm}|L{4.4cm}|}
+  \hline\thead{Event} & \thead{Date} & \thead{What happens in Australia} \\ \hline
+  December solstice & 21--22 Dec & longest day of the year; summer begins \\ \hline
+  March equinox & 20--21 Mar & day and night about equal; autumn begins \\ \hline
+  June solstice & 21--22 Jun & shortest day of the year; winter begins \\ \hline
+  September equinox & 22--23 Sep & day and night about equal; spring begins \\ \hline
+\end{tabular}
+\end{ctab}
+
+\begin{workedex}{How much longer is a summer day?}
+In Melbourne the Sun is up for about 14 hours 45 minutes on the December solstice, and about 9 hours 30 minutes on the June solstice. How much longer is the summer day?
+
+\smallskip
+$14\,\text{h}\ 45\,\text{min} - 9\,\text{h}\ 30\,\text{min} = 5\,\text{h}\ 15\,\text{min}$
+
+\smallskip
+\textbf{The longest day is about 5 hours 15 minutes longer than the shortest.}
+\end{workedex}
+
+\begin{wedo}{The equinox}
+On 21 March, about how many hours of daylight does Melbourne get? Explain why, using the tilt of Earth's axis.
+\setans{About 12 hours. At an equinox Earth's tilt is sideways to the Sun, so neither hemisphere leans towards or away from it. Every place gets about 12 hours of day and 12 hours of night.}\answerbox{5cm}
+\end{wedo}
+
+% ─── PART C ───────────────────────────────────────────────────────────────────
+\lessonpart{C}{Practice}{Amber}\label{prac:2}
+
+\task Complete the table for Earth's two movements.
+\begin{ctab}
+\begin{tabular}{|SW{2.2cm}|W{3.3cm}|W{1.8cm}|W{2.6cm}|}
+  \hline\hd & \thead{Movement} & \thead{What Earth does} & \thead{How long} & \thead{What it causes} \\ \hline
+  & \scaf{Rotation} & \scaf{Spins on its axis} & \scaf{24 hours} & \scaf{Day and night} \\ \hline
+  & Revolution & \ans{\anscell{Travels around the Sun}} & \ans{365.25 days} & \ans{\anscell{A year (with the tilt, the seasons)}} \\ \hline
+\end{tabular}
+\end{ctab}
+
+\needspace{12\baselineskip}
+\task Draw the Sun on the left and Earth on the right. On your diagram:
+\pt{a} shade the half of Earth that has night, and label the half that has day
+\pt{b} draw arrows showing the direction of the Sun's light
+\pt{c} add a curved arrow showing which way Earth rotates.
+\setdraw{\begin{scope}[shift={({(\AW-9.4)/2},{\AH/2-0.3})},color=AnsRed]\fill[AnsRed!20] (1.2,0) circle (1.0);\draw[line width=1pt] (1.2,0) circle (1.0);\node[font=\small\bfseries] at (1.2,0) {Sun};\foreach \y in {-0.9,-0.45,0,0.45,0.9}{\draw[->,line width=0.8pt] (2.5,\y) -- (5.5,\y);}\node[font=\scriptsize] at (4.0,1.2) {(b) sunlight};\fill[AnsRed!45] (7,1.1) arc (90:-90:1.1) -- cycle;\draw[line width=1pt] (7,0) circle (1.1);\node[font=\small\bfseries] at (6.45,0) {day};\node[font=\small\bfseries,text=white] at (7.55,0) {night};\node[font=\scriptsize] at (7.55,-1.45) {(a) night side shaded};\draw[->,line width=1pt] (8.11,0.932) arc (40:140:1.45);\node[font=\scriptsize,align=center] at (7,2.0) {(c) Earth rotates west to east\\(seen from above the North Pole)};\end{scope}}\drawbox{6cm}{}
+
+\needspace{10\baselineskip}
+\task Earth is closest to the Sun in early January. Explain why this is \emph{not} the reason Australia has summer then.
+\setans{The difference in distance is small, and in early July, when Earth is farthest away, it is winter in Australia. The seasons are caused by the tilt: in January the Southern Hemisphere leans towards the Sun, so the Sun is high and the days are long.}\answerbox{5cm}
+
+\needspace{10\baselineskip}
+\task A student in Brazil, in the Southern Hemisphere, says: ``We're having summer right now.'' Which months is it most likely to be? Explain.
+\setans{December, January and February. Brazil is in the Southern Hemisphere, like Australia, so its summer is when the Southern Hemisphere leans towards the Sun.}\answerbox{5cm}
+
+\needspace{10\baselineskip}
+\task It is the December solstice. Describe what is happening to day length in Melbourne and in London, which is in the Northern Hemisphere.
+\setans{Melbourne: it is the longest day of the year (about 14 hours 45 minutes); from now the days get shorter. London: it is the shortest day of the year; from now its days get longer.}\answerbox{5cm}
+\newpage
+
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  LESSON 3 — THE MOON: PHASES, TIDES AND ECLIPSES
+% ══════════════════════════════════════════════════════════════════════════════
+\setcounter{section}{2}
+\sectiondiv{The Moon: Phases and Tides}{Why the Moon changes shape \textbullet{} Spring and neap tides \textbullet{} Eclipses}\label{sec:3}
+\lessoncodes{VC2S8U12 \textbullet{} VC2S8I05}
+
+\vocabhead
+\begin{ctab}
+\begin{tabular}{|SW{3.4cm}|W{7.0cm}|}
+  \hline\hd & \thead{Word} & \thead{Definition (copy from the slide)} \\ \hline
+  & \scaf{\textbf{Phase}\label{voc:phase}} & \scaf{The shape of the lit part of the Moon that we see from Earth.} \\ \hline
+  & \textbf{Waxing}\label{voc:waxing} & \ans{\anscell{Growing: each night we see more of the Moon’s lit half.}} \\ \hline
+  & \textbf{Waning}\label{voc:waning} & \ans{\anscell{Shrinking: each night we see less of the lit half.}} \\ \hline
+  & \textbf{Gibbous}\label{voc:gibbous} & \ans{\anscell{More than half lit, but not full.}} \\ \hline
+  & \textbf{Tide}\label{voc:tide} & \ans{\anscell{The regular rise and fall of the sea, caused mostly by the Moon’s gravity.}} \\ \hline
+  & \textbf{Spring tide}\label{voc:spring-tide} & \ans{\anscell{An extra-big tide, when the Sun, Earth and Moon line up (new and full Moon).}} \\ \hline
+\end{tabular}
+\end{ctab}
+\newpage
+\begin{ctab}
+\begin{tabular}{|SW{3.4cm}|W{7.0cm}|}
+  \hline\hd & \thead{Word} & \thead{Definition (copy from the slide)} \\ \hline
+  & \textbf{Neap tide}\label{voc:neap-tide} & \ans{\anscell{A small tide, when the Moon is at right angles to the Sun (first and third quarter).}} \\ \hline
+  & \textbf{Eclipse}\label{voc:eclipse} & \ans{\anscell{When one body moves into the shadow of another, or blocks its light.}} \\ \hline
+\end{tabular}
+\end{ctab}
+
+% ─── PART A ───────────────────────────────────────────────────────────────────
+\lessonpart{A}{Reading and comprehension}{Teal}\label{read:3}
+
+\begin{readingbox}{Reading --- Always Half Lit}
+The Moon makes no light of its own. Sunlight always lights up the half of the Moon that faces the Sun, just as it lights the daytime half of Earth. What changes during the month is how much of that lit half we can see from Earth.
+
+When the Moon is between Earth and the Sun, its lit half faces away from us and we see nothing: a new Moon. As the Moon travels around Earth we see more and more of the lit half. The Moon is \textbf{waxing}. Two weeks later the Moon is on the far side of Earth and we see the whole lit half: a full Moon. Then the lit part we can see shrinks again: the Moon is \textbf{waning}. Each shape is a \textbf{phase}. A Moon that is more than half lit but not full is \textbf{gibbous}. A full cycle of phases takes 29.5 days.
+
+The Moon also moves the sea. Its gravity pulls on the oceans and raises a bulge of water on the side of Earth facing the Moon, and another on the opposite side. As Earth spins, a beach passes through both bulges, so most places get two high \textbf{tides} and two low tides a day. The Sun's pull adds to the Moon's when the two line up, giving extra-big \textbf{spring tides}. When they pull at right angles, the tides are small: \textbf{neap tides}.
+
+Very occasionally, the Sun, Earth and Moon line up exactly and one casts its shadow on the other. That is an \textbf{eclipse}.
+\end{readingbox}
+
+\rcreset
+\setans{The half facing the Sun.}\rcq{Which half of the Moon is always lit?}{1.5cm}
+\setans{We see nothing (the lit half faces away): a new Moon.}\rcq{What does the Moon look like when it is between Earth and the Sun, and what is this phase called?}{2cm}
+\setans{A waxing Moon shows more of its lit half each night; a waning Moon shows less.}\rcq{What is the difference between a waxing and a waning Moon?}{2cm}
+\setans{29.5 days.}\rcq{How long does one full cycle of phases take?}{1.5cm}
+\setans{There is a bulge of water on the side facing the Moon and another on the opposite side; Earth's spin carries a beach through both.}\rcq{Why do most places get two high tides a day?}{2.5cm}
+\setans{When the Sun, Earth and Moon line up: at new and full Moon.}\rcq{When do spring tides happen?}{2cm}
+
+% ─── PART B ───────────────────────────────────────────────────────────────────
+\lessonpart{B}{Theory and examples}{Blue}\label{theory:3}
+
+\subsection{Why the Moon Has Phases}\label{sub:3.1}
+
+\begin{center}
+\begin{fitbox}\begin{tikzpicture}[font=\scriptsize]
+  \foreach \y in {1.0,0,-1.0}{\draw[Ink, line width=0.8pt, -{Stealth[length=4pt]}] (-5.4,\y) -- (-4.1,\y);}
+  \node[font=\headingfont\bfseries\small, anchor=west] at (-5.4,1.45) {Sunlight};
+  \draw[black!45, dashed, line width=0.5pt] (0,0) circle (2.3cm);
+  \fill[white] (0,0) circle (0.55cm); \fill[black!70] (0,0.55) arc (90:-90:0.55) -- cycle; \draw[Ink, line width=0.8pt] (0,0) circle (0.55cm);
+  \node[font=\headingfont\bfseries\small] at (0,-0.85) {Earth};
+  \foreach \a/\t in {180/new, 135/{waxing crescent}, 90/{first quarter}, 45/{waxing gibbous}, 0/full, -45/{waning gibbous}, -90/{third quarter}, -135/{waning crescent}}{
+    \begin{scope}[shift={(\a:2.3)}]
+      \fill[black!70] (0,0) circle (0.28cm);
+      \fill[white] (0,0.28) arc (90:270:0.28) -- cycle;
+      \draw[Ink, line width=0.6pt] (0,0) circle (0.28cm);
+    \end{scope}
+    \node[align=center] at (\a:3.25) {\t};}
+\end{tikzpicture}\end{fitbox}
+\figcap{The Moon's orbit seen from above the South Pole. The Moon is always half lit, on the side facing the Sun.}
+\end{center}
+
+\begin{center}
+\begin{fitbox}\begin{tikzpicture}[x=1cm, y=1cm]
+  \moonphase{0}{-1}{ 1.000}{New}
+  \moonphase{1}{-1}{ 0.500}{Waxing\\crescent}
+  \moonphase{2}{-1}{ 0.000}{First\\quarter}
+  \moonphase{3}{-1}{-0.278}{Waxing\\gibbous}
+  \moonphase{4}{ 1}{-1.000}{Full}
+  \moonphase{5}{ 1}{-0.278}{Waning\\gibbous}
+  \moonphase{6}{ 1}{ 0.000}{Third\\quarter}
+  \moonphase{7}{ 1}{ 0.500}{Waning\\crescent}
+\end{tikzpicture}\end{fitbox}
+\figcap{The eight phases as we see them from Melbourne: a waxing Moon is lit on the \textbf{left}.}
+\end{center}
+
+\begin{skillbox}{Seen from Australia}
+A \textbf{waxing} Moon is lit on the \textbf{left} and a \textbf{waning} Moon is lit on the \textbf{right}. Most diagrams online are drawn for the Northern Hemisphere and show the opposite. The Moon is the same; we are standing ``upside down'' compared with someone in London.\par\smallskip
+\textbf{Not Earth's shadow.} Phases are caused by how much of the lit half we can see. Earth's shadow only falls on the Moon during a lunar eclipse.
+\end{skillbox}
+
+\begin{workedex}{Why do we see a half Moon at first quarter?}
+At first quarter the Moon has gone a quarter of the way around its orbit from new Moon, so it sits at right angles to the line from Earth to the Sun.
+
+\smallskip
+From Earth we look at the Moon from the side: half of what we see is the lit half, and half is the dark half.
+
+\smallskip
+\textbf{So we see half of the Moon's face lit}: from Melbourne, the left half.
+\end{workedex}
+
+\begin{wedo}{A week from now}
+Tonight the Moon is a waxing crescent. What phase will it be in about one week, and which side will be lit when we look at it from Melbourne? Explain.
+\setans{First quarter: half the Moon's face lit. From Melbourne the left side is lit, because a waxing Moon is lit on the left in Australia.}\answerbox{5cm}
+\end{wedo}
+
+\subsection{Tides}\label{sub:3.2}
+
+\begin{center}
+\begin{fitbox}\begin{tikzpicture}[font=\scriptsize, arr/.style={line width=0.8pt, -{Stealth[length=4pt]}}]
+  \node[font=\headingfont\bfseries\small] at (0,1.25) {Spring tide: Sun, Earth and Moon in a line};
+  \fill[black!12] (-3.6,0) circle (0.5cm); \draw[Ink, line width=0.7pt] (-3.6,0) circle (0.5cm); \node at (-3.6,0) {Sun};
+  \filldraw[fill=black!10, draw=Ink, line width=0.6pt] (0,0) ellipse (1.0cm and 0.62cm);
+  \fill[black!65] (0,0) circle (0.45cm); \node[white] at (0,0) {Earth};
+  \fill[black!40] (3.2,0) circle (0.22cm); \node at (3.2,-0.42) {Moon};
+  \draw[arr] (-3.0,0) -- (-1.15,0); \draw[arr] (2.95,0) -- (1.15,0);
+\end{tikzpicture}\end{fitbox}
+
+\medskip
+\begin{fitbox}\begin{tikzpicture}[font=\scriptsize, arr/.style={line width=0.8pt, -{Stealth[length=4pt]}}]
+  \node[font=\headingfont\bfseries\small] at (0,1.85) {Neap tide: the Moon at right angles};
+  \fill[black!12] (-3.6,0) circle (0.5cm); \draw[Ink, line width=0.7pt] (-3.6,0) circle (0.5cm); \node at (-3.6,0) {Sun};
+  \filldraw[fill=black!10, draw=Ink, line width=0.6pt] (0,0) ellipse (0.62cm and 0.85cm);
+  \fill[black!65] (0,0) circle (0.45cm); \node[white] at (0,0) {Earth};
+  \fill[black!40] (0,1.45) circle (0.2cm); \node[anchor=west] at (0.25,1.45) {Moon};
+  \draw[arr] (-3.0,0) -- (-0.75,0); \draw[arr] (0,1.2) -- (0,0.95);
+\end{tikzpicture}\end{fitbox}
+\figcap{The bulges of water (shaded) are biggest when the Sun and Moon pull in a line.}
+\end{center}
+
+\begin{skillbox}{Spring and neap tides}
+\textbf{Spring tides:} the Sun, Earth and Moon are in a line, at \textbf{new and full Moon}. The pulls add together: very high high tides and very low low tides.\par
+\textbf{Neap tides:} the Moon is at right angles to the Sun, at \textbf{first and third quarter}. The pulls partly cancel: the smallest difference between high and low tide.\par
+Spring and neap tides each come about every two weeks. (``Spring'' comes from an old word meaning ``to leap'', not the season.)
+\end{skillbox}
+
+\begin{workedex}{A full Moon on 5 March}
+There is a full Moon on 5 March. What tides would you expect that week, and when are the next neap tides?
+
+\smallskip
+At full Moon the Sun, Earth and Moon are in a line, so their pulls add: \textbf{spring tides}.
+
+\smallskip
+About a week later (around 12 March) the Moon reaches third quarter, at right angles to the Sun: \textbf{neap tides}.
+\end{workedex}
+
+\begin{wedo}{A new Moon on 12 June}
+There is a new Moon on 12 June. What tides would you expect that week? About when are the next neap tides, and what phase will the Moon be then?
+\setans{Spring tides that week: at new Moon the Sun, Earth and Moon are in a line, so their pulls add. Next neap tides about a week later (around 19 June), at first quarter.}\answerbox{5cm}
+\end{wedo}
+
+\subsection{Eclipses}\label{sub:3.3}
+
+\begin{center}
+\begin{fitbox}\begin{tikzpicture}[font=\scriptsize]
+  \node[font=\headingfont\bfseries\small, anchor=west] at (-4.2,0.85) {Solar eclipse (new Moon)};
+  \fill[black!12] (-3.6,0) circle (0.45cm); \draw[Ink, line width=0.6pt] (-3.6,0) circle (0.45cm); \node at (-3.6,0) {Sun};
+  \fill[black!20] (-0.05,0.17) -- (2.3,0.05) -- (2.3,-0.05) -- (-0.05,-0.17) -- cycle;
+  \fill[black!55] (0,0) circle (0.17cm); \node at (0,-0.4) {Moon};
+  \fill[white] (2.9,0) circle (0.6cm); \draw[Ink, line width=0.7pt] (2.9,0) circle (0.6cm); \node at (2.9,-0.85) {Earth};
+  \fill[black!80] (2.3,0) circle (0.06cm);
+\end{tikzpicture}\end{fitbox}
+
+\medskip
+\begin{fitbox}\begin{tikzpicture}[font=\scriptsize]
+  \node[font=\headingfont\bfseries\small, anchor=west] at (-4.2,0.95) {Lunar eclipse (full Moon)};
+  \fill[black!12] (-3.6,0) circle (0.45cm); \draw[Ink, line width=0.6pt] (-3.6,0) circle (0.45cm); \node at (-3.6,0) {Sun};
+  \fill[white] (0,0) circle (0.6cm); \draw[Ink, line width=0.7pt] (0,0) circle (0.6cm); \node at (0,-0.85) {Earth};
+  \fill[black!25] (0,0.6) -- (3.2,0.3) -- (3.2,-0.3) -- (0,-0.6) -- cycle;
+  \fill[white] (0,0) circle (0.6cm); \draw[Ink, line width=0.7pt] (0,0) circle (0.6cm);
+  \fill[black!55] (2.6,0) circle (0.17cm); \node at (2.6,-0.45) {Moon};
+\end{tikzpicture}\end{fitbox}
+\figcap{In a solar eclipse the Moon's shadow falls on Earth. In a lunar eclipse the Moon passes through Earth's shadow. (Not to scale.)}
+\end{center}
+
+\begin{skillbox}{Two kinds of eclipse}
+\textbf{Solar eclipse:} the Moon passes between the Sun and Earth and blocks the Sun. It can only happen at \textbf{new Moon}, and only in the narrow strip of Earth the Moon's shadow crosses.\par
+\textbf{Lunar eclipse:} Earth passes between the Sun and the Moon, and the Moon moves through Earth's shadow. It can only happen at \textbf{full Moon}. The Moon often turns a dull red.\par
+The Moon's orbit is tilted about 5\textdegree{} to Earth's, so most months the three bodies do not line up exactly, and there is no eclipse.
+\end{skillbox}
+
+\begin{workedex}{Which phase for a solar eclipse?}
+For a solar eclipse, the Moon must be between Earth and the Sun.
+
+\smallskip
+When the Moon is between Earth and the Sun, its lit half faces away from us.
+
+\smallskip
+\textbf{So a solar eclipse can only happen at new Moon.}
+\end{workedex}
+
+\begin{wedo}{Which phase for a lunar eclipse?}
+For a lunar eclipse, Earth's shadow must fall on the Moon. Which phase must the Moon be at? Explain, using the positions of the Sun, Earth and Moon.
+\setans{Full Moon. Earth must be between the Sun and the Moon, so that Earth's shadow falls on the Moon. At that position we see the whole lit half: a full Moon.}\answerbox{5cm}
+\end{wedo}
+
+% ─── PART C ───────────────────────────────────────────────────────────────────
+\lessonpart{C}{Practice}{Amber}\label{prac:3}
+
+\task Put the eight phases in order, starting at new Moon, and say which side is lit as seen from Melbourne. Use the word bank: \emph{full \textbullet{} waning gibbous \textbullet{} first quarter \textbullet{} waxing crescent \textbullet{} third quarter \textbullet{} waxing gibbous \textbullet{} waning crescent}.
+\begin{ctab}
+\begin{tabular}{|SZ{1.2cm}|W{4.0cm}|W{4.4cm}|}
+  \hline\hd & \thead{Order} & \thead{Phase} & \thead{Lit side seen from Melbourne} \\ \hline
+  & \scaf{1} & \scaf{New Moon} & \scaf{none: the lit half faces away} \\ \hline
+  & 2 & \ans{Waxing crescent} & \ans{\anscell{A thin sliver on the left}} \\ \hline
+  & 3 & \ans{First quarter} & \ans{Left half lit} \\ \hline
+  & 4 & \ans{Waxing gibbous} & \ans{\anscell{Mostly lit; dark part on the right}} \\ \hline
+  & 5 & \ans{Full Moon} & \ans{\anscell{The whole face lit}} \\ \hline
+  & 6 & \ans{Waning gibbous} & \ans{\anscell{Mostly lit; dark part on the left}} \\ \hline
+  & 7 & \ans{Third quarter} & \ans{Right half lit} \\ \hline
+  & 8 & \ans{Waning crescent} & \ans{\anscell{A thin sliver on the right}} \\ \hline
+\end{tabular}
+\end{ctab}
+
+\needspace{10\baselineskip}
+\task A student writes: ``The phases of the Moon are caused by Earth's shadow falling on it.'' Correct the statement and explain what really causes the phases.
+\setans{Correct: the phases are caused by how much of the Moon's lit half we can see from Earth. The Sun always lights the half facing it. As the Moon orbits Earth, we see different amounts of that lit half. Earth's shadow only falls on the Moon during a lunar eclipse.}\answerbox{5cm}
+
+\needspace{10\baselineskip}
+\task Explain the difference between spring tides and neap tides. Include when each happens and the positions of the Sun, Earth and Moon.
+\setans{Spring tides are extra-big tides (very high highs, very low lows); they happen at new and full Moon, when the Sun, Earth and Moon are in a line and their pulls add. Neap tides are small tides; they happen at first and third quarter, when the Moon is at right angles to the Sun and the pulls partly cancel.}\answerbox{5cm}
+
+\needspace{10\baselineskip}
+\task Earth rotates once every 24 hours, and there is a bulge of water on each side of Earth. Explain why a beach gets two high tides a day.
+\setans{The Moon's gravity raises one bulge of water on the side of Earth facing the Moon and another on the opposite side. As Earth spins once in 24 hours, a beach is carried through both bulges, so it has two high tides (and two low tides in between) each day.}\answerbox{5cm}
+
+\needspace{10\baselineskip}
+\task There is a full Moon every month, but not a lunar eclipse every month. Explain why.
+\setans{The Moon's orbit is tilted about 5\textdegree\ to Earth's, so at most full Moons the Moon passes just above or below Earth's shadow. Only when the Sun, Earth and Moon line up exactly does the shadow fall on the Moon.}\answerbox{5cm}
+\newpage
+
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  LESSON 4 — READING THE ROCKS (optional)
+% ══════════════════════════════════════════════════════════════════════════════
+\setcounter{section}{3}
+\sectiondiv{Reading the Rocks}{Tides written in stone \textbullet{} Why the day is getting longer \textbullet{} The Acraman impact}\label{sec:4}
+\lessoncodes{VC2S8U12 \textbullet{} VC2S8U11 \textbullet{} VC2S8H01 \textbullet{} VC2S8I05 \textbullet{} Optional lesson, with the department's specimens}
+
+\vocabhead
+\begin{ctab}
+\begin{tabular}{|SW{3.4cm}|W{7.0cm}|}
+  \hline\hd & \thead{Word} & \thead{Definition (copy from the slide)} \\ \hline
+  & \scaf{\textbf{Sedimentary rock}\label{voc:sedimentary-rock}} & \scaf{Rock made from layers of sand, silt or mud that settled and hardened.} \\ \hline
+  & \textbf{Tidal rhythmite}\label{voc:tidal-rhythmite} & \ans{\anscell{A sedimentary rock made of thin layers laid down by the tides.}} \\ \hline
+  & \textbf{Lamina}\label{voc:lamina} & \ans{\anscell{One very thin layer in a rock (plural: laminae).}} \\ \hline
+  & \textbf{Tidal braking}\label{voc:tidal-braking} & \ans{\anscell{The slowing of Earth’s spin by the tides, which also pushes the Moon away.}} \\ \hline
+  & \textbf{Impact crater}\label{voc:impact-crater} & \ans{\anscell{A bowl-shaped hole made when an asteroid or meteorite hits a planet or moon.}} \\ \hline
+  & \textbf{Ejecta}\label{voc:ejecta} & \ans{\anscell{Rock thrown out of a crater by an impact.}} \\ \hline
+\end{tabular}
+\end{ctab}
+\newpage
+\begin{ctab}
+\begin{tabular}{|SW{3.4cm}|W{7.0cm}|}
+  \hline\hd & \thead{Word} & \thead{Definition (copy from the slide)} \\ \hline
+  & \textbf{Shocked quartz}\label{voc:shocked-quartz} & \ans{\anscell{Quartz grains marked with fine lines that only form under the huge pressure of an impact.}} \\ \hline
+\end{tabular}
+\end{ctab}
+
+% ─── PART A ───────────────────────────────────────────────────────────────────
+\lessonpart{A}{Reading and comprehension}{Teal}\label{read:4}
+
+\begin{readingbox}{Reading --- Sixty Years of Tides in Stone}
+In the Flinders Ranges of South Australia there is a \textbf{sedimentary rock} called the Elatina Formation. It is 635 million years old, and it looks like a stack of hundreds of very thin stripes. Professor George Williams of the University of Adelaide spent years studying it, and realised that the stripes are a diary of the tides.
+
+The rock is a \textbf{tidal rhythmite}. Long ago it was mud and sand at the mouth of a tidal inlet. Every incoming tide carried in sediment and dropped a thin layer, a \textbf{lamina}. Stronger spring tides left thicker laminae; weaker neap tides left thinner ones. By counting the layers in a 10\,m column of rock, Williams read sixty years of tides, one after another.
+
+The count showed something surprising. 635 million years ago a year had about 400 days, and each day was only about 22 hours long. The year was the same length. Earth simply spun faster. The tides have been slowing Earth's spin ever since. This is called \textbf{tidal braking}, and it also pushes the Moon slowly away from us.
+
+Williams also studied a second set of rocks, from the Gawler Ranges and the Flinders Ranges. About 580 million years ago an asteroid 5\,km wide smashed into South Australia, blasting out the Acraman \textbf{impact crater}. Shattered and melted rock, thrown out as \textbf{ejecta}, landed 300\,km away. Grains of \textbf{shocked quartz}, marked by the enormous pressure, record the blow. We hold samples of both rocks in our department.
+\end{readingbox}
+
+\rcreset
+\setans{In the Flinders Ranges, South Australia; 635 million years old.}\rcq{Where is the Elatina Formation, and how old is it?}{2cm}
+\setans{One very thin layer of sediment, dropped by one incoming tide.}\rcq{What is a lamina, and what made each one?}{2.5cm}
+\setans{Strong spring tides carried more sediment and left thicker laminae.}\rcq{Why are some laminae thicker than others?}{2cm}
+\setans{About 22 hours (21.9); about 400 days in a year.}\rcq{How long was a day 635 million years ago, and how many days were in a year?}{2cm}
+\setans{About 5 km wide; about 580 million years ago.}\rcq{How big was the Acraman asteroid, and how long ago did it hit?}{2cm}
+
+% ─── PART B ───────────────────────────────────────────────────────────────────
+\lessonpart{B}{Theory and examples}{Blue}\label{theory:4}
+
+\subsection{Tides Written in Stone}\label{sub:4.1}
+
+\begin{center}
+\begin{fitbox}\begin{tikzpicture}[font=\scriptsize]
+  \filldraw[fill=black!55, draw=Ink, line width=0.3pt] (0,0.000) rectangle (3.2,0.155);
+  \draw[Ink, line width=0.4pt] (3.3,0.077) -- (3.7,0.077) node[right] {thick: spring tides};
+  \filldraw[fill=white, draw=Ink, line width=0.3pt] (0,0.155) rectangle (3.2,0.307);
+  \filldraw[fill=black!55, draw=Ink, line width=0.3pt] (0,0.307) rectangle (3.2,0.450);
+  \filldraw[fill=white, draw=Ink, line width=0.3pt] (0,0.450) rectangle (3.2,0.579);
+  \filldraw[fill=black!55, draw=Ink, line width=0.3pt] (0,0.579) rectangle (3.2,0.689);
+  \filldraw[fill=white, draw=Ink, line width=0.3pt] (0,0.689) rectangle (3.2,0.776);
+  \filldraw[fill=black!55, draw=Ink, line width=0.3pt] (0,0.776) rectangle (3.2,0.838);
+  \filldraw[fill=white, draw=Ink, line width=0.3pt] (0,0.838) rectangle (3.2,0.873);
+  \draw[Ink, line width=0.4pt] (3.3,0.855) -- (3.7,0.855) node[right] {thin: neap tides};
+  \filldraw[fill=black!55, draw=Ink, line width=0.3pt] (0,0.873) rectangle (3.2,0.934);
+  \filldraw[fill=white, draw=Ink, line width=0.3pt] (0,0.934) rectangle (3.2,1.021);
+  \filldraw[fill=black!55, draw=Ink, line width=0.3pt] (0,1.021) rectangle (3.2,1.131);
+  \filldraw[fill=white, draw=Ink, line width=0.3pt] (0,1.131) rectangle (3.2,1.260);
+  \filldraw[fill=black!55, draw=Ink, line width=0.3pt] (0,1.260) rectangle (3.2,1.403);
+  \filldraw[fill=white, draw=Ink, line width=0.3pt] (0,1.403) rectangle (3.2,1.555);
+  \filldraw[fill=black!55, draw=Ink, line width=0.3pt] (0,1.555) rectangle (3.2,1.710);
+  \draw[Ink, line width=0.4pt] (3.3,1.633) -- (3.7,1.633) node[right] {thick: spring tides};
+  \filldraw[fill=white, draw=Ink, line width=0.3pt] (0,1.710) rectangle (3.2,1.862);
+  \filldraw[fill=black!55, draw=Ink, line width=0.3pt] (0,1.862) rectangle (3.2,2.005);
+  \filldraw[fill=white, draw=Ink, line width=0.3pt] (0,2.005) rectangle (3.2,2.134);
+  \filldraw[fill=black!55, draw=Ink, line width=0.3pt] (0,2.134) rectangle (3.2,2.244);
+  \filldraw[fill=white, draw=Ink, line width=0.3pt] (0,2.244) rectangle (3.2,2.331);
+  \filldraw[fill=black!55, draw=Ink, line width=0.3pt] (0,2.331) rectangle (3.2,2.393);
+  \filldraw[fill=white, draw=Ink, line width=0.3pt] (0,2.393) rectangle (3.2,2.428);
+  \draw[Ink, line width=0.4pt] (3.3,2.410) -- (3.7,2.410) node[right] {thin: neap tides};
+  \filldraw[fill=black!55, draw=Ink, line width=0.3pt] (0,2.428) rectangle (3.2,2.489);
+  \filldraw[fill=white, draw=Ink, line width=0.3pt] (0,2.489) rectangle (3.2,2.576);
+  \filldraw[fill=black!55, draw=Ink, line width=0.3pt] (0,2.576) rectangle (3.2,2.686);
+  \filldraw[fill=white, draw=Ink, line width=0.3pt] (0,2.686) rectangle (3.2,2.815);
+  \filldraw[fill=black!55, draw=Ink, line width=0.3pt] (0,2.815) rectangle (3.2,2.958);
+  \filldraw[fill=white, draw=Ink, line width=0.3pt] (0,2.958) rectangle (3.2,3.110);
+  \filldraw[fill=black!55, draw=Ink, line width=0.3pt] (0,3.110) rectangle (3.2,3.265);
+  \draw[Ink, line width=0.4pt] (3.3,3.188) -- (3.7,3.188) node[right] {thick: spring tides};
+\end{tikzpicture}\end{fitbox}
+\figcap{A slice of rhythmite (simplified). Each layer is one lamina, laid down by one tide. Thick and thin laminae come round about every two weeks.}
+\end{center}
+
+\begin{skillbox}{Reading a rhythmite}
+One \textbf{lamina} = one tide.\par
+Laminae get thicker and thinner on a two-week cycle: the \textbf{spring} and \textbf{neap} tides.\par
+Counting laminae from one neap to the next, and on through the year, tells you how many days were in a month and in a year \emph{when the rock formed}.
+\end{skillbox}\abpar
+\begin{ctab}
+\begin{tabular}{|L{4.5cm}|C{2.1cm}|C{2.1cm}|}
+  \hline\thead{Measurement} & \thead{635 million years ago} & \thead{Today} \\ \hline
+  Days in a lunar month & 30.5 & 29.53 \\ \hline
+  Lunar months in a year & 13.1 & 12.37 \\ \hline
+  Days in a year & about 400 & 365.24 \\ \hline
+  Length of a day (hours) & 21.9 & 24.00 \\ \hline
+\end{tabular}
+\end{ctab}
+
+\begin{workedex}{Was the year the same length?}
+Work out the length of the year in hours, then and now.
+
+\smallskip
+635 million years ago: $400 \times 21.9 = 8760$ hours.\\
+Today: $365.24 \times 24.00 = 8766$ hours (rounded).
+
+\smallskip
+\textbf{The two agree to within 0.1\%.} Earth took the same time to go around the Sun; it just spun faster, so more days fitted into each year.
+\end{workedex}
+
+\begin{wedo}{Days in a year from the months}
+Multiply the days in a lunar month by the lunar months in a year, first for today and then for 635 million years ago. Do your answers match the days in a year?
+\setans{Then: $30.5 \times 13.1 = 399.6 \approx 400$ days\\ Today: $29.53 \times 12.37 = 365.3$ days\\ Yes: both match the days in a year (about 400 then, 365.24 now).}\workbox{4.5cm}
+\end{wedo}
+
+\subsection{Why the Day Is Getting Longer}\label{sub:4.2}
+
+\begin{center}
+\begin{fitbox}\begin{tikzpicture}[font=\scriptsize, arr/.style={line width=0.8pt, -{Stealth[length=4pt]}}]
+  \begin{scope}[rotate=18]
+    \filldraw[fill=black!10, draw=Ink, line width=0.6pt] (0,0) ellipse (1.25cm and 0.8cm);
+  \end{scope}
+  \fill[black!65] (0,0) circle (0.62cm); \node[white] at (0,0) {Earth};
+  \draw[arr] (-0.95,0.55) arc (150:110:1.1);
+  \node at (-1.55,1.05) {spin};
+  \fill[black!40] (4.6,0) circle (0.24cm); \node at (4.6,-0.45) {Moon};
+  \draw[Ink, dashed, line width=0.5pt] (0,0) -- (4.3,0);
+  \draw[arr] (4.6,0.35) -- (4.6,1.15); \node[anchor=west] at (4.7,0.8) {pulled forward: moves away};
+  \node[align=center] at (1.6,1.35) {bulge dragged\\ahead of the Moon};
+\end{tikzpicture}\end{fitbox}
+\figcap{Earth's spin drags the tidal bulge a little ahead of the Moon (not to scale).}
+\end{center}
+
+\begin{skillbox}{Tidal braking}
+Earth spins faster than the Moon goes around it, so Earth drags the bulge of water slightly ahead of the Moon. The bulge pulls the Moon forward, and the Moon pulls back on Earth.\par
+\textbf{Earth's spin slows:} the day gets longer.\par
+\textbf{The Moon speeds up and moves outwards:} today by about 3.8\,cm a year, measured with lasers bounced off mirrors left on the Moon by Apollo astronauts.
+\end{skillbox}
+
+\begin{workedex}{How far does the Moon move?}
+The Moon moves 3.8\,cm further away each year. How far does it move in 1000 years?
+
+\smallskip
+$3.8 \times 1000 = 3800\,\text{cm}$, and $3800\,\text{cm} \div 100 = 38\,\text{m}$.
+
+\smallskip
+\textbf{About 38\,m in 1000 years}: tiny compared with its distance of 384\,400\,km.
+\end{workedex}
+
+\begin{wedo}{The average since the Elatina rocks}
+Averaged over the last 635 million years, the rocks show the Moon moved away by only about 2\,cm a year. How far is that in total, in kilometres? (100\,000\,cm $=$ 1\,km.)
+\setans{$2 \times 635\,000\,000 = 1\,270\,000\,000$ cm\\ $1\,270\,000\,000 \div 100\,000 = 12\,700$ km}\workbox{4.5cm}
+\end{wedo}
+
+\subsection{The Acraman Impact}\label{sub:4.3}\abpar
+\begin{ctab}
+\begin{tabular}{|L{4.4cm}|L{4.4cm}|}
+  \hline\thead{Quantity} & \thead{Value} \\ \hline
+  When & about 580 million years ago \\ \hline
+  Width of the asteroid & about 5\,km \\ \hline
+  Impact speed & about 25\,km every second \\ \hline
+  Final crater & about 90\,km across \\ \hline
+  Ejecta found & up to 300\,km away \\ \hline
+\end{tabular}
+\end{ctab}
+
+The crater itself has been worn away by 580 million years of erosion. What is left is a circular dip about 30\,km across, with the salt lake, Lake Acraman, inside it. Rings 90\,km across show up in satellite images.
+
+\begin{skillbox}{Fingerprints of an impact}
+At 25\,km/s, rock is hit harder than any volcano or earthquake can manage. It is \textbf{shattered} into sharp, angular pieces; it \textbf{melts} instantly; and quartz grains are marked with fine parallel lines, called \textbf{shocked quartz}, that form only under shock pressure. Geologists use these clues to find impact sites on Earth and the Moon.
+\end{skillbox}
+
+\begin{workedex}{How the ejecta date the impact}
+Pieces of a volcanic rock found only in the Gawler Ranges turn up 300\,km away, in a layer of Flinders Ranges rock that is 580 million years old.
+
+\smallskip
+Nothing but an impact could throw rock that far, so the pieces \textbf{prove the impact happened}.
+
+\smallskip
+They landed on the sea floor while that layer was forming, so \textbf{the impact happened 580 million years ago}.
+\end{workedex}
+
+\begin{wedo}{The specimens}
+Handle each specimen and complete the table together.
+\begin{ctab}
+\begin{tabular}{|SW{2.6cm}|W{3.6cm}|W{3.6cm}|}
+  \hline\hd & \thead{Specimen} & \thead{What I can see} & \thead{What it tells me} \\ \hline
+  & Shattered volcanic rock & \ans{\anscell{Sharp, angular broken pieces}} & \ans{\anscell{Shattered by an impact shock}} \\ \hline
+  & Melted volcanic rock & \ans{\anscell{Glassy, melted rock}} & \ans{\anscell{Melted instantly by an impact}} \\ \hline
+  & Ejecta in Flinders shale & \ans{\anscell{Pieces of Gawler volcanic rock}} & \ans{\anscell{Thrown 300 km: impact 580 Ma ago}} \\ \hline
+\end{tabular}
+\end{ctab}
+\end{wedo}
+
+\begin{infobox}{Source and acknowledgement}
+This lesson comes from the research of \textbf{Professor George E. Williams}, University of Adelaide. The specimens and research posters were given to Northcote High School by \textbf{Stuart Williams}.
+\end{infobox}
+
+% ─── PART C ───────────────────────────────────────────────────────────────────
+\lessonpart{C}{Practice}{Amber}\label{prac:4}
+
+\task State what one lamina in a tidal rhythmite records.
+\setans{One tide.}\answerbox{1.5cm}
+
+\needspace{10\baselineskip}
+\task The laminae in a rhythmite get thicker and thinner about every two weeks. Explain why.
+\setans{Each lamina records one tide. Spring tides, at new and full Moon, are stronger and carry more sediment, leaving thick laminae. Neap tides, about a week later at first and third quarter, are weaker and leave thin laminae. Spring and neap tides each come about every two weeks, so the thickness cycles every two weeks.}\answerbox{5cm}
+
+\needspace{10\baselineskip}
+\task 635 million years ago there were about 400 days in a year, and each day was 21.9 hours long. Today there are 365.24 days of 24 hours. Explain what changed and what stayed the same.
+\setans{The length of the year stayed the same: $400 \times 21.9 \approx 8760$ hours then, and $365.24 \times 24 \approx 8766$ hours now. What changed is how fast Earth spins: each day was shorter, so more days fitted into a year. Tidal braking has slowed Earth's spin since then.}\answerbox{5cm}
+
+\needspace{10\baselineskip}
+\task Describe how tidal braking makes Earth's day longer and pushes the Moon further away. Use the tidal bulge in your answer.
+\setans{Earth spins faster than the Moon orbits, so it drags the tidal bulge slightly ahead of the Moon. The bulge pulls the Moon forward, so the Moon speeds up and moves outwards (about 3.8 cm a year). The Moon pulls back on the bulge, slowing Earth's spin, so the day gets longer.}\answerbox{5cm}
+
+\needspace{10\baselineskip}
+\task The Acraman crater formed 580 million years ago and was 90\,km across, but it cannot be seen today. Explain why, and say what can be seen instead.
+\setans{Over 580 million years, wind, water and ice wore the land down (erosion), and later rock and sediment buried and changed it, so the crater can no longer be seen. Instead we see evidence of the impact: shattered and melted rock, shocked quartz, and ejecta found 300 km away in the Flinders Ranges.}\answerbox{5cm}
+
+\needspace{10\baselineskip}
+\task The Moon is covered in craters and Earth has very few, even though both have been hit about as often. Give two reasons.
+\setans{1. Earth's atmosphere burns up many small meteoroids before they reach the ground. 2. Earth's surface is always changing: erosion by wind and water, plate movement and volcanoes wipe out craters, but the Moon has no air, water or active plates, so its craters last.}\answerbox{5cm}
+\newpage
+
+\clearpage\markboth{Glossary}{Glossary}\hypertarget{glossary}{}\pdfbookmark[1]{Glossary}{glossarybm}
+{\headingfont\bfseries\LARGE Glossary}\label{sec:glossary}\par\vspace{1mm}\noindent\rule{\linewidth}{0.6pt}\par
+{\small Every key word in this booklet and the page it is introduced on.}\par\smallskip
+\renewcommand{\arraystretch}{1.3}
+\expandafter\ifx\csname ifnowh\endcsname\relax\expandafter\newif\csname ifnowh\endcsname\fi\providecommand{\hd}{\global\nowhtrue}
+\newcolumntype{G}{@{}>{}c<{\ifnowh\else\rule[-0.5\glrow]{0pt}{\glrow}\fi\global\nowhfalse}@{\hspace{\tabcolsep}}}
+\newcolumntype{Q}{|G>{\RaggedRight}m{34mm}|m{9mm}|m{\dimexpr\linewidth-43mm-6\tabcolsep-4\arrayrulewidth-1pt\relax}|}
+\newcommand{\glhead}{\hline\hd & \rule{0pt}{4mm}\headingfont\bfseries Word & \headingfont\bfseries Page & \headingfont\bfseries In my own words \\ \hline}
+\newlength\glrow \newlength\glA \newlength\glB \newlength\glH \newlength\glh \newcount\glk \newcount\glc \newcount\glt
+\setlength\glrow{0pt}\setbox0\hbox{\begin{tabular}{Q}\glhead\end{tabular}}\setlength\glH{\dimexpr\ht0+\dp0\relax}
+\penalty10000 \setlength\glA{\dimexpr\pagegoal-\pagetotal-\LTpre-\glH-1.5mm\relax}\setlength\glB{\dimexpr\textheight-\glH-1.5mm\relax}
+\def\gltry#1{\setlength\glh{\dimexpr#1/\glk-1sp\relax}\ifdim\glh>\glrow \glc=\glA \divide\glc by \glh \glt=\glB \divide\glt by \glh \multiply\glt by 3 \advance\glc by \glt \ifnum\glc<29 \else\setlength\glrow{\glh}\fi\fi}
+\glk=0 \loop\advance\glk by 1 \gltry\glA\gltry\glB\ifnum\glk<29 \repeat
+\addtolength\glrow{-\arrayrulewidth}
+\begin{longtable}{Q}
+\glhead \endhead
+  & Axial tilt & \pageref{voc:axial-tilt} & \ans{\anscell{How far Earth's axis leans: 23.5\textdegree.}} \\ \hline
+  & Axis & \pageref{voc:axis} & \ans{\anscell{The imaginary line Earth spins around.}} \\ \hline
+  & Core & \pageref{voc:core} & \ans{\anscell{Earth's metal centre.}} \\ \hline
+  & Crust & \pageref{voc:crust} & \ans{\anscell{Earth's thin rocky outer layer.}} \\ \hline
+  & Diameter & \pageref{voc:diameter} & \ans{\anscell{The distance straight across, through the centre.}} \\ \hline
+  & Eclipse & \pageref{voc:eclipse} & \ans{\anscell{One body in another's shadow, or blocking its light.}} \\ \hline
+  & Ejecta & \pageref{voc:ejecta} & \ans{\anscell{Rock thrown out of a crater by an impact.}} \\ \hline
+  & Equinox & \pageref{voc:equinox} & \ans{\anscell{Day and night are equal everywhere.}} \\ \hline
+  & Gibbous & \pageref{voc:gibbous} & \ans{\anscell{More than half lit, but not full.}} \\ \hline
+  & Hemisphere & \pageref{voc:hemisphere} & \ans{\anscell{Half of Earth.}} \\ \hline
+  & Impact crater & \pageref{voc:impact-crater} & \ans{\anscell{Bowl-shaped hole made by an impact.}} \\ \hline
+  & Lamina & \pageref{voc:lamina} & \ans{\anscell{One very thin layer in a rock.}} \\ \hline
+  & Mantle & \pageref{voc:mantle} & \ans{\anscell{Thick hot rock under the crust.}} \\ \hline
+  & Neap tide & \pageref{voc:neap-tide} & \ans{\anscell{A small tide, at first and third quarter.}} \\ \hline
+  & Nuclear fusion & \pageref{voc:nuclear-fusion} & \ans{\anscell{Joining particles, releasing energy.}} \\ \hline
+  & Phase & \pageref{voc:phase} & \ans{\anscell{The lit shape of the Moon we see.}} \\ \hline
+  & Revolution & \pageref{voc:revolution} & \ans{\anscell{One trip around another object.}} \\ \hline
+  & Rotation & \pageref{voc:rotation} & \ans{\anscell{Spinning on an axis.}} \\ \hline
+  & Satellite & \pageref{voc:satellite} & \ans{\anscell{An object that travels around a bigger one.}} \\ \hline
+  & Scale model & \pageref{voc:scale-model} & \ans{\anscell{Sizes and distances shrunk by the same amount.}} \\ \hline
+  & Sedimentary rock & \pageref{voc:sedimentary-rock} & \ans{\anscell{Rock made from settled layers.}} \\ \hline
+  & Shocked quartz & \pageref{voc:shocked-quartz} & \ans{\anscell{Quartz marked by impact pressure.}} \\ \hline
+  & Solstice & \pageref{voc:solstice} & \ans{\anscell{Longest or shortest day of the year.}} \\ \hline
+  & Spring tide & \pageref{voc:spring-tide} & \ans{\anscell{An extra-big tide, at new and full Moon.}} \\ \hline
+  & Tidal braking & \pageref{voc:tidal-braking} & \ans{\anscell{Tides slowing Earth's spin.}} \\ \hline
+  & Tidal rhythmite & \pageref{voc:tidal-rhythmite} & \ans{\anscell{Rock layers laid down by tides.}} \\ \hline
+  & Tide & \pageref{voc:tide} & \ans{\anscell{The regular rise and fall of the sea.}} \\ \hline
+  & Waning & \pageref{voc:waning} & \ans{\anscell{The lit part we see is shrinking.}} \\ \hline
+  & Waxing & \pageref{voc:waxing} & \ans{\anscell{The lit part we see is growing.}} \\ \hline
+\end{longtable}
+\padtofour
+\end{document}

@@ -1,0 +1,201 @@
+"""Answers for Biodiversity and Ecosystems — Lesson Booklet: the red Solutions copy of Ecosystems_Lesson_Booklet_Yr7_A5_Book2.
+
+    python3 tools/make_solutions.py year7-science/bio-ecosystems/booklet/a5/solutions-book2.py
+
+writes Ecosystems_Lesson_Booklet_Yr7_A5_Book2_Solutions.tex/.pdf beside the student copy. Vocabulary
+definitions are copied from the unit's slide decks (Key vocabulary) where the
+deck has the word; answers are written from the booklet's own readings and
+notes.
+"""
+STUDENT = 'Ecosystems_Lesson_Booklet_Yr7_A5_Book2'
+
+# \anscell: a table answer in \small, centred on its row and adding no
+# height, so every row keeps the student copy's height
+SUBS = [(r'\begin{document}', r'\begin{document}\newcommand{\anscell}[1]{\leavevmode\smash{\raisebox{-1.6pt}{\parbox{\linewidth}{\RaggedRight\hyphenpenalty10000 \exhyphenpenalty10000 \small\baselineskip11pt\color{AnsRed}\upshape #1}}}}')]
+
+LABELS = [
+    (r'pdftitle={Biodiversity and Ecosystems — Lesson Booklet}',
+     r'pdftitle={Biodiversity and Ecosystems — Lesson Booklet (Solutions)}'),
+    (r'{Lesson Booklet 2\\[-1pt]{\normalfont\headingfont\scriptsize Lessons 5--8}};',
+     r'{Lesson Booklet 2\\[-1pt]{\normalfont\headingfont\scriptsize Lessons 5--8}\\[1pt]\textcolor{AnsRed}{Solutions}};'),
+    (r'{\headingfont\large Lesson Booklet 2 \textbullet\ Lessons 5--8 \textbullet\ Year 7}',
+     r'{\headingfont\large Lesson Booklet 2 \textbullet\ Lessons 5--8 \textbullet\ Year 7 \textbullet\ \textcolor{AnsRed}{Solutions}}'),
+]
+
+VOCAB = {
+    'biotic': r'Living, or once living: plants, animals, fungi, bacteria, dead leaves and logs.',
+    'abiotic': r'Non-living: sunlight, temperature, water, soil, wind and rock.',
+    'habitat': r'The place where an organism lives and finds everything it needs.',
+    'biodiversity': r'The variety of life in an area.',
+    'monoculture': r'One crop grown over a large area, with very few other species.',
+    'consumer': r'An organism that cannot make its own food, so it eats other organisms.',
+    'decomposer': r'An organism that breaks down dead things and returns their nutrients to the soil, such as a fungus.',
+    'food-chain': r'One path that energy takes through an ecosystem: grass → grasshopper → magpie.',
+    'food-web': r'Many food chains joined together, because real animals eat more than one thing.',
+    'apex-predator': r'A predator at the top of a food web, which nothing else hunts.',
+    'provisioning': r'Services that are things we take: food, fresh water, timber and medicines.',
+    'regulating': r'Services that keep conditions steady: storing carbon, slowing floods, cleaning water, pollination.',
+    'cultural': r'Services that feed the mind and spirit: recreation, tourism and places of cultural meaning.',
+    'supporting': r'Services that keep the rest running: making soil, recycling nutrients, providing habitat.',
+    'pollination': r'Moving pollen between flowers so that fruit and seeds form.',
+    'structural': r'An adaptation that is a body part, such as fur, spines or webbed feet.',
+    'behavioural': r'An adaptation that is something an organism does, such as migrating or sheltering.',
+    'physiological': r'An adaptation that happens inside the body, such as torpor or venom.',
+    'torpor': r'A state where body temperature, heart rate and breathing drop to save energy.',
+    'nocturnal': r'Active at night.',
+}
+
+GLOSS = {
+    r'Abiotic': r'Non-living parts of an ecosystem.',
+    r'Adaptation': r'An inherited feature that helps survival.',
+    r'Apex predator': r'A predator at the top that nothing hunts.',
+    r'Behavioural': r'An adaptation that is something an animal does.',
+    r'Biodiversity': r'The variety of life in an area.',
+    r'Biotic': r'Living or once-living parts of an ecosystem.',
+    r'Consumer': r'Eats other organisms for food.',
+    r'Cultural': r'Services for the mind and spirit.',
+    r'Decomposer': r'Breaks down dead things, returning nutrients.',
+    r'Ecosystem': r'Living things plus their non-living surroundings.',
+    r'Ecosystem service': r'A benefit people get from nature.',
+    r'Food chain': r'One path energy takes through an ecosystem.',
+    r'Food web': r'Many food chains joined together.',
+    r'Habitat': r'Where an organism lives and finds what it needs.',
+    r'Monoculture': r'One crop grown over a large area.',
+    r'Nocturnal': r'Active at night.',
+    r'Physiological': r'An adaptation inside the body.',
+    r'Pollination': r'Moving pollen so fruit and seeds form.',
+    r'Producer': r'Makes its own food from sunlight.',
+    r'Provisioning': r'Services that are things we take.',
+    r'Regulating': r'Services that keep conditions steady.',
+    r'Structural': r'An adaptation that is a body part.',
+    r'Supporting': r'Services that keep everything else running.',
+    r'Torpor': r'Body slows down to save energy.',
+}
+
+# (a definition longer than three lines of \small is set in \footnotesize)
+ROWS = [(r'\label{voc:%s}' % k, [r'\anscell{%s%s}' % (r'\footnotesize ' if len(v) > 115 else '', v)])
+         for k, v in VOCAB.items()]
+ROWS += [(r'  & %s & \pageref' % k, [r'\anscell{%s}' % v]) for k, v in GLOSS.items()]
+ROWS += [
+    (r'& Eastern grey kangaroo & & \\ \hline',
+     [r'Primary consumer', r'\anscell{Eats grass (a producer)}']),
+    (r'& Brown falcon & & \\ \hline',
+     [r'\anscell{Secondary consumer}', r'\anscell{Eats grasshoppers and rosellas}']),
+    (r'& Soil bacteria & & \\ \hline',
+     [r'Decomposer', r'\anscell{Breaks down dead things into nutrients}']),
+    (r'& Grasshopper & & \\ \hline',
+     [r'Primary consumer', r'\anscell{Eats wallaby grass}']),
+    (r'& Wedge-tailed eagle & & \\ \hline',
+     [r'Apex predator', r'\anscell{Eats kangaroos and falcons; nothing hunts it}']),
+    (r'& Birrarung supplying fresh water & & \\ \hline',
+     [r'Provisioning', r'\anscell{We take the water}']),
+    (r'& Mangroves absorbing wave energy & & \\ \hline',
+     [r'Regulating', r'\anscell{Protects the coast in storms}']),
+    (r'& Soil bacteria breaking down dead leaves & & \\ \hline',
+     [r'Supporting', r'\anscell{Recycles nutrients, makes soil}']),
+    (r'& Snowy Mountains drawing ski tourists & & \\ \hline',
+     [r'Cultural', r'\anscell{Recreation and tourism}']),
+    (r'& Wetlands filtering farm runoff & & \\ \hline',
+     [r'Regulating', r'Cleans the water']),
+    (r'& Regulating & & \\ \hline',
+     [r'\anscell{Slows floods; cleans water}', r'\anscell{Clean water; flood control}']),
+    (r'& Cultural & & \\ \hline',
+     [r'\anscell{Places of meaning; recreation}', r'\anscell{Cultural sites; swimming, fishing}']),
+    (r'& Supporting & & \\ \hline',
+     [r'\anscell{Habitat for fish, platypus}', r'\anscell{Habitat; animals die out}']),
+    (r'& Tawny frogmouth: bark-like feathers & & \\ \hline',
+     [r'S', r'\anscell{Camouflage on a branch}']),
+    (r'& Echidna: body cools in winter & & \\ \hline',
+     [r'P', r'\anscell{Torpor saves energy when food is scarce}']),
+    (r'& Platypus: bill senses electric signals & & \\ \hline',
+     [r'S', r'\anscell{Finds prey underwater in the dark}']),
+    (r'& Ringtail possum: active at night & & \\ \hline',
+     [r'B', r'\anscell{Avoids predators; cooler at night}']),
+    (r'& Wombat: pouch opens backwards & & \\ \hline',
+     [r'S', r'\anscell{Dirt does not get in when digging}']),
+    (r'& Behavioural & & \\ \hline',
+     [r'\anscell{Hunts at night; dives with eyes shut}', r'\anscell{Finds food while avoiding predators}']),
+    (r'& Physiological & & \\ \hline',
+     [r"\anscell{Male's venomous spur (or low body temperature)}", r'\anscell{Defends itself; saves energy in cold water}']),
+]
+
+BLANK_ROWS = [
+    (r'\begin{tabular}{|SW{5.0cm}|W{5', 1, None, [
+        [r'Leaf litter', r'Rock'],
+        [r'Soil bacteria', r'Temperature'],
+        [r'Rotting log', r'Sunlight'],
+        [r'\anscell{Mountain ash tree, fungi}', r'\anscell{Wind, river water}'],
+    ]),
+    (r'\begin{tabular}{|SW{2.4cm}|W{3', 1, None, [
+        [r'\anscell{Mountain ash forest}', r'\anscell{High rainfall, deep moist soil, shade}', r'Mountain ash', r"\anscell{Leadbeater's possum}"],
+        [r'Native grassland', r'\anscell{Flat, open and sunny; dry summers}', r'Kangaroo grass', r'\anscell{Striped legless lizard}'],
+    ]),
+]
+
+BOXES = [
+    ('species.\n\\end{readingbox}\n\n\\rcreset',
+     r'A community of living things, together with the non-living surroundings they interact with.'),
+    (r'up an ecosystem?}{2.5cm}',
+     r'Biotic: plants, animals, fungi (or bacteria, dead logs). Abiotic: sunlight, temperature, water (or soil, wind, rock).'),
+    (r'abiotic factors.}{2.5cm}',
+     r'It was once alive (part of a tree), so it counts as biotic.'),
+    (r'a biotic factor?}{2cm}',
+     r'They decide which organisms can survive there, e.g. a snow gum survives snow; saltbush survives salty soil.'),
+    (r'in an ecosystem?}{2.5cm}',
+     r'One crop planted over a large area; very few other species can live there.'),
+    (r'into biotic or abiotic.',
+     r'Biotic: sea snails, seaweed and the dead crab shell (once alive).\\ Abiotic: sea water and sand.'),
+    (r'levels of biodiversity.',
+     r'Area A is far more biodiverse. Species diversity: Area A has $48 + 18 + 95 + 27 = 188$ species; Area B has only $6 + 5 + 2 = 13$, about 14 times fewer. Ecosystem diversity: Area A has four kinds of habitat; Area B has one. So Area A is more likely to survive a drought or pest.'),
+    (r'you would need to know.',
+     r'Biodiversity is more than the number of plant species. Forest Y might have more kinds of animals, fungi and insects, more kinds of habitat, more genetic diversity, or more even numbers of each species. You would need the number of all species (not just plants), how many of each, and the habitats in each forest.'),
+    ('hunts.\n\\end{readingbox}\n\n\\rcreset',
+     r'Through producers, by photosynthesis using light from the Sun.'),
+    (r'enters an ecosystem?}{2cm}',
+     r'A producer makes its own food from sunlight; a consumer eats other organisms.'),
+    (r'and a consumer?}{2.5cm}',
+     r'They break down dead things and return the nutrients to the soil, so plants can grow again.'),
+    (r'do ecosystems need them?}{2.5cm}',
+     r'From the eaten to the eater: the direction energy flows.'),
+    (r'in a food chain?}{2cm}',
+     r'Real animals eat more than one thing, so many chains are joined.'),
+    (r'or neither? Explain.',
+     r'Only respiring. Photosynthesis needs light, so it stops at night. Respiration happens in every cell day and night, releasing energy from glucose to keep the grass alive.'),
+    (r'the arrows in the web.',
+     r'Brown falcons decrease: they lose most of the grasshoppers they eat (they eat more rosellas instead, so rosellas may fall too). Wallaby grass increases: far fewer grasshoppers are eating it (though kangaroos still eat some).'),
+    (r'falcon, crimson rosella.',
+     r'wallaby grass $\rightarrow$ grasshopper $\rightarrow$ crimson rosella $\rightarrow$ brown falcon'),
+    (r'the meal into digging.',
+     r'The bandicoot digests the larva, and the glucose from it travels in its blood to its muscle cells. In the cells, respiration combines the glucose with oxygen and releases energy (glucose + oxygen $\rightarrow$ carbon dioxide + water + energy). The muscles use that energy to dig.'),
+    (r'change a whole ecosystem.',
+     r'The eagle keeps the numbers of kangaroos and brown falcons in check. Without it, kangaroos increase and overgraze the grass, and falcons increase and eat more grasshoppers and rosellas. Changes spread through the web, because every species is linked to others, and the ecosystem can lose plants and animals.'),
+    ('lost.\n\\end{readingbox}\n\n\\rcreset',
+     r'It soaks up rain and filters it through deep soil and leaf litter, so clean water trickles into the reservoirs needing little treatment.'),
+    (r'water supply?}{2.5cm}',
+     r'Provisioning (fresh water); regulating (pollination); cultural (bushwalks); supporting (making soil).'),
+    (r'example of each.}{3cm}',
+     r'Moving pollen between flowers so fruit and seeds form; farmers need it for their crops to make fruit and seeds.'),
+    (r'do farmers need it?}{2.5cm}',
+     r'They are free and work in the background, so they go unnoticed until they are lost.'),
+    (r'of ecosystem service.',
+     r'Provisioning: fewer young fish are sheltered, so fewer grow into adults and the fish catch for food falls. Regulating: without mangroves to absorb wave energy, storms erode the shore and damage nearby land and buildings (and less carbon is stored).'),
+    (r'losing ecosystem services.',
+     r'Ecosystem services are made by living things: insects pollinate crops, forests filter water and store carbon, decomposers make soil. When species are lost, fewer organisms are left to do these jobs, and the food web is weaker, so the services slow down or stop. People then lose food, clean water and protection, or must pay for machines to replace them.'),
+    ('generations.\n\\end{readingbox}\n\n\\rcreset',
+     r'An inherited feature that helps an organism survive and reproduce where it lives.'),
+    (r'is an adaptation?}{2cm}',
+     r'Spines: when attacked it curls up so only spines show (or a long sticky tongue reaches into ant nests).'),
+    (r'structural adaptation of the echidna and how it helps.}{2.5cm}',
+     r'Sheltering in logs and burrows in cold weather (or being nocturnal in hot areas, active when cooler).'),
+    (r'behavioural adaptation of the echidna and how it helps.}{2.5cm}',
+     r'Its body temperature, heart rate and breathing drop; this saves energy when ants are scarce.'),
+    (r'it useful in winter?}{2.5cm}',
+     r'Adaptations are inherited: passed from parents to young over many generations.'),
+    (r'how they work together.',
+     r'Bark-like feathers: structural (camouflage). Sitting very still with its beak up: behavioural. Together, the bird looks like a broken branch, so predators do not notice it during the day while it rests.'),
+    (r'a dry inland woodland.',
+     r'In the sea, flipper-like wings let it swim fast to catch fish and escape, and fat keeps it warm in cold water. In a dry woodland, it cannot fly to escape predators or find food, there are no fish to catch, and the fat would make it overheat.'),
+    (r'in another. Use an example.',
+     r"An adaptation only helps in the conditions it suits. The echidna's torpor saves energy in a cold winter when ants are scarce, but in a warm place with food all year it gives no advantage. A little penguin's flippers are excellent for swimming in the sea, but useless in a dry woodland, where it cannot fly to escape predators."),
+]
+
