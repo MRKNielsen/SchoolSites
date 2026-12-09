@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 13 &middot; Debugging | Unit 3 &middot; First Programs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=Outfit:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/deck.css">
+<link rel="stylesheet" href="../../assets/css/workbook.css">
+<script src="../../assets/js/workbook.js"></script>
+<link rel="stylesheet" href="../../assets/css/sitenav.css">
+<script src="../../assets/js/sitenav.js" defer></script>
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/icons/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<meta name="theme-color" content="#24576f">
+</head>
+<body class="deck-page theme-algorithmics workbook wb-algorithmics">
+
+<div class="progress"></div>
+<div class="lessontag">Unit 3 &middot; Lesson 13</div>
+<a class="homebtn" href="index.html">&#8962; Unit home</a>
+
+<main class="deck" data-booklet="booklet/First_Programs_Booklet_Yr10.tex" data-booklet-pages="booklet/pages/">
+
+  <section class="slide title-slide active" data-menu="Title">
+    <p class="eyebrow">Intro to Algorithms &amp; Computer Science <b>&middot;</b> Unit 3</p>
+    <h1>Debugging</h1>
+    <p class="subtitle">Syntax, runtime and logic errors, and how to find each.</p>
+    <div class="head-meta">
+      <span class="pill">Three kinds of error</span>
+      <span class="pill">Tracebacks</span>
+      <span class="pill">A debugging routine</span>
+    </div>
+    <p class="slide-foot">Unit 3 &middot; First Programs &middot; Outpost Kepler, Mission 3</p>
+    <p class="start-hint">Press <span class="key">&rarr;</span> to begin.</p>
+    <img class="title-cover" src="../covers/first-programs-480.jpg" alt="">
+  </section>
+
+  <section class="slide" data-menu="Starter — lists">
+    <p class="eyebrow">Starter &middot; from last lesson</p>
+    <h2>Quick recall</h2>
+    <div class="cols">
+      <div>
+        <div class="qcard">
+          <p class="q"><code>r = [5, 2, 9]</code> &mdash; what is <code>r[1]</code>?</p>
+          <p class="a"><b>2</b> &mdash; indexes start at 0.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+        <div class="qcard">
+          <p class="q">After <code>r.append(4)</code>, what is <code>len(r)</code>?</p>
+          <p class="a"><b>4</b></p>
+          <button class="reveal-btn">Show</button>
+        </div>
+
+      </div>
+      <div>
+        <div class="qcard">
+          <p class="q">Print every element of <code>r</code> bigger than 4.</p>
+          <p class="a"><code>for x in r:</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;if x &gt; 4:</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print(x)</code></p>
+          <button class="reveal-btn">Show</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-menu="Learning intentions">
+    <p class="eyebrow">Today</p>
+    <h2>Learning intentions and success criteria</h2>
+    <div class="cols">
+      <div>
+        <div class="box key">
+          <span class="lbl">We are learning to</span>
+          <ul>
+            <li>use tracebacks to locate syntax and runtime errors</li>
+            <li>find logic errors by tracing and testing</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="box defn">
+          <span class="lbl">I can</span>
+          <ul>
+            <li>find and fix three bugs in the rover program and say which kind each was</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-menu="Key vocabulary">
+    <p class="eyebrow">Part A &middot; copy into your booklet</p>
+    <h2>Key vocabulary</h2>
+    <p>Copy each meaning into your key vocabulary table. The first is done for you in the booklet.</p>
+    <ol class="steps" id="u3d13vocab">
+      <li><span class="stepno">1</span> <b>Bug</b> &mdash; a mistake in a program that makes it behave wrongly.</li>
+      <li><span class="stepno">2</span> <b>Debugging</b> &mdash; finding and fixing bugs.</li>
+      <li><span class="stepno">3</span> <b>Syntax error</b> &mdash; a rule of the language is broken, so the program won't start.</li>
+      <li><span class="stepno">4</span> <b>Runtime error</b> &mdash; the program starts but crashes part way, for example dividing by zero.</li>
+      <li><span class="stepno">5</span> <b>Logic error</b> &mdash; the program runs without crashing but gives the wrong result.</li>
+      <li><span class="stepno">6</span> <b>Traceback</b> &mdash; the error report Python prints, showing where things went wrong.</li>
+    </ol>
+    <button class="reveal-btn" data-target="#u3d13vocab">Show the next word</button>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="vocab:13">104</span> &middot; Part A</span></button>
+  </section>
+
+  <section class="slide" data-menu="Three kinds of error">
+    <p class="eyebrow">Part B &middot; key knowledge</p>
+    <h2>Three kinds of error</h2>
+    <table class="tbl">
+      <thead><tr><th>Kind</th><th>What you see</th><th>How to find it</th></tr></thead>
+      <tbody>
+        <tr><td><b>Syntax</b></td><td>an error before anything runs</td><td>read the traceback's line</td></tr>
+        <tr class="frag"><td><b>Runtime</b></td><td>a crash part way through</td><td>read the traceback; check the values on that line</td></tr>
+        <tr class="frag"><td><b>Logic</b></td><td>wrong answers, <b>no error</b></td><td>trace and test; compare expected with actual</td></tr>
+      </tbody>
+    </table>
+    <p class="frag">Logic errors are the hardest, because <b>Python can't tell you about them</b>.</p>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="sub:13.1">106</span> &middot; §13.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="A runtime error">
+    <p class="eyebrow">Part B &middot; key knowledge</p>
+    <h2>Reading a traceback</h2>
+    <div class="cols">
+      <div>
+    <pre class="code"><span>samples = [4, 6]</span><span>avg = sum(samples) / 0</span><span>print(avg)</span></pre>
+      </div>
+      <div>
+    <pre class="code out"><span>Traceback (most recent call last):</span><span>  File "cell", line 2, in &lt;module&gt;</span><span>    avg = sum(samples) / 0</span><span>ZeroDivisionError: division by zero</span></pre>
+    <p class="frag">The program <b>started</b> &mdash; line 1 ran &mdash; then crashed on line 2. Bottom line: <b>what</b>. Line above: <b>where</b>. Same habit as Lesson 2.</p>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="sub:13.1">106</span> &middot; §13.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="A debugging routine">
+    <p class="eyebrow">Part B &middot; key knowledge</p>
+    <h2>A debugging routine</h2>
+    <ol class="steps" id="u3d13r">
+      <li><span class="stepno">1</span> Find a test that <b>fails</b>, and write its expected result.</li>
+      <li><span class="stepno">2</span> Add <code>print</code> lines to show the values as it runs, or trace it on paper.</li>
+      <li><span class="stepno">3</span> Find the <b>first line</b> where a value goes wrong.</li>
+      <li><span class="stepno">4</span> Fix it, then run <b>all</b> your tests again.</li>
+    </ol>
+    <button class="reveal-btn" data-target="#u3d13r">Show the routine</button>
+    <p class="frag">Step 4 matters: a fix in one place can break something that used to work.</p>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="sub:13.2">106</span> &middot; §13.2</span></button>
+  </section>
+
+  <section class="slide" data-menu="I do — the average that's too small">
+    <p class="eyebrow">Part C &middot; worked example</p>
+    <h2><span class="phase-tag ido">I do</span> Right answer, wrong code</h2>
+    <div class="cols">
+      <div>
+    <pre class="code"><span>scores = [8, 6, 10]</span><span>total = 0</span><span><b>for</b> s <b>in</b> scores:</span><span>    total = total + s</span><span>    avg = total / len(scores)</span><span>print(avg)</span></pre>
+    <pre class="code out frag"><span>8.0</span></pre>
+      </div>
+      <div>
+    <ol class="steps" id="u3d13ido">
+      <li><span class="stepno">1</span> It prints 8.0 &mdash; correct, but only by <b>luck</b>.</li>
+      <li><span class="stepno">2</span> Line 5 is indented, so it runs <b>inside</b> the loop, three times.</li>
+      <li><span class="stepno">3</span> Harmless here, but with an empty list <code>avg</code> is never set, and line 6 crashes.</li>
+      <li class="ans"><span class="stepno">&#10003;</span> <b>Logic error.</b> Fix: unindent line 5, so it runs once, after the loop.</li>
+    </ol>
+    <button class="reveal-btn" data-target="#u3d13ido">Work it through</button>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="wex:13">107</span> &middot; Part C</span></button>
+  </section>
+
+  <section class="slide" data-menu="We do — name the kind">
+    <p class="eyebrow">Part C &middot; together</p>
+    <h2><span class="phase-tag wedo">We do</span> Name the kind</h2>
+    <div class="cols">
+      <div>
+        <div class="qcard">
+          <p class="q">(a) <code>distance = speed * time</code>, where <code>time</code> was never set. Which kind, and what does Python report?</p>
+          <p class="a"><b>Runtime</b> &mdash; it crashes on that line with <code>NameError: name 'time' is not defined</code>.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+
+      </div>
+      <div>
+        <div class="qcard">
+          <p class="q">(b) A program meant to add 10% tax multiplies the price by 0.1. Which kind?</p>
+          <p class="a"><b>Logic</b> &mdash; no error, just the wrong answer. It should multiply by 1.1.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="wd:13.1">107</span> &middot; We do 13.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="You do — practice">
+    <p class="eyebrow">Part D &middot; on your own</p>
+    <h2><span class="phase-tag youdo">You do</span> Practice</h2>
+    <div class="cols">
+      <div>
+        <ol>
+          <li><b>Task 13.1</b> &mdash; three bugs in the rover program</li>
+          <li><b>Task 13.2</b> &mdash; the count that stays 0</li>
+          <li><b>Task 13.3</b> &mdash; why logic errors are harder</li>
+        </ol>
+      </div>
+      <div>
+        <div class="box hint">
+          <span class="lbl">Stretch 13.4</span>
+          <p>A classmate says &ldquo;my program has no bugs because it doesn't show any errors.&rdquo; Write a reply.</p>
+        </div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="prac:13">109</span> &middot; Part D</span></button>
+  </section>
+
+  <section class="slide" data-menu="Mission check — Task 13.1">
+    <p class="eyebrow">Mission check</p>
+    <h2>Task 13.1 &mdash; three bugs</h2>
+    <div class="cols">
+      <div>
+    <pre class="code"><span><b>def</b> report(samples)</span><span>    total = 0</span><span>    <b>for</b> s <b>in</b> samples:</span><span>        total = total + s</span><span>    <b>return</b> total / len(samples)</span><span> </span><span>print(<u>"Average mass: "</u> + report([4, 6]))</span><span>print(report([]))</span></pre>
+      </div>
+      <div>
+    <table class="tbl">
+      <thead><tr><th>Line</th><th>Kind</th><th>Fix</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>syntax</td><td>add a colon after the brackets</td></tr>
+        <tr class="frag"><td><b>7</b></td><td><b>runtime</b> (TypeError)</td><td><b>a string can't be joined to a number: <code>"Average mass: " + str(report([4, 6]))</code>, or an f-string</b></td></tr>
+        <tr class="frag"><td><b>8</b></td><td><b>runtime</b> (ZeroDivisionError)</td><td><b>an empty list has length 0: return 0 when <code>samples</code> is empty</b></td></tr>
+      </tbody>
+    </table>
+    <p class="frag">You only meet line 7's error after fixing line 1, and line 8's after fixing line 7: <b>fix, rerun, repeat</b>.</p>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="task:13.1">109</span> &middot; Task 13.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="Mission check — Tasks 13.2 and 13.3">
+    <p class="eyebrow">Mission check</p>
+    <h2>The count that stays 0</h2>
+    <div class="cols">
+      <div>
+    <pre class="code"><span>readings = [25, 18, 31, 22]</span><span>count = 0</span><span><b>for</b> r <b>in</b> readings:</span><span>    <b>if</b> r &gt; 20:</span><span>        count + 1</span><span>print(count)</span></pre>
+        <div class="box question">
+          <span class="lbl">Task 13.2</span>
+          <p>Find the bug and fix it.</p>
+          <button class="reveal-btn" data-answer="#u3d13t2">Show answer</button>
+          <div class="a" id="u3d13t2"><span class="lbl-a">Answer</span>Line 5 works out <code>count + 1</code> and throws it away. Store it: <code>count = count + 1</code>. Now it prints <b>3</b>. A <b>logic</b> error.</div>
+        </div>
+
+      </div>
+      <div>
+        <div class="box question">
+          <span class="lbl">Task 13.3</span>
+          <p>Why is a logic error harder to find than a syntax error?</p>
+          <button class="reveal-btn" data-answer="#u3d13t3">What to listen for</button>
+          <div class="a" id="u3d13t3"><span class="lbl-a">What we're listening for</span>A syntax error stops the program and Python <b>names the line</b>. A logic error gives no message at all &mdash; you only notice if you know what the answer <i>should</i> be, and then you have to trace to find where it goes wrong.</div>
+        </div>
+        <div class="box question">
+          <span class="lbl">Stretch 13.4</span>
+          <p>&ldquo;No errors, so no bugs&rdquo;?</p>
+          <button class="reveal-btn" data-answer="#u3d13x4">What to listen for</button>
+          <div class="a" id="u3d13x4"><span class="lbl-a">What we're listening for</span>No error message only rules out syntax and runtime errors <b>on the inputs you tried</b>. Logic errors show no message, and an input you didn't try could still crash it. Test it with expected results to know.</div>
+        </div>
+
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="task:13.2">110</span> &middot; Task 13.2</span></button>
+  </section>
+
+  <section class="slide exit-slide" data-menu="Exit ticket">
+    <div class="exit-wrap">
+      <p class="eyebrow">Exit ticket</p>
+      <h1>Before you go&hellip;</h1>
+      <ol>
+        <li>Classify each: <b>(a)</b> <code>print("hi"</code> &middot; <b>(b)</b> a loop that should run 5 times runs 4 &middot; <b>(c)</b> <code>int("five")</code></li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<div class="keyhint"><span class="key">&rarr;</span> reveals then advances &middot; <span class="key">&larr;</span> back &middot; <span class="key">M</span> menu &middot; <span class="key">R</span> reveal &middot; <span class="key">B</span> booklet page &middot; <span class="key">N</span> site nav</div>
+<div class="chrome">
+  <button class="navbtn menubtn" aria-label="Slide menu">&#9776;</button>
+  <button class="navbtn" data-nav="prev" aria-label="Previous slide">&larr;</button>
+  <span class="counter"></span>
+  <button class="navbtn" data-nav="next" aria-label="Next slide">&rarr;</button>
+</div>
+<div class="slidemenu" hidden>
+  <button class="menuclose" aria-label="Close menu">&times;</button>
+  <h2>Lesson 13 &mdash; slide overview</h2>
+  <div class="menugrid"></div>
+</div>
+
+<script src="../../assets/js/deck.js" defer></script>
+</body>
+</html>

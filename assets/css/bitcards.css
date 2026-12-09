@@ -1,0 +1,77 @@
+/* ============================================================
+   bitcards.css — BINARY PLACE-VALUE CARDS (optional module)
+   Pairs with assets/js/bitcards.js. Link both only on decks that
+   use the component. Zero dependencies.
+
+     <div class="bitcards" data-bits="8" data-value="0"></div>
+
+   A face-up card (a 1) is the cover's teal with cream dots; a
+   face-down card (a 0) is plain paper with its number greyed, so the
+   pattern of 1s reads from the back of the room.
+   ============================================================ */
+
+.bitcards {
+  display: flex; flex-direction: column; align-items: center; gap: 1.4vh;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 1.6vh 1.2vw;
+  font-family: var(--font-body); color: var(--ink);
+}
+
+.bc-row { display: flex; gap: 0.7vw; justify-content: center; flex-wrap: nowrap; }
+
+.bc-card {
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  width: clamp(44px, 6.2vw, 96px); aspect-ratio: 2 / 3;
+  padding: 0.8vh 0.3vw;
+  font: inherit; color: var(--ink-faint);
+  background: var(--paper);
+  border: 2px solid var(--line); border-radius: 8px;
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;
+}
+div.bc-card { cursor: default; }
+.bc-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.bc-card.is-on {
+  color: var(--wb-cover-paper, #fff);
+  background: var(--wb-fill-teal, var(--accent));
+  border-color: var(--wb-cover-ink, var(--accent-dark));
+  transform: translateY(-4px);
+}
+
+.bc-dots {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px;
+  width: 80%; min-height: 40%; align-content: center; justify-items: center;
+}
+.bc-dots[data-n="1"], .bc-dots[data-n="2"] { grid-template-columns: repeat(2, 1fr); width: 40%; }
+.bc-dots i { display: block; width: 7px; height: 7px; border-radius: 50%; background: currentColor; opacity: .55; }
+.bc-card.is-on .bc-dots i { opacity: 1; background: var(--wb-fill-mustard, var(--accent-warm)); }
+
+.bc-val { font-family: var(--font-display); font-weight: 700; font-size: clamp(1rem, 1.7vw, 1.6rem); }
+.bc-bit {
+  font-family: var(--font-mono, ui-monospace, monospace); font-weight: 700;
+  font-size: clamp(1.1rem, 2vw, 1.9rem); line-height: 1;
+}
+.bc-card:not(.is-on) .bc-val { color: var(--ink-faint); }
+.bc-card:not(.is-on) .bc-bit { color: var(--ink-soft); }
+
+.bc-readout { margin: 0; font-size: clamp(1rem, 1.6vw, 1.4rem); font-variant-numeric: tabular-nums; }
+.bc-readout code { font-size: 1.05em; letter-spacing: 0.08em; }
+.bc-goal { margin: 0; font-size: clamp(0.95rem, 1.4vw, 1.25rem); }
+.bc-yes { color: var(--pos); font-weight: 700; }
+
+.bc-clear {
+  font-family: var(--font-display); font-weight: 700; font-size: clamp(0.72rem, 1.1vw, 0.9rem);
+  color: var(--accent-dark); background: transparent;
+  border: 1.5px solid var(--accent); border-radius: 100px; padding: 0.35em 1.1em; cursor: pointer;
+}
+.bc-clear:hover { background: var(--accent); color: #fff; }
+
+@media (prefers-reduced-motion: reduce) { .bc-card { transition: none; } .bc-card.is-on { transform: none; } }
+
+@media print {
+  .bitcards { break-inside: avoid; }
+  .bc-clear { display: none; }
+  .bc-card.is-on { transform: none; }
+}

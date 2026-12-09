@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 10 &middot; Testing | Unit 3 &middot; First Programs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=Outfit:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/deck.css">
+<link rel="stylesheet" href="../../assets/css/workbook.css">
+<script src="../../assets/js/workbook.js"></script>
+<link rel="stylesheet" href="../../assets/css/sitenav.css">
+<script src="../../assets/js/sitenav.js" defer></script>
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/icons/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<meta name="theme-color" content="#24576f">
+</head>
+<body class="deck-page theme-algorithmics workbook wb-algorithmics">
+
+<div class="progress"></div>
+<div class="lessontag">Unit 3 &middot; Lesson 10</div>
+<a class="homebtn" href="index.html">&#8962; Unit home</a>
+
+<main class="deck" data-booklet="booklet/First_Programs_Booklet_Yr10.tex" data-booklet-pages="booklet/pages/">
+
+  <section class="slide title-slide active" data-menu="Title">
+    <p class="eyebrow">Intro to Algorithms &amp; Computer Science <b>&middot;</b> Unit 3</p>
+    <h1>Testing</h1>
+    <p class="subtitle">Choosing test data and recording results.</p>
+    <div class="head-meta">
+      <span class="pill">Typical, boundary, invalid</span>
+      <span class="pill">The test table</span>
+      <span class="pill">Finding the bug</span>
+    </div>
+    <p class="slide-foot">Unit 3 &middot; First Programs &middot; Outpost Kepler, Mission 3</p>
+    <p class="start-hint">Press <span class="key">&rarr;</span> to begin.</p>
+    <img class="title-cover" src="../covers/first-programs-480.jpg" alt="">
+  </section>
+
+  <section class="slide" data-menu="Starter — trace it">
+    <p class="eyebrow">Starter &middot; from last lesson</p>
+    <h2>Quick recall</h2>
+    <div class="cols">
+      <div>
+    <pre class="code"><span>a = 2</span><span><b>for</b> i <b>in</b> range(3):</span><span>    a = a * 2</span><span>print(a)</span></pre>
+      </div>
+      <div>
+        <div class="qcard">
+          <p class="q">What does it print?</p>
+          <p class="a"><b>16</b> &mdash; 2, then 4, 8, 16. <code>range(3)</code> runs three times.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+        <div class="qcard">
+          <p class="q">Your program prints 15. How would a trace table help?</p>
+          <p class="a">It shows <code>a</code> after every pass, so you see which pass went wrong.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-menu="Learning intentions">
+    <p class="eyebrow">Today</p>
+    <h2>Learning intentions and success criteria</h2>
+    <div class="cols">
+      <div>
+        <div class="box key">
+          <span class="lbl">We are learning to</span>
+          <ul>
+            <li>choose central, boundary and invalid test values</li>
+            <li>record expected and actual results in a test table</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="box defn">
+          <span class="lbl">I can</span>
+          <ul>
+            <li>design a test table that finds the bug in the oxygen-alarm program</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-menu="Key vocabulary">
+    <p class="eyebrow">Part A &middot; copy into your booklet</p>
+    <h2>Key vocabulary</h2>
+    <p>Copy each meaning into your key vocabulary table. The first is done for you in the booklet.</p>
+    <ol class="steps" id="u3d10vocab">
+      <li><span class="stepno">1</span> <b>Test data</b> &mdash; inputs chosen to check whether a program works.</li>
+      <li><span class="stepno">2</span> <b>Expected result</b> &mdash; what the program should do with an input, worked out before running it.</li>
+      <li><span class="stepno">3</span> <b>Actual result</b> &mdash; what the program really does.</li>
+      <li><span class="stepno">4</span> <b>Boundary value</b> &mdash; a value right on the edge where the program's behaviour should change.</li>
+      <li><span class="stepno">5</span> <b>Invalid data</b> &mdash; input the program should refuse or handle, such as a word where a number is needed.</li>
+      <li><span class="stepno">6</span> <b>Test table</b> &mdash; a table of test data with expected and actual results.</li>
+    </ol>
+    <button class="reveal-btn" data-target="#u3d10vocab">Show the next word</button>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="vocab:10">80</span> &middot; Part A</span></button>
+  </section>
+
+  <section class="slide" data-menu="Choose tests with a purpose">
+    <p class="eyebrow">Part B &middot; key knowledge</p>
+    <h2>Choose tests with a purpose</h2>
+    <div class="cols">
+      <div>
+        <p>Testing with random values wastes time. For each rule, pick:</p>
+        <ul>
+          <li>a <b>typical</b> value, well inside each case</li>
+          <li><b>boundary</b> values on the edge, and one either side</li>
+          <li><b>invalid</b> values the program shouldn't accept</li>
+        </ul>
+      </div>
+      <div>
+        <div class="box key">
+          <span class="lbl">Where bugs live</span>
+          <p>Most bugs live at <b>boundaries</b>: <code>&lt;</code> where <code>&lt;=</code> was meant.</p>
+        </div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="sub:10.1">82</span> &middot; §10.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="The test table">
+    <p class="eyebrow">Part B &middot; key knowledge</p>
+    <h2>The test table</h2>
+    <table class="tbl">
+      <thead><tr><th>Input</th><th>Why this value</th><th>Expected</th><th>Actual</th></tr></thead>
+      <tbody>
+        <tr><td>21.0</td><td>typical, safe</td><td>no alarm</td><td>&hellip;</td></tr>
+        <tr><td>19.5</td><td>boundary</td><td>no alarm</td><td>&hellip;</td></tr>
+      </tbody>
+    </table>
+    <div class="box key frag">
+      <span class="lbl">Expected first</span>
+      <p>Write the expected result <b>before</b> running the test. If expected and actual differ, you have found a bug &mdash; which is the point of testing.</p>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="sub:10.2">82</span> &middot; §10.2</span></button>
+  </section>
+
+  <section class="slide" data-menu="I do — the oxygen alarm">
+    <p class="eyebrow">Part C &middot; worked example</p>
+    <h2><span class="phase-tag ido">I do</span> The oxygen alarm</h2>
+    <div class="cols">
+      <div>
+        <p><b>Rule:</b> the alarm sounds when oxygen is <b>below</b> 19.5%.</p>
+    <pre class="code"><span><b>if</b> oxygen &lt;= 19.5:</span><span>    print(<u>"ALARM"</u>)</span></pre>
+      </div>
+      <div>
+    <table class="tbl">
+      <thead><tr><th>Input</th><th>Why</th><th>Expected</th><th>Actual</th></tr></thead>
+      <tbody>
+        <tr><td>21.0</td><td>typical, safe</td><td>no alarm</td><td>no alarm</td></tr>
+        <tr class="frag"><td>15.0</td><td>typical, low</td><td>ALARM</td><td>ALARM</td></tr>
+        <tr class="frag"><td>19.5</td><td>boundary</td><td>no alarm</td><td><b>ALARM</b></td></tr>
+        <tr class="frag"><td>19.4</td><td>just below</td><td>ALARM</td><td>ALARM</td></tr>
+      </tbody>
+    </table>
+    <p class="frag">The boundary test <b>fails</b>: 19.5 is not <i>below</i> 19.5. Fix: use <code>&lt;</code>. The two typical tests would never have found it.</p>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="wex:10">83</span> &middot; Part C</span></button>
+  </section>
+
+  <section class="slide" data-menu="We do — the speed limit">
+    <p class="eyebrow">Part C &middot; together</p>
+    <h2><span class="phase-tag wedo">We do</span> The speed limit</h2>
+    <div class="box key">
+      <span class="lbl">Rule</span>
+      <p>The rover may drive at speeds from 0 up to and including 3 m/s.</p>
+    </div>
+    <div class="cols">
+      <div>
+        <div class="qcard">
+          <p class="q">(a) Give three boundary values to test.</p>
+          <p class="a">The edges <b>0</b> and <b>3</b>, and just outside one, e.g. <b>3.1</b> (or &minus;0.1).</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+
+      </div>
+      <div>
+        <div class="qcard">
+          <p class="q">(b) One invalid value, and what the program should do.</p>
+          <p class="a">e.g. <b>&minus;5</b> or <b>"fast"</b>. It should refuse it and ask again &mdash; not crash, and not drive.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="wd:10.1">83</span> &middot; We do 10.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="You do — practice">
+    <p class="eyebrow">Part D &middot; on your own</p>
+    <h2><span class="phase-tag youdo">You do</span> Practice</h2>
+    <div class="cols">
+      <div>
+        <ol>
+          <li><b>Task 10.1</b> &mdash; the gym test table</li>
+          <li><b>Task 10.2</b> &mdash; describe the bug, fix the line</li>
+          <li><b>Task 10.3</b> &mdash; six tests for the grade program</li>
+        </ol>
+      </div>
+      <div>
+        <div class="box hint">
+          <span class="lbl">Stretch 10.4</span>
+          <p>Explain why a program that passes every test can still have bugs.</p>
+        </div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="prac:10">85</span> &middot; Part D</span></button>
+  </section>
+
+  <section class="slide" data-menu="Mission check — Tasks 10.1 and 10.2">
+    <p class="eyebrow">Mission check</p>
+    <h2>Check and correct</h2>
+    <div class="cols">
+      <div>
+        <p>At least 16 may use the gym. The code: <code>if age &gt; 16:</code></p>
+    <table class="tbl">
+      <thead><tr><th>Input</th><th>Why</th><th>Expected</th><th>Actual</th></tr></thead>
+      <tbody>
+        <tr><td>30</td><td>typical, allowed</td><td>allowed</td><td>allowed</td></tr>
+        <tr class="frag"><td>10</td><td><b>typical, too young</b></td><td><b>not allowed</b></td><td><b>not allowed</b></td></tr>
+        <tr class="frag"><td>16</td><td><b>boundary</b></td><td><b>allowed</b></td><td><b>not allowed</b></td></tr>
+        <tr class="frag"><td>15</td><td><b>just below</b></td><td><b>not allowed</b></td><td><b>not allowed</b></td></tr>
+      </tbody>
+    </table>
+      </div>
+      <div>
+        <div class="box question">
+          <span class="lbl">Task 10.2</span>
+          <p>Describe the bug and write the corrected line.</p>
+          <button class="reveal-btn" data-answer="#u3d10t2">Show answer</button>
+          <div class="a" id="u3d10t2"><span class="lbl-a">Answer</span>At 16 the expected and actual differ: <code>16 &gt; 16</code> is False, so a 16-year-old is turned away. &ldquo;At least 16&rdquo; includes 16:<br><code>if age &gt;= 16:</code></div>
+        </div>
+
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="task:10.1">85</span> &middot; Task 10.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="Mission check — Task 10.3 and Stretch 10.4">
+    <p class="eyebrow">Mission check</p>
+    <h2>Choosing tests, and their limits</h2>
+    <div class="cols">
+      <div>
+        <div class="box question">
+          <span class="lbl">Task 10.3</span>
+          <p>A for 80&ndash;100, B for 60&ndash;79, C below 60. Six or more tests.</p>
+          <button class="reveal-btn" data-answer="#u3d10t3">Show answer</button>
+          <div class="a" id="u3d10t3"><span class="lbl-a">Answer</span><b>Typical:</b> 90, 70, 30 &middot; <b>A/B boundary:</b> 80, 79 &middot; <b>B/C boundary:</b> 60, 59 &middot; <b>ends:</b> 100, 0 &middot; <b>invalid:</b> 101, &minus;5, &ldquo;ten&rdquo;</div>
+        </div>
+
+      </div>
+      <div>
+        <div class="box question">
+          <span class="lbl">Stretch 10.4</span>
+          <p>Why can a program that passes every test still have bugs?</p>
+          <button class="reveal-btn" data-answer="#u3d10x4">What to listen for</button>
+          <div class="a" id="u3d10x4"><span class="lbl-a">What we're listening for</span>Tests only check the inputs you <b>chose</b>. An input nobody thought of can still fail, and an expected result can itself be wrong. Testing shows bugs are there; it can never prove there are none.</div>
+        </div>
+
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="task:10.3">86</span> &middot; Task 10.3</span></button>
+  </section>
+
+  <section class="slide exit-slide" data-menu="Exit ticket">
+    <div class="exit-wrap">
+      <p class="eyebrow">Exit ticket</p>
+      <h1>Before you go&hellip;</h1>
+      <ol>
+        <li>Rule: a sample is kept if its mass is between 50 and 200 g, inclusive. Give three test values, and say why you chose each.</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<div class="keyhint"><span class="key">&rarr;</span> reveals then advances &middot; <span class="key">&larr;</span> back &middot; <span class="key">M</span> menu &middot; <span class="key">R</span> reveal &middot; <span class="key">B</span> booklet page &middot; <span class="key">N</span> site nav</div>
+<div class="chrome">
+  <button class="navbtn menubtn" aria-label="Slide menu">&#9776;</button>
+  <button class="navbtn" data-nav="prev" aria-label="Previous slide">&larr;</button>
+  <span class="counter"></span>
+  <button class="navbtn" data-nav="next" aria-label="Next slide">&rarr;</button>
+</div>
+<div class="slidemenu" hidden>
+  <button class="menuclose" aria-label="Close menu">&times;</button>
+  <h2>Lesson 10 &mdash; slide overview</h2>
+  <div class="menugrid"></div>
+</div>
+
+<script src="../../assets/js/deck.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 7 &middot; Squeezing data | Unit 2 &middot; Thinking Machines</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=Outfit:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/deck.css">
+<link rel="stylesheet" href="../../assets/css/workbook.css">
+<script src="../../assets/js/workbook.js"></script>
+<link rel="stylesheet" href="../../assets/css/sitenav.css">
+<script src="../../assets/js/sitenav.js" defer></script>
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/icons/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<meta name="theme-color" content="#24576f">
+</head>
+<body class="deck-page theme-algorithmics workbook wb-algorithmics">
+
+<div class="progress"></div>
+<div class="lessontag">Unit 2 &middot; Lesson 7</div>
+<a class="homebtn" href="index.html">&#8962; Unit home</a>
+
+<main class="deck" data-booklet="booklet/Thinking_Machines_Booklet_Yr10.tex" data-booklet-pages="booklet/pages/">
+
+  <section class="slide title-slide active" data-menu="Title">
+    <p class="eyebrow">Intro to Algorithms &amp; Computer Science <b>&middot;</b> Unit 2</p>
+    <h1>Squeezing data</h1>
+    <p class="subtitle">Lossless and lossy compression, and run-length encoding.</p>
+    <div class="head-meta">
+      <span class="pill">Why compress?</span>
+      <span class="pill">Lossless and lossy</span>
+      <span class="pill">Run-length encoding</span>
+    </div>
+    <p class="slide-foot">Unit 2 &middot; Thinking Machines &middot; Outpost Kepler, Mission 2</p>
+    <p class="start-hint">Press <span class="key">&rarr;</span> to begin.</p>
+    <img class="title-cover" src="../covers/thinking-machines-480.jpg" alt="">
+  </section>
+
+  <section class="slide" data-menu="Starter — the slow link">
+    <p class="eyebrow">Starter</p>
+    <h2>The slow link to Earth</h2>
+    <div class="cols">
+      <div>
+        <p>Last lesson's stretch: the rover's photo took <b>5 hours</b> to send over the radio link. And the link is shared with everything else the outpost sends.</p>
+      </div>
+      <div>
+        <div class="box question">
+          <span class="lbl">Think</span>
+          <p>Without a faster radio, how could the crew get the photo home sooner?</p>
+          <button class="reveal-btn" data-answer="#u2d7start">What to listen for</button>
+          <div class="a" id="u2d7start"><span class="lbl-a">What we're listening for</span>Send <b>less data</b>: a smaller photo, fewer colours &mdash; or the same photo written more cleverly. That last one is <b>compression</b>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-menu="Learning intentions">
+    <p class="eyebrow">Today</p>
+    <h2>Learning intentions and success criteria</h2>
+    <div class="cols">
+      <div>
+        <div class="box key">
+          <span class="lbl">We are learning to</span>
+          <ul>
+            <li>distinguish lossless from lossy compression and say when each is used</li>
+            <li>compress and decompress data with run-length encoding, and calculate the saving</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="box defn">
+          <span class="lbl">I can</span>
+          <ul>
+            <li>run-length encode a probe image, work out how much smaller it is, and say whether the method is lossless</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-menu="Key vocabulary">
+    <p class="eyebrow">Part A &middot; copy into your booklet</p>
+    <h2>Key vocabulary</h2>
+    <p>Copy each meaning into your key vocabulary table. The first is done for you in the booklet.</p>
+    <ol class="steps" id="u2d7vocab">
+      <li><span class="stepno">1</span> <b>Compression</b> &mdash; making a file smaller so it takes less space or less time to send.</li>
+      <li><span class="stepno">2</span> <b>Lossless compression</b> &mdash; compression that lets you rebuild the original exactly.</li>
+      <li><span class="stepno">3</span> <b>Lossy compression</b> &mdash; compression that throws away some detail for good, to make the file smaller.</li>
+      <li><span class="stepno">4</span> <b>Run-length encoding</b> &mdash; lossless compression that replaces a run of repeats with a count and the value.</li>
+      <li><span class="stepno">5</span> <b>Run</b> &mdash; a sequence of the same value repeated one after another.</li>
+    </ol>
+    <button class="reveal-btn" data-target="#u2d7vocab">Show the next word</button>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="vocab:7">58</span> &middot; Part A</span></button>
+  </section>
+
+  <section class="slide" data-menu="Lossless and lossy">
+    <p class="eyebrow">Part B &middot; key knowledge</p>
+    <h2>Lossless and lossy</h2>
+    <table class="tbl">
+      <thead><tr><th></th><th>Lossless</th><th>Lossy</th></tr></thead>
+      <tbody>
+        <tr><td><b>Original back?</b></td><td>yes, exactly</td><td>no &mdash; detail is gone</td></tr>
+        <tr><td><b>Size</b></td><td>smaller</td><td>much smaller</td></tr>
+        <tr><td><b>Used for</b></td><td>text, code, logs: ZIP, PNG</td><td>photos, music, video: JPEG, MP3</td></tr>
+      </tbody>
+    </table>
+    <div class="box key frag">
+      <span class="lbl">Why lossy works</span>
+      <p>People don't notice the detail that's thrown away. Text and numbers can't lose anything &mdash; one wrong digit in an oxygen log matters &mdash; so they always use lossless.</p>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="sub:7.2">60</span> &middot; §7.2</span></button>
+  </section>
+
+  <section class="slide" data-menu="Run-length encoding">
+    <p class="eyebrow">Part B &middot; key knowledge</p>
+    <h2>Run-length encoding</h2>
+    <div class="cols">
+      <div>
+        <p>Replace each <b>run</b> of repeats with a count and the value:</p>
+        <p class="result">WWWWBBBWW &rarr; 4W3B2W</p>
+        <p>It's lossless: <code>4W3B2W</code> rebuilds the row exactly.</p>
+      </div>
+      <div>
+        <div class="box hint frag">
+          <span class="lbl">But</span>
+          <p>RLE works brilliantly with long runs and badly without them: <code>WBWB</code> becomes <code>1W1B1W1B</code> &mdash; <b>twice as long</b>.</p>
+        </div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="sub:7.3">60</span> &middot; §7.3</span></button>
+  </section>
+
+  <section class="slide" data-menu="I do — one row of a probe image">
+    <p class="eyebrow">Part C &middot; worked example</p>
+    <h2><span class="phase-tag ido">I do</span> One row of a probe image</h2>
+    <div class="graph-card">
+<svg viewBox="-2 -2 620 78" role="img" aria-label="A row of pixels: RRRRRRGGGBBBBB">
+<rect x="0" y="0" width="44" height="44" style="fill:var(--wb-fill-rust);stroke:var(--wb-cover-paper)" stroke-width="2"/>
+<text x="22.0" y="68" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-cover-ink)">R</text>
+<rect x="44" y="0" width="44" height="44" style="fill:var(--wb-fill-rust);stroke:var(--wb-cover-paper)" stroke-width="2"/>
+<text x="66.0" y="68" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-cover-ink)">R</text>
+<rect x="88" y="0" width="44" height="44" style="fill:var(--wb-fill-rust);stroke:var(--wb-cover-paper)" stroke-width="2"/>
+<text x="110.0" y="68" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-cover-ink)">R</text>
+<rect x="132" y="0" width="44" height="44" style="fill:var(--wb-fill-rust);stroke:var(--wb-cover-paper)" stroke-width="2"/>
+<text x="154.0" y="68" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-cover-ink)">R</text>
+<rect x="176" y="0" width="44" height="44" style="fill:var(--wb-fill-rust);stroke:var(--wb-cover-paper)" stroke-width="2"/>
+<text x="198.0" y="68" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-cover-ink)">R</text>
+<rect x="220" y="0" width="44" height="44" style="fill:var(--wb-fill-rust);stroke:var(--wb-cover-paper)" stroke-width="2"/>
+<text x="242.0" y="68" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-cover-ink)">R</text>
+<rect x="264" y="0" width="44" height="44" style="fill:var(--wb-fill-green);stroke:var(--wb-cover-paper)" stroke-width="2"/>
+<text x="286.0" y="68" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-cover-ink)">G</text>
+<rect x="308" y="0" width="44" height="44" style="fill:var(--wb-fill-green);stroke:var(--wb-cover-paper)" stroke-width="2"/>
+<text x="330.0" y="68" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-cover-ink)">G</text>
+<rect x="352" y="0" width="44" height="44" style="fill:var(--wb-fill-green);stroke:var(--wb-cover-paper)" stroke-width="2"/>
+<text x="374.0" y="68" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-cover-ink)">G</text>
+<rect x="396" y="0" width="44" height="44" style="fill:var(--wb-fill-navy);stroke:var(--wb-cover-paper)" stroke-width="2"/>
+<text x="418.0" y="68" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-cover-ink)">B</text>
+<rect x="440" y="0" width="44" height="44" style="fill:var(--wb-fill-navy);stroke:var(--wb-cover-paper)" stroke-width="2"/>
+<text x="462.0" y="68" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-cover-ink)">B</text>
+<rect x="484" y="0" width="44" height="44" style="fill:var(--wb-fill-navy);stroke:var(--wb-cover-paper)" stroke-width="2"/>
+<text x="506.0" y="68" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-cover-ink)">B</text>
+<rect x="528" y="0" width="44" height="44" style="fill:var(--wb-fill-navy);stroke:var(--wb-cover-paper)" stroke-width="2"/>
+<text x="550.0" y="68" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-cover-ink)">B</text>
+<rect x="572" y="0" width="44" height="44" style="fill:var(--wb-fill-navy);stroke:var(--wb-cover-paper)" stroke-width="2"/>
+<text x="594.0" y="68" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-cover-ink)">B</text>
+</svg>
+    </div>
+    <ol class="steps" id="u2d7ido">
+      <li><span class="stepno">1</span> <b>Row:</b> <code>RRRRRRGGGBBBBB</code> &mdash; 14 characters</li>
+      <li><span class="stepno">2</span> <b>Runs:</b> 6 R, then 3 G, then 5 B</li>
+      <li><span class="stepno">3</span> <b>Encoded:</b> <code>6R3G5B</code> &mdash; 6 characters</li>
+      <li class="ans"><span class="stepno">&#10003;</span> 14 characters down to 6, and decoding rebuilds the row exactly: <b>lossless</b>.</li>
+    </ol>
+    <button class="reveal-btn" data-target="#u2d7ido">Work it through</button>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="wex:7">61</span> &middot; Part C</span></button>
+  </section>
+
+  <section class="slide" data-menu="We do — encode and decode">
+    <p class="eyebrow">Part C &middot; together</p>
+    <h2><span class="phase-tag wedo">We do</span> Encode and decode</h2>
+    <div class="cols three">
+      <div>
+        <div class="qcard">
+          <p class="q">(a) Encode <code>OOOOOOOOXXOOOO</code></p>
+          <p class="a"><code>8O2X4O</code></p>
+          <button class="reveal-btn">Show</button>
+        </div>
+      </div>
+      <div>
+        <div class="qcard">
+          <p class="q">(b) Decode <code>3K2E1P</code></p>
+          <p class="a"><code>KKKEEP</code></p>
+          <button class="reveal-btn">Show</button>
+        </div>
+      </div>
+      <div>
+        <div class="qcard">
+          <p class="q">(c) Lossless or lossy?</p>
+          <p class="a"><b>Lossless</b> &mdash; decoding gives back exactly what went in.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="wd:7.1">61</span> &middot; We do 7.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="You do — practice">
+    <p class="eyebrow">Part D &middot; on your own</p>
+    <h2><span class="phase-tag youdo">You do</span> Practice</h2>
+    <div class="cols">
+      <div>
+        <ol>
+          <li><b>Task 7.1</b> &mdash; lossless or lossy, with reasons</li>
+          <li><b>Task 7.2</b> &mdash; two rows of a probe image</li>
+          <li><b>Task 7.3</b> &mdash; the medical scan</li>
+        </ol>
+      </div>
+      <div>
+        <div class="box hint">
+          <span class="lbl">Stretch 7.4</span>
+          <p>Huffman coding: A = <code>0</code>, B = <code>10</code>, C = <code>11</code>. How many bits for <code>AAAABBC</code>? Compare with 8 bits a letter.</p>
+        </div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="prac:7">62</span> &middot; Part D</span></button>
+  </section>
+
+  <section class="slide" data-menu="Mission check — Tasks 7.1–7.3">
+    <p class="eyebrow">Mission check</p>
+    <h2>Check and correct</h2>
+    <div class="cols">
+      <div>
+    <table class="tbl">
+      <thead><tr><th>File</th><th>Which?</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>PNG diagram of the domes</td><td>Lossless</td><td>Every pixel comes back exactly.</td></tr>
+        <tr class="frag"><td>JPEG photo of the crater</td><td><b>Lossy</b></td><td><b>Fine detail nobody notices is dropped.</b></td></tr>
+        <tr class="frag"><td>ZIP of the mission logs</td><td><b>Lossless</b></td><td><b>Text and numbers can't lose anything.</b></td></tr>
+        <tr class="frag"><td>MP3 of the crew's music</td><td><b>Lossy</b></td><td><b>Sounds we can't hear are dropped.</b></td></tr>
+      </tbody>
+    </table>
+      </div>
+      <div>
+        <div class="box question">
+          <span class="lbl">Task 7.2</span>
+          <p><code>BBBBBBBBWW</code> and <code>BWBWBWBWBW</code></p>
+          <button class="reveal-btn" data-answer="#u2d7rows">Show answer</button>
+          <div class="a" id="u2d7rows"><span class="lbl-a">Answer</span><code>8B2W</code> (10 &rarr; 4). But <code>1B1W1B1W1B1W1B1W1B1W</code> is 20 characters: no runs, so RLE <b>doubled</b> it.</div>
+        </div>
+        <div class="box question">
+          <span class="lbl">Task 7.3 &middot; the medical scan</span>
+          <p>Lossless or lossy?</p>
+          <button class="reveal-btn" data-answer="#u2d7scan">Show answer</button>
+          <div class="a" id="u2d7scan"><span class="lbl-a">Answer</span><b>Lossless.</b> Lossy could remove a tiny detail the doctor needs to see.</div>
+        </div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="task:7.1">62</span> &middot; Task 7.1</span></button>
+  </section>
+
+  <section class="slide exit-slide" data-menu="Exit ticket">
+    <div class="exit-wrap">
+      <p class="eyebrow">Exit ticket</p>
+      <h1>Before you go&hellip;</h1>
+      <ol>
+        <li>Give a row of 6 pixels that RLE would make <b>bigger</b>.</li>
+        <li>Should a photo of the sunset be compressed lossless or lossy? Why?</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<div class="keyhint"><span class="key">&rarr;</span> reveals then advances &middot; <span class="key">&larr;</span> back &middot; <span class="key">M</span> menu &middot; <span class="key">R</span> reveal &middot; <span class="key">B</span> booklet page &middot; <span class="key">N</span> site nav</div>
+<div class="chrome">
+  <button class="navbtn menubtn" aria-label="Slide menu">&#9776;</button>
+  <button class="navbtn" data-nav="prev" aria-label="Previous slide">&larr;</button>
+  <span class="counter"></span>
+  <button class="navbtn" data-nav="next" aria-label="Next slide">&rarr;</button>
+</div>
+<div class="slidemenu" hidden>
+  <button class="menuclose" aria-label="Close menu">&times;</button>
+  <h2>Lesson 7 &mdash; slide overview</h2>
+  <div class="menugrid"></div>
+</div>
+
+<script src="../../assets/js/deck.js" defer></script>
+</body>
+</html>

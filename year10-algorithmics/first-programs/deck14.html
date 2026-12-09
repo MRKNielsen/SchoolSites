@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 14 &middot; Rover mission project: decompose and design | Unit 3 &middot; First Programs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=Outfit:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/deck.css">
+<link rel="stylesheet" href="../../assets/css/workbook.css">
+<script src="../../assets/js/workbook.js"></script>
+<link rel="stylesheet" href="../../assets/css/sitenav.css">
+<script src="../../assets/js/sitenav.js" defer></script>
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/icons/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<meta name="theme-color" content="#24576f">
+</head>
+<body class="deck-page theme-algorithmics workbook wb-algorithmics">
+
+<div class="progress"></div>
+<div class="lessontag">Unit 3 &middot; Lesson 14</div>
+<a class="homebtn" href="index.html">&#8962; Unit home</a>
+
+<main class="deck" data-booklet="booklet/First_Programs_Booklet_Yr10.tex" data-booklet-pages="booklet/pages/">
+
+  <section class="slide title-slide active" data-menu="Title">
+    <p class="eyebrow">Intro to Algorithms &amp; Computer Science <b>&middot;</b> Unit 3</p>
+    <h1>Rover mission project: decompose and design</h1>
+    <p class="subtitle">Requirements, decomposition and a pseudocode design.</p>
+    <div class="head-meta">
+      <span class="pill">The brief</span>
+      <span class="pill">Requirements</span>
+      <span class="pill">Decomposition</span>
+      <span class="pill">Design</span>
+    </div>
+    <p class="slide-foot">Unit 3 &middot; First Programs &middot; Outpost Kepler, Mission 3</p>
+    <p class="start-hint">Press <span class="key">&rarr;</span> to begin.</p>
+    <img class="title-cover" src="../covers/first-programs-480.jpg" alt="">
+  </section>
+
+  <section class="slide" data-menu="Starter — classify the error">
+    <p class="eyebrow">Starter &middot; from last lesson</p>
+    <h2>Quick recall</h2>
+    <div class="cols">
+      <div>
+        <div class="qcard">
+          <p class="q"><code>print("hi"</code></p>
+          <p class="a"><b>Syntax</b> &mdash; the bracket is never closed; nothing runs.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+        <div class="qcard">
+          <p class="q">A loop meant to run 5 times runs 4.</p>
+          <p class="a"><b>Logic</b> &mdash; no error, wrong behaviour. Often <code>range</code>'s end.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+
+      </div>
+      <div>
+        <div class="qcard">
+          <p class="q"><code>int("five")</code></p>
+          <p class="a"><b>Runtime</b> &mdash; <code>ValueError</code>: it crashes when that line runs.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+        <p class="frag">From today you put it all together: the <b>rover mission</b>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-menu="Learning intentions">
+    <p class="eyebrow">Today</p>
+    <h2>Learning intentions and success criteria</h2>
+    <div class="cols">
+      <div>
+        <div class="box key">
+          <span class="lbl">We are learning to</span>
+          <ul>
+            <li>interview a stakeholder (the mission commander) to find needs</li>
+            <li>write functional and non-functional requirements and decompose the problem</li>
+            <li>design the solution in pseudocode</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="box defn">
+          <span class="lbl">I can</span>
+          <ul>
+            <li>write requirements for the rover program and a pseudocode design that meets them</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-menu="Key vocabulary">
+    <p class="eyebrow">Part A &middot; copy into your booklet</p>
+    <h2>Key vocabulary</h2>
+    <p>Copy each meaning into your key vocabulary table. The first is done for you in the booklet.</p>
+    <ol class="steps" id="u3d14vocab">
+      <li><span class="stepno">1</span> <b>Stakeholder</b> &mdash; a person with an interest in what the program does: here, the mission commander.</li>
+      <li><span class="stepno">2</span> <b>Requirement</b> &mdash; something the program must do or be.</li>
+      <li><span class="stepno">3</span> <b>Functional requirement</b> &mdash; what the program must do, such as &ldquo;report the battery after each move&rdquo;.</li>
+      <li><span class="stepno">4</span> <b>Non-functional requirement</b> &mdash; how well it must do it, such as &ldquo;easy to read for a tired crew member&rdquo;.</li>
+      <li><span class="stepno">5</span> <b>Constraint</b> &mdash; a limit the solution must work within, such as time or battery.</li>
+    </ol>
+    <button class="reveal-btn" data-target="#u3d14vocab">Show the next word</button>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="vocab:14">112</span> &middot; Part A</span></button>
+  </section>
+
+  <section class="slide" data-menu="The brief">
+    <p class="eyebrow">Part B &middot; key knowledge</p>
+    <h2>The brief</h2>
+    <div class="box key">
+      <span class="lbl">From the commander</span>
+      <p>The rover starts at the garage with a full battery. I want a program that sends it to collect rock samples from a list of sites, scanning each one, and brings it home before the battery runs low. It should report what it is doing as it goes.</p>
+    </div>
+    <p class="frag">That is a <b>need</b>, in everyday words. Your job today is to turn it into <b>requirements</b> you can test, and a <b>design</b>.</p>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="sub:14.1">114</span> &middot; §14.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="Interview the commander">
+    <p class="eyebrow">Part B &middot; the interview</p>
+    <h2>Interview the commander</h2>
+    <div class="cols">
+      <div>
+        <p>Your teacher is the mission commander. Ask questions that pin the needs down:</p>
+        <ul>
+          <li>How many sites? Can the list change?</li>
+          <li>How low is &ldquo;low&rdquo;? What happens then?</li>
+          <li>What should each report say?</li>
+          <li>What does &ldquo;collect&rdquo; mean &mdash; every site, or the useful ones?</li>
+          <li>Who reads the reports, and when?</li>
+        </ul>
+      </div>
+      <div>
+        <div class="box hint">
+          <span class="lbl">Good questions</span>
+          <p>Ask for <b>numbers</b> and <b>examples</b>. &ldquo;What should happen if&hellip;?&rdquo; finds the cases the commander forgot to mention.</p>
+        </div>
+        <div class="box hint frag">
+          <span class="lbl">Write down</span>
+          <p>Each answer, in the commander's words. You turn them into requirements next.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-menu="From needs to requirements">
+    <p class="eyebrow">Part B &middot; key knowledge</p>
+    <h2>From needs to requirements</h2>
+    <div class="cols">
+      <div>
+        <p>Write each need as a requirement you can <b>test</b>.</p>
+        <div class="box key">
+          <span class="lbl">Need</span>
+          <p>&ldquo;It shouldn't get stuck out there.&rdquo;</p>
+        </div>
+        <div class="box defn frag">
+          <span class="lbl">Requirement</span>
+          <p>The rover returns to base when the battery drops below 25%.</p>
+        </div>
+      </div>
+      <div>
+        <div class="box key">
+          <span class="lbl">Functional</span>
+          <p>What the program must <b>do</b>: &ldquo;report the battery after each move&rdquo;.</p>
+        </div>
+        <div class="box key">
+          <span class="lbl">Non-functional</span>
+          <p>How <b>well</b> it must do it: &ldquo;messages short enough for a tired crew member&rdquo;.</p>
+        </div>
+        <p class="frag">A <b>constraint</b> is a limit to work within: the battery, the time, the sites in the list.</p>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="sub:14.2">114</span> &middot; §14.2</span></button>
+  </section>
+
+  <section class="slide" data-menu="Decompose">
+    <p class="eyebrow">Part B &middot; key knowledge</p>
+    <h2>Decompose into functions</h2>
+    <div class="graph-card">
+<svg viewBox="0 0 1100 230" role="img" aria-label="Decomposition tree: mission at the top; beneath it drive_to, scan, report, needs_return and go_home, each with its one job"><rect x="435.0" y="23.0" width="230" height="44" rx="22.0" style="fill:var(--wb-fill-navy);stroke:var(--wb-cover-ink)" stroke-width="2.5"/><text x="550.0" y="51" text-anchor="middle" font-size="17" font-weight="600" style="fill:var(--wb-cover-paper)">mission(sites)</text><line x1="550.0" y1="67" x2="550.0" y2="100" stroke-width="2.5" style="stroke:var(--wb-cover-ink)"/><polyline points="550.0,100 117,100 117,140" fill="none" stroke-width="2.5" style="stroke:var(--wb-cover-ink)"/><rect x="16.66666666666667" y="140.0" width="200" height="44" style="fill:var(--wb-fill-teal);stroke:var(--wb-cover-ink)" stroke-width="2.5"/><text x="116.66666666666667" y="168" text-anchor="middle" font-size="17" font-weight="600" style="fill:var(--wb-cover-ink)">drive_to(site)</text><text x="117" y="212" text-anchor="middle" font-size="15" font-style="italic" style="fill:var(--wb-cover-ink)">move to the next site</text><g class="frag"><polyline points="550.0,100 333,100 333,140" fill="none" stroke-width="2.5" style="stroke:var(--wb-cover-ink)"/><rect x="233.33333333333331" y="140.0" width="200" height="44" style="fill:var(--wb-fill-teal);stroke:var(--wb-cover-ink)" stroke-width="2.5"/><text x="333.3333333333333" y="168" text-anchor="middle" font-size="17" font-weight="600" style="fill:var(--wb-cover-ink)">scan(site)</text><text x="333" y="212" text-anchor="middle" font-size="15" font-style="italic" style="fill:var(--wb-cover-ink)">scan the rock there</text></g><g class="frag"><polyline points="550.0,100 550,100 550,140" fill="none" stroke-width="2.5" style="stroke:var(--wb-cover-ink)"/><rect x="450.0" y="140.0" width="200" height="44" style="fill:var(--wb-fill-teal);stroke:var(--wb-cover-ink)" stroke-width="2.5"/><text x="550.0" y="168" text-anchor="middle" font-size="17" font-weight="600" style="fill:var(--wb-cover-ink)">report(site, battery)</text><text x="550" y="212" text-anchor="middle" font-size="15" font-style="italic" style="fill:var(--wb-cover-ink)">print what happened</text></g><g class="frag"><polyline points="550.0,100 767,100 767,140" fill="none" stroke-width="2.5" style="stroke:var(--wb-cover-ink)"/><rect x="666.6666666666666" y="140.0" width="200" height="44" style="fill:var(--wb-fill-teal);stroke:var(--wb-cover-ink)" stroke-width="2.5"/><text x="766.6666666666666" y="168" text-anchor="middle" font-size="17" font-weight="600" style="fill:var(--wb-cover-ink)">needs_return(battery)</text><text x="767" y="212" text-anchor="middle" font-size="15" font-style="italic" style="fill:var(--wb-cover-ink)">is it time to go home?</text></g><g class="frag"><polyline points="550.0,100 983,100 983,140" fill="none" stroke-width="2.5" style="stroke:var(--wb-cover-ink)"/><rect x="883.3333333333333" y="140.0" width="200" height="44" style="fill:var(--wb-fill-teal);stroke:var(--wb-cover-ink)" stroke-width="2.5"/><text x="983.3333333333333" y="168" text-anchor="middle" font-size="17" font-weight="600" style="fill:var(--wb-cover-ink)">go_home()</text><text x="983" y="212" text-anchor="middle" font-size="15" font-style="italic" style="fill:var(--wb-cover-ink)">drive back to the garage</text></g></svg>
+    </div>
+    <p>Break the job into functions, each with <b>one job</b>. Draw them as a tree: the whole program at the top, the functions beneath it.</p>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="sub:14.3">114</span> &middot; §14.3</span></button>
+  </section>
+
+  <section class="slide" data-menu="I do — part of a design">
+    <p class="eyebrow">Part C &middot; worked example</p>
+    <h2><span class="phase-tag ido">I do</span> Part of a design</h2>
+    <div class="cols">
+      <div>
+        <p><b>F1</b> &nbsp;after each move, print the site and the battery.</p>
+        <p><b>F2</b> &nbsp;return home when the battery is below 25.</p>
+        <p><b>N1</b> &nbsp;messages are short and start with the sol number.</p>
+        <p class="frag">Each line of the design meets a requirement: <b>Report</b> is F1, the <b>If</b> is F2.</p>
+      </div>
+      <div>
+    <pre class="code"><span><b>Algorithm</b> Mission(sites)</span><span>  battery ← 100</span><span>  <b>Foreach</b> site <b>in</b> sites <b>Do</b></span><span>    <b>If</b> battery &lt; 25 <b>Do</b></span><span>      <b>Call</b> GoHome()</span><span>      <b>Return</b> <u>"returned early"</u></span><span>    <b>Call</b> DriveTo(site)</span><span>    battery ← battery - 15</span><span>    <b>Call</b> Report(site, battery)</span><span>  <b>Call</b> GoHome()</span><span>  <b>Return</b> <u>"complete"</u></span></pre>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="wex:14">115</span> &middot; Part C</span></button>
+  </section>
+
+  <section class="slide" data-menu="We do — from need to requirement">
+    <p class="eyebrow">Part C &middot; together</p>
+    <h2><span class="phase-tag wedo">We do</span> From need to requirement</h2>
+    <div class="box key">
+      <span class="lbl">The commander says</span>
+      <p>&ldquo;I don't want it scanning the same rock twice.&rdquo;</p>
+    </div>
+    <div class="cols">
+      <div>
+        <div class="qcard">
+          <p class="q">(a) Write it as a testable functional requirement.</p>
+          <p class="a">e.g. &ldquo;The rover scans each site <b>at most once</b> per mission, even if a site appears twice in the list.&rdquo;</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+
+      </div>
+      <div>
+        <div class="qcard">
+          <p class="q">(b) Describe a test that would check it.</p>
+          <p class="a">Run with the list <code>["A", "B", "A"]</code>. Expected: site A is scanned <b>once</b> &mdash; count the scan reports for A.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="wd:14.1">115</span> &middot; We do 14.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="Your design">
+    <p class="eyebrow">Part D &middot; your design</p>
+    <h2><span class="phase-tag youdo">You do</span> Your design</h2>
+    <div class="cols">
+      <div>
+        <ol>
+          <li><b>Task 14.1</b> &mdash; at least four functional and two non-functional requirements, each with how you'll test it</li>
+          <li><b>Task 14.2</b> &mdash; your decomposition tree</li>
+          <li><b>Task 14.3</b> &mdash; pseudocode for your main algorithm</li>
+          <li><b>Task 14.4</b> &mdash; two constraints</li>
+        </ol>
+      </div>
+      <div>
+        <div class="box hint">
+          <span class="lbl">Before you build</span>
+          <p>Show your teacher your requirements and design. They are checked <b>before</b> anyone starts coding next lesson.</p>
+        </div>
+        <div class="box hint">
+          <span class="lbl">Extra requirements</span>
+          <p>Finished early? Add one: avoid an obstacle at a site, or plan the battery so the rover visits as many sites as it safely can.</p>
+        </div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="prac:14">117</span> &middot; Part D</span></button>
+  </section>
+
+  <section class="slide exit-slide" data-menu="Exit ticket">
+    <div class="exit-wrap">
+      <p class="eyebrow">Exit ticket</p>
+      <h1>Before you go&hellip;</h1>
+      <ol>
+        <li>Write one functional and one non-functional requirement for your rover.</li>
+        <li>Name one function in your design, and its one job.</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<div class="keyhint"><span class="key">&rarr;</span> reveals then advances &middot; <span class="key">&larr;</span> back &middot; <span class="key">M</span> menu &middot; <span class="key">R</span> reveal &middot; <span class="key">B</span> booklet page &middot; <span class="key">N</span> site nav</div>
+<div class="chrome">
+  <button class="navbtn menubtn" aria-label="Slide menu">&#9776;</button>
+  <button class="navbtn" data-nav="prev" aria-label="Previous slide">&larr;</button>
+  <span class="counter"></span>
+  <button class="navbtn" data-nav="next" aria-label="Next slide">&rarr;</button>
+</div>
+<div class="slidemenu" hidden>
+  <button class="menuclose" aria-label="Close menu">&times;</button>
+  <h2>Lesson 14 &mdash; slide overview</h2>
+  <div class="menugrid"></div>
+</div>
+
+<script src="../../assets/js/deck.js" defer></script>
+</body>
+</html>

@@ -415,6 +415,16 @@ Optional modules — link only when a deck uses them:
   changes about 60 of the 64 SHA digits; that contrast is the point, so
   keep both rows. `data-real="off"` hides the SHA row. Typing is safe on
   a deck: deck.js, sitenav.js and workbook.js ignore keys in an `<input>`.
+- `assets/css/bitcards.css` + `assets/js/bitcards.js` — binary place-value
+  cards for Year 10 Algorithmics Unit 2. Markup is one line,
+  `<div class="bitcards" data-bits="8"></div>`; the JS builds a row of
+  cards (128 … 1, each a button that flips between 0 and 1; cards up to 16 show their
+  dots), a readout of the bit pattern and the denary sum, and a Clear
+  button. Attributes: `data-bits` (default 8), `data-value` (starting
+  number), `data-target` (shows "Make N" and says when it is reached),
+  `data-controls="off"` for a static figure. Sets `data-nosearch`, since
+  its text changes as cards flip. Colours come from tokens; Clear is
+  hidden in print. Used in `year10-algorithmics/thinking-machines/deck3.html`.
 - Slide-jump menu — add `<button class="navbtn menubtn">` inside
   `.chrome` plus a `.slidemenu` overlay containing `.menugrid`, and give
   each slide a `data-menu="…"` title. deck.js builds the contents grid
@@ -895,6 +905,16 @@ path and not a stack of overlapping objects.
   dropped into a CSS `.fr` collapses the fraction bar), and side-by-side
   CSS and MathJax fractions don't match. MathJax is the only maths engine
   in this repo — don't add KaTeX alongside it.
+- **Code on a slide** is `pre.code`, one `<span>` per line (deck.css
+  numbers the lines), for Python and pseudocode alike: `<b>` a keyword,
+  `<i>` a comment, `<u>` a string literal (restyled, not underlined).
+  What a program *prints* is `pre.code.out`: an ink panel tagged
+  "Output", no line numbers, so it never reads as more code. Inline code
+  in prose is a bare `<code>`. Year 10 Algorithmics Unit 3 writes these
+  from Python strings with a small highlighter rather than by hand, and
+  every output shown there was produced by running the code — do the same
+  for any new code slide, because a hand-predicted output is exactly the
+  kind of answer that ends up wrong.
 - Lines of working go in `.working`, not a column of `.formula` chips.
   `.formula` is a *boxed* chip for a standalone stated rule; stacking
   several reads as unrelated boxes rather than one calculation. Combine

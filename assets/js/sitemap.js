@@ -1451,6 +1451,111 @@ window.SITEMAP = {
      "t": "Intro to Algorithms & Computer Science",
      "c": [
       {
+       "t": "Unit 3 · First Programs",
+       "h": "year10-algorithmics/first-programs/index.html",
+       "u": 1,
+       "c": [
+        {
+         "t": "Lessons",
+         "g": 1,
+         "c": [
+          {
+           "t": "Lesson 1 · What is a program?",
+           "h": "year10-algorithmics/first-programs/deck1.html",
+           "k": "algorithmics"
+          },
+          {
+           "t": "Lesson 2 · Meet marimo",
+           "h": "year10-algorithmics/first-programs/deck2.html",
+           "k": "algorithmics"
+          },
+          {
+           "t": "Lesson 3 · Variables and types",
+           "h": "year10-algorithmics/first-programs/deck3.html",
+           "k": "algorithmics"
+          },
+          {
+           "t": "Lesson 4 · Input, output and strings",
+           "h": "year10-algorithmics/first-programs/deck4.html",
+           "k": "algorithmics"
+          },
+          {
+           "t": "Lesson 5 · Making decisions",
+           "h": "year10-algorithmics/first-programs/deck5.html",
+           "k": "algorithmics"
+          },
+          {
+           "t": "Lesson 6 · Flowcharts and pseudocode",
+           "h": "year10-algorithmics/first-programs/deck6.html",
+           "k": "algorithmics"
+          },
+          {
+           "t": "Lesson 7 · while loops",
+           "h": "year10-algorithmics/first-programs/deck7.html",
+           "k": "algorithmics"
+          },
+          {
+           "t": "Lesson 8 · for loops and range",
+           "h": "year10-algorithmics/first-programs/deck8.html",
+           "k": "algorithmics"
+          },
+          {
+           "t": "Lesson 9 · Tracing tables",
+           "h": "year10-algorithmics/first-programs/deck9.html",
+           "k": "algorithmics"
+          },
+          {
+           "t": "Lesson 10 · Testing",
+           "h": "year10-algorithmics/first-programs/deck10.html",
+           "k": "algorithmics"
+          },
+          {
+           "t": "Lesson 11 · Functions",
+           "h": "year10-algorithmics/first-programs/deck11.html",
+           "k": "algorithmics"
+          },
+          {
+           "t": "Lesson 12 · Lists",
+           "h": "year10-algorithmics/first-programs/deck12.html",
+           "k": "algorithmics"
+          },
+          {
+           "t": "Lesson 13 · Debugging",
+           "h": "year10-algorithmics/first-programs/deck13.html",
+           "k": "algorithmics"
+          },
+          {
+           "t": "Lesson 14 · Rover mission project: decompose and design",
+           "h": "year10-algorithmics/first-programs/deck14.html",
+           "k": "algorithmics"
+          },
+          {
+           "t": "Lesson 15 · Rover mission project: build and test",
+           "h": "year10-algorithmics/first-programs/deck15.html",
+           "k": "algorithmics"
+          },
+          {
+           "t": "Lesson 16 · Rover mission project: finish and evaluate",
+           "h": "year10-algorithmics/first-programs/deck16.html",
+           "k": "algorithmics"
+          }
+         ]
+        },
+        {
+         "t": "Resources",
+         "g": 1,
+         "c": [
+          {
+           "t": "Unit Plan",
+           "h": "year10-algorithmics/first-programs/planner.html",
+           "k": "algorithmics"
+          }
+         ]
+        }
+       ],
+       "k": "algorithmics"
+      },
+      {
        "t": "Unit 1 · Secure Systems",
        "h": "year10-algorithmics/secure-systems/index.html",
        "u": 1,
@@ -1516,13 +1621,68 @@ window.SITEMAP = {
        "k": "algorithmics"
       },
       {
-       "t": "Unit Plan · Unit 2 · Thinking Machines",
-       "h": "year10-algorithmics/thinking-machines/planner.html",
-       "k": "algorithmics"
-      },
-      {
-       "t": "Unit Plan · Unit 3 · First Programs",
-       "h": "year10-algorithmics/first-programs/planner.html",
+       "t": "Unit 2 · Thinking Machines",
+       "h": "year10-algorithmics/thinking-machines/index.html",
+       "u": 1,
+       "c": [
+        {
+         "t": "Lessons",
+         "g": 1,
+         "c": [
+          {
+           "t": "Lesson 1 · From gears to transistors",
+           "h": "year10-algorithmics/thinking-machines/deck1.html",
+           "k": "algorithmics"
+          },
+          {
+           "t": "Lesson 2 · Can machines think?",
+           "h": "year10-algorithmics/thinking-machines/deck2.html",
+           "k": "algorithmics"
+          },
+          {
+           "t": "Lesson 3 · Everything is a number",
+           "h": "year10-algorithmics/thinking-machines/deck3.html",
+           "k": "algorithmics"
+          },
+          {
+           "t": "Lesson 4 · Text and images as numbers",
+           "h": "year10-algorithmics/thinking-machines/deck4.html",
+           "k": "algorithmics"
+          },
+          {
+           "t": "Lesson 5 · Logic and truth tables",
+           "h": "year10-algorithmics/thinking-machines/deck5.html",
+           "k": "algorithmics"
+          },
+          {
+           "t": "Lesson 6 · Logic gates and Boolean algebra",
+           "h": "year10-algorithmics/thinking-machines/deck6.html",
+           "k": "algorithmics"
+          },
+          {
+           "t": "Lesson 7 · Squeezing data",
+           "h": "year10-algorithmics/thinking-machines/deck7.html",
+           "k": "algorithmics"
+          },
+          {
+           "t": "Lesson 8 · Review and CAT 1 preparation",
+           "h": "year10-algorithmics/thinking-machines/deck8.html",
+           "k": "algorithmics"
+          }
+         ]
+        },
+        {
+         "t": "Resources",
+         "g": 1,
+         "c": [
+          {
+           "t": "Unit Plan",
+           "h": "year10-algorithmics/thinking-machines/planner.html",
+           "k": "algorithmics"
+          }
+         ]
+        }
+       ],
        "k": "algorithmics"
       },
       {

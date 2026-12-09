@@ -32,7 +32,7 @@ Fourteen subject folders exist. Five carry content; nine are identical
 | year7-mathematics | **In build** | `whole-numbers` (9 decks: 1C–1I + 2 above-level; 1A and 1B taken down 8 Dec 2026 at George’s request) · `number-patterns` (12 decks: 2A–2J + 2 above-level; 2K left out) |
 | year8-mathematics | Stub | — |
 | year9-mathematics | Stub | — |
-| year10-algorithmics | **In build** — 6 unit plans, all 6 A5 lesson booklets, Unit 1 complete (8 decks) | Intro to Algorithms & CS (2027), Kodie |
+| year10-algorithmics | **In build** — 6 unit plans, all 6 A5 lesson booklets, Units 1–3 complete (32 decks) | Intro to Algorithms & CS (2027), Kodie |
 | year11-algorithmics | Stub | — |
 | year11-specialist | Stub | — |
 | year11-foundation | Stub | — |
@@ -2295,8 +2295,23 @@ re-earn it.
         CLAUDE.md. `secure-systems/questions.js` is the Unit 1 retrieval
         bank (40 questions, five per lesson) used by Lesson 8's quiz slide;
         later units' decks can draw on their own bank the same way.
-  - [ ] Decks for Units 2–6, marimo workbooks for Units 3–6, unit landing
-        pages for Units 2–6.
+  - [x] Unit 2 decks 1–8 and unit page *(done 2026-12-09)*:
+        `thinking-machines/deck1–8.html`, `thinking-machines/index.html`,
+        `thinking-machines/questions.js` (40 questions; Lesson 8's quiz).
+        New shared module `bitcards` (Lesson 3) is in CLAUDE.md. Unit 2's
+        cover moved from Coming soon to the live shelf; planner deck links
+        filled.
+  - [x] Unit 3 decks 1–16 and unit page *(done 2026-12-09)*:
+        `first-programs/deck1–16.html`, `first-programs/index.html`,
+        `first-programs/questions.js` (75 questions, five per lesson 1–15;
+        quizzes open Lesson 9 and Lesson 16). Python on slides uses the
+        new code markup in deck.css (see CLAUDE.md, Deck rules). Every
+        output a slide shows was run in Python. Unit 3's cover moved to the
+        live shelf; planner deck links filled. Lesson 2 asks for the
+        workbook "from the link your teacher gives you": link the marimo
+        workbooks from the decks once they exist.
+  - [ ] Decks for Units 4–6, marimo workbooks for Units 3–6, unit landing
+        pages for Units 4–6.
   - [ ] Units 2–6, CAT papers and rubrics (add Digital Technologies to
         `tools/build-curriculum.py` first, so the rubric builder has the codes).
   - [x] Unhide the root-page card once Unit 1 lessons land *(done 2026-12-09)*.
