@@ -29,3 +29,19 @@ stacked `.frac` spans become MathJax `\(\dfrac{a}{b}\)`; the four figure kinds
 width via `data-w`); the "Compare: two models" slide (its loose reveal becomes
 a question card); and George's own "Textbook pages: Exercise 3A, pp. 147–149"
 line, which becomes the slide-11 start page (checked against the Ch 3 PDF).
+
+**Statistics and Data** (`statistics.json`, ported 9 Dec 2026, no hand edits
+yet): 6 lessons 8A–8F + AL1, AL2 → `year7-mathematics/statistics/`. George's
+titles say "Statistics & Data", so the JSON sets `"src_unit"`. New here:
+figure kinds `dtype`, `dotplot`, `bars`, `linegraph`, `sector` (staged ones
+build with their step list) and `divbar` (his hand-built divided bar), and
+stem-and-leaf tables → `table.tbl.stemleaf` (deck.css). Textbook start pages
+from his "Textbook pages" lines, checked against the Ch 8 PDF.
+
+**Decimals and Percentages** (`decimals.json`, ported 9 Dec 2026, no hand
+edits): 9 lessons 5A–5I → `year7-mathematics/decimals/`. Most decks have
+three I Do | We Do pairs (12 slides). New here: place-value tables →
+`table.tbl.pv` (deck.css), a written sum set straight into a column → a
+`.colcalc` plate, `numberline` figures drawn at 520 px. Fixed on the site:
+5B's hinge marked B (4.34) correct; 4.349 to 2 dp is A, 4.35. George's V1
+file still has the slip.

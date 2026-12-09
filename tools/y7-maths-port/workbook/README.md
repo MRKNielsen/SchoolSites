@@ -74,3 +74,39 @@ edition (the chapter PDFs in George's `Textbook chapters` folder): 1C 17 ·
 2E 85 · 2F 90 · 2G 96 · 2H 102 · 2I 111 · 2J 118. New units: find the
 "Exercise nX" heading in the chapter PDF and use the page number printed on
 that page.
+
+## More books: one unit each (Dec 2026)
+
+`Statistics_and_Data_Workbook_Yr7` (8A–8F, 46 pages),
+`Fractions_and_Percentages_Workbook_Yr7` (3A–3J, 109 pages) and
+`Decimals_and_Percentages_Workbook_Yr7` (5A–5I, 60 pages) are built by the
+same generator with two options:
+
+```bash
+cd year7-mathematics/booklet
+python3 ../../tools/y7-maths-port/workbook/export_figs.py ../.. figs ../statistics/8*_Slides.html
+python3 ../../tools/y7-maths-port/workbook/build_workbook.py Statistics_and_Data_Workbook_Yr7.tex figs \
+  --book "Statistics and Data" --questions statistics \
+  "Statistics and Data|Chapter 8|../statistics/8A_…html,…"
+# xelatex ×3 for the student file and its _Teacher wrapper (gitignored), then:
+python3 ../../tools/y7-maths-port/workbook/verify_numbers.py Statistics_and_Data_Workbook_Yr7_Teacher.pdf ../statistics/8*_Slides.html
+cd .. && python3 ../tools/y7-maths-port/workbook/build_unit_workbook_page.py statistics \
+  booklet/Statistics_and_Data_Workbook_Yr7.pdf "Statistics and Data" 8
+```
+
+- `--book` sets the cover and running head; `--questions NAME` takes the
+  unit review (EXIT, HINGE) and CAT review (QUESTIONS) from
+  `questions_NAME.py`, answers checked at import. Check new questions with
+  `check_repeats.py --questions NAME` (Fractions' small numbers make it noisy:
+  read the hits).
+- Slides are found by place, not number: decks can carry extra teaching
+  slides (Fractions' **Compare** and **Build** slides print as a box titled
+  with the slide's tag, its question card as a We Do).
+- The page is `<unit>/workbook.html` (`build_unit_workbook_page.py`, which
+  also adds the workbook card to the unit page once).
+- The teacher copy prints each hinge question's explanation, so from the
+  unit review on it runs a page longer than the student copy.
+- `verify_numbers.py` misses only figure text: 8E's stem-and-leaf tables
+  (images), and two "Example 16 3¼"-style joins in 3F2 / 3G2.
+- A table set straight into an I Do column (Decimals' place-value tables)
+  is typeset, not exported; a figure's caption prints under its image.

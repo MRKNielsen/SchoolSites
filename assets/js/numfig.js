@@ -19,6 +19,13 @@
         fbars       {bars:[{name,n,k}]}   bars of equal length, one per row
         fnl         {max, den, marks:[[a,b]]}  fraction number line
         fgrid       {cols, rows, a, c, top?, left?}  area model for a product
+        dtype       {}                    data types: categorical / numerical …
+        dotplot     {min, max, data:[…], cap?}
+        bars        {labels, values, cap?}     column graph
+        linegraph   {labels, values, cap?}
+        sector      {parts:[{label, frac}]}    pie with a legend
+        divbar      {parts:[{label, pct}]}     divided bar graph
+      (the statistics kinds take "stages":[…] to group marks into steps)
       Add "staged": true and data-steps-for="#steps" to build the figure
       part by part with its steps.
       data-w="220" draws the figure 220px wide (in a .graph-card.fit, the
@@ -364,9 +371,110 @@
     return svg(280, oy + S + 12, P.join(''));
   }
 
+  /* ---- Statistics and Data unit ---- */
+  function stgN(c, i, inner) { return stg(c, c.stages ? c.stages[i] : i + 1, inner); }
+  function axes(ox, oy, W, maxv, P) {
+    var step = Math.max(1, Math.ceil(maxv / 5));
+    P.push(line(ox, oy, W - 8, oy, 2), line(ox, oy, ox, 22, 2));
+    for (var g = 0; g <= maxv; g += step) {
+      var y = oy - g / maxv * (oy - 34);
+      P.push(line(ox - 4, y, ox, y, 1), t(ox - 8, y + 4, g, { a: 'end', fs: 11, c: MUT }));
+    }
+  }
+  /* dtype {staged?}: data → categorical / numerical → discrete / continuous */
+  function dtype(c) {
+    var P = [], data = [226, 30], cat = [100, 100], num = [344, 100], disc = [270, 170], cont = [394, 170];
+    function box(p, txt, fill) {
+      return '<rect x="' + (p[0] - 52) + '" y="' + (p[1] - 16) + '" width="104" height="32" rx="8" stroke-width="1.8" style="fill:' +
+        (fill || 'var(--card)') + ';stroke:' + TOK.accent + '"/>' + t(p[0], p[1] + 5, txt, { w: 1, fs: 13 });
+    }
+    function ln(a, b) { return line(a[0], a[1] + 16, b[0], b[1] - 16, 1.6, MUT); }
+    P.push(box(data, 'Data', FILL));
+    P.push(stg(c, 1, ln(data, cat) + box(cat, 'Categorical')), stg(c, 1, ln(data, num) + box(num, 'Numerical')),
+           stg(c, 2, ln(num, disc) + box(disc, 'Discrete')), stg(c, 2, ln(num, cont) + box(cont, 'Continuous')));
+    return svg(452, 196, P.join(''));
+  }
+  /* dotplot {min, max, data:[…], cap?, w?, staged?, stages?} */
+  function dotplot(c) {
+    var W = c.w || 360, H = 150, x0 = 28, x1 = W - 18, baseY = 116, counts = {}, P = [];
+    function mx(v) { return x0 + (v - c.min) / (c.max - c.min) * (x1 - x0); }
+    P.push(line(x0, baseY, x1, baseY, 2));
+    for (var v = c.min; v <= c.max; v++) P.push(line(mx(v), baseY - 4, mx(v), baseY + 4, 1.4), t(mx(v), baseY + 18, v, { fs: 12, c: MUT }));
+    c.data.forEach(function (v, i) {
+      counts[v] = (counts[v] || 0) + 1;
+      P.push(stgN(c, i, circ(mx(v), baseY - 11 - (counts[v] - 1) * 15, 7, TOK.accent, 'var(--card)', 1)));
+    });
+    if (c.cap) P.push(t(W / 2, H - 4, c.cap, { fs: 12, c: MUT }));
+    return svg(W, H, P.join(''));
+  }
+  /* bars {labels, values, cap?, w?, staged?, stages?}: column graph */
+  function bars(c) {
+    var v = c.values, n = v.length, maxv = Math.max.apply(null, v), W = c.w || 360, H = 196, ox = 36, oy = 152,
+        gap = (W - ox - 14) / n, bw = gap * 0.6, P = [];
+    axes(ox, oy, W, maxv, P);
+    v.forEach(function (val, i) {
+      var h = val / maxv * (oy - 34), x = ox + gap * i + (gap - bw) / 2, y = oy - h;
+      P.push(stgN(c, i, '<rect x="' + x + '" y="' + y + '" width="' + bw + '" height="' + h + '" style="fill:' + TOK.accent + '"/>' +
+        t(x + bw / 2, oy + 16, c.labels[i], { fs: 11, c: MUT }) + t(x + bw / 2, y - 5, val, { fs: 11, c: ACC, w: 1 })));
+    });
+    if (c.cap) P.push(t(W / 2, H - 3, c.cap, { fs: 12, c: MUT }));
+    return svg(W, H, P.join(''));
+  }
+  /* linegraph {labels, values, cap?, w?, staged?, stages?} */
+  function linegraph(c) {
+    var v = c.values, n = v.length, maxv = Math.max.apply(null, v), W = c.w || 380, H = 196, ox = 40, oy = 152,
+        gx = (W - ox - 16) / (n - 1), P = [];
+    function px(i) { return ox + gx * i; }
+    function py(val) { return oy - val / maxv * (oy - 34); }
+    axes(ox, oy, W, maxv, P);
+    v.forEach(function (_, i) { P.push(t(px(i), oy + 16, c.labels[i], { fs: 11, c: MUT })); });
+    for (var i = 0; i < n; i++) {
+      P.push(stgN(c, i, (i ? line(px(i - 1), py(v[i - 1]), px(i), py(v[i]), 2.4, TOK.accent) : '') +
+        circ(px(i), py(v[i]), 4.5, TOK.accent, TOK.accent, 0)));
+    }
+    if (c.cap) P.push(t(W / 2, H - 3, c.cap, { fs: 12, c: MUT }));
+    return svg(W, H, P.join(''));
+  }
+  /* sector {parts:[{label, frac}], staged?, stages?}: pie with a legend */
+  function sector(c) {
+    var R = 68, cx = 82, cy = 92, W = 270, H = 184, a0 = -90, P = [],
+        cols = [TOK.accent, TOK.warm, 'color-mix(in srgb, var(--accent) 50%, var(--card))',
+                'color-mix(in srgb, var(--accent-warm) 50%, var(--card))', ACC, 'color-mix(in srgb, var(--accent-warm) 60%, var(--ink))'];
+    (c.parts || []).forEach(function (p, i) {
+      var ang = p.frac * 360, a1 = a0 + ang, t0 = a0 * Math.PI / 180, t1 = a1 * Math.PI / 180, col = cols[i % cols.length];
+      var slice = '<path d="M' + cx + ' ' + cy + ' L' + (cx + R * Math.cos(t0)).toFixed(1) + ' ' + (cy + R * Math.sin(t0)).toFixed(1) +
+        ' A' + R + ' ' + R + ' 0 ' + (ang > 180 ? 1 : 0) + ' 1 ' + (cx + R * Math.cos(t1)).toFixed(1) + ' ' + (cy + R * Math.sin(t1)).toFixed(1) +
+        ' Z" stroke-width="2" style="fill:' + col + ';stroke:var(--card)"/>';
+      var ly = 34 + i * 25, leg = '<rect x="' + (W - 120) + '" y="' + (ly - 11) + '" width="14" height="14" rx="3" style="fill:' + col + '"/>' +
+        t(W - 100, ly + 1, p.label + (p.frac ? ' (' + Math.round(p.frac * 100) + '%)' : ''), { a: 'start', fs: 12 });
+      P.push(stgN(c, i, slice + leg)); a0 = a1;
+    });
+    P.push(circ(cx, cy, R, 'none', INK, 1.6));
+    return svg(W, H, P.join(''));
+  }
+
+  /* divbar {parts:[{label, pct}], w?}: one bar split into parts; a part too
+     thin for its label has it underneath */
+  function divbar(c) {
+    var W = c.w || 360, x = 4, bw = W - 8, P = [], low = 0,
+        cols = [TOK.accent, TOK.warm, 'color-mix(in srgb, var(--accent) 50%, var(--card))',
+                'color-mix(in srgb, var(--accent-warm) 50%, var(--card))', ACC];
+    c.parts.forEach(function (p, i) {
+      var w = bw * p.pct / 100, cx = x + w / 2, inside = w >= 60;
+      P.push('<rect x="' + x.toFixed(1) + '" y="4" width="' + w.toFixed(1) + '" height="46" stroke-width="1.5" style="fill:' + cols[i % cols.length] + ';stroke:var(--card)"/>');
+      var ink = (i % cols.length === 2 || i % cols.length === 3) ? INK : 'var(--card)';   /* dark text on the pale parts */
+      if (inside) P.push(t(cx, 24, p.label, { fs: 12, w: 1, c: ink }), t(cx, 41, p.pct + '%', { fs: 12, w: 1, c: ink }));
+      else { low = 1; P.push(line(cx, 50, cx, 60, 1, MUT), t(cx, 74, p.label + ' ' + p.pct + '%', { fs: 12, w: 1, a: x + w > W - 50 ? 'end' : 'middle' })); }
+      x += w;
+    });
+    P.push('<rect x="4" y="4" width="' + bw + '" height="46" rx="4" stroke-width="1.5" style="fill:none;stroke:' + INK + '"/>');
+    return svg(W, low ? 82 : 56, P.join(''));
+  }
+
   var KINDS = { numsys: numsys, numberline: numberline, frainbow: frainbow, hops: hops,
                 farray: farray, frect: frect, frel: frel, seq: seq, ftree: ftree,
-                fbar: fbar, fbars: fbars, fnl: fnl, fgrid: fgrid };
+                fbar: fbar, fbars: fbars, fnl: fnl, fgrid: fgrid,
+                dtype: dtype, dotplot: dotplot, bars: bars, linegraph: linegraph, sector: sector, divbar: divbar };
   document.querySelectorAll('.numfig[data-kind]').forEach(function (el) {
     var fn = KINDS[el.dataset.kind];
     if (!fn) return;

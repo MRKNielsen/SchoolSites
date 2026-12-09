@@ -157,6 +157,71 @@ window.SITEMAP = {
        "k": "maths"
       },
       {
+       "t": "Statistics and Data",
+       "h": "year7-mathematics/statistics/index.html",
+       "u": 1,
+       "c": [
+        {
+         "t": "Lessons",
+         "g": 1,
+         "c": [
+          {
+           "t": "8A — Collecting and Classifying Data",
+           "h": "year7-mathematics/statistics/8A_Collecting_and_Classifying_Data_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "8B — Summarising Data Numerically",
+           "h": "year7-mathematics/statistics/8B_Summarising_Data_Numerically_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "8C — Column Graphs and Dot Plots",
+           "h": "year7-mathematics/statistics/8C_Column_Graphs_and_Dot_Plots_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "8D — Line Graphs",
+           "h": "year7-mathematics/statistics/8D_Line_Graphs_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "8E — Stem-and-Leaf Plots",
+           "h": "year7-mathematics/statistics/8E_Stem_and_Leaf_Plots_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "8F — Sector Graphs and Divided Bar Graphs",
+           "h": "year7-mathematics/statistics/8F_Sector_Graphs_and_Divided_Bar_Graphs_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "AL1 — Samples, Populations and Bias",
+           "h": "year7-mathematics/statistics/AL1_Samples_Populations_and_Bias_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "AL2 — Comparing Data Sets",
+           "h": "year7-mathematics/statistics/AL2_Comparing_Data_Sets_Slides.html",
+           "k": "maths"
+          }
+         ]
+        },
+        {
+         "t": "Resources",
+         "g": 1,
+         "c": [
+          {
+           "t": "Statistics and Data workbook",
+           "h": "year7-mathematics/statistics/workbook.html",
+           "k": "maths"
+          }
+         ]
+        }
+       ],
+       "k": "maths"
+      },
+      {
        "t": "Fractions and Percentages",
        "h": "year7-mathematics/fractions/index.html",
        "u": 1,
@@ -233,6 +298,87 @@ window.SITEMAP = {
           {
            "t": "3J — Finding a Percentage of a Number | Fractions",
            "h": "year7-mathematics/fractions/3J_Finding_a_Percentage_of_a_Number_Slides.html",
+           "k": "maths"
+          }
+         ]
+        },
+        {
+         "t": "Resources",
+         "g": 1,
+         "c": [
+          {
+           "t": "Fractions and Percentages workbook",
+           "h": "year7-mathematics/fractions/workbook.html",
+           "k": "maths"
+          }
+         ]
+        }
+       ],
+       "k": "maths"
+      },
+      {
+       "t": "Decimals and Percentages",
+       "h": "year7-mathematics/decimals/index.html",
+       "u": 1,
+       "c": [
+        {
+         "t": "Lessons",
+         "g": 1,
+         "c": [
+          {
+           "t": "5A — Place Value and Decimals",
+           "h": "year7-mathematics/decimals/5A_Place_Value_and_Decimals_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "5B — Rounding Decimals",
+           "h": "year7-mathematics/decimals/5B_Rounding_Decimals_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "5C — Adding and Subtracting Decimals",
+           "h": "year7-mathematics/decimals/5C_Adding_and_Subtracting_Decimals_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "5D — Multiplying and Dividing by Powers of 10",
+           "h": "year7-mathematics/decimals/5D_Multiplying_and_Dividing_by_Powers_of_10_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "5E — Multiplying Decimals",
+           "h": "year7-mathematics/decimals/5E_Multiplying_Decimals_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "5F — Dividing Decimals",
+           "h": "year7-mathematics/decimals/5F_Dividing_Decimals_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "5G — Decimals and Fractions",
+           "h": "year7-mathematics/decimals/5G_Decimals_and_Fractions_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "5H",
+           "h": "year7-mathematics/decimals/5H_Decimals_and_Percentages_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "5I — Proportions",
+           "h": "year7-mathematics/decimals/5I_Proportions_Slides.html",
+           "k": "maths"
+          }
+         ]
+        },
+        {
+         "t": "Resources",
+         "g": 1,
+         "c": [
+          {
+           "t": "Decimals and Percentages workbook",
+           "h": "year7-mathematics/decimals/workbook.html",
            "k": "maths"
           }
          ]

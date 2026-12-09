@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Export the I Do / We Do figures of the Year 7 Maths decks as PNGs for the workbook.
 
-Every figure on a deck's four I Do | We Do pair slides (slides 5-8) -- each
+Every figure on a deck's teaching slides (slide 5 up to the hinge: I Do | We Do
+pairs, and Fractions' Compare / Build slides) -- each
 .graph-card, and each finished written algorithm (svg.algo) set straight into a
 We Do answer -- is captured in document order as <code>-f<k>.png (k from 1), fully built: every
 staged part showing, no "current step" highlight, answers revealed. The workbook
@@ -52,7 +53,8 @@ async def main():
             await pg.add_style_tag(content=PRINT_CSS)
             await pg.wait_for_timeout(600)
             k = 0
-            for slide in range(4, 8):
+            nsl = await pg.evaluate("document.querySelectorAll('main > section').length")
+            for slide in range(4, nsl - 5):          # every teaching slide: after the warm-up, before the hinge
                 await pg.evaluate("i=>document.dispatchEvent(new CustomEvent('deck:goto',{detail:{slide:i},cancelable:true}))", slide)
                 await pg.wait_for_timeout(250)
                 n = await pg.evaluate(FORCE, slide)
