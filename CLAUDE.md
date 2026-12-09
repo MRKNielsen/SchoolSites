@@ -587,6 +587,21 @@ python3 tools/booklet_images.py year7-science/space/booklet/a5/Space_Lesson_Book
 Images are named `p01.jpg … p99.jpg, p100.jpg …` — the names workbook.js
 asks for — whatever the page count. All five Year 7 booklets have them.
 
+**Solutions copies of the 2027 Year 7 booklets** (Dec 2026, committed beside
+the student copies, as Mr Ramsay's S.S.S A5 ones are): every writing box,
+drawing space and write-in cell filled in red, same boxes on the same pages.
+One engine, one answers file per booklet:
+
+```bash
+python3 tools/make_solutions.py year7-science/science-skills/booklet/solutions-exp.py
+```
+
+The answers file (`solutions-<book>.py`, beside the student `.tex`) anchors
+each answer on the question's own wording, so the build stops if a question
+is reworded, an answer is missing or a box moves page; read the docstring of
+`tools/make_solutions.py` for the format. Build the student copy (and its
+`.abx`) first. The S.S.S A5 books keep their own `make_solutions_a5.py`.
+
 `B` was free in both deck.js (arrows, space, R, M, 1–9) and sitenav.js
 (N, Escape). Not yet done: outlining the exact box on the page — that
 needs the booklet to record each box's position, which comes with the A5

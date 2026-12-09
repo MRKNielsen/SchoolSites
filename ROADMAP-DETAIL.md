@@ -32,7 +32,7 @@ Fourteen subject folders exist. Five carry content; nine are identical
 | year7-mathematics | **In build** | `whole-numbers` (9 decks: 1C–1I + 2 above-level; 1A and 1B taken down 8 Dec 2026 at George’s request) · `number-patterns` (12 decks: 2A–2J + 2 above-level; 2K left out) |
 | year8-mathematics | Stub | — |
 | year9-mathematics | Stub | — |
-| year10-algorithmics | **In build** — 6 unit plans, all 6 A5 lesson booklets, Unit 1 Lesson 1 deck | Intro to Algorithms & CS (2027), Kodie |
+| year10-algorithmics | **In build** — 6 unit plans, all 6 A5 lesson booklets, Unit 1 complete (8 decks) | Intro to Algorithms & CS (2027), Kodie |
 | year11-algorithmics | Stub | — |
 | year11-specialist | Stub | — |
 | year11-foundation | Stub | — |
@@ -2264,11 +2264,19 @@ re-earn it.
         `python3 tools/year10_planner_pages.py` then
         `node tools/build-planners.js` (needs each booklet's `.aux`).
   - [ ] Teacher answer copies of the six booklets (keys are in place).
-  - [ ] Decks 1.2 onwards, marimo workbooks for Units 3–6, unit landing
+  - [x] Unit 1 decks 1–8 *(done 2026-12-09)*: `secure-systems/deck1–8.html`,
+        every task slide with a booklet view checked against the PDF, a
+        check-and-correct slide per lesson, and the unit page's contents
+        (Weeks 1–2) and planner linked. Two new optional modules,
+        `cipherwheel` (Lessons 2–3) and `hashdemo` (Lesson 4), are in
+        CLAUDE.md. `secure-systems/questions.js` is the Unit 1 retrieval
+        bank (40 questions, five per lesson) used by Lesson 8's quiz slide;
+        later units' decks can draw on their own bank the same way.
+  - [ ] Decks for Units 2–6, marimo workbooks for Units 3–6, unit landing
         pages for Units 2–6.
   - [ ] Units 2–6, CAT papers and rubrics (add Digital Technologies to
         `tools/build-curriculum.py` first, so the rubric builder has the codes).
-  - [ ] Unhide the root-page card once Unit 1 lessons land.
+  - [x] Unhide the root-page card once Unit 1 lessons land *(done 2026-12-09)*.
 - [ ] **Year 11 Applied Computing content → `year11-applied-computing`.
       L** Scaffold landed 3 Sep 2026 (see Part 1); the frame, outlines
       and PSM reference are done. Outstanding, in teaching order:

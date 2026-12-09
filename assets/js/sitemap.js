@@ -1178,6 +1178,11 @@ window.SITEMAP = {
            "t": "Lesson 7 · Threat modelling the outpost",
            "h": "year10-algorithmics/secure-systems/deck7.html",
            "k": "algorithmics"
+          },
+          {
+           "t": "Lesson 8 · Privacy and your digital footprint",
+           "h": "year10-algorithmics/secure-systems/deck8.html",
+           "k": "algorithmics"
           }
          ]
         },
