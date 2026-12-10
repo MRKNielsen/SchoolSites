@@ -1066,9 +1066,9 @@ Three components exist for index pages specifically:
   over the art's blank top band. Every Y7 maths lesson deck's slide 11 (You Do,
   textbook questions) gives the **page the exercise starts on** in its lede
   and box label (EMVC7 3rd ed. printed pages; list in
-  tools/y7-maths-port/workbook/README.md) — new decks must too. Whole Numbers' art (added Dec 2026) has no blank
-  band, so its wrapper is `.cover-art.on-art`: the title sits on a paper
-  label instead. Ask for new covers with an empty top band. Covers live in `year7-mathematics/covers/` (1024w JPEG +
+  tools/y7-maths-port/workbook/README.md) — new decks must too. Art with no blank top band would take
+  `.cover-art.on-art` (the title on a paper label); none does now — Whole
+  Numbers' art was replaced on 10 Dec 2026 with one that has the band. Ask for new covers with an empty top band. Covers live in `year7-mathematics/covers/` (1024w JPEG +
   480w copy, converted from George's PNGs). On a narrow card (two to a row on
   a phone) the chip drops under the description — an `@container` rule in
   course.css, for every shelf.

@@ -35,7 +35,7 @@ thing (Dec 2026: every review question was checked this way).
 python3 tools/y7-maths-port/workbook/export_figs.py . year7-mathematics/booklet/figs <decks…>
 # 2. the .tex (decks in lesson order; one "Unit|Chapter n|deck,deck,…" per unit)
 cd year7-mathematics/booklet
-python3 ../../tools/y7-maths-port/workbook/build_workbook.py Whole_Numbers_Number_Patterns_Workbook_Yr7.tex figs \
+python3 ../../tools/y7-maths-port/workbook/build_workbook.py Whole_Numbers_Number_Patterns_Workbook_Yr7.tex figs --wedo-space 0.5 --ps-space 0.5 \
   "Whole Numbers|Chapter 1|../whole-numbers/1C_…html,…" "Number Patterns|Chapter 2|../number-patterns/2A_…html,…"
 # 3. xelatex three times for each copy, from a scratch copy of booklet/
 xelatex Whole_Numbers_Number_Patterns_Workbook_Yr7.tex          # ×3
@@ -45,6 +45,12 @@ python3 ../../tools/y7-maths-port/workbook/verify_numbers.py Whole_Numbers_Numbe
 # 5. refresh the page numbers on year7-mathematics/workbook.html
 cd .. && python3 ../tools/y7-maths-port/workbook/build_workbook_page.py
 ```
+
+`--wedo-space 0.5` halves the We Do working space in this book only (George, 10 Dec
+2026: 3.1 → 1.55 cm, 5.6 → 2.8 cm where the answer is a column algorithm; the
+teacher copy shrinks those answer figures to fit). 127 → 108 pages. `--ps-space 0.5` does the
+same for the problem-solving boxes (3.6 → 1.8 cm); each lesson starts on a new
+page, so the page count stays at 108.
 
 `verify_numbers.py` reports 9 numbers as missing: they are drawn inside figures
 (1D's column sum, the 2I/2J tables), which are images. Anything else it reports

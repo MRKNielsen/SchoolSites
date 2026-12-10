@@ -19,7 +19,7 @@ Answers sit in the student copy as \\ans{...}, which prints nothing; the teacher
 wrapper defines \\teacheranswers first, and every answer prints in red inside
 the space a student writes in.
 
-  python3 build_workbook.py OUT.tex FIGDIR [--book "Title"] [--questions NAME] UNIT_SPEC [UNIT_SPEC ...]
+  python3 build_workbook.py OUT.tex FIGDIR [--book "Title"] [--questions NAME] [--wedo-space 0.5] [--ps-space 0.5] UNIT_SPEC [UNIT_SPEC ...]
   UNIT_SPEC = "Unit name|Chapter n|deck.html,deck.html,..."
   --book       the book's title (cover, running head); default "Whole Numbers & Number Patterns"
   --questions  NAME: review and CAT questions from questions_NAME.py (EXIT, HINGE,
@@ -40,6 +40,8 @@ def opt(name, default):
     return default
 BOOK = opt('--book', 'Whole Numbers & Number Patterns')
 QNAME = opt('--questions', None)
+WEDO = float(opt('--wedo-space', '1'))   # scale the We Do working space (Whole Numbers & Number Patterns: 0.5)
+PSSP = float(opt('--ps-space', '1'))     # and the problem-solving space (3.6 cm; Whole Numbers & Number Patterns: 0.5)
 OUT, FIGDIR, SPECS = args[0], args[1], args[2:]
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 if QNAME:
@@ -151,14 +153,14 @@ def fig_width(el, path=None):
     return None
 
 # ---------------------------------------------------------------- one lesson
-def answer_tex(a, figs):
+def answer_tex(a, figs, maxh='4.4cm'):
     """a We Do / quick-fire answer: its figure (if any) then its words"""
     if a is None: return ''
     out = []
     for f in a.select('svg.algo, .graph-card'):
         if f.name == 'svg' and f.find_parent(class_='graph-card'):
             continue
-        out.append(figs.next(fig_width(f)).replace(r'\fig{', r'\fig[4.4cm]{', 1))
+        out.append(figs.next(fig_width(f)).replace(r'\fig{', r'\fig[%s]{' % maxh, 1))
     # the figure's own text is in the image: drop it from the words
     for s in a.select('svg'): s.decompose()
     words = T(a, skip=('graph-card',))
@@ -312,7 +314,9 @@ def lesson(path, num, of, unit, figs_log):
             w(r'\begin{wedo}')
             for q in qs:
                 a = q.select_one('.a')
-                w(r'\wedoq{%s}{%s}{%s}' % (T(q.select_one('.q')), answer_tex(a, figs), '5.6cm' if has_figure(a) else '3.1cm'))
+                h = round((5.6 if has_figure(a) else 3.1) * WEDO, 2)   # before answer_tex, which drops the svgs
+                maxh = '4.4cm' if WEDO == 1 else '%gcm' % round(min(4.4, h - 0.9), 2)
+                w(r'\wedoq{%s}{%s}{%gcm}' % (T(q.select_one('.q')), answer_tex(a, figs, maxh), h))
             w(r'\end{wedo}')
         if split:
             for tb in s.find_all('div', class_='box', recursive=False):
@@ -416,6 +420,9 @@ for spec in SPECS:
 body_parts.append(cat_review(units))
 
 pre = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'workbook_preamble.tex'), encoding='utf-8').read()
+if PSSP != 1:
+    assert pre.count('3.6cm') == 2
+    pre = pre.replace('3.6cm', '%gcm' % round(3.6 * PSSP, 2))
 open(OUT, 'w', encoding='utf-8', newline='\n').write(
     pre.replace('%%BOOK%%', esc(BOOK)).replace('%%COVERTITLE%%', esc(BOOK).replace(' \\& ', '\\par \\& '))
     + '\n\\begin{document}\n\\coverpage\n\\tableofcontents\n' + '\n'.join(body_parts) + '\n\\end{document}\n')
