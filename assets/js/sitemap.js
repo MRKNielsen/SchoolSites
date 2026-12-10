@@ -387,6 +387,71 @@ window.SITEMAP = {
        "k": "maths"
       },
       {
+       "t": "Directed Numbers",
+       "h": "year7-mathematics/directed-numbers/index.html",
+       "u": 1,
+       "c": [
+        {
+         "t": "Lessons",
+         "g": 1,
+         "c": [
+          {
+           "t": "6A — Introduction to Integers",
+           "h": "year7-mathematics/directed-numbers/6A_Introduction_to_Integers_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "6B — Adding & Subtracting Positive Integers",
+           "h": "year7-mathematics/directed-numbers/6B_Adding_and_Subtracting_Positive_Integers_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "6C — Adding & Subtracting Negative Integers",
+           "h": "year7-mathematics/directed-numbers/6C_Adding_and_Subtracting_Negative_Integers_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "6D — Multiplying & Dividing Integers",
+           "h": "year7-mathematics/directed-numbers/6D_Multiplying_and_Dividing_Integers_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "6E — Order of Operations with Integers",
+           "h": "year7-mathematics/directed-numbers/6E_Order_of_Operations_with_Integers_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "6EF — Order of Operations & Substitution",
+           "h": "year7-mathematics/directed-numbers/6EF_Order_of_Operations_and_Substitution_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "AL1 — Rational and Irrational Numbers",
+           "h": "year7-mathematics/directed-numbers/AL1_Rational_and_Irrational_Numbers_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "AL2 — Surds and Factorials",
+           "h": "year7-mathematics/directed-numbers/AL2_Surds_and_Factorials_Slides.html",
+           "k": "maths"
+          }
+         ]
+        },
+        {
+         "t": "Resources",
+         "g": 1,
+         "c": [
+          {
+           "t": "Directed Numbers workbook",
+           "h": "year7-mathematics/directed-numbers/workbook.html",
+           "k": "maths"
+          }
+         ]
+        }
+       ],
+       "k": "maths"
+      },
+      {
        "t": "Algebra",
        "h": "year7-mathematics/algebra/index.html",
        "u": 1,
@@ -2278,6 +2343,75 @@ window.SITEMAP = {
           {
            "t": "5H — Functions and modelling",
            "h": "year11-methods/chapter-5/5H_Functions_and_Modelling_Slides.html",
+           "k": "methods"
+          }
+         ]
+        }
+       ],
+       "k": "methods"
+      },
+      {
+       "t": "Chapter 6 · Polynomials",
+       "h": "year11-methods/chapter-6/index.html",
+       "u": 1,
+       "c": [
+        {
+         "t": "Lessons",
+         "g": 1,
+         "c": [
+          {
+           "t": "6A — The language of polynomials",
+           "h": "year11-methods/chapter-6/6A_The_Language_of_Polynomials_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "6B — Division of polynomials",
+           "h": "year11-methods/chapter-6/6B_Division_of_Polynomials_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "6C — Factorising polynomials",
+           "h": "year11-methods/chapter-6/6C_Factorising_Polynomials_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "6D — Solving cubic equations",
+           "h": "year11-methods/chapter-6/6D_Solving_Cubic_Equations_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "6E — Cubic functions of the form a(x − h)³ + k",
+           "h": "year11-methods/chapter-6/6E_Cubic_Functions_a_x_minus_h_cubed_plus_k_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "6F — Graphs of factorised cubic functions",
+           "h": "year11-methods/chapter-6/6F_Graphs_of_Factorised_Cubic_Functions_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "6G — Solving cubic inequalities",
+           "h": "year11-methods/chapter-6/6G_Solving_Cubic_Inequalities_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "6H — Families of cubic polynomial functions",
+           "h": "year11-methods/chapter-6/6H_Families_of_Cubic_Polynomial_Functions_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "6I — Quartic and other polynomial functions",
+           "h": "year11-methods/chapter-6/6I_Quartic_and_Other_Polynomial_Functions_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "6J — Applications of polynomial functions",
+           "h": "year11-methods/chapter-6/6J_Applications_of_Polynomial_Functions_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "6K — The bisection method",
+           "h": "year11-methods/chapter-6/6K_The_Bisection_Method_Slides.html",
            "k": "methods"
           }
          ]

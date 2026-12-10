@@ -87,6 +87,19 @@ def tex(node, skip=()):
             elif 'r' in kc and cur: cur[1] = tex(k, skip).strip()
             elif 'op' in kc and cur: cur[2] = r'{\color{Muted}\small(%s both sides)}' % tex(k, skip).strip()
         return '\\begin{tabular}[t]{@{}r@{\\,}l@{\\quad}l@{}}' + '\\\\'.join('%s & %s & %s' % tuple(r) for r in rows) + '\\end{tabular}'
+    if 'ladder' in cls:     # the order-of-operations ladder: one numbered rung a line
+        out = []
+        for r in node.find_all(class_='rung'):
+            n = r.find(class_='n')
+            out.append(r'\textbf{%s.}\ %s' % (esc(n.get_text(strip=True)) if n else '', ''.join(tex(c, skip) for c in r.children if c is not n).strip()))
+        return r'\par ' + r'\newline '.join(out) + r'\par '
+    if 'cbox' in cls:       # one side of a right / wrong comparison
+        h = node.find('h4')
+        return r'\par{\bfseries\color{%s}%s}\newline %s\par ' % ('Flag' if 'bad' in cls else 'Navy', tex(h, skip).strip() if h else '', ''.join(tex(c, skip) for c in node.children if c is not h).strip())
+    if 'rulebox' in cls:
+        return r'\par{\centering\bfseries %s\par}' % ''.join(tex(c, skip) for c in node.children).strip()
+    if 'intchip' in cls:
+        return r'\fbox{%s}\ ' % ''.join(tex(c, skip) for c in node.children).strip()
     if 'fbox' in cls or ('in' in cls and node.parent is not None and 'house' in node.parent.get('class', [])):
         return r'\fbox{%s}' % ''.join(tex(c, skip) for c in node.children).strip()
     if 'fop' in cls:
@@ -213,8 +226,11 @@ def role(s):
     if 'Hinge question' in h: return 'hinge'
     if 'Required textbook' in h: return 'tb'
     if s.select_one('.box.try'): return 'yd'
+    if 'Exercise' in h and s.select_one('.phase-tag.youdo'): return 'ex'   # set work + its start page (Directed Numbers)
     if 'youdo-ans' in s.get('class', []): return 'ans'
     return ''
+
+TEXTBLOCK = ('vwork', 'solve', 'flow', 'ladder', 'cmpgrid', 'rulebox', 'intchips')
 
 def walk_ido(el, figs, w, qs, code):
     """an I Do column (or a single teaching slide), in document order"""
@@ -228,6 +244,8 @@ def walk_ido(el, figs, w, qs, code):
             w(figs.next(fig_width(ch)) + figcap(ch)); continue
         if 'wexq' in c or 'given' in c:
             w(r'\par\smallskip{\large\bfseries %s\par}\smallskip' % T(ch)); continue
+        if any(k in c for k in TEXTBLOCK):   # working, ladders, comparisons: typeset, not walked
+            w(T(ch) + r'\par'); continue
         if 'box' in c and 'question' in c: w(r'\example{%s}{%s}' % (lbl(ch), body(ch)))
         elif 'box' in c: w(r'\method{%s}{%s}' % (lbl(ch), body(ch)))
         elif 'algo-split' in c:
@@ -245,11 +263,12 @@ def lesson(path, num, of, unit, figs_log):
     code = re.match(r'(\w+?)_', os.path.basename(path)).group(1)
     get = lambda r: S[R.index(r)] if r in R else None
     NUM, LI, HING, YD, TB, EXITS = get('num'), get('li'), get('hinge'), get('yd'), get('tb'), get('exit')
+    EX = get('ex')
     ANS = get('ans') or YD
     SUMM = S[R.index('exit') - 1]
     warm = max(R.index('li'), R.index('num') if NUM else 0) + 1
     WARM, TEACH = S[warm], S[warm + 1:R.index('hinge')]
-    assert LI and HING and (YD or TB) and EXITS, (path, R)
+    assert LI and HING and (YD or TB or EX) and EXITS, (path, R)
     figs = Figs(code)
     title = T(S[0].h1); sub = T(S[0].select_one('.subtitle'))
     L = []
@@ -351,6 +370,9 @@ def lesson(path, num, of, unit, figs_log):
     elif YD is not None and YD.select_one('p.lede'):
         w(r'\Needspace{5\baselineskip}')
         w(wbpart('You Do', T(YD.select_one('p.lede'))))
+    elif EX is not None and EX.select_one('p.lede'):
+        w(r'\Needspace{5\baselineskip}')
+        w(wbpart('You Do', T(EX.select_one('p.lede'))))
 
     # for the reviews
     ex = EXITS

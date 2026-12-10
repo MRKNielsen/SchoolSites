@@ -25,6 +25,8 @@
         linegraph   {labels, values, cap?}
         sector      {parts:[{label, frac}]}    pie with a legend
         divbar      {parts:[{label, pct}]}     divided bar graph
+        intline     integer number line with jumps (Directed Numbers; see below)
+        counters    +/− counters and zero pairs (Directed Numbers)
       (the statistics kinds take "stages":[…] to group marks into steps)
       Add "staged": true and data-steps-for="#steps" to build the figure
       part by part with its steps.
@@ -471,10 +473,77 @@
     return svg(W, low ? 82 : 56, P.join(''));
   }
 
+  /* ---- Directed Numbers figures (Year 7 Ch 6) ----
+     intline   {min, max, width?, ends?:[left, right], highlights?:[{v, c, label?, stage?}],
+                link?:[a, b], start?, startStage?, jumps?:[{from, to, label, dir?:"r"|"l", c?, stage?, dotStage?}],
+                staged?}   integer number line: negatives red, positives blue
+     counters  {plus, minus, cancel?, result?}   +/− counters, zero pairs crossed out */
+  function sgnCol(v) { return v < 0 ? TOK.neg : (v > 0 ? TOK.accent : INK); }
+  function intCol(c) { return { pos: TOK.accent, neg: TOK.neg, ink: INK, green: TOK.pos }[c] || col(c); }
+  function arrowHead(x, y, dx, dy, k, sz) {
+    var L = Math.sqrt(dx * dx + dy * dy) || 1, ux = dx / L, uy = dy / L, s = sz || 9;
+    var bx = x - ux * s, by = y - uy * s, px = -uy * s * 0.55, py = ux * s * 0.55;
+    return '<polygon points="' + x + ',' + y + ' ' + (bx + px) + ',' + (by + py) + ' ' + (bx - px) + ',' + (by - py) + '" style="fill:' + k + '"/>';
+  }
+  function intline(c) {
+    var min = c.min, max = c.max, W = c.width || 820, H = 118;
+    if (c.jumps) H = 156; if (c.ends) H = 150; if (c.highlights) H = 142; if (c.link) H = 152;
+    var padL = 40, padR = 40, y = H - 58, st = (W - padL - padR) / (max - min), P = [];
+    function xf(v) { return padL + (v - min) * st; }
+    var AX = 'var(--ink)';
+    P.push(line(padL - 18, y, W - padR + 18, y, 2.5, AX));
+    P.push(arrowHead(W - padR + 22, y, 1, 0, AX, 10) + arrowHead(padL - 22, y, -1, 0, AX, 10));
+    for (var v = min; v <= max; v++) {
+      var x = xf(v), z = (v === 0);
+      P.push(line(x, y - 7, x, y + 7, z ? 3 : 1.6, z ? INK : AX));
+      P.push('<text x="' + x + '" y="' + (y + 26) + '" font-size="15" text-anchor="middle" font-weight="' + (z ? 800 : 600) + '" style="fill:' + sgnCol(v) + '">' + (v < 0 ? '−' + (-v) : v) + '</text>');
+    }
+    if (c.ends) {
+      P.push(t(xf(min), y + 46, c.ends[0], { fs: 12, c: MUT, a: 'start' }).replace('<text', '<text font-style="italic"'));
+      P.push(t(xf(max), y + 46, c.ends[1], { fs: 12, c: MUT, a: 'end' }).replace('<text', '<text font-style="italic"'));
+    }
+    if (c.start !== undefined) {
+      var xs = xf(c.start);
+      P.push(stg(c, c.startStage || 1, circ(xs, y, 6.5, INK) + t(xs, y + 44, 'start', { fs: 12, c: MUT })));
+    }
+    (c.jumps || []).forEach(function (j, i) {
+      var a = xf(j.from), b = xf(j.to), k = intCol(j.c || (j.dir === 'r' ? 'pos' : (j.dir === 'l' ? 'neg' : 'green'))),
+          cy = y - (34 + i * 4) - 18, mx = (a + b) / 2;
+      P.push(stg(c, j.stage || 1, arcp('M' + a + ',' + (y - 9) + ' Q' + mx + ',' + cy + ' ' + b + ',' + (y - 9), k, 2.6) +
+        arrowHead(b, y - 9, b - mx, (y - 9) - cy, k, 9) + t(mx, cy + 6, j.label, { fs: 15, c: k, w: 1 })));
+      P.push(stg(c, j.dotStage || j.stage || 1, circ(b, y, 6.5, k)));
+    });
+    (c.highlights || []).forEach(function (h) {
+      var x = xf(h.v), k = intCol(h.c);
+      P.push(stg(c, h.stage || 1, circ(x, y, 8, k) + (h.label ? t(x, y - 15, h.label, { fs: 15, c: k, w: 1 }) : '')));
+    });
+    if (c.link) {
+      var a3 = xf(c.link[0]), b3 = xf(c.link[1]), yl = y - 34, W2 = TOK.warm;
+      P.push(stg(c, c.linkStage || 1, '<path d="M' + a3 + ',' + (y - 10) + ' Q' + ((a3 + b3) / 2) + ',' + (yl - 16) + ' ' + b3 + ',' + (y - 10) +
+        '" stroke-width="1.8" stroke-dasharray="4 3" style="fill:none;stroke:' + W2 + '"/>' + t((a3 + b3) / 2, yl - 12, 'opposites', { fs: 12, c: W2, w: 1 })));
+    }
+    return svg(W, H, P.join(''));
+  }
+  function counters(c) {
+    var plus = c.plus || 0, minus = c.minus || 0, cancel = c.cancel || 0, cols = Math.max(plus, minus, 1),
+        r = 17, cw = 2 * r + 12, W = Math.max(cols * cw + 120, 240), H = 150, x0 = 24, yT = 42, yB = 104, P = [];
+    function ctr(cx, cy, type, faded) {
+      var k = type > 0 ? TOK.accent : TOK.neg, op = faded ? ' opacity="0.28"' : '';
+      return '<g' + op + '>' + circ(cx, cy, r, k) + '<text x="' + cx + '" y="' + (cy + 6) + '" font-size="19" font-weight="800" text-anchor="middle" style="fill:var(--card)">' + (type > 0 ? '+' : '−') + '</text></g>';
+    }
+    for (var i = 0; i < plus; i++) P.push(ctr(x0 + r + i * cw, yT, 1, i < cancel));
+    for (var j = 0; j < minus; j++) P.push(ctr(x0 + r + j * cw, yB, -1, j < cancel));
+    for (var k = 0; k < cancel; k++) { var lx = x0 + r + k * cw; P.push(line(lx, yT + r, lx, yB - r, 2, MUT, ' stroke-dasharray="4 3"')); }
+    if (cancel > 0) P.push(t(x0, 20, cancel + ' zero pair' + (cancel > 1 ? 's' : '') + ' cancel', { fs: 12, c: MUT, a: 'start' }));
+    if (c.result) P.push(t(W - 10, (yT + yB) / 2 + 7, c.result, { fs: 22, w: 1, a: 'end' }));
+    return svg(W, H, P.join(''));
+  }
+
   var KINDS = { numsys: numsys, numberline: numberline, frainbow: frainbow, hops: hops,
                 farray: farray, frect: frect, frel: frel, seq: seq, ftree: ftree,
                 fbar: fbar, fbars: fbars, fnl: fnl, fgrid: fgrid,
-                dtype: dtype, dotplot: dotplot, bars: bars, linegraph: linegraph, sector: sector, divbar: divbar };
+                dtype: dtype, dotplot: dotplot, bars: bars, linegraph: linegraph, sector: sector, divbar: divbar,
+                intline: intline, counters: counters };
   document.querySelectorAll('.numfig[data-kind]').forEach(function (el) {
     var fn = KINDS[el.dataset.kind];
     if (!fn) return;

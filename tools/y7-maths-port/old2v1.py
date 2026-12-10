@@ -47,6 +47,34 @@ def tok(c):
         raise ValueError('svg colour %s has no class' % c)
     return HEX[c]
 
+def directed_numbers(deck):
+    """Directed Numbers components -> shared ones (no clash with the site's .chip,
+    table.cmp, .rule): number lines and counters become numfig figures, signs
+    become classes."""
+    import json
+    for el in deck.select('div.nl[data-nl]'):
+        fig = json.loads(el['data-nl'])
+        new = {'class': ['numfig'], 'data-kind': 'intline', 'data-fig': json.dumps(fig, ensure_ascii=False)}
+        if el.has_attr('data-sync'): new['data-steps-for'] = '#' + el['data-sync']
+        el.attrs = new
+    for el in deck.select('div.ct[data-ct]'):
+        el.attrs = {'class': ['numfig'], 'data-kind': 'counters', 'data-fig': el['data-ct']}
+    REN = {('div', 'chips'): 'intchips', ('span', 'chip'): 'intchip', ('div', 'cmp'): 'cmpgrid',
+           ('div', 'rule'): 'rulebox', ('table', 'signgrid'): 'signgrid'}
+    for (tag, c), new in REN.items():
+        for el in deck.find_all(tag, class_=c):
+            el['class'] = [new if k == c else k for k in el['class']]
+    for el in deck.select('.dot'):
+        el['class'] = ['dot'] + [{'n': 'neg', 'p': 'accent', 'z': 'grey'}.get(k, k) for k in el['class'] if k != 'dot']
+    SIGN = {'pos': 'sgn-pos', 'neg': 'sgn-neg', 'r-left': 'c-red', 'r-right': 'c-blue', 'hi': 'c-purple',
+            'plus': 'c-blue', 'minus': 'c-red', 'right': 'ok', 'wrong': 'bad'}
+    for el in deck.find_all(class_=True):
+        if el.name in ('svg',) or 'dot' in el['class'] or el.find_parent('svg'): continue
+        cl = el['class']
+        if 'cbox' in cl or el.name in ('span', 'td', 'b', 'strong', 'em', 'i'):
+            el['class'] = [SIGN.get(k, k) if (k not in ('right', 'wrong') or 'cbox' in cl) else k for k in cl]
+
+
 def convert(path, n):
     s = open(path, encoding='utf-8').read()
     soup = BeautifulSoup(s, 'html.parser')
@@ -132,6 +160,7 @@ def convert(path, n):
     for tr in deck.select('tr.eqhi'):
         del tr['class']
         if tr.has_attr('data-sync'): del tr['data-sync']
+    directed_numbers(deck)
 
     secs = deck.find_all('section', recursive=False)
     # title: lesson pill first, emoji out of pills, h1 without the code
@@ -192,7 +221,8 @@ def convert(path, n):
             exit_slide(sec, soup)
         if h2 and h2.select_one('.phase-tag.youdo') and 'Exercise' in h2t and code in PAGES:
             p = soup.new_tag('p', attrs={'class': 'lede'})
-            p.append(BeautifulSoup('Textbook: Exercise&nbsp;%s starts on <b>page&nbsp;%d</b>.' % (code, PAGES[code]), 'html.parser'))
+            pg = PAGES[code]   # a number, or the whole sentence for a deck that spans two exercises
+            p.append(BeautifulSoup(pg if isinstance(pg, str) else 'Textbook: Exercise&nbsp;%s starts on <b>page&nbsp;%d</b>.' % (code, pg), 'html.parser'))
             h2.insert_after(p)
 
     tag = soup.select_one('.lessontag')

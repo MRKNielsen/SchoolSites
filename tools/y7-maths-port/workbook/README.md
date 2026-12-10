@@ -156,3 +156,13 @@ working (`.vwork`, `.solve`), flow diagrams and worked parts (`.wex`,
 3H, where a graph-card nested in another shifted the figure numbers (the
 book had three wrong pictures; rebuilt).
 
+## Directed Numbers (Dec 2026)
+
+`Directed_Numbers_Workbook_Yr7` (6A–6D, 6EF, 6E; 42 pages), `--book "Directed
+Numbers" --questions directed_numbers`, one unit spec "Directed Numbers|Chapter
+6|6A,6B,6C,6D,6EF,6E" (in that order). These decks keep George's "Exercise 6X"
+set-work slide: role `ex`, whose start-page line becomes the You Do part (the
+set work itself isn't printed). Ladders, right/wrong comparisons and
+written working (`TEXTBLOCK` in build_workbook.py) are typeset, not walked —
+that also put back two flow diagrams the Algebra & Equations book had
+dropped (9D; rebuilt).

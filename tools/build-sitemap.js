@@ -94,6 +94,7 @@ const UNIT_ORDER = {
   "year7-mathematics/statistics": 3,
   "year7-mathematics/fractions": 4,
   "year7-mathematics/decimals": 5,
+  "year7-mathematics/directed-numbers": 6,
   "year7-mathematics/algebra": 7,
   "year7-mathematics/equations": 8,
 };

@@ -64,3 +64,16 @@ are gone; every deck now ends with the textbook table, as in the other units.
 Re-ported again: each deck gained a "You Do · Problem solving" slide before
 the textbook slide (old2v1 turns its two notes into `.box.try` / `.box.answer`).
 
+**Directed Numbers** (`directed-numbers.json`, ported 10 Dec 2026): 6A–6D, 6EF,
+6E and AL1–AL2 → `year7-mathematics/directed-numbers/`. Older template, so
+`old2v1.py` first. George has two order-of-operations decks: Lesson 5 covers
+6E and 6F (its `<title>` says "6E/6F"; copy the source and change it to "6EF"
+before old2v1), Lesson 6 is 6E alone — both are ported, in his order. Start
+pages from the Ch 6 PDF: 6A 358 · 6B 363 · 6C 368 · 6D 373 · 6E 379 · 6F 384
+(a PAGES value may be the whole sentence, for 6EF). The AL decks are already
+V1 and go straight to port_unit. New here (old2v1 `directed_numbers()`):
+George's JS number lines (`.nl[data-nl]`) and counters (`.ct[data-ct]`) →
+numfig kinds `intline` and `counters` (staged with their step lists); his
+`.chips`, `.cmp`, `.rule` → `.intchips`, `.cmpgrid`, `.rulebox` (the site
+already has `.chip`, `table.cmp`, `svg .rule`); sign colours → `.sgn-pos` /
+`.sgn-neg`. Then `fix_directed_numbers.py .` (6EF's h1, the AL eyebrows).

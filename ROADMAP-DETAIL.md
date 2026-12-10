@@ -2083,6 +2083,7 @@ Recap slide to `.exit-slide`) are written down there.
       `10AB_…_No_WWE_Warmup` variant (17 slides, same deck minus the WWE
       slide) — swap it in by re-running the port on that file if wanted.
       Nine decks became thirteen; no inline-styled content is left.
+      **Chapter 6 added 2026-12-10** (11 decks, 6A–6K, V2 sources), same converter.
       **Chapters 4, 5 and 7 added 2026-12-10** (17 decks: 4A, 4B, 4D, 4F,
       Gallery of Graphs; 5A–5H, 5G/5H from the V2 sources; 7A–7D), same family
       and same converter as Chapters 2 and 3; each has an `index.html`.
@@ -2175,8 +2176,13 @@ Recap slide to `.exit-slide`) are written down there.
         for the shared CAT, 102 pages, `questions_algebra_equations.py`,
         page `algebra/workbook.html` (card on both unit pages). Generator
         now reads slide roles; Fractions book rebuilt (3 wrong figures).
-  - [ ] Next units from the same OneDrive folder: Directed Numbers,
-        Geometry, Measurement, Probability. **M each**
+  - [x] **Directed Numbers (Ch 6) → `year7-mathematics/directed-numbers`, with its workbook**
+        *(done 2026-12-10 — George)* 6 decks (6A–6D, 6EF, 6E) + AL1–AL2;
+        number lines and counters as numfig `intline` / `counters`.
+        Workbook 42 pages, `questions_directed_numbers.py`, page
+        `directed-numbers/workbook.html`; teacher copy gitignored.
+  - [ ] Next units from the same OneDrive folder: Geometry, Measurement,
+        Probability. **M each**
   - [ ] Add a `.numfig` / `.colcalc` slide to `styleguide/deck-demo.html`. **S**
 
 ### Tier 3 — LaTeX → HTML conversions (several sessions each)
