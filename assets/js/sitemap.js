@@ -2774,6 +2774,60 @@ window.SITEMAP = {
         }
        ],
        "k": "methods"
+      },
+      {
+       "t": "Chapter 13 · Exponentials and Logarithms",
+       "h": "year11-methods/chapter-13/index.html",
+       "u": 1,
+       "c": [
+        {
+         "t": "Lessons",
+         "g": 1,
+         "c": [
+          {
+           "t": "13A — The index laws",
+           "h": "year11-methods/chapter-13/13A_The_Index_Laws_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "13B — Rational indices",
+           "h": "year11-methods/chapter-13/13B_Rational_Indices_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "13C — Graphs of exponential functions",
+           "h": "year11-methods/chapter-13/13C_Graphs_of_Exponential_Functions_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "13D — Solving exponential equations",
+           "h": "year11-methods/chapter-13/13D_Solving_Exponential_Equations_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "13E — Logarithms",
+           "h": "year11-methods/chapter-13/13E_Logarithms_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "13F — Using logarithms to solve exponential equations",
+           "h": "year11-methods/chapter-13/13F_Using_Logarithms_to_Solve_Exponential_Equations_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "13G — Graphs of logarithm functions",
+           "h": "year11-methods/chapter-13/13G_Graphs_of_Logarithm_Functions_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "13H — Exponential models and applications",
+           "h": "year11-methods/chapter-13/13H_Exponential_Models_and_Applications_Slides.html",
+           "k": "methods"
+          }
+         ]
+        }
+       ],
+       "k": "methods"
       }
      ],
      "h": "year11-methods/index.html",
