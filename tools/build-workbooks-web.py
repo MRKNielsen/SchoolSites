@@ -69,6 +69,17 @@ def export_one(notebook: pathlib.Path, out_dir: pathlib.Path, shared_rel: str,
         # 404 and the link checker is right to say so.
         html = re.sub(r'\s*<link[^>]+rel="manifest"[^>]*>', "", html)
 
+        # The export embeds the exporting machine's marimo settings, and
+        # marimo's default is not to run anything when a notebook opens. In
+        # the browser that leaves every cell unrun and every check box empty
+        # until a student finds Run all, which also does nothing if pressed
+        # before Python has loaded. Always run on open, whoever builds it.
+        n = html.count('"auto_instantiate": false')
+        if n != 1 and '"auto_instantiate": true' not in html:
+            sys.exit(f"{notebook.name}: expected one auto_instantiate setting in the export, found {n}. "
+                     "marimo's export format changed: check how it carries its runtime settings.")
+        html = html.replace('"auto_instantiate": false', '"auto_instantiate": true')
+
         page = out_dir / (notebook.stem.split("-")[0].lower() + ".html")
         out_dir.mkdir(parents=True, exist_ok=True)
         page.write_text(html, encoding="utf-8")

@@ -1775,10 +1775,13 @@ site and replacing `assets/marimo/` in one go.
   (keyboard icon, "Python") under the lesson page; the planner's
   `{{PH:Workbook U.N — …}}` placeholders become links. The nav drawer labels
   `wNN.html` "Workbook U.N" through a rule in `build-sitemap.js`.
-- **Not verified in this container:** anything after Pyodide starts (the
-  CDN is blocked here). The notebooks are tested headless and in the local
-  marimo editor, and every local asset of the exported pages loads. Open
-  one page at school once to confirm.
+- **Checked live on GitHub Pages (10 Dec 2026):** Pyodide loads, the check
+  boxes render, the loop guard stops a never-ending loop with its message,
+  and `input()` shows its typing box. That check also found that nothing ran
+  on open, because the export embeds the builder's marimo settings
+  (`auto_instantiate` is off by default); `build-workbooks-web.py` now
+  forces it on for every page it exports. Not yet tried on the school
+  network.
 
 ## PDFs
 
