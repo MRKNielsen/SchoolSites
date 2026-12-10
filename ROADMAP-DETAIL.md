@@ -32,7 +32,7 @@ Fourteen subject folders exist. Five carry content; nine are identical
 | year7-mathematics | **In build** | `whole-numbers` (9 decks: 1C–1I + 2 above-level; 1A and 1B taken down 8 Dec 2026 at George’s request) · `number-patterns` (12 decks: 2A–2J + 2 above-level; 2K left out) |
 | year8-mathematics | Stub | — |
 | year9-mathematics | Stub | — |
-| year10-algorithmics | **In build** — 6 unit plans, all 6 A5 lesson booklets, Units 1–3 complete (32 decks) | Intro to Algorithms & CS (2027), Kodie |
+| year10-algorithmics | **In build** — 6 unit plans, all 6 A5 lesson booklets, Units 1–6 complete (64 decks) | Intro to Algorithms & CS (2027), Kodie |
 | year11-algorithmics | Stub | — |
 | year11-specialist | Stub | — |
 | year11-foundation | Stub | — |
@@ -2319,8 +2319,42 @@ re-earn it.
         live shelf; planner deck links filled. Lesson 2 asks for the
         workbook "from the link your teacher gives you": link the marimo
         workbooks from the decks once they exist.
-  - [ ] Decks for Units 4–6, marimo workbooks for Units 3–6, unit landing
-        pages for Units 4–6.
+  - [x] Unit 4 decks 1–10 and unit page *(done 2026-12-10)*:
+        `data-structures/deck1–10.html`, `data-structures/index.html`,
+        `data-structures/questions.js` (45 questions, five per lesson
+        1–9; Lesson 10 opens with the quiz). Two new shared modules,
+        `adtsim` (live stack/queue, Lessons 4–6) and `markovsim` (Markov
+        generator, Lessons 8–9), are in CLAUDE.md. Every printed output on
+        the slides was run in Python, so sets and dictionaries print with
+        Python's single quotes. Cover moved to the live shelf; planner
+        deck links filled.
+  - [x] Booklet corrections, Units 3 and 4 *(done 2026-12-10)*. Unit 3:
+        Stretch 2.4 now says *older* Python blamed line 4 (3.10+ says
+        `'(' was never closed` on line 3); Task 11.2 says it prints 20
+        and then `None`; three glossary entries had unclosed quotes. Unit
+        4: Lesson 3's set output in Python's single quotes; Task 10.3 says
+        `biggest` has two bugs. Rebuilt in the container (TeX Live 2023,
+        which reproduces the committed PDFs byte for byte); every `.aux`
+        label is unchanged, so no page number moved. Only the 8 page
+        images that changed were replaced. Decks 3.2 and 4.10 match.
+  - [x] Unit 5 decks 1–11 and unit page *(done 2026-12-10)*:
+        `searching-sorting/deck1–11.html`, `searching-sorting/index.html`,
+        `searching-sorting/questions.js` (50 questions, five per lesson
+        1–10; Lesson 11 opens with the quiz). New shared module `sortsim`
+        (step-through of all five algorithms) is in CLAUDE.md. Every trace,
+        pass list and count on the slides was checked by running the
+        booklet's own code. Cover moved to the live shelf; planner deck
+        links filled.
+  - [x] Unit 6 decks 1–11 and unit page *(done 2026-12-10)*:
+        `networks-graphs/deck1–11.html`, `networks-graphs/index.html`,
+        `networks-graphs/questions.js` (45 questions, five per lesson 1–9;
+        Lesson 10 opens with the quiz). New shared module `graphsim` (BFS,
+        DFS and Dijkstra step-through, collapsible tunnels) is in CLAUDE.md.
+        Every trace, route, tree and total on the slides was checked by
+        running the booklet's own code. Cover moved to the live shelf and the
+        Coming soon row removed from the course home; planner deck links
+        filled. No booklet errors found in Unit 6.
+  - [ ] Marimo workbooks for Units 3–6.
   - [ ] Units 2–6, CAT papers and rubrics (add Digital Technologies to
         `tools/build-curriculum.py` first, so the rubric builder has the codes).
   - [x] Unhide the root-page card once Unit 1 lessons land *(done 2026-12-09)*.

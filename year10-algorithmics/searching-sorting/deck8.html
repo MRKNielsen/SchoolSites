@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 8 &middot; Testing algorithms | Unit 5 &middot; Searching &amp; Sorting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=Outfit:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/deck.css">
+<link rel="stylesheet" href="../../assets/css/workbook.css">
+<script src="../../assets/js/workbook.js"></script>
+<link rel="stylesheet" href="../../assets/css/sitenav.css">
+<script src="../../assets/js/sitenav.js" defer></script>
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/icons/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<meta name="theme-color" content="#24576f">
+</head>
+<body class="deck-page theme-algorithmics workbook wb-algorithmics">
+
+<div class="progress"></div>
+<div class="lessontag">Unit 5 &middot; Lesson 8</div>
+<a class="homebtn" href="index.html">&#8962; Unit home</a>
+
+<main class="deck" data-booklet="booklet/Searching_Sorting_Booklet_Yr10.tex" data-booklet-pages="booklet/pages/">
+
+  <section class="slide title-slide active" data-menu="Title">
+    <p class="eyebrow">Intro to Algorithms &amp; Computer Science <b>&middot;</b> Unit 5</p>
+    <h1>Testing algorithms</h1>
+    <p class="subtitle">The edge cases that break sorts and searches.</p>
+    <div class="head-meta">
+      <span class="pill">Five lists for every sort</span>
+      <span class="pill">Searches</span>
+      <span class="pill">Automatic testing</span>
+    </div>
+    <p class="slide-foot">Unit 5 &middot; Searching &amp; Sorting &middot; Outpost Kepler, Mission 5</p>
+    <p class="start-hint">Press <span class="key">&rarr;</span> to begin.</p>
+    <img class="title-cover" src="../covers/searching-sorting-480.jpg" alt="">
+  </section>
+
+  <section class="slide" data-menu="Starter — the bug">
+    <p class="eyebrow">Starter &middot; from last lesson</p>
+    <h2>Quick recall</h2>
+    <div class="cols">
+      <div>
+    <pre class="code"><span>count ← 0</span><span><b>For</b> i <b>from</b> 0 <b>To</b> length(L) - 1 <b>Do</b></span><span>  <b>If</b> L[i] &gt; 10 <b>Do</b></span><span>    count ← 0</span><span><b>Return</b> count</span></pre>
+      </div>
+      <div>
+        <div class="qcard">
+          <p class="q">Why does it always return 0?</p>
+          <p class="a">Line 4 sets count <b>back to 0</b> instead of adding one. Fix: <b>count &larr; count + 1</b>.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+        <div class="qcard">
+          <p class="q">Which list would show the bug first?</p>
+          <p class="a">Any list with an item over 10 &mdash; e.g. [12]: expected 1, actual 0.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-menu="Learning intentions">
+    <p class="eyebrow">Today</p>
+    <h2>Learning intentions and success criteria</h2>
+    <div class="cols">
+      <div>
+        <div class="box key">
+          <span class="lbl">We are learning to</span>
+          <ul>
+            <li>test sorts and searches on edge cases: empty, one item, already sorted, reversed, duplicates</li>
+            <li>explain what each case can reveal</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="box defn">
+          <span class="lbl">I can</span>
+          <ul>
+            <li>design a test set that would catch a broken sort</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-menu="Key vocabulary">
+    <p class="eyebrow">Part A &middot; copy into your booklet</p>
+    <h2>Key vocabulary</h2>
+    <p>Copy each meaning into your key vocabulary table. The first is done for you in the booklet.</p>
+    <ol class="steps" id="u5d8vocab">
+      <li><span class="stepno">1</span> <b>Edge case</b> &mdash; an unusual input at the limit of what the algorithm handles.</li>
+      <li><span class="stepno">2</span> <b>Empty list</b> &mdash; a list with no items.</li>
+      <li><span class="stepno">3</span> <b>Duplicate</b> &mdash; a value that appears more than once.</li>
+      <li><span class="stepno">4</span> <b>Reversed</b> &mdash; in the opposite order to the one wanted.</li>
+      <li><span class="stepno">5</span> <b>Index error</b> &mdash; trying to use a list position that doesn't exist.</li>
+    </ol>
+    <button class="reveal-btn" data-target="#u5d8vocab">Show the next word</button>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="vocab:8">58</span> &middot; Part A</span></button>
+  </section>
+
+  <section class="slide" data-menu="Five lists to test every sort">
+    <p class="eyebrow">Part B &middot; key knowledge</p>
+    <h2>Five lists to test every sort</h2>
+    <table class="tbl">
+      <thead><tr><th>Case</th><th>Example</th><th>Can reveal</th></tr></thead>
+      <tbody>
+        <tr><td>Empty</td><td><code>[]</code></td><td>loops or indexes that assume an item</td></tr>
+        <tr><td>One item</td><td><code>[7]</code></td><td>off-by-one loop limits</td></tr>
+        <tr><td>Already sorted</td><td><code>[1, 2, 3, 4]</code></td><td>wasted work; the early stop</td></tr>
+        <tr><td>Reversed</td><td><code>[4, 3, 2, 1]</code></td><td>the worst case</td></tr>
+        <tr><td>Duplicates</td><td><code>[3, 1, 3, 1]</code></td><td><code>&lt;</code> where <code>&lt;=</code> was meant</td></tr>
+      </tbody>
+    </table>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="sub:8.1">60</span> &middot; §8.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="For searches, also test">
+    <p class="eyebrow">Part B &middot; key knowledge</p>
+    <h2>For searches, also test</h2>
+    <div class="cols">
+      <div>
+        <ul>
+          <li>the target <b>first</b></li>
+          <li>the target <b>last</b></li>
+          <li>the target <b>missing</b></li>
+          <li>for binary search, a target <b>smaller</b> than everything, and <b>bigger</b> than everything</li>
+        </ul>
+      </div>
+      <div>
+        <div class="box key">
+          <span class="lbl">Why the ends?</span>
+          <p>Bugs live at <b>boundaries</b> &mdash; Unit 3's lesson again. The first and last items are where loop limits go wrong.</p>
+        </div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="sub:8.2">60</span> &middot; §8.2</span></button>
+  </section>
+
+  <section class="slide" data-menu="I do — an empty list breaks it">
+    <p class="eyebrow">Part C &middot; worked example</p>
+    <h2><span class="phase-tag ido">I do</span> An empty list breaks it</h2>
+    <div class="cols">
+      <div>
+    <pre class="code"><span><b>def</b> smallest(L):</span><span>    best = L[0]</span><span>    <b>for</b> x <b>in</b> L:</span><span>        <b>if</b> x &lt; best:</span><span>            best = x</span><span>    <b>return</b> best</span></pre>
+    <pre class="code out frag"><span>IndexError: list index out of range</span></pre>
+      </div>
+      <div>
+    <ol class="steps" id="u5d8ido">
+      <li><span class="stepno">1</span> Typical, sorted, reversed and duplicate lists all <b>work</b>.</li>
+      <li><span class="stepno">2</span> But <code>smallest([])</code> crashes on line 2: there is no <code>L[0]</code>.</li>
+      <li><span class="stepno">3</span> <b>Fix:</b> check first &mdash; <code>if len(L) == 0: return None</code>.</li>
+      <li class="ans"><span class="stepno">&#10003;</span> Only the edge case found it. Four &ldquo;normal&rdquo; tests passing proved nothing about this one.</li>
+    </ol>
+    <button class="reveal-btn" data-target="#u5d8ido">Work it through</button>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="wex:8">61</span> &middot; Part C</span></button>
+  </section>
+
+  <section class="slide" data-menu="We do — together">
+    <p class="eyebrow">Part C &middot; together</p>
+    <h2><span class="phase-tag wedo">We do</span> <code>low &lt; high</code></h2>
+    <div class="cols">
+      <div>
+    <pre class="code"><span><b>while</b> low &lt; high:      <i># should be &lt;=</i></span><span>    mid = (low + high) // 2</span><span>    ...</span></pre>
+    <p>Which edge case would show the bug?</p>
+      </div>
+      <div>
+        <div class="box question">
+          <span class="lbl">Answer</span>
+          <p>Which test catches it?</p>
+          <button class="reveal-btn" data-answer="#u5d8wd">Show answer</button>
+          <div class="a" id="u5d8wd"><span class="lbl-a">Answer</span>A <b>one-item list</b>: search <code>[7]</code> for 7. low and high are both 0, so <code>low &lt; high</code> is false straight away and it returns &minus;1 &mdash; though 7 is there. Searching for the <b>last</b> item also fails. Searching for the first or the middle item passes, so a typical test misses it.</div>
+        </div>
+
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="wd:8.1">61</span> &middot; We do 8.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="You do — practice">
+    <p class="eyebrow">Part D &middot; on your own</p>
+    <h2><span class="phase-tag youdo">You do</span> Practice</h2>
+    <div class="cols">
+      <div>
+        <ol>
+          <li><b>Task 8.1</b> &mdash; plan tests for <code>insertion_sort</code></li>
+          <li><b>Task 8.2</b> &mdash; five tests for a binary search</li>
+          <li><b>Task 8.3</b> &mdash; a sort that loops for ever on duplicates</li>
+        </ol>
+      </div>
+      <div>
+        <div class="box hint">
+          <span class="lbl">Stretch 8.4</span>
+          <p>Write <code>is_sorted(L)</code> and explain how you would use it to test a sort on hundreds of random lists automatically.</p>
+        </div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="prac:8">62</span> &middot; Part D</span></button>
+  </section>
+
+  <section class="slide" data-menu="Mission check — Tasks 8.1 and 8.2">
+    <p class="eyebrow">Mission check</p>
+    <h2>Check and correct</h2>
+    <div class="cols">
+      <div>
+    <table class="tbl">
+      <thead><tr><th>Case</th><th>Input</th><th>Expected</th></tr></thead>
+      <tbody>
+        <tr><td>Typical</td><td>[5, 2, 9, 1]</td><td>[1, 2, 5, 9]</td></tr>
+        <tr class="frag"><td>Empty</td><td><b>[]</b></td><td><b>[]</b></td></tr>
+        <tr class="frag"><td>One item</td><td><b>[7]</b></td><td><b>[7]</b></td></tr>
+        <tr class="frag"><td>Reversed</td><td><b>[4, 3, 2, 1]</b></td><td><b>[1, 2, 3, 4]</b></td></tr>
+        <tr class="frag"><td>Duplicates</td><td><b>[3, 1, 3, 1]</b></td><td><b>[1, 1, 3, 3]</b></td></tr>
+      </tbody>
+    </table>
+      </div>
+      <div>
+        <p><code>[10, 20, 30, 40, 50]</code></p>
+    <table class="tbl">
+      <thead><tr><th>Target</th><th>Why</th><th>Expected</th></tr></thead>
+      <tbody>
+        <tr><td>10</td><td>first</td><td>0</td></tr>
+        <tr class="frag"><td>50</td><td>last</td><td>4</td></tr>
+        <tr class="frag"><td>30</td><td>middle</td><td>2</td></tr>
+        <tr class="frag"><td>5</td><td>smaller than all</td><td>&minus;1</td></tr>
+        <tr class="frag"><td>55</td><td>bigger than all</td><td>&minus;1</td></tr>
+        <tr class="frag"><td>25</td><td>missing, in between</td><td>&minus;1</td></tr>
+      </tbody>
+    </table>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="task:8.1">62</span> &middot; Task 8.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="Mission check — Task 8.3 and Stretch 8.4">
+    <p class="eyebrow">Mission check</p>
+    <h2>Looping for ever, and testing automatically</h2>
+    <div class="cols">
+      <div>
+        <div class="box question">
+          <span class="lbl">Task 8.3</span>
+          <p>Loops for ever only on duplicates: why?</p>
+          <button class="reveal-btn" data-answer="#u5d8t3">Show answer</button>
+          <div class="a" id="u5d8t3"><span class="lbl-a">Answer</span>Probably a comparison with <code>&gt;=</code> where <code>&gt;</code> was meant. Two equal items then count as &ldquo;out of order&rdquo;, so they are swapped back and forth for ever and the <code>swapped</code> flag never stays False.</div>
+        </div>
+
+      </div>
+      <div>
+        <p><b>Stretch 8.4</b></p>
+    <pre class="code"><span><b>def</b> is_sorted(L):</span><span>    <b>for</b> i <b>in</b> range(len(L) - 1):</span><span>        <b>if</b> L[i] &gt; L[i + 1]:</span><span>            <b>return</b> <b>False</b></span><span>    <b>return</b> <b>True</b></span></pre>
+    <p class="frag">Make hundreds of random lists with <code>random</code>, sort each, and check <code>is_sorted</code> &mdash; and that it holds the same items as Python's <code>sorted(L)</code>. A computer can run 500 tests faster than you can write one.</p>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="task:8.3">63</span> &middot; Task 8.3</span></button>
+  </section>
+
+  <section class="slide exit-slide" data-menu="Exit ticket">
+    <div class="exit-wrap">
+      <p class="eyebrow">Exit ticket</p>
+      <h1>Before you go&hellip;</h1>
+      <ol>
+        <li>Name the five lists you would test any sort with, and what each could reveal.</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<div class="keyhint"><span class="key">&rarr;</span> reveals then advances &middot; <span class="key">&larr;</span> back &middot; <span class="key">M</span> menu &middot; <span class="key">R</span> reveal &middot; <span class="key">B</span> booklet page &middot; <span class="key">N</span> site nav</div>
+<div class="chrome">
+  <button class="navbtn menubtn" aria-label="Slide menu">&#9776;</button>
+  <button class="navbtn" data-nav="prev" aria-label="Previous slide">&larr;</button>
+  <span class="counter"></span>
+  <button class="navbtn" data-nav="next" aria-label="Next slide">&rarr;</button>
+</div>
+<div class="slidemenu" hidden>
+  <button class="menuclose" aria-label="Close menu">&times;</button>
+  <h2>Lesson 8 &mdash; slide overview</h2>
+  <div class="menugrid"></div>
+</div>
+
+<script src="../../assets/js/deck.js" defer></script>
+</body>
+</html>

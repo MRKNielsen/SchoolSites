@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 9 &middot; Markov text generator, part 2 | Unit 4 &middot; Data Structures</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=Outfit:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/deck.css">
+<link rel="stylesheet" href="../../assets/css/markovsim.css">
+<link rel="stylesheet" href="../../assets/css/workbook.css">
+<script src="../../assets/js/workbook.js"></script>
+<link rel="stylesheet" href="../../assets/css/sitenav.css">
+<script src="../../assets/js/sitenav.js" defer></script>
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/icons/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<meta name="theme-color" content="#24576f">
+</head>
+<body class="deck-page theme-algorithmics workbook wb-algorithmics">
+
+<div class="progress"></div>
+<div class="lessontag">Unit 4 &middot; Lesson 9</div>
+<a class="homebtn" href="index.html">&#8962; Unit home</a>
+
+<main class="deck" data-booklet="booklet/Data_Structures_Booklet_Yr10.tex" data-booklet-pages="booklet/pages/">
+
+  <section class="slide title-slide active" data-menu="Title">
+    <p class="eyebrow">Intro to Algorithms &amp; Computer Science <b>&middot;</b> Unit 4</p>
+    <h1>Markov text generator, part 2</h1>
+    <p class="subtitle">Writing new text, and comparing it with a chatbot.</p>
+    <div class="head-meta">
+      <span class="pill">Generating</span>
+      <span class="pill">Dead ends</span>
+      <span class="pill">Markov and chatbots</span>
+    </div>
+    <p class="slide-foot">Unit 4 &middot; Data Structures &middot; Outpost Kepler, Mission 4</p>
+    <p class="start-hint">Press <span class="key">&rarr;</span> to begin.</p>
+    <img class="title-cover" src="../covers/data-structures-480.jpg" alt="">
+  </section>
+
+  <section class="slide" data-menu="Starter — the table">
+    <p class="eyebrow">Starter &middot; from last lesson</p>
+    <h2>Quick recall</h2>
+    <div class="cols">
+      <div>
+        <p><i>dust storm coming dust storm over</i></p>
+        <div class="qcard">
+          <p class="q">Its next-word table?</p>
+          <p class="a">dust &rarr; [storm, storm] &middot; storm &rarr; [coming, over] &middot; coming &rarr; [dust]</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+
+      </div>
+      <div>
+        <div class="qcard">
+          <p class="q">Why has &ldquo;over&rdquo; no row?</p>
+          <p class="a">It is the last word: nothing ever followed it.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+        <div class="qcard">
+          <p class="q">After &ldquo;dust&rdquo;, the chance of &ldquo;storm&rdquo;?</p>
+          <p class="a"><b>2 in 2</b>: certain.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-menu="Learning intentions">
+    <p class="eyebrow">Today</p>
+    <h2>Learning intentions and success criteria</h2>
+    <div class="cols">
+      <div>
+        <div class="box key">
+          <span class="lbl">We are learning to</span>
+          <ul>
+            <li>generate text from the next-word dictionary</li>
+            <li>compare a Markov generator with a chatbot and evaluate both</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="box defn">
+          <span class="lbl">I can</span>
+          <ul>
+            <li>generate new chatter and explain one way a chatbot is like my generator and one way it is different</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-menu="Key vocabulary">
+    <p class="eyebrow">Part A &middot; copy into your booklet</p>
+    <h2>Key vocabulary</h2>
+    <p>Copy each meaning into your key vocabulary table. The first is done for you in the booklet.</p>
+    <ol class="steps" id="u4d9vocab">
+      <li><span class="stepno">1</span> <b>Random choice</b> &mdash; picking one item from a list with every item equally likely.</li>
+      <li><span class="stepno">2</span> <b>Generate</b> &mdash; produce new output from a model.</li>
+      <li><span class="stepno">3</span> <b>Dead end</b> &mdash; a word with no next words, where generation must stop.</li>
+      <li><span class="stepno">4</span> <b>Seed word</b> &mdash; the word generation starts from.</li>
+      <li><span class="stepno">5</span> <b>Evaluate</b> &mdash; judge how well a solution meets its purpose, using evidence.</li>
+    </ol>
+    <button class="reveal-btn" data-target="#u4d9vocab">Show the next word</button>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="vocab:9">69</span> &middot; Part A</span></button>
+  </section>
+
+  <section class="slide" data-menu="Generating">
+    <p class="eyebrow">Part B &middot; key knowledge</p>
+    <h2>Generating</h2>
+    <div class="cols">
+      <div>
+    <pre class="code"><span><b>import</b> random</span><span>word = <u>"the"</u></span><span>out = [word]</span><span><b>for</b> step <b>in</b> range(8):</span><span>    <b>if</b> word <b>not</b> <b>in</b> nxt:</span><span>        <b>break</b></span><span>    word = random.choice(nxt[word])</span><span>    out.append(word)</span><span>print(<u>" "</u>.join(out))</span></pre>
+      </div>
+      <div>
+        <ul>
+          <li><code>random.choice</code> picks one item from a list, each equally likely &mdash; so repeats in the list make a word <b>more</b> likely.</li>
+          <li><code>break</code> leaves the loop early, at a <b>dead end</b>.</li>
+          <li><code>" ".join(out)</code> glues the list into one string, with spaces.</li>
+        </ul>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="sub:9.1">71</span> &middot; §9.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="Markov and chatbots">
+    <p class="eyebrow">Part B &middot; key knowledge</p>
+    <h2>Markov and chatbots</h2>
+    <div class="cols">
+      <div>
+        <p>A chatbot <b>also</b> predicts the next word. But it looks at thousands of words of context, and learned from enormous amounts of text.</p>
+        <p>A Markov chain looks at <b>one</b> word and remembers only its corpus.</p>
+      </div>
+      <div>
+        <div class="box key">
+          <span class="lbl">From Unit 2</span>
+          <p>Both produce text by <b>prediction</b>, not understanding &mdash; the Chinese Room. The output can sound right and still be false.</p>
+        </div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="sub:9.2">71</span> &middot; §9.2</span></button>
+  </section>
+
+  <section class="slide" data-menu="I do — one possible run">
+    <p class="eyebrow">Part C &middot; worked example</p>
+    <h2><span class="phase-tag ido">I do</span> One possible run</h2>
+    <div class="cols">
+      <div>
+        <table class="tbl">
+          <thead><tr><th>Key</th><th>Value</th></tr></thead>
+          <tbody><tr><td>the</td><td>[rover, dome, rover]</td></tr><tr><td>rover</td><td>[saw, stopped]</td></tr><tr><td>saw</td><td>[the]</td></tr><tr><td>dome</td><td>[and]</td></tr><tr><td>and</td><td>[the]</td></tr></tbody>
+        </table>
+      </div>
+      <div>
+    <ol class="steps" id="u4d9ido">
+      <li><span class="stepno">1</span> Seed <b>the</b> &rarr; choose from rover, dome, rover: <b>rover</b></li>
+      <li><span class="stepno">2</span> rover &rarr; saw or stopped: <b>saw</b> &rarr; the &rarr; <b>dome</b> &rarr; and &rarr; the &rarr; <b>rover</b></li>
+      <li><span class="stepno">3</span> rover &rarr; <b>stopped</b>, which has no row: a <b>dead end</b>.</li>
+      <li class="ans"><span class="stepno">&#10003;</span> <i>the rover saw the dome and the rover stopped</i> &mdash; the original, by chance. Another run might give <i>the rover stopped</i>.</li>
+    </ol>
+    <button class="reveal-btn" data-target="#u4d9ido">Work it through</button>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="wex:9">72</span> &middot; Part C</span></button>
+  </section>
+
+  <section class="slide" data-menu="See it run">
+    <p class="eyebrow">Part C &middot; see it work</p>
+    <h2>Run it as many times as you like</h2>
+    <div class="markovsim" data-corpus="the rover saw the dome and the rover stopped" data-seed="the" data-edit="on"></div>
+    <p class="figcap">Press <b>Again</b> and <b>Run</b> a few times. Then paste in some real radio chatter.</p>
+  </section>
+
+  <section class="slide" data-menu="We do — together">
+    <p class="eyebrow">Part C &middot; together</p>
+    <h2><span class="phase-tag wedo">We do</span> Together</h2>
+    <div class="cols">
+      <div>
+        <div class="qcard">
+          <p class="q">(a) Using the same table, a different output from &ldquo;the&rdquo;.</p>
+          <p class="a">e.g. <i>the rover stopped</i>, or <i>the dome and the rover saw the dome and</i> &mdash; any path that follows the table.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+
+      </div>
+      <div>
+        <div class="qcard">
+          <p class="q">(b) Can it ever write a word that wasn't in its corpus?</p>
+          <p class="a"><b>No.</b> Every word it writes is chosen from a list in its table, and every list was filled from the corpus.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="wd:9.1">72</span> &middot; We do 9.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="You do — practice">
+    <p class="eyebrow">Part D &middot; on your own</p>
+    <h2><span class="phase-tag youdo">You do</span> Practice</h2>
+    <div class="cols">
+      <div>
+        <ol>
+          <li><b>Task 9.1</b> &mdash; two outputs from &ldquo;ice&rdquo;</li>
+          <li><b>Task 9.2</b> &mdash; Markov versus chatbot</li>
+          <li><b>Task 9.3</b> &mdash; evaluate it for the daily report</li>
+        </ol>
+      </div>
+      <div>
+        <div class="box hint">
+          <span class="lbl">Stretch 9.4</span>
+          <p>How would you change the generator so it always ends at a full stop, rather than after a fixed number of words?</p>
+        </div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="prac:9">74</span> &middot; Part D</span></button>
+  </section>
+
+  <section class="slide" data-menu="Mission check — Tasks 9.1 and 9.2">
+    <p class="eyebrow">Mission check</p>
+    <h2>Check and correct</h2>
+    <div class="cols">
+      <div>
+        <div class="box question">
+          <span class="lbl">Task 9.1</span>
+          <p>Two outputs from &ldquo;ice&rdquo;, at most 6 words.</p>
+          <button class="reveal-btn" data-answer="#u4d9t1">Show answer</button>
+          <div class="a" id="u4d9t1"><span class="lbl-a">Answer</span>e.g. <i>ice is soft</i> (stops at the dead end) &middot; <i>ice is cold and dust is</i> &middot; <i>ice is hard and ice is</i>. Check yours follows the table at every step.</div>
+        </div>
+
+      </div>
+      <div>
+    <table class="tbl">
+      <thead><tr><th>Feature</th><th>Markov generator</th><th>Chatbot</th></tr></thead>
+      <tbody>
+        <tr><td>Context used</td><td>one word</td><td>thousands of words</td></tr>
+        <tr class="frag"><td>Training text</td><td><b>one small corpus</b></td><td><b>enormous amounts of text</b></td></tr>
+        <tr class="frag"><td>Can it be wrong?</td><td><b>yes &mdash; nonsense, no facts</b></td><td><b>yes &mdash; confident but false</b></td></tr>
+        <tr class="frag"><td>Does it understand?</td><td><b>no: it predicts</b></td><td><b>no: it predicts</b></td></tr>
+      </tbody>
+    </table>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="task:9.1">74</span> &middot; Task 9.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="Mission check — Task 9.3 and Stretch 9.4">
+    <p class="eyebrow">Mission check</p>
+    <h2>Evaluate, and ending at a full stop</h2>
+    <div class="cols">
+      <div>
+        <div class="box question">
+          <span class="lbl">Task 9.3</span>
+          <p>One strength and one weakness for the daily report, with evidence.</p>
+          <button class="reveal-btn" data-answer="#u4d9t3">What to listen for</button>
+          <div class="a" id="u4d9t3"><span class="lbl-a">What we're listening for</span><b>Strength:</b> it writes in the outpost's own words, because it only uses words from past reports. <b>Weakness:</b> it chooses at random, with no link to today's data &mdash; it could write &ldquo;oxygen is low&rdquo; on a day it isn't. A report has to be <b>true</b>.</div>
+        </div>
+
+      </div>
+      <div>
+        <div class="box question">
+          <span class="lbl">Stretch 9.4</span>
+          <p>Always end at a full stop.</p>
+          <button class="reveal-btn" data-answer="#u4d9x4">Show answer</button>
+          <div class="a" id="u4d9x4"><span class="lbl-a">Answer</span>Keep the full stop as part of a word (or as its own word) when splitting. Replace the <code>for</code> loop with a <code>while</code> loop that keeps going <b>until the word chosen ends with &ldquo;.&rdquo;</b> &mdash; with a safety limit, in case it never reaches one.</div>
+        </div>
+
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="task:9.3">75</span> &middot; Task 9.3</span></button>
+  </section>
+
+  <section class="slide exit-slide" data-menu="Exit ticket">
+    <div class="exit-wrap">
+      <p class="eyebrow">Exit ticket</p>
+      <h1>Before you go&hellip;</h1>
+      <ol>
+        <li>Does the generator understand the chatter it writes? Explain, using the Chinese Room from Unit 2.</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<div class="keyhint"><span class="key">&rarr;</span> reveals then advances &middot; <span class="key">&larr;</span> back &middot; <span class="key">M</span> menu &middot; <span class="key">R</span> reveal &middot; <span class="key">B</span> booklet page &middot; <span class="key">N</span> site nav</div>
+<div class="chrome">
+  <button class="navbtn menubtn" aria-label="Slide menu">&#9776;</button>
+  <button class="navbtn" data-nav="prev" aria-label="Previous slide">&larr;</button>
+  <span class="counter"></span>
+  <button class="navbtn" data-nav="next" aria-label="Next slide">&rarr;</button>
+</div>
+<div class="slidemenu" hidden>
+  <button class="menuclose" aria-label="Close menu">&times;</button>
+  <h2>Lesson 9 &mdash; slide overview</h2>
+  <div class="menugrid"></div>
+</div>
+
+<script src="../../assets/js/deck.js" defer></script>
+<script src="../../assets/js/markovsim.js" defer></script>
+</body>
+</html>

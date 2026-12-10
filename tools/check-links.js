@@ -37,7 +37,10 @@ const ALL = process.argv.includes("--all");
 const SKIP_DIRS = new Set([".git", ".github", "node_modules"]);
 /* Third-party exports ship their own asset trees and are regenerated
    wholesale; they are not ours to fix. Same list as add-sitenav.js. */
-const SKIP_PATH = ALL ? [] : [/\/workbooks\//];
+// *.tmpl.html is an unbuilt deck template: its asset paths are written for
+// the unit folder a deck is generated into, not for where the template sits
+// (build-sitemap.js skips it for the same reason).
+const SKIP_PATH = ALL ? [] : [/\/workbooks\//, /\.tmpl\.html$/];
 
 /* attribute -> which elements it names a file on */
 const REFS = [

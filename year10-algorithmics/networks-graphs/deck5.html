@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 5 &middot; Depth-first search | Unit 6 &middot; Networks &amp; Graphs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=Outfit:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/deck.css">
+<link rel="stylesheet" href="../../assets/css/graphsim.css">
+<link rel="stylesheet" href="../../assets/css/workbook.css">
+<script src="../../assets/js/workbook.js"></script>
+<link rel="stylesheet" href="../../assets/css/sitenav.css">
+<script src="../../assets/js/sitenav.js" defer></script>
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/icons/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<meta name="theme-color" content="#24576f">
+</head>
+<body class="deck-page theme-algorithmics workbook wb-algorithmics">
+
+<div class="progress"></div>
+<div class="lessontag">Unit 6 &middot; Lesson 5</div>
+<a class="homebtn" href="index.html">&#8962; Unit home</a>
+
+<main class="deck" data-booklet="booklet/Networks_Graphs_Booklet_Yr10.tex" data-booklet-pages="booklet/pages/">
+
+  <section class="slide title-slide active" data-menu="Title">
+    <p class="eyebrow">Intro to Algorithms &amp; Computer Science <b>&middot;</b> Unit 6</p>
+    <h1>Depth-first search</h1>
+    <p class="subtitle">Going deep, with a stack.</p>
+    <div class="head-meta">
+      <span class="pill">The idea</span>
+      <span class="pill">The stack</span>
+      <span class="pill">BFS versus DFS</span>
+    </div>
+    <p class="slide-foot">Unit 6 &middot; Networks &amp; Graphs &middot; Outpost Kepler, Mission 6</p>
+    <p class="start-hint">Press <span class="key">&rarr;</span> to begin.</p>
+    <img class="title-cover" src="../covers/networks-graphs-480.jpg" alt="">
+  </section>
+
+  <section class="slide" data-menu="Starter — BFS from L">
+    <p class="eyebrow">Starter &middot; from last lesson</p>
+    <h2>Quick recall</h2>
+    <div class="cols">
+      <div>
+        <div class="graph-card">
+<svg viewBox="0 0 425 310" role="img" aria-label="The outpost graph: domes G, F, P, H, L, M; tunnels G–F, G–H, H–L, H–M, L–M, L–F, F–P, M–P"><line x1="40.0" y1="198.1" x2="83.1" y2="40.0" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><line x1="40.0" y1="198.1" x2="169.4" y2="155.0" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><line x1="169.4" y1="155.0" x2="270.0" y2="126.2" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><line x1="169.4" y1="155.0" x2="255.6" y2="270.0" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><line x1="270.0" y1="126.2" x2="255.6" y2="270.0" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><line x1="270.0" y1="126.2" x2="83.1" y2="40.0" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><line x1="83.1" y1="40.0" x2="385.0" y2="40.0" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><line x1="255.6" y1="270.0" x2="385.0" y2="40.0" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><circle cx="40.0" cy="198.1" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="40.0" y="205.1" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">G</text><circle cx="83.1" cy="40.0" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="83.1" y="47.0" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">F</text><circle cx="385.0" cy="40.0" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="385.0" y="47.0" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">P</text><circle cx="169.4" cy="155.0" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="169.4" y="162.0" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">H</text><circle cx="270.0" cy="126.2" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="270.0" y="133.2" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">L</text><circle cx="255.6" cy="270.0" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="255.6" y="277.0" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">M</text></svg>
+        </div>
+      </div>
+      <div>
+        <div class="box question">
+          <span class="lbl">BFS from L</span>
+          <p>The order, with the queue.</p>
+          <button class="reveal-btn" data-answer="#u6d5st">Show answer</button>
+          <div class="a" id="u6d5st"><span class="lbl-a">Answer</span>Visit L &rarr; queue F, H, M. Visit F &rarr; add G, P: queue H, M, G, P. Then H, M, G, P add nothing new.<br><b>Order: L, F, H, M, G, P</b></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-menu="Learning intentions">
+    <p class="eyebrow">Today</p>
+    <h2>Learning intentions and success criteria</h2>
+    <div class="cols">
+      <div>
+        <div class="box key">
+          <span class="lbl">We are learning to</span>
+          <ul>
+            <li>trace DFS, showing the stack at each step</li>
+            <li>compare BFS and DFS orders on the same graph</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="box defn">
+          <span class="lbl">I can</span>
+          <ul>
+            <li>trace DFS with the stack written out and explain how its order differs from BFS</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-menu="Key vocabulary">
+    <p class="eyebrow">Part A &middot; copy into your booklet</p>
+    <h2>Key vocabulary</h2>
+    <p>Copy each meaning into your key vocabulary table. The first is done for you in the booklet.</p>
+    <ol class="steps" id="u6d5vocab">
+      <li><span class="stepno">1</span> <b>Depth-first search</b> &mdash; a traversal that follows one path as far as it can, then backtracks.</li>
+      <li><span class="stepno">2</span> <b>Backtrack</b> &mdash; go back to the last vertex that still has an unvisited neighbour.</li>
+      <li><span class="stepno">3</span> <b>Stack</b> &mdash; an ADT where the last item added is the first removed (LIFO).</li>
+      <li><span class="stepno">4</span> <b>Dead end</b> &mdash; a vertex with no unvisited neighbours.</li>
+    </ol>
+    <button class="reveal-btn" data-target="#u6d5vocab">Show the next word</button>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="vocab:5">42</span> &middot; Part A</span></button>
+  </section>
+
+  <section class="slide" data-menu="The idea">
+    <p class="eyebrow">Part B &middot; key knowledge</p>
+    <h2>Go deep, then backtrack</h2>
+    <div class="cols">
+      <div>
+    <pre class="code"><span><b>Algorithm</b> DFS(graph, start)</span><span>  visited ← {start}; output start</span><span>  stack ← [start]</span><span>  <b>While</b> stack is <b>not</b> empty <b>Do</b></span><span>    v ← peek(stack)</span><span>    <b>If</b> v has an unvisited neighbour <b>Do</b></span><span>      n ← first unvisited neighbour of v</span><span>      add n to visited; output n</span><span>      push(stack, n)</span><span>    <b>Else</b></span><span>      pop(stack)   <i>// backtrack</i></span></pre>
+      </div>
+      <div>
+        <p>From the current dome, go to its <b>first unvisited neighbour</b> (alphabetically), and keep going.</p>
+        <p class="frag">At a <b>dead end</b>, backtrack to the last dome with an unvisited neighbour. The <b>stack</b> holds the path you came along, so you can backtrack.</p>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="sub:5.1">44</span> &middot; §5.1–5.2</span></button>
+  </section>
+
+  <section class="slide" data-menu="I do — DFS from H">
+    <p class="eyebrow">Part C &middot; worked example</p>
+    <h2><span class="phase-tag ido">I do</span> DFS from H</h2>
+    <div class="cols">
+      <div>
+    <div class="graphsim" data-graph="outpost" data-algo="dfs" data-start="H"></div>
+    <p class="figcap">Step through it: watch the stack grow, then empty.</p>
+      </div>
+      <div>
+    <table class="tbl">
+      <thead><tr><th>At</th><th>Action</th><th>Stack (bottom to top)</th></tr></thead>
+      <tbody>
+        <tr><td>H</td><td>visit G</td><td>H, G</td></tr>
+        <tr class="frag"><td>G</td><td>visit F</td><td>H, G, F</td></tr>
+        <tr class="frag"><td>F</td><td>visit L</td><td>H, G, F, L</td></tr>
+        <tr class="frag"><td>L</td><td>visit M</td><td>H, G, F, L, M</td></tr>
+        <tr class="frag"><td>M</td><td>visit P</td><td>H, G, F, L, M, P</td></tr>
+        <tr class="frag"><td>P</td><td>dead end: pop</td><td>&hellip; then everything pops</td></tr>
+      </tbody>
+    </table>
+    <p class="frag"><b>Order:</b> H, G, F, L, M, P &mdash; compare BFS from H: H, G, L, M, F, P.</p>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="wex:5">45</span> &middot; Part C</span></button>
+  </section>
+
+  <section class="slide" data-menu="We do — DFS from P">
+    <p class="eyebrow">Part C &middot; together</p>
+    <h2><span class="phase-tag wedo">We do</span> DFS from P</h2>
+    <div class="cols">
+      <div>
+        <div class="graph-card">
+<svg viewBox="0 0 425 310" role="img" aria-label="The outpost graph: domes G, F, P, H, L, M; tunnels G–F, G–H, H–L, H–M, L–M, L–F, F–P, M–P"><line x1="40.0" y1="198.1" x2="83.1" y2="40.0" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><line x1="40.0" y1="198.1" x2="169.4" y2="155.0" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><line x1="169.4" y1="155.0" x2="270.0" y2="126.2" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><line x1="169.4" y1="155.0" x2="255.6" y2="270.0" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><line x1="270.0" y1="126.2" x2="255.6" y2="270.0" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><line x1="270.0" y1="126.2" x2="83.1" y2="40.0" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><line x1="83.1" y1="40.0" x2="385.0" y2="40.0" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><line x1="255.6" y1="270.0" x2="385.0" y2="40.0" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><circle cx="40.0" cy="198.1" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="40.0" y="205.1" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">G</text><circle cx="83.1" cy="40.0" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="83.1" y="47.0" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">F</text><circle cx="385.0" cy="40.0" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="385.0" y="47.0" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">P</text><circle cx="169.4" cy="155.0" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="169.4" y="162.0" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">H</text><circle cx="270.0" cy="126.2" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="270.0" y="133.2" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">L</text><circle cx="255.6" cy="270.0" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="255.6" y="277.0" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">M</text></svg>
+        </div>
+    <p>Trace it first, then check.</p>
+      </div>
+      <div>
+        <div class="box question">
+          <span class="lbl">Answer</span>
+          <p>DFS from P: the order.</p>
+          <button class="reveal-btn" data-answer="#u6d5wd">Show answer</button>
+          <div class="a" id="u6d5wd"><span class="lbl-a">Answer</span><b>P, F, G, H, L, M</b><br>P &rarr; F &rarr; G &rarr; H &rarr; L &rarr; M, then M is a dead end and everything pops.</div>
+        </div>
+    <div class="graphsim" data-graph="outpost" data-algo="dfs" data-start="P" data-pick="off"></div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="wd:5.1">45</span> &middot; We do 5.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="You do — practice">
+    <p class="eyebrow">Part D &middot; on your own</p>
+    <h2><span class="phase-tag youdo">You do</span> Practice</h2>
+    <div class="cols">
+      <div>
+        <ol>
+          <li><b>Task 5.1</b> &mdash; trace DFS from G</li>
+          <li><b>Task 5.2</b> &mdash; BFS and DFS from G, compared</li>
+          <li><b>Task 5.3</b> &mdash; mapping a cave: BFS or DFS?</li>
+        </ol>
+      </div>
+      <div>
+        <div class="box hint">
+          <span class="lbl">Stretch 5.4</span>
+          <p>DFS can be written in a few lines with recursion. Write it in Python, and explain what plays the part of the stack.</p>
+        </div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="prac:5">46</span> &middot; Part D</span></button>
+  </section>
+
+  <section class="slide" data-menu="Mission check — Task 5.1">
+    <p class="eyebrow">Mission check</p>
+    <h2>Task 5.1 &mdash; DFS from G</h2>
+    <div class="cols">
+      <div>
+    <table class="tbl">
+      <thead><tr><th>At</th><th>Action</th><th>Stack (bottom to top)</th></tr></thead>
+      <tbody>
+        <tr><td>G</td><td>visit F</td><td>G, F</td></tr>
+        <tr class="frag"><td><b>F</b></td><td><b>visit L</b></td><td><b>G, F, L</b></td></tr>
+        <tr class="frag"><td><b>L</b></td><td><b>visit H</b></td><td><b>G, F, L, H</b></td></tr>
+        <tr class="frag"><td><b>H</b></td><td><b>visit M</b></td><td><b>G, F, L, H, M</b></td></tr>
+        <tr class="frag"><td><b>M</b></td><td><b>visit P</b></td><td><b>G, F, L, H, M, P</b></td></tr>
+        <tr class="frag"><td><b>P</b></td><td><b>dead end: pop</b></td><td><b>&hellip; then everything pops</b></td></tr>
+      </tbody>
+    </table>
+    <p class="figcap">At L, the neighbours are F, H and M: F is visited, so H is first.</p>
+      </div>
+      <div>
+    <div class="graphsim" data-graph="outpost" data-algo="dfs" data-start="G" data-pick="off"></div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="task:5.1">46</span> &middot; Task 5.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="Mission check — Tasks 5.2–5.4">
+    <p class="eyebrow">Mission check</p>
+    <h2>BFS versus DFS, caves, and recursion</h2>
+    <div class="cols">
+      <div>
+        <div class="box question">
+          <span class="lbl">Task 5.2</span>
+          <p>BFS and DFS from G.</p>
+          <button class="reveal-btn" data-answer="#u6d5t2">Show answer</button>
+          <div class="a" id="u6d5t2"><span class="lbl-a">Answer</span><b>BFS:</b> G, F, H, L, P, M &mdash; everything 1 tunnel away, then 2.<br><b>DFS:</b> G, F, L, H, M, P &mdash; one long path before turning back.</div>
+        </div>
+        <div class="box question">
+          <span class="lbl">Task 5.3</span>
+          <p>Mapping a cave system: BFS or DFS?</p>
+          <button class="reveal-btn" data-answer="#u6d5t3">What to listen for</button>
+          <div class="a" id="u6d5t3"><span class="lbl-a">What we're listening for</span><b>DFS.</b> The rover follows each passage to its end and backs up, like a maze &mdash; it can't jump between places the way BFS's queue does.</div>
+        </div>
+
+      </div>
+      <div>
+        <p><b>Stretch 5.4</b></p>
+    <pre class="code"><span><b>def</b> dfs(graph, v, visited=<b>None</b>):</span><span>    <b>if</b> visited is <b>None</b>:</span><span>        visited = []</span><span>    visited.append(v)</span><span>    <b>for</b> n <b>in</b> sorted(graph[v]):</span><span>        <b>if</b> n <b>not</b> <b>in</b> visited:</span><span>            dfs(graph, n, visited)</span><span>    <b>return</b> visited</span></pre>
+    <p class="frag">Python's own <b>call stack</b> plays the part of the stack: each call waits until the deeper one returns &mdash; that is the backtrack.</p>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="task:5.2">47</span> &middot; Task 5.2</span></button>
+  </section>
+
+  <section class="slide exit-slide" data-menu="Exit ticket">
+    <div class="exit-wrap">
+      <p class="eyebrow">Exit ticket</p>
+      <h1>Before you go&hellip;</h1>
+      <ol>
+        <li>Write the DFS order from M on the outpost graph. How is it different from BFS from M?</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<div class="keyhint"><span class="key">&rarr;</span> reveals then advances &middot; <span class="key">&larr;</span> back &middot; <span class="key">M</span> menu &middot; <span class="key">R</span> reveal &middot; <span class="key">B</span> booklet page &middot; <span class="key">N</span> site nav</div>
+<div class="chrome">
+  <button class="navbtn menubtn" aria-label="Slide menu">&#9776;</button>
+  <button class="navbtn" data-nav="prev" aria-label="Previous slide">&larr;</button>
+  <span class="counter"></span>
+  <button class="navbtn" data-nav="next" aria-label="Next slide">&rarr;</button>
+</div>
+<div class="slidemenu" hidden>
+  <button class="menuclose" aria-label="Close menu">&times;</button>
+  <h2>Lesson 5 &mdash; slide overview</h2>
+  <div class="menugrid"></div>
+</div>
+
+<script src="../../assets/js/deck.js" defer></script>
+<script src="../../assets/js/graphsim.js" defer></script>
+</body>
+</html>

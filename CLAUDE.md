@@ -425,6 +425,65 @@ Optional modules — link only when a deck uses them:
   `data-controls="off"` for a static figure. Sets `data-nosearch`, since
   its text changes as cards flip. Colours come from tokens; Clear is
   hidden in print. Used in `year10-algorithmics/thinking-machines/deck3.html`.
+- `assets/css/adtsim.css` + `assets/js/adtsim.js` — a live stack or
+  queue for Year 10 Algorithmics Unit 4. Markup is one line,
+  `<div class="adtsim" data-kind="stack"></div>` (or `queue`); the JS
+  builds the structure as flat crates (a stack upright, top at the top;
+  a queue on its side, front on the left), push/pop/peek or
+  enqueue/dequeue/front buttons, the value each operation returned, and
+  a running log of operations to check a trace table against. The crate
+  that leaves next is mustard. Attributes: `data-items="A,B,C"` (what
+  the add button adds, in order; then D1, D2 … or R1, R2 …),
+  `data-start` (contents to begin with), `data-controls="off"`.
+  **Popping or dequeuing an empty one shows an error and doesn't
+  crash** — keep it that way, because the empty-stack case is what the
+  bracket-matching lesson turns on. Used in
+  `year10-algorithmics/data-structures/deck4–6.html`.
+- `assets/css/markovsim.css` + `assets/js/markovsim.js` — a Markov text
+  generator for Unit 4 Lessons 8–9. Markup is one line,
+  `<div class="markovsim" data-corpus="the rover saw the dome …"></div>`;
+  the JS builds the next-word table exactly as the booklet's code does
+  (repeats kept, so common pairs are likelier) and generates from it:
+  *Step* lights the current word's row and boxes the entry chosen, with
+  its chance ("2 in 3"); *Run* goes to the end; *Again* restarts from
+  the seed. A word with no row is a dead end and stops it, as `break`
+  does in the booklet. Attributes: `data-seed`, `data-max` (default
+  12), `data-edit="on"` for a box to type the class's own text into
+  (the table rebuilds as they type), `data-table="off"`. Typing in that
+  box is safe: deck.js, workbook.js and sitenav.js all ignore keys in a
+  textarea.
+- `assets/css/sortsim.css` + `assets/js/sortsim.js` — a step-through
+  of the Unit 5 algorithms for Year 10 Algorithmics. Markup is one line,
+  `<div class="sortsim" data-algo="selection" data-list="29,10,14,37,13"></div>`,
+  with `data-algo` one of `linear`, `binary`, `selection`, `insertion`,
+  `bubble`, and `data-target` for a search (`data-early="off"` turns off
+  bubble sort's early stop). The list is drawn as numbered bars; *Step*
+  and *Back* move one comparison, swap or shift, *Run* plays it, and a
+  line says what just happened ("Is 14 &lt; 29? Yes: smallest is now
+  14."). Binary search shows low, mid and high under the bars and fades
+  the half it rules out; insertion sort lifts the key out and shows the
+  gap. **Every frame is computed in advance by running the algorithm
+  exactly as the booklet's Python does, and its comparison and
+  swap/shift counters were checked against that Python for every list
+  in the booklet** — so a step on the board is a row in the trace
+  table. Keep that true if you change it. Used in
+  `year10-algorithmics/searching-sorting/deck1–6.html` and `deck11.html`.
+- `assets/css/graphsim.css` + `assets/js/graphsim.js` — a graph explorer
+  for Year 10 Algorithmics Unit 6. Markup is one line,
+  `<div class="graphsim" data-graph="outpost" data-algo="bfs" data-start="H"></div>`:
+  `data-graph` is a preset (`outpost`, the booklet's six domes; `review`;
+  `rover`), `data-algo` one of `bfs`, `dfs`, `dijkstra` or `none`.
+  *Step*, *Back*, *Run* and *Reset* walk the search, showing the queue or
+  stack, the visited set, the order and the tree edges; Dijkstra shows
+  each dome's distance so far. Clicking a dome restarts from it
+  (`data-pick="off"` to fix the start); with `data-cut="on"` clicking a
+  tunnel collapses it, the search re-runs on what is left and a line names
+  any dome cut off. `data-weights="on"` labels tunnel lengths. **Neighbours
+  are taken alphabetically, as the booklet's traces do, and every frame was
+  checked against the booklet's Python** (BFS/DFS from each start, Dijkstra
+  from G, the Task 9.1 collapses), so a step on the board is a row of the
+  trace table. Used in `year10-algorithmics/networks-graphs/deck4–6`,
+  `deck9–11`.
 - Slide-jump menu — add `<button class="navbtn menubtn">` inside
   `.chrome` plus a `.slidemenu` overlay containing `.menugrid`, and give
   each slide a `data-menu="…"` title. deck.js builds the contents grid
@@ -669,6 +728,11 @@ other without going back through the index.
   is developed on Windows and served on Linux, so a wrong-case link
   works locally and 404s live. `--all` includes the marimo workbook
   exports, which have nine known-broken `manifest.json` links.
+  `*.tmpl.html` deck templates are skipped (their asset paths are
+  written for the unit folder a deck is generated into), and the
+  injectors skip `tools/test-check.html`, `tools/test-demo.html` and
+  `year7-science/bio-ecosystems/rubric.html`, which are standalone on
+  purpose.
 - Labels come from each page's `<title>`, with the surrounding context
   stripped ("Lesson 4 · Dichotomous Keys | Biodiversity & Ecosystems"
   becomes "Lesson 4 · Dichotomous Keys", because the tree already says

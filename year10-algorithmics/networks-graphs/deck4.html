@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 4 &middot; Breadth-first search | Unit 6 &middot; Networks &amp; Graphs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=Outfit:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/deck.css">
+<link rel="stylesheet" href="../../assets/css/graphsim.css">
+<link rel="stylesheet" href="../../assets/css/workbook.css">
+<script src="../../assets/js/workbook.js"></script>
+<link rel="stylesheet" href="../../assets/css/sitenav.css">
+<script src="../../assets/js/sitenav.js" defer></script>
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/icons/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<meta name="theme-color" content="#24576f">
+</head>
+<body class="deck-page theme-algorithmics workbook wb-algorithmics">
+
+<div class="progress"></div>
+<div class="lessontag">Unit 6 &middot; Lesson 4</div>
+<a class="homebtn" href="index.html">&#8962; Unit home</a>
+
+<main class="deck" data-booklet="booklet/Networks_Graphs_Booklet_Yr10.tex" data-booklet-pages="booklet/pages/">
+
+  <section class="slide title-slide active" data-menu="Title">
+    <p class="eyebrow">Intro to Algorithms &amp; Computer Science <b>&middot;</b> Unit 6</p>
+    <h1>Breadth-first search</h1>
+    <p class="subtitle">Exploring in rings, with a queue.</p>
+    <div class="head-meta">
+      <span class="pill">Traversing</span>
+      <span class="pill">The queue</span>
+      <span class="pill">BFS by hand</span>
+    </div>
+    <p class="slide-foot">Unit 6 &middot; Networks &amp; Graphs &middot; Outpost Kepler, Mission 6</p>
+    <p class="start-hint">Press <span class="key">&rarr;</span> to begin.</p>
+    <img class="title-cover" src="../covers/networks-graphs-480.jpg" alt="">
+  </section>
+
+  <section class="slide" data-menu="Starter — storing a graph">
+    <p class="eyebrow">Starter &middot; from last lesson</p>
+    <h2>Quick recall</h2>
+    <div class="cols">
+      <div>
+    <pre class="code"><span>g = {<u>"A"</u>: [<u>"B"</u>, <u>"C"</u>],</span><span>     <u>"B"</u>: [<u>"A"</u>, <u>"C"</u>],</span><span>     <u>"C"</u>: [<u>"A"</u>, <u>"B"</u>]}</span></pre>
+      </div>
+      <div>
+        <div class="qcard">
+          <p class="q"><code>len(g["A"])</code>?</p>
+          <p class="a"><b>2</b> &mdash; A's degree.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+        <div class="qcard">
+          <p class="q">From Unit 4: a queue is&hellip;</p>
+          <p class="a"><b>First in, first out</b>: join at the back, leave from the front. You'll need it today.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-menu="Learning intentions">
+    <p class="eyebrow">Today</p>
+    <h2>Learning intentions and success criteria</h2>
+    <div class="cols">
+      <div>
+        <div class="box key">
+          <span class="lbl">We are learning to</span>
+          <ul>
+            <li>trace BFS, showing the queue at each step</li>
+            <li>run BFS in code on the outpost graph</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="box defn">
+          <span class="lbl">I can</span>
+          <ul>
+            <li>trace BFS from the hab dome with the queue written out, and run it in code</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-menu="Reading R14">
+    <p class="eyebrow">Part A &middot; before the lesson</p>
+    <h2>Reading R14 &mdash; Exploring a network</h2>
+    <div class="cols">
+      <div>
+        <p>You read this at home. Two minutes with a partner:</p>
+        <ol>
+          <li>Why does BFS find routes with the fewest edges?</li>
+          <li>What is the queue for in BFS, and why is it a queue rather than a stack?</li>
+        </ol>
+      </div>
+      <div>
+        <div class="box hint">
+          <span class="lbl">Didn't read it?</span>
+          <p>Read it now, on the booklet page. Your vocabulary table and key questions are straight after it.</p>
+        </div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="read:4">30</span> &middot; Part A</span></button>
+  </section>
+
+  <section class="slide" data-menu="Key vocabulary — check">
+    <p class="eyebrow">Part B &middot; check and correct</p>
+    <h2>Key vocabulary</h2>
+    <p>Check each meaning against yours. Correct it <b>in another colour</b> &mdash; don't rub anything out.</p>
+    <ol class="steps" id="u6d4vocab">
+      <li><span class="stepno">1</span> <b>Traverse</b> &mdash; visit every vertex of a graph in a systematic order.</li>
+      <li><span class="stepno">2</span> <b>Breadth-first search</b> &mdash; a traversal that visits all vertices one edge away, then two, and so on.</li>
+      <li><span class="stepno">3</span> <b>Visited</b> &mdash; already reached by the search, so not to be added again.</li>
+      <li><span class="stepno">4</span> <b>Queue</b> &mdash; an ADT where the first item added is the first removed (FIFO).</li>
+      <li><span class="stepno">5</span> <b>Start vertex</b> &mdash; the vertex a search begins from.</li>
+    </ol>
+    <button class="reveal-btn" data-target="#u6d4vocab">Show the next word</button>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="vocab:4">32</span> &middot; Part B</span></button>
+  </section>
+
+  <section class="slide" data-menu="Key questions">
+    <p class="eyebrow">Part C &middot; what we start from</p>
+    <h2>Key questions</h2>
+    <div class="cols">
+      <div>
+        <div class="qcard">
+          <p class="q">4.1 Why does a search of the outpost need a system?</p>
+          <p class="a">Wandering, you might <b>miss</b> a dome or check one <b>twice</b>. A system visits every dome exactly once.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+        <div class="qcard">
+          <p class="q">4.2 Why does BFS find routes with the fewest edges?</p>
+          <p class="a">It explores in <b>rings</b>: every dome one tunnel away, then two, then three. So it reaches each dome first by the fewest tunnels.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+
+      </div>
+      <div>
+        <div class="qcard">
+          <p class="q">4.3 What is the queue for, and why a queue?</p>
+          <p class="a">It holds the domes <b>waiting to be checked</b>. First in, first out means the nearer domes, added first, come out first.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+        <div class="qcard">
+          <p class="q">4.4 A job for BFS, and one for DFS?</p>
+          <p class="a"><b>BFS:</b> the fewest steps, e.g. the nearest exit. <b>DFS:</b> exploring every route, like a maze.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="kq:4">34</span> &middot; Part C</span></button>
+  </section>
+
+  <section class="slide" data-menu="The algorithm">
+    <p class="eyebrow">Part D &middot; key knowledge</p>
+    <h2>Breadth-first search</h2>
+    <div class="cols">
+      <div>
+    <pre class="code"><span><b>Algorithm</b> BFS(graph, start)</span><span>  visited ← {start}</span><span>  queue ← [start]</span><span>  <b>While</b> queue is <b>not</b> empty <b>Do</b></span><span>    v ← dequeue(queue)</span><span>    output v</span><span>    <b>Foreach</b> n <b>in</b> neighbours(v) <b>Do</b></span><span>      <b>If</b> n <b>not</b> <b>in</b> visited <b>Do</b></span><span>        add n to visited</span><span>        enqueue(queue, n)</span></pre>
+      </div>
+      <div>
+        <ul>
+          <li><b>Visited</b> stops a dome being added twice.</li>
+          <li>The <b>queue</b> holds domes waiting to be visited.</li>
+        </ul>
+        <div class="box key">
+          <span class="lbl">Alphabetical</span>
+          <p>Take neighbours in <b>alphabetical order</b>, so everyone's trace matches.</p>
+        </div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="sub:4.1">36</span> &middot; §4.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="I do — BFS from H">
+    <p class="eyebrow">Part E &middot; worked example</p>
+    <h2><span class="phase-tag ido">I do</span> BFS from H</h2>
+    <div class="cols">
+      <div>
+    <div class="graphsim" data-graph="outpost" data-algo="bfs" data-start="H"></div>
+    <p class="figcap">Step through it. Click a dome to start somewhere else.</p>
+      </div>
+      <div>
+    <table class="tbl">
+      <thead><tr><th>Visit</th><th>New neighbours</th><th>Queue after</th><th>Visited</th></tr></thead>
+      <tbody>
+        <tr><td>H</td><td>G, L, M</td><td>G, L, M</td><td>H, G, L, M</td></tr>
+        <tr class="frag"><td>G</td><td>F</td><td>L, M, F</td><td>+ F</td></tr>
+        <tr class="frag"><td>L</td><td>&mdash;</td><td>M, F</td><td></td></tr>
+        <tr class="frag"><td>M</td><td>P</td><td>F, P</td><td>+ P</td></tr>
+        <tr class="frag"><td>F</td><td>&mdash;</td><td>P</td><td></td></tr>
+        <tr class="frag"><td>P</td><td>&mdash;</td><td>(empty)</td><td></td></tr>
+      </tbody>
+    </table>
+    <p class="frag"><b>Order:</b> H, G, L, M, F, P. G, L and M are one tunnel from H; F and P are two.</p>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="wex:4">37</span> &middot; Part E</span></button>
+  </section>
+
+  <section class="slide" data-menu="We do — BFS from G">
+    <p class="eyebrow">Part E &middot; together</p>
+    <h2><span class="phase-tag wedo">We do</span> BFS from G</h2>
+    <div class="cols">
+      <div>
+        <div class="graph-card">
+<svg viewBox="0 0 425 310" role="img" aria-label="The outpost graph: domes G, F, P, H, L, M; tunnels G–F, G–H, H–L, H–M, L–M, L–F, F–P, M–P"><line x1="40.0" y1="198.1" x2="83.1" y2="40.0" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><line x1="40.0" y1="198.1" x2="169.4" y2="155.0" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><line x1="169.4" y1="155.0" x2="270.0" y2="126.2" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><line x1="169.4" y1="155.0" x2="255.6" y2="270.0" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><line x1="270.0" y1="126.2" x2="255.6" y2="270.0" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><line x1="270.0" y1="126.2" x2="83.1" y2="40.0" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><line x1="83.1" y1="40.0" x2="385.0" y2="40.0" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><line x1="255.6" y1="270.0" x2="385.0" y2="40.0" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><circle cx="40.0" cy="198.1" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="40.0" y="205.1" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">G</text><circle cx="83.1" cy="40.0" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="83.1" y="47.0" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">F</text><circle cx="385.0" cy="40.0" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="385.0" y="47.0" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">P</text><circle cx="169.4" cy="155.0" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="169.4" y="162.0" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">H</text><circle cx="270.0" cy="126.2" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="270.0" y="133.2" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">L</text><circle cx="255.6" cy="270.0" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="255.6" y="277.0" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">M</text></svg>
+        </div>
+    <p>Trace it in your booklet first, then check.</p>
+      </div>
+      <div>
+        <div class="box question">
+          <span class="lbl">Answer</span>
+          <p>BFS from G: the order.</p>
+          <button class="reveal-btn" data-answer="#u6d4wd">Show answer</button>
+          <div class="a" id="u6d4wd"><span class="lbl-a">Answer</span><b>G, F, H, L, P, M</b><br>Visit G &rarr; queue F, H. Visit F &rarr; add L, P. Visit H &rarr; add M. Then L, P, M: nothing new.</div>
+        </div>
+    <div class="graphsim" data-graph="outpost" data-algo="bfs" data-start="G" data-pick="off"></div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="wd:4.1">37</span> &middot; We do 4.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="You do — practice">
+    <p class="eyebrow">Part F &middot; on your own</p>
+    <h2><span class="phase-tag youdo">You do</span> Practice</h2>
+    <div class="cols">
+      <div>
+        <ol>
+          <li><b>Task 4.1</b> &mdash; trace BFS from P</li>
+          <li><b>Task 4.2</b> &mdash; tunnels from P to each dome</li>
+          <li><b>Task 4.3</b> &mdash; why keep a visited set?</li>
+        </ol>
+      </div>
+      <div>
+        <div class="box hint">
+          <span class="lbl">Stretch 4.4</span>
+          <p>Write BFS in Python for an adjacency-list dictionary, returning the visit order as a list.</p>
+        </div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="prac:4">38</span> &middot; Part F</span></button>
+  </section>
+
+  <section class="slide" data-menu="Mission check — Tasks 4.1 and 4.2">
+    <p class="eyebrow">Mission check</p>
+    <h2>BFS from P</h2>
+    <div class="cols">
+      <div>
+    <table class="tbl">
+      <thead><tr><th>Visit</th><th>New neighbours</th><th>Queue after</th><th>Visited</th></tr></thead>
+      <tbody>
+        <tr><td>P</td><td>F, M</td><td>F, M</td><td>P, F, M</td></tr>
+        <tr class="frag"><td><b>F</b></td><td><b>G, L</b></td><td><b>M, G, L</b></td><td><b>+ G, L</b></td></tr>
+        <tr class="frag"><td><b>M</b></td><td><b>H</b></td><td><b>G, L, H</b></td><td><b>+ H</b></td></tr>
+        <tr class="frag"><td><b>G</b></td><td><b>&mdash;</b></td><td><b>L, H</b></td><td></td></tr>
+        <tr class="frag"><td><b>L</b></td><td><b>&mdash;</b></td><td><b>H</b></td><td></td></tr>
+        <tr class="frag"><td><b>H</b></td><td><b>&mdash;</b></td><td><b>(empty)</b></td><td></td></tr>
+      </tbody>
+    </table>
+        <div class="box question">
+          <span class="lbl">Task 4.2</span>
+          <p>How many tunnels from P is each dome?</p>
+          <button class="reveal-btn" data-answer="#u6d4t2">Show answer</button>
+          <div class="a" id="u6d4t2"><span class="lbl-a">Answer</span><b>F, M:</b> 1 &middot; <b>G, L, H:</b> 2</div>
+        </div>
+
+      </div>
+      <div>
+    <div class="graphsim" data-graph="outpost" data-algo="bfs" data-start="P" data-pick="off"></div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="task:4.1">39</span> &middot; Task 4.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="Mission check — Task 4.3 and Stretch 4.4">
+    <p class="eyebrow">Mission check</p>
+    <h2>Visited, and BFS in Python</h2>
+    <div class="cols">
+      <div>
+        <div class="box question">
+          <span class="lbl">Task 4.3</span>
+          <p>Why keep a visited set?</p>
+          <button class="reveal-btn" data-answer="#u6d4t3">Show answer</button>
+          <div class="a" id="u6d4t3"><span class="lbl-a">Answer</span>So no dome is added <b>twice</b>. Without it, the outpost's cycles (like H&ndash;L&ndash;M&ndash;H) would send domes back into the queue for ever: H adds L, L adds H, H adds L&hellip; it would <b>never stop</b>.</div>
+        </div>
+
+      </div>
+      <div>
+        <p><b>Stretch 4.4</b></p>
+    <pre class="code"><span><b>from</b> collections <b>import</b> deque</span><span> </span><span><b>def</b> bfs(graph, start):</span><span>    visited = {start}</span><span>    queue = deque([start])</span><span>    order = []</span><span>    <b>while</b> len(queue) &gt; 0:</span><span>        v = queue.popleft()</span><span>        order.append(v)</span><span>        <b>for</b> n <b>in</b> sorted(graph[v]):</span><span>            <b>if</b> n <b>not</b> <b>in</b> visited:</span><span>                visited.add(n)</span><span>                queue.append(n)</span><span>    <b>return</b> order</span></pre>
+    <p class="frag"><code>bfs(outpost, "H")</code> returns <code>['H', 'G', 'L', 'M', 'F', 'P']</code>.</p>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="task:4.3">40</span> &middot; Task 4.3</span></button>
+  </section>
+
+  <section class="slide exit-slide" data-menu="Exit ticket">
+    <div class="exit-wrap">
+      <p class="eyebrow">Exit ticket</p>
+      <h1>Before you go&hellip;</h1>
+      <ol>
+        <li>Write the BFS order from L on the outpost graph, with the queue after each visit.</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<div class="keyhint"><span class="key">&rarr;</span> reveals then advances &middot; <span class="key">&larr;</span> back &middot; <span class="key">M</span> menu &middot; <span class="key">R</span> reveal &middot; <span class="key">B</span> booklet page &middot; <span class="key">N</span> site nav</div>
+<div class="chrome">
+  <button class="navbtn menubtn" aria-label="Slide menu">&#9776;</button>
+  <button class="navbtn" data-nav="prev" aria-label="Previous slide">&larr;</button>
+  <span class="counter"></span>
+  <button class="navbtn" data-nav="next" aria-label="Next slide">&rarr;</button>
+</div>
+<div class="slidemenu" hidden>
+  <button class="menuclose" aria-label="Close menu">&times;</button>
+  <h2>Lesson 4 &mdash; slide overview</h2>
+  <div class="menugrid"></div>
+</div>
+
+<script src="../../assets/js/deck.js" defer></script>
+<script src="../../assets/js/graphsim.js" defer></script>
+</body>
+</html>

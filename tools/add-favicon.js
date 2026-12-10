@@ -36,7 +36,11 @@ const WRITE = process.argv.includes("--write");
 
 const SKIP_DIRS = new Set([".git", ".github", "node_modules", "assets", "img", "images", "fonts", "booklet"]);
 const SKIP_TOP = new Set(["algorithmics", "foundation", "methods", "specialist"]);
-const SKIP_PATH = [/\/workbooks(-web)?\//, /-payload\.html$/];
+// Standalone pages that deliberately carry no shared chrome: the bio rubric
+// (its own palette, see CLAUDE.md "Staff-gated pages") and the two emailed-test
+// harnesses. Without these entries every --write run re-adds the tags.
+const SKIP_PATH = [/\/workbooks(-web)?\//, /-payload\.html$/,
+  /^\/tools\/test-(check|demo)\.html$/, /^\/year7-science\/bio-ecosystems\/rubric\.html$/];
 
 const THEME = "#24576f";   /* keep in step with site.webmanifest + build-icons.js */
 

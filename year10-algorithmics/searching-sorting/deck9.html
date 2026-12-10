@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 9 &middot; Divide and conquer | Unit 5 &middot; Searching &amp; Sorting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=Outfit:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/deck.css">
+<link rel="stylesheet" href="../../assets/css/workbook.css">
+<script src="../../assets/js/workbook.js"></script>
+<link rel="stylesheet" href="../../assets/css/sitenav.css">
+<script src="../../assets/js/sitenav.js" defer></script>
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/icons/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<meta name="theme-color" content="#24576f">
+</head>
+<body class="deck-page theme-algorithmics workbook wb-algorithmics">
+
+<div class="progress"></div>
+<div class="lessontag">Unit 5 &middot; Lesson 9</div>
+<a class="homebtn" href="index.html">&#8962; Unit home</a>
+
+<main class="deck" data-booklet="booklet/Searching_Sorting_Booklet_Yr10.tex" data-booklet-pages="booklet/pages/">
+
+  <section class="slide title-slide active" data-menu="Title">
+    <p class="eyebrow">Intro to Algorithms &amp; Computer Science <b>&middot;</b> Unit 5</p>
+    <h1>Divide and conquer</h1>
+    <p class="subtitle">Split the problem, solve the pieces, combine.</p>
+    <div class="head-meta">
+      <span class="pill">The idea</span>
+      <span class="pill">Merging</span>
+      <span class="pill">Merge sort (stretch)</span>
+    </div>
+    <p class="slide-foot">Unit 5 &middot; Searching &amp; Sorting &middot; Outpost Kepler, Mission 5</p>
+    <p class="start-hint">Press <span class="key">&rarr;</span> to begin.</p>
+    <img class="title-cover" src="../covers/searching-sorting-480.jpg" alt="">
+  </section>
+
+  <section class="slide" data-menu="Starter — edge cases">
+    <p class="eyebrow">Starter &middot; from last lesson</p>
+    <h2>Quick recall</h2>
+    <div class="cols">
+      <div>
+        <div class="qcard">
+          <p class="q">The five lists to test a sort?</p>
+          <p class="a"><b>Empty</b>, <b>one item</b>, <b>already sorted</b>, <b>reversed</b>, <b>duplicates</b>.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+
+      </div>
+      <div>
+        <div class="box question">
+          <span class="lbl">Unplugged</span>
+          <p>Sort 1000 sample cards with three friends helping. What's your plan?</p>
+          <button class="reveal-btn" data-answer="#u5d9think">What to listen for</button>
+          <div class="a" id="u5d9think"><span class="lbl-a">What we're listening for</span>Split them into four piles, each person sorts one, then put the sorted piles together. That is divide and conquer.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-menu="Learning intentions">
+    <p class="eyebrow">Today</p>
+    <h2>Learning intentions and success criteria</h2>
+    <div class="cols">
+      <div>
+        <div class="box key">
+          <span class="lbl">We are learning to</span>
+          <ul>
+            <li>explain the divide-and-conquer idea using binary search and splitting piles</li>
+            <li>stretch: merge sort, and recursion</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="box defn">
+          <span class="lbl">I can</span>
+          <ul>
+            <li>explain why halving a problem repeatedly makes it fast</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-menu="Key vocabulary">
+    <p class="eyebrow">Part A &middot; copy into your booklet</p>
+    <h2>Key vocabulary</h2>
+    <p>Copy each meaning into your key vocabulary table. The first is done for you in the booklet.</p>
+    <ol class="steps" id="u5d9vocab">
+      <li><span class="stepno">1</span> <b>Divide and conquer</b> &mdash; solve a problem by splitting it into smaller problems of the same kind, solving those, and combining the answers.</li>
+      <li><span class="stepno">2</span> <b>Subproblem</b> &mdash; a smaller version of the original problem.</li>
+      <li><span class="stepno">3</span> <b>Merge</b> &mdash; combine two sorted lists into one sorted list.</li>
+      <li><span class="stepno">4</span> <b>Recursion</b> &mdash; an algorithm that calls itself on a smaller input.</li>
+      <li><span class="stepno">5</span> <b>Base case</b> &mdash; the input small enough to solve directly, where recursion stops.</li>
+    </ol>
+    <button class="reveal-btn" data-target="#u5d9vocab">Show the next word</button>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="vocab:9">65</span> &middot; Part A</span></button>
+  </section>
+
+  <section class="slide" data-menu="The idea">
+    <p class="eyebrow">Part B &middot; key knowledge</p>
+    <h2>Divide, conquer, combine</h2>
+    <div class="cols">
+      <div>
+    <ol class="steps" id="u5d9idea">
+      <li><span class="stepno">1</span> <b>Divide</b> the problem into smaller pieces.</li>
+      <li><span class="stepno">2</span> <b>Conquer</b> each piece.</li>
+      <li><span class="stepno">3</span> <b>Combine</b> the results.</li>
+    </ol>
+    <button class="reveal-btn" data-target="#u5d9idea">Show the three</button>
+      </div>
+      <div>
+        <div class="box key frag">
+          <span class="lbl">You've met one</span>
+          <p><b>Binary search</b> is divide and conquer: it divides the list, keeps one half, and has nothing to combine.</p>
+        </div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="sub:9.1">67</span> &middot; §9.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="Merging two sorted lists">
+    <p class="eyebrow">Part B &middot; key knowledge</p>
+    <h2>Merging two sorted piles</h2>
+    <div class="cols">
+      <div>
+        <p>Keep comparing the <b>front</b> items of the two piles, and take the <b>smaller</b>.</p>
+        <p><code>[2, 9, 15]</code> and <code>[4, 5, 20]</code></p>
+      </div>
+      <div>
+    <ol class="steps" id="u5d9mrg">
+      <li><span class="stepno">1</span> 2 or 4? take <b>2</b></li>
+      <li><span class="stepno">2</span> 9 or 4? take <b>4</b></li>
+      <li><span class="stepno">3</span> 9 or 5? take <b>5</b></li>
+      <li><span class="stepno">4</span> 9 or 20? take <b>9</b></li>
+      <li><span class="stepno">5</span> 15 or 20? take <b>15</b></li>
+      <li><span class="stepno">6</span> one pile is empty: take <b>20</b></li>
+      <li class="ans"><span class="stepno">&#10003;</span> <code>[2, 4, 5, 9, 15, 20]</code></li>
+    </ol>
+    <button class="reveal-btn" data-target="#u5d9mrg">Work it through</button>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="sub:9.3">67</span> &middot; §9.2–9.3</span></button>
+  </section>
+
+  <section class="slide" data-menu="I do — merge sort on [38, 27, 43, 3]">
+    <p class="eyebrow">Part C &middot; worked example</p>
+    <h2><span class="phase-tag ido">I do</span> Merge sort on <code>[38, 27, 43, 3]</code></h2>
+    <ol class="steps" id="u5d9ido">
+      <li><span class="stepno">1</span> <b>Divide:</b> [38, 27] and [43, 3]; then [38] [27] [43] [3].</li>
+      <li><span class="stepno">2</span> <b>Base case:</b> a list of one item is already sorted.</li>
+      <li><span class="stepno">3</span> <b>Merge:</b> [38] + [27] &rarr; [27, 38]; [43] + [3] &rarr; [3, 43].</li>
+      <li><span class="stepno">4</span> <b>Merge:</b> [27, 38] + [3, 43] &rarr; [3, 27, 38, 43].</li>
+    </ol>
+    <button class="reveal-btn" data-target="#u5d9ido">Work it through</button>
+    <p class="frag">Each level halves the lists, so a million items need only about 20 levels of halving &mdash; like binary search.</p>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="wex:9">68</span> &middot; Part C</span></button>
+  </section>
+
+  <section class="slide" data-menu="We do — together">
+    <p class="eyebrow">Part C &middot; together</p>
+    <h2><span class="phase-tag wedo">We do</span> Merge <code>[1, 6, 8]</code> and <code>[2, 3, 9]</code></h2>
+    <div class="cols">
+      <div>
+        <p>Show each comparison.</p>
+      </div>
+      <div>
+        <div class="box question">
+          <span class="lbl">Answer</span>
+          <p>Each comparison.</p>
+          <button class="reveal-btn" data-answer="#u5d9wd">Show answer</button>
+          <div class="a" id="u5d9wd"><span class="lbl-a">Answer</span>1 or 2? <b>1</b> &middot; 6 or 2? <b>2</b> &middot; 6 or 3? <b>3</b> &middot; 6 or 9? <b>6</b> &middot; 8 or 9? <b>8</b> &middot; then <b>9</b><br>Result: <code>[1, 2, 3, 6, 8, 9]</code></div>
+        </div>
+
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="wd:9.1">68</span> &middot; We do 9.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="You do — practice">
+    <p class="eyebrow">Part D &middot; on your own</p>
+    <h2><span class="phase-tag youdo">You do</span> Practice</h2>
+    <div class="cols">
+      <div>
+        <ol>
+          <li><b>Task 9.1</b> &mdash; merge three pairs of lists</li>
+          <li><b>Task 9.2</b> &mdash; merge sort on 8 numbers</li>
+          <li><b>Task 9.3</b> &mdash; binary search as divide and conquer</li>
+        </ol>
+      </div>
+      <div>
+        <div class="box hint">
+          <span class="lbl">Stretch 9.4</span>
+          <p>Write merge sort in pseudocode using recursion, with a base case for a list of 0 or 1 items.</p>
+        </div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="prac:9">69</span> &middot; Part D</span></button>
+  </section>
+
+  <section class="slide" data-menu="Mission check — Tasks 9.1 and 9.3">
+    <p class="eyebrow">Mission check</p>
+    <h2>Check and correct</h2>
+    <div class="cols">
+      <div>
+    <table class="tbl">
+      <thead><tr><th>List A</th><th>List B</th><th>Merged</th></tr></thead>
+      <tbody>
+        <tr><td>[3, 7]</td><td>[1, 9]</td><td>[1, 3, 7, 9]</td></tr>
+        <tr class="frag"><td>[2, 4, 6]</td><td>[1, 5, 7]</td><td><b>[1, 2, 4, 5, 6, 7]</b></td></tr>
+        <tr class="frag"><td>[10, 20]</td><td>[5, 15, 25, 30]</td><td><b>[5, 10, 15, 20, 25, 30]</b></td></tr>
+        <tr class="frag"><td>[4, 4, 8]</td><td>[4, 6]</td><td><b>[4, 4, 4, 6, 8]</b></td></tr>
+      </tbody>
+    </table>
+    <p class="figcap">When one list runs out, the rest of the other goes on the end.</p>
+      </div>
+      <div>
+        <div class="box question">
+          <span class="lbl">Task 9.3</span>
+          <p>How is binary search divide and conquer?</p>
+          <button class="reveal-btn" data-answer="#u5d9t3">Show answer</button>
+          <div class="a" id="u5d9t3"><span class="lbl-a">Answer</span><b>Divide:</b> the middle item splits the list in two. <b>Conquer:</b> search only the half that can hold the target &mdash; the same problem, smaller. <b>Combine:</b> nothing to do; the answer from the half is the answer.</div>
+        </div>
+
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="task:9.1">69</span> &middot; Task 9.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="Mission check — Task 9.2 and Stretch 9.4">
+    <p class="eyebrow">Mission check</p>
+    <h2>Merge sort on eight, and in pseudocode</h2>
+    <div class="cols">
+      <div>
+        <p><b>Task 9.2</b> &mdash; <code>[5, 2, 8, 1, 9, 3, 7, 4]</code></p>
+    <table class="tbl">
+      <thead><tr><th>Step</th><th>Lists</th></tr></thead>
+      <tbody>
+        <tr><td>divide</td><td>[5, 2, 8, 1] [9, 3, 7, 4]</td></tr>
+        <tr class="frag"><td>divide</td><td>[5, 2] [8, 1] [9, 3] [7, 4]</td></tr>
+        <tr class="frag"><td>divide</td><td>eight lists of one</td></tr>
+        <tr class="frag"><td>merge</td><td>[2, 5] [1, 8] [3, 9] [4, 7]</td></tr>
+        <tr class="frag"><td>merge</td><td>[1, 2, 5, 8] [3, 4, 7, 9]</td></tr>
+        <tr class="frag"><td>merge</td><td><b>[1, 2, 3, 4, 5, 7, 8, 9]</b></td></tr>
+      </tbody>
+    </table>
+      </div>
+      <div>
+        <p><b>Stretch 9.4</b> &mdash; one way</p>
+    <pre class="code"><span><b>Algorithm</b> MergeSort(L)</span><span>  <b>If</b> length(L) ≤ 1 <b>Do</b></span><span>    <b>Return</b> L          <i>// base case</i></span><span>  mid ← length(L) div 2</span><span>  left ← MergeSort(first mid items of L)</span><span>  right ← MergeSort(the rest of L)</span><span>  <b>Return</b> Merge(left, right)</span></pre>
+    <p class="frag"><b>Recursion:</b> MergeSort calls itself on smaller lists, until the base case stops it.</p>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="task:9.2">70</span> &middot; Task 9.2</span></button>
+  </section>
+
+  <section class="slide exit-slide" data-menu="Exit ticket">
+    <div class="exit-wrap">
+      <p class="eyebrow">Exit ticket</p>
+      <h1>Before you go&hellip;</h1>
+      <ol>
+        <li>How many times can you halve 1000 items before one is left? Why does that make divide and conquer fast?</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<div class="keyhint"><span class="key">&rarr;</span> reveals then advances &middot; <span class="key">&larr;</span> back &middot; <span class="key">M</span> menu &middot; <span class="key">R</span> reveal &middot; <span class="key">B</span> booklet page &middot; <span class="key">N</span> site nav</div>
+<div class="chrome">
+  <button class="navbtn menubtn" aria-label="Slide menu">&#9776;</button>
+  <button class="navbtn" data-nav="prev" aria-label="Previous slide">&larr;</button>
+  <span class="counter"></span>
+  <button class="navbtn" data-nav="next" aria-label="Next slide">&rarr;</button>
+</div>
+<div class="slidemenu" hidden>
+  <button class="menuclose" aria-label="Close menu">&times;</button>
+  <h2>Lesson 9 &mdash; slide overview</h2>
+  <div class="menugrid"></div>
+</div>
+
+<script src="../../assets/js/deck.js" defer></script>
+</body>
+</html>

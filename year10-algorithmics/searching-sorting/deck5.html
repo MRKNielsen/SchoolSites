@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 5 &middot; Insertion sort | Unit 5 &middot; Searching &amp; Sorting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=Outfit:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/deck.css">
+<link rel="stylesheet" href="../../assets/css/sortsim.css">
+<link rel="stylesheet" href="../../assets/css/workbook.css">
+<script src="../../assets/js/workbook.js"></script>
+<link rel="stylesheet" href="../../assets/css/sitenav.css">
+<script src="../../assets/js/sitenav.js" defer></script>
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/icons/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<meta name="theme-color" content="#24576f">
+</head>
+<body class="deck-page theme-algorithmics workbook wb-algorithmics">
+
+<div class="progress"></div>
+<div class="lessontag">Unit 5 &middot; Lesson 5</div>
+<a class="homebtn" href="index.html">&#8962; Unit home</a>
+
+<main class="deck" data-booklet="booklet/Searching_Sorting_Booklet_Yr10.tex" data-booklet-pages="booklet/pages/">
+
+  <section class="slide title-slide active" data-menu="Title">
+    <p class="eyebrow">Intro to Algorithms &amp; Computer Science <b>&middot;</b> Unit 5</p>
+    <h1>Insertion sort</h1>
+    <p class="subtitle">Slide each new item into place.</p>
+    <div class="head-meta">
+      <span class="pill">The method</span>
+      <span class="pill">Shifting</span>
+      <span class="pill">Nearly sorted lists</span>
+    </div>
+    <p class="slide-foot">Unit 5 &middot; Searching &amp; Sorting &middot; Outpost Kepler, Mission 5</p>
+    <p class="start-hint">Press <span class="key">&rarr;</span> to begin.</p>
+    <img class="title-cover" src="../covers/searching-sorting-480.jpg" alt="">
+  </section>
+
+  <section class="slide" data-menu="Starter — selection sort">
+    <p class="eyebrow">Starter &middot; from last lesson</p>
+    <h2>Quick recall</h2>
+    <div class="cols">
+      <div>
+        <div class="qcard">
+          <p class="q"><code>[7, 2, 9, 4]</code> after pass 2 of selection sort?</p>
+          <p class="a">Pass 1: [2, 7, 9, 4]. Pass 2: <b>[2, 4, 9, 7]</b>.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+        <div class="qcard">
+          <p class="q">Comparisons for 5 items?</p>
+          <p class="a"><b>10</b> &mdash; whatever order they start in.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+
+      </div>
+      <div>
+        <div class="box question">
+          <span class="lbl">Unplugged</span>
+          <p>You're dealt cards one at a time. How do you keep your hand in order as each one arrives?</p>
+          <button class="reveal-btn" data-answer="#u5d5think">What to listen for</button>
+          <div class="a" id="u5d5think"><span class="lbl-a">What we're listening for</span>Slide each new card into its place among the ones you already hold. That is insertion sort.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-menu="Learning intentions">
+    <p class="eyebrow">Today</p>
+    <h2>Learning intentions and success criteria</h2>
+    <div class="cols">
+      <div>
+        <div class="box key">
+          <span class="lbl">We are learning to</span>
+          <ul>
+            <li>sort by hand with insertion sort, recording each pass</li>
+            <li>implement insertion sort</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="box defn">
+          <span class="lbl">I can</span>
+          <ul>
+            <li>show every pass of insertion sort and explain how it differs from selection sort</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-menu="Key vocabulary">
+    <p class="eyebrow">Part A &middot; copy into your booklet</p>
+    <h2>Key vocabulary</h2>
+    <p>Copy each meaning into your key vocabulary table. The first is done for you in the booklet.</p>
+    <ol class="steps" id="u5d5vocab">
+      <li><span class="stepno">1</span> <b>Insertion sort</b> &mdash; take each item in turn and slide it left into its place among the items already sorted.</li>
+      <li><span class="stepno">2</span> <b>Shift</b> &mdash; move an item one position to make room.</li>
+      <li><span class="stepno">3</span> <b>Key</b> &mdash; in insertion sort, the item currently being placed.</li>
+      <li><span class="stepno">4</span> <b>Nearly sorted</b> &mdash; a list with only a few items out of place.</li>
+    </ol>
+    <button class="reveal-btn" data-target="#u5d5vocab">Show the next word</button>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="vocab:5">35</span> &middot; Part A</span></button>
+  </section>
+
+  <section class="slide" data-menu="The method">
+    <p class="eyebrow">Part B &middot; key knowledge</p>
+    <h2>Insertion sort</h2>
+    <div class="cols">
+      <div>
+        <ol>
+          <li>The first item on its own is sorted.</li>
+          <li>Take the next item: the <b>key</b>.</li>
+          <li><b>Shift</b> each bigger sorted item one place right.</li>
+          <li>Drop the key into the gap.</li>
+        </ol>
+        <p class="frag">Repeat for every item.</p>
+      </div>
+      <div>
+    <pre class="code"><span><b>def</b> insertion_sort(L):</span><span>    <b>for</b> i <b>in</b> range(1, len(L)):</span><span>        key = L[i]</span><span>        j = i - 1</span><span>        <b>while</b> j &gt;= 0 <b>and</b> L[j] &gt; key:</span><span>            L[j + 1] = L[j]</span><span>            j = j - 1</span><span>        L[j + 1] = key</span></pre>
+    <p class="frag">On a <b>nearly sorted</b> list the <code>while</code> loop hardly runs, so insertion sort is fast.</p>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="sub:5.1">37</span> &middot; §5.1–5.2</span></button>
+  </section>
+
+  <section class="slide" data-menu="I do — the same crates">
+    <p class="eyebrow">Part C &middot; worked example</p>
+    <h2><span class="phase-tag ido">I do</span> Sort <code>[29, 10, 14, 37, 13]</code></h2>
+    <div class="cols">
+      <div>
+    <div class="sortsim" data-algo="insertion" data-list="29,10,14,37,13"></div>
+      </div>
+      <div>
+    <table class="tbl">
+      <thead><tr><th>Key</th><th>Shifts</th><th>List after</th></tr></thead>
+      <tbody>
+        <tr><td>10</td><td>29</td><td>[<b>10, 29</b>, 14, 37, 13]</td></tr>
+        <tr class="frag"><td>14</td><td>29</td><td>[<b>10, 14, 29</b>, 37, 13]</td></tr>
+        <tr class="frag"><td>37</td><td>none</td><td>[<b>10, 14, 29, 37</b>, 13]</td></tr>
+        <tr class="frag"><td>13</td><td>37, 29, 14</td><td>[<b>10, 13, 14, 29, 37</b>]</td></tr>
+      </tbody>
+    </table>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="wex:5">38</span> &middot; Part C</span></button>
+  </section>
+
+  <section class="slide" data-menu="We do — together">
+    <p class="eyebrow">Part C &middot; together</p>
+    <h2><span class="phase-tag wedo">We do</span> Sort <code>[5, 2, 4, 1]</code></h2>
+    <div class="cols">
+      <div>
+        <div class="qcard">
+          <p class="q">(a) The list after each key is placed.</p>
+          <p class="a">Key 2: <b>[2, 5, 4, 1]</b><br>Key 4: <b>[2, 4, 5, 1]</b><br>Key 1: <b>[1, 2, 4, 5]</b></p>
+          <button class="reveal-btn">Show</button>
+        </div>
+        <div class="qcard">
+          <p class="q">(b) Which key needed the most shifts?</p>
+          <p class="a"><b>1</b> &mdash; three shifts (5, 4 and 2).</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+
+      </div>
+      <div>
+    <div class="sortsim" data-algo="insertion" data-list="5,2,4,1" data-target="Check it step by step."></div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="wd:5.1">38</span> &middot; We do 5.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="You do — practice">
+    <p class="eyebrow">Part D &middot; on your own</p>
+    <h2><span class="phase-tag youdo">You do</span> Practice</h2>
+    <div class="cols">
+      <div>
+        <ol>
+          <li><b>Task 5.1</b> &mdash; every key of <code>[31, 41, 59, 26, 53]</code></li>
+          <li><b>Task 5.2</b> &mdash; shifts on <code>[1, 2, 3, 5, 4]</code></li>
+          <li><b>Task 5.3</b> &mdash; selection versus insertion on sorted data</li>
+        </ol>
+      </div>
+      <div>
+        <div class="box hint">
+          <span class="lbl">Stretch 5.4</span>
+          <p>Give a list of 5 items that makes insertion sort do the most shifts possible, and count them.</p>
+        </div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="prac:5">39</span> &middot; Part D</span></button>
+  </section>
+
+  <section class="slide" data-menu="Mission check — Tasks 5.1 and 5.2">
+    <p class="eyebrow">Mission check</p>
+    <h2>Check and correct</h2>
+    <div class="cols">
+      <div>
+    <table class="tbl">
+      <thead><tr><th>Key placed</th><th>List</th></tr></thead>
+      <tbody>
+        <tr><td>41</td><td>[31, 41, 59, 26, 53]</td></tr>
+        <tr class="frag"><td>59</td><td><b>[31, 41, 59, 26, 53]</b></td></tr>
+        <tr class="frag"><td>26</td><td><b>[26, 31, 41, 59, 53]</b></td></tr>
+        <tr class="frag"><td>53</td><td><b>[26, 31, 41, 53, 59]</b></td></tr>
+      </tbody>
+    </table>
+      </div>
+      <div>
+        <div class="box question">
+          <span class="lbl">Task 5.2</span>
+          <p>Shifts on <code>[1, 2, 3, 5, 4]</code>, and why it's quick.</p>
+          <button class="reveal-btn" data-answer="#u5d5t2">Show answer</button>
+          <div class="a" id="u5d5t2"><span class="lbl-a">Answer</span><b>1</b> shift: only key 4 moves, past the 5. Every other key is already bigger than the item to its left, so its <code>while</code> loop stops after one comparison.</div>
+        </div>
+
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="task:5.1">39</span> &middot; Task 5.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="Mission check — Task 5.3 and Stretch 5.4">
+    <p class="eyebrow">Mission check</p>
+    <h2>Sorted data, and the worst case</h2>
+    <div class="cols">
+      <div>
+        <div class="box question">
+          <span class="lbl">Task 5.3</span>
+          <p>Selection versus insertion on a sorted list.</p>
+          <button class="reveal-btn" data-answer="#u5d5t3">Show answer</button>
+          <div class="a" id="u5d5t3"><span class="lbl-a">Answer</span><b>Insertion</b> makes one comparison per key and no shifts: 4 comparisons for 5 items. <b>Selection</b> still makes all 10 comparisons. Insertion notices the list is in order; selection can't.</div>
+        </div>
+
+      </div>
+      <div>
+        <div class="box question">
+          <span class="lbl">Stretch 5.4</span>
+          <p>The most shifts for 5 items.</p>
+          <button class="reveal-btn" data-answer="#u5d5x4">Show answer</button>
+          <div class="a" id="u5d5x4"><span class="lbl-a">Answer</span>A <b>reversed</b> list, e.g. <code>[5, 4, 3, 2, 1]</code>: 1 + 2 + 3 + 4 = <b>10</b> shifts &mdash; every key moves all the way to the front.</div>
+        </div>
+    <div class="sortsim" data-algo="insertion" data-list="5,4,3,2,1"></div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="task:5.3">40</span> &middot; Task 5.3</span></button>
+  </section>
+
+  <section class="slide exit-slide" data-menu="Exit ticket">
+    <div class="exit-wrap">
+      <p class="eyebrow">Exit ticket</p>
+      <h1>Before you go&hellip;</h1>
+      <ol>
+        <li>How is insertion sort different from selection sort? Give one way, and a list where it matters.</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<div class="keyhint"><span class="key">&rarr;</span> reveals then advances &middot; <span class="key">&larr;</span> back &middot; <span class="key">M</span> menu &middot; <span class="key">R</span> reveal &middot; <span class="key">B</span> booklet page &middot; <span class="key">N</span> site nav</div>
+<div class="chrome">
+  <button class="navbtn menubtn" aria-label="Slide menu">&#9776;</button>
+  <button class="navbtn" data-nav="prev" aria-label="Previous slide">&larr;</button>
+  <span class="counter"></span>
+  <button class="navbtn" data-nav="next" aria-label="Next slide">&rarr;</button>
+</div>
+<div class="slidemenu" hidden>
+  <button class="menuclose" aria-label="Close menu">&times;</button>
+  <h2>Lesson 5 &mdash; slide overview</h2>
+  <div class="menugrid"></div>
+</div>
+
+<script src="../../assets/js/deck.js" defer></script>
+<script src="../../assets/js/sortsim.js" defer></script>
+</body>
+</html>

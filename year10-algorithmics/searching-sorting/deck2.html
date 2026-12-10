@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 2 &middot; Binary search | Unit 5 &middot; Searching &amp; Sorting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=Outfit:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/deck.css">
+<link rel="stylesheet" href="../../assets/css/sortsim.css">
+<link rel="stylesheet" href="../../assets/css/workbook.css">
+<script src="../../assets/js/workbook.js"></script>
+<link rel="stylesheet" href="../../assets/css/sitenav.css">
+<script src="../../assets/js/sitenav.js" defer></script>
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/icons/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<meta name="theme-color" content="#24576f">
+</head>
+<body class="deck-page theme-algorithmics workbook wb-algorithmics">
+
+<div class="progress"></div>
+<div class="lessontag">Unit 5 &middot; Lesson 2</div>
+<a class="homebtn" href="index.html">&#8962; Unit home</a>
+
+<main class="deck" data-booklet="booklet/Searching_Sorting_Booklet_Yr10.tex" data-booklet-pages="booklet/pages/">
+
+  <section class="slide title-slide active" data-menu="Title">
+    <p class="eyebrow">Intro to Algorithms &amp; Computer Science <b>&middot;</b> Unit 5</p>
+    <h1>Binary search</h1>
+    <p class="subtitle">Halving the list each time &mdash; if it is sorted.</p>
+    <div class="head-meta">
+      <span class="pill">The idea</span>
+      <span class="pill">low, mid, high</span>
+      <span class="pill">When it isn't there</span>
+    </div>
+    <p class="slide-foot">Unit 5 &middot; Searching &amp; Sorting &middot; Outpost Kepler, Mission 5</p>
+    <p class="start-hint">Press <span class="key">&rarr;</span> to begin.</p>
+    <img class="title-cover" src="../covers/searching-sorting-480.jpg" alt="">
+  </section>
+
+  <section class="slide" data-menu="Starter — guess my number">
+    <p class="eyebrow">Starter &middot; unplugged</p>
+    <h2>Guess my number, 1 to 100</h2>
+    <div class="cols">
+      <div>
+        <p>I'm thinking of a number from 1 to 100. After each guess I'll say <b>higher</b> or <b>lower</b>.</p>
+        <p class="frag">What's your best first guess? Why?</p>
+      </div>
+      <div>
+        <div class="qcard">
+          <p class="q">What's the most guesses you should ever need?</p>
+          <p class="a"><b>7</b>. Guess the middle each time and every answer rules out half: 100 &rarr; 50 &rarr; 25 &rarr; 12 &rarr; 6 &rarr; 3 &rarr; 1 left.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+        <p class="frag">Today that strategy has a name.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-menu="Learning intentions">
+    <p class="eyebrow">Today</p>
+    <h2>Learning intentions and success criteria</h2>
+    <div class="cols">
+      <div>
+        <div class="box key">
+          <span class="lbl">We are learning to</span>
+          <ul>
+            <li>explain why binary search needs sorted data</li>
+            <li>trace and implement binary search</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="box defn">
+          <span class="lbl">I can</span>
+          <ul>
+            <li>trace binary search on the sorted manifest and count how many halvings it takes</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-menu="Key vocabulary">
+    <p class="eyebrow">Part A &middot; copy into your booklet</p>
+    <h2>Key vocabulary</h2>
+    <p>Copy each meaning into your key vocabulary table. The first is done for you in the booklet.</p>
+    <ol class="steps" id="u5d2vocab">
+      <li><span class="stepno">1</span> <b>Binary search</b> &mdash; searching a sorted list by checking the middle and discarding the half that can't hold the target.</li>
+      <li><span class="stepno">2</span> <b>Sorted</b> &mdash; in order, smallest to largest (or the reverse).</li>
+      <li><span class="stepno">3</span> <b>Midpoint</b> &mdash; the middle position of the part still being searched.</li>
+      <li><span class="stepno">4</span> <b>low and high</b> &mdash; the first and last positions of the part still being searched.</li>
+    </ol>
+    <button class="reveal-btn" data-target="#u5d2vocab">Show the next word</button>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="vocab:2">12</span> &middot; Part A</span></button>
+  </section>
+
+  <section class="slide" data-menu="The idea">
+    <p class="eyebrow">Part B &middot; key knowledge</p>
+    <h2>The idea</h2>
+    <div class="cols">
+      <div>
+        <p>Look at the <b>middle</b> item.</p>
+        <ul>
+          <li>It's the target? Stop.</li>
+          <li>Target smaller? It can only be in the <b>left</b> half.</li>
+          <li>Target bigger? Only the <b>right</b> half.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="box key">
+          <span class="lbl">Only if sorted</span>
+          <p>&ldquo;It must be to the right&rdquo; is only true when the list is <b>in order</b>. Each comparison throws away half of what is left.</p>
+        </div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="sub:2.1">14</span> &middot; §2.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="The algorithm">
+    <p class="eyebrow">Part B &middot; key knowledge</p>
+    <h2>The algorithm</h2>
+    <div class="cols">
+      <div>
+    <pre class="code"><span><b>Algorithm</b> BinarySearch(L, target)</span><span>  low ← 0</span><span>  high ← length(L) - 1</span><span>  <b>While</b> low ≤ high <b>Do</b></span><span>    mid ← (low + high) div 2</span><span>    <b>If</b> L[mid] = target <b>Do</b></span><span>      <b>Return</b> mid</span><span>    <b>Else</b> <b>If</b> L[mid] &lt; target <b>Do</b></span><span>      low ← mid + 1</span><span>    <b>Else</b></span><span>      high ← mid - 1</span><span>  <b>Return</b> -1</span></pre>
+      </div>
+      <div>
+        <ul>
+          <li><b>low</b> and <b>high</b> mark the part still worth searching.</li>
+          <li><code>div</code> divides and drops the remainder, like Python's <code>//</code>.</li>
+          <li>When <b>low passes high</b>, nothing is left: not found.</li>
+        </ul>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="sub:2.2">14</span> &middot; §2.2</span></button>
+  </section>
+
+  <section class="slide" data-menu="I do — find 42">
+    <p class="eyebrow">Part C &middot; worked example</p>
+    <h2><span class="phase-tag ido">I do</span> Find 42</h2>
+    <div class="cols">
+      <div>
+    <div class="sortsim" data-algo="binary" data-list="3,8,15,21,30,42,57" data-target="42"></div>
+      </div>
+      <div>
+    <table class="tbl">
+      <thead><tr><th>low</th><th>high</th><th>mid</th><th>L[mid]</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><td>0</td><td>6</td><td>3</td><td>21</td><td>21 &lt; 42, so low &larr; 4</td></tr>
+        <tr class="frag"><td>4</td><td>6</td><td>5</td><td>42</td><td>found: return 5</td></tr>
+      </tbody>
+    </table>
+    <p class="frag"><b>Two</b> comparisons, where linear search needed six.</p>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="wex:2">15</span> &middot; Part C</span></button>
+  </section>
+
+  <section class="slide" data-menu="We do — same list, find 8">
+    <p class="eyebrow">Part C &middot; together</p>
+    <h2><span class="phase-tag wedo">We do</span> Same list, find 8</h2>
+    <div class="cols">
+      <div>
+    <div class="sortsim" data-algo="binary" data-list="3,8,15,21,30,42,57" data-target="8"></div>
+    <p class="figcap">Check with the visualiser after you've traced it.</p>
+      </div>
+      <div>
+    <table class="tbl">
+      <thead><tr><th>low</th><th>high</th><th>mid</th><th>L[mid]</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><td><b>0</b></td><td><b>6</b></td><td><b>3</b></td><td><b>21</b></td><td><b>21 &gt; 8, so high &larr; 2</b></td></tr>
+        <tr class="frag"><td><b>0</b></td><td><b>2</b></td><td><b>1</b></td><td><b>8</b></td><td><b>found: return 1</b></td></tr>
+      </tbody>
+    </table>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="wd:2.1">15</span> &middot; We do 2.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="You do — practice">
+    <p class="eyebrow">Part D &middot; on your own</p>
+    <h2><span class="phase-tag youdo">You do</span> Practice</h2>
+    <div class="cols">
+      <div>
+        <ol>
+          <li><b>Task 2.1</b> &mdash; trace a search for 64</li>
+          <li><b>Task 2.2</b> &mdash; why it fails on <code>[30, 4, 17, 8, 25]</code></li>
+          <li><b>Task 2.3</b> &mdash; binary search in Python</li>
+        </ol>
+      </div>
+      <div>
+        <div class="box hint">
+          <span class="lbl">Stretch 2.4</span>
+          <p>Trace a search for 5 in the Task 2.1 list. How do you know when it isn't there?</p>
+        </div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="prac:2">16</span> &middot; Part D</span></button>
+  </section>
+
+  <section class="slide" data-menu="Mission check — Tasks 2.1 and 2.2">
+    <p class="eyebrow">Mission check</p>
+    <h2>Check and correct</h2>
+    <div class="cols">
+      <div>
+        <p><code>[2, 9, 14, 23, 31, 47, 52, 64, 77, 90]</code>, target 64</p>
+    <table class="tbl">
+      <thead><tr><th>low</th><th>high</th><th>mid</th><th>L[mid]</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><td>0</td><td>9</td><td>4</td><td>31</td><td>31 &lt; 64, so low &larr; 5</td></tr>
+        <tr class="frag"><td><b>5</b></td><td><b>9</b></td><td><b>7</b></td><td><b>64</b></td><td><b>found: return 7</b></td></tr>
+      </tbody>
+    </table>
+    <p class="figcap">Only two rows were needed: the third row stays empty.</p>
+      </div>
+      <div>
+        <div class="box question">
+          <span class="lbl">Task 2.2</span>
+          <p>Why does binary search go wrong on <code>[30, 4, 17, 8, 25]</code>?</p>
+          <button class="reveal-btn" data-answer="#u5d2t2">Show answer</button>
+          <div class="a" id="u5d2t2"><span class="lbl-a">Answer</span>It isn't <b>sorted</b>, so &ldquo;smaller means left&rdquo; is false. Search for 4: mid is 17, 4 &lt; 17 so go left to [30, 4]; mid is 30, 4 &lt; 30 so go left again &mdash; nothing left. It returns <b>&minus;1</b>, though 4 is right there.</div>
+        </div>
+
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="task:2.1">16</span> &middot; Task 2.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="Mission check — Task 2.3 and Stretch 2.4">
+    <p class="eyebrow">Mission check</p>
+    <h2>In Python, and not there</h2>
+    <div class="cols">
+      <div>
+        <p><b>Task 2.3</b></p>
+    <pre class="code"><span><b>def</b> binary_search(L, target):</span><span>    low = 0</span><span>    high = len(L) - 1</span><span>    <b>while</b> low &lt;= high:</span><span>        mid = (low + high) // 2</span><span>        <b>if</b> L[mid] == target:</span><span>            <b>return</b> mid</span><span>        <b>elif</b> L[mid] &lt; target:</span><span>            low = mid + 1</span><span>        <b>else</b>:</span><span>            high = mid - 1</span><span>    <b>return</b> -1</span></pre>
+      </div>
+      <div>
+        <p><b>Stretch 2.4</b> &mdash; target 5</p>
+    <table class="tbl">
+      <thead><tr><th>low</th><th>high</th><th>mid</th><th>L[mid]</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><td>0</td><td>9</td><td>4</td><td>31</td><td>5 &lt; 31: high &larr; 3</td></tr>
+        <tr class="frag"><td>0</td><td>3</td><td>1</td><td>9</td><td>5 &lt; 9: high &larr; 0</td></tr>
+        <tr class="frag"><td>0</td><td>0</td><td>0</td><td>2</td><td>5 &gt; 2: low &larr; 1</td></tr>
+        <tr class="frag"><td>1</td><td>0</td><td></td><td></td><td>low &gt; high: return &minus;1</td></tr>
+      </tbody>
+    </table>
+    <p class="frag">It isn't there once <b>low passes high</b>: no part of the list is left to search.</p>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="task:2.3">17</span> &middot; Task 2.3</span></button>
+  </section>
+
+  <section class="slide exit-slide" data-menu="Exit ticket">
+    <div class="exit-wrap">
+      <p class="eyebrow">Exit ticket</p>
+      <h1>Before you go&hellip;</h1>
+      <ol>
+        <li>Trace a binary search for 30 in <code>[3, 8, 15, 21, 30, 42, 57]</code>, showing low, high and mid.</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<div class="keyhint"><span class="key">&rarr;</span> reveals then advances &middot; <span class="key">&larr;</span> back &middot; <span class="key">M</span> menu &middot; <span class="key">R</span> reveal &middot; <span class="key">B</span> booklet page &middot; <span class="key">N</span> site nav</div>
+<div class="chrome">
+  <button class="navbtn menubtn" aria-label="Slide menu">&#9776;</button>
+  <button class="navbtn" data-nav="prev" aria-label="Previous slide">&larr;</button>
+  <span class="counter"></span>
+  <button class="navbtn" data-nav="next" aria-label="Next slide">&rarr;</button>
+</div>
+<div class="slidemenu" hidden>
+  <button class="menuclose" aria-label="Close menu">&times;</button>
+  <h2>Lesson 2 &mdash; slide overview</h2>
+  <div class="menugrid"></div>
+</div>
+
+<script src="../../assets/js/deck.js" defer></script>
+<script src="../../assets/js/sortsim.js" defer></script>
+</body>
+</html>

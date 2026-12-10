@@ -1,0 +1,66 @@
+/* ============================================================
+   graphsim.css — GRAPH SEARCH STEP-THROUGH (optional module)
+   Pairs with assets/js/graphsim.js. Link both only on decks that
+   use the component. Zero dependencies.
+
+     <div class="graphsim" data-graph="outpost" data-algo="bfs" data-start="H"></div>
+
+   Domes in the cover's cream; waiting in the queue or stack mustard;
+   visited teal; the one being worked on rust. The edges each dome was
+   first reached by are drawn heavy (the search tree); a collapsed
+   tunnel is dashed with a cross.
+   ============================================================ */
+
+.graphsim {
+  display: flex; flex-direction: column; align-items: center; gap: .8vh;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 1.4vh 1.2vw;
+  font-family: var(--font-body); color: var(--ink);
+}
+.gs-svg { width: 100%; max-height: 38vh; }
+
+.gs-line { stroke: var(--wb-cover-ink, var(--ink)); stroke-width: 3; opacity: .55; }
+.gs-hit { stroke: transparent; stroke-width: 22; }
+.gs-e.is-cuttable { cursor: pointer; }
+.gs-e.is-cuttable:hover .gs-line { opacity: 1; }
+.gs-e.is-tree .gs-line { stroke: var(--wb-fill-navy, var(--accent-dark)); stroke-width: 7; opacity: 1; }
+.gs-e.is-cut .gs-line { stroke-dasharray: 6 7; opacity: .35; stroke-width: 3; }
+.gs-x { display: none; font-size: 22px; font-weight: 700; fill: var(--wb-fill-rust, var(--neg)); }
+.gs-e.is-cut .gs-x { display: block; }
+.gs-e.is-cut .gs-w { opacity: .3; }
+.gs-w { font-family: var(--font-display); font-weight: 700; font-size: 18px; fill: var(--wb-fill-rust, var(--accent)); paint-order: stroke; stroke: var(--card); stroke-width: 5px; stroke-linejoin: round; }
+
+.gs-v circle { fill: var(--wb-fill-cream, var(--paper)); stroke: var(--wb-cover-ink, var(--ink)); stroke-width: 3; transition: fill .2s ease; }
+.gs-v text { font-family: var(--font-display); font-weight: 700; font-size: 20px; fill: var(--wb-cover-ink, var(--ink)); pointer-events: none; }
+.gs-v.is-pickable { cursor: pointer; }
+.gs-v.is-start circle { stroke-width: 5; }
+.gs-v.is-wait circle { fill: var(--wb-fill-mustard, var(--accent-warm)); }
+.gs-v.is-done circle { fill: var(--wb-fill-teal, var(--accent)); }
+.gs-v.is-cur circle { fill: var(--wb-fill-rust, var(--accent)); }
+.gs-v.is-cur text { fill: var(--wb-cover-paper, #fff); }
+.gs-v text.gs-d { font-size: 17px; fill: var(--wb-fill-rust, var(--accent)); paint-order: stroke; stroke: var(--card); stroke-width: 5px; stroke-linejoin: round; }
+
+.gs-info { display: flex; flex-wrap: wrap; gap: .4vh 2vw; justify-content: center; }
+.gs-info p { margin: 0; display: flex; gap: .5em; align-items: baseline; font-size: clamp(.9rem, 1.35vw, 1.2rem); }
+.gs-info span { color: var(--ink-soft); }
+.gs-info i { font-style: normal; font-size: .85em; }
+.gs-info b { font-family: var(--font-mono, ui-monospace, monospace); }
+.gs-msg { margin: 0; min-height: 2.6em; max-width: 92%; text-align: center; font-size: clamp(1rem, 1.45vw, 1.3rem); }
+.gs-lost { color: var(--neg); font-weight: 700; }
+.gs-ok { color: var(--pos); font-weight: 700; }
+.gs-hint { margin: 0; font-size: clamp(.75rem, 1vw, .9rem); color: var(--ink-faint); }
+
+.gs-bar { display: flex; gap: .6vw; }
+.gs-btn {
+  font-family: var(--font-display); font-weight: 700; font-size: clamp(.8rem, 1.15vw, 1rem);
+  color: var(--accent-dark); background: transparent;
+  border: 1.5px solid var(--accent); border-radius: 100px; padding: .4em 1.2em; cursor: pointer;
+}
+.gs-btn:hover:not(:disabled) { background: var(--accent); color: #fff; }
+.gs-btn:disabled { opacity: .4; cursor: default; }
+.gs-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) { .gs-v circle { transition: none; } }
+@media print { .graphsim { break-inside: avoid; } .gs-bar, .gs-hint { display: none; } }

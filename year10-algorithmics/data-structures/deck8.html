@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 8 &middot; Markov text generator, part 1 | Unit 4 &middot; Data Structures</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=Outfit:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/deck.css">
+<link rel="stylesheet" href="../../assets/css/markovsim.css">
+<link rel="stylesheet" href="../../assets/css/workbook.css">
+<script src="../../assets/js/workbook.js"></script>
+<link rel="stylesheet" href="../../assets/css/sitenav.css">
+<script src="../../assets/js/sitenav.js" defer></script>
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/icons/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<meta name="theme-color" content="#24576f">
+</head>
+<body class="deck-page theme-algorithmics workbook wb-algorithmics">
+
+<div class="progress"></div>
+<div class="lessontag">Unit 4 &middot; Lesson 8</div>
+<a class="homebtn" href="index.html">&#8962; Unit home</a>
+
+<main class="deck" data-booklet="booklet/Data_Structures_Booklet_Yr10.tex" data-booklet-pages="booklet/pages/">
+
+  <section class="slide title-slide active" data-menu="Title">
+    <p class="eyebrow">Intro to Algorithms &amp; Computer Science <b>&middot;</b> Unit 4</p>
+    <h1>Markov text generator, part 1</h1>
+    <p class="subtitle">Which word comes next?</p>
+    <div class="head-meta">
+      <span class="pill">The idea</span>
+      <span class="pill">The next-word table</span>
+      <span class="pill">Building it in Python</span>
+    </div>
+    <p class="slide-foot">Unit 4 &middot; Data Structures &middot; Outpost Kepler, Mission 4</p>
+    <p class="start-hint">Press <span class="key">&rarr;</span> to begin.</p>
+    <img class="title-cover" src="../covers/data-structures-480.jpg" alt="">
+  </section>
+
+  <section class="slide" data-menu="Starter — classes">
+    <p class="eyebrow">Starter &middot; from last lesson</p>
+    <h2>Quick recall</h2>
+    <div class="cols">
+      <div>
+        <div class="qcard">
+          <p class="q">In <code>self.battery = 100</code>, what is <code>self</code>?</p>
+          <p class="a"><b>This object</b> &mdash; the instance the method was called on.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+        <div class="qcard">
+          <p class="q">Attribute or method: <code>drive</code>?</p>
+          <p class="a"><b>Method</b> &mdash; a function that belongs to the object.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+
+      </div>
+      <div>
+        <div class="box question">
+          <span class="lbl">Think</span>
+          <p>Your phone suggests the next word as you type. How might it choose?</p>
+          <button class="reveal-btn" data-answer="#u4d8think">What to listen for</button>
+          <div class="a" id="u4d8think"><span class="lbl-a">What we're listening for</span>It has seen which words usually come after the one you just typed. Today we build the simplest version of that.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-menu="Learning intentions">
+    <p class="eyebrow">Today</p>
+    <h2>Learning intentions and success criteria</h2>
+    <div class="cols">
+      <div>
+        <div class="box key">
+          <span class="lbl">We are learning to</span>
+          <ul>
+            <li>build a dictionary that maps each word to the words that follow it</li>
+            <li>explain a Markov chain in plain words</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="box defn">
+          <span class="lbl">I can</span>
+          <ul>
+            <li>build the next-word dictionary for a passage of radio chatter</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-menu="Key vocabulary">
+    <p class="eyebrow">Part A &middot; copy into your booklet</p>
+    <h2>Key vocabulary</h2>
+    <p>Copy each meaning into your key vocabulary table. The first is done for you in the booklet.</p>
+    <ol class="steps" id="u4d8vocab">
+      <li><span class="stepno">1</span> <b>Markov chain</b> &mdash; a model where the next step depends only on the current one.</li>
+      <li><span class="stepno">2</span> <b>Next-word table</b> &mdash; a dictionary mapping each word to the list of words that followed it.</li>
+      <li><span class="stepno">3</span> <b>Corpus</b> &mdash; the collection of text a model learns from.</li>
+      <li><span class="stepno">4</span> <b>Probability</b> &mdash; how likely something is, from 0 (never) to 1 (always).</li>
+      <li><span class="stepno">5</span> <b>Pair</b> &mdash; two words that appear one after the other in the text.</li>
+    </ol>
+    <button class="reveal-btn" data-target="#u4d8vocab">Show the next word</button>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="vocab:8">61</span> &middot; Part A</span></button>
+  </section>
+
+  <section class="slide" data-menu="The idea">
+    <p class="eyebrow">Part B &middot; key knowledge</p>
+    <h2>The idea</h2>
+    <div class="cols">
+      <div>
+        <ol>
+          <li>Read a text. For <b>every word</b>, note which words came straight after it.</li>
+          <li>To write new text, start with a word and keep choosing one of the words that followed it.</li>
+        </ol>
+        <p class="frag">The next word depends <b>only on the current one</b>: that is a <b>Markov chain</b>.</p>
+      </div>
+      <div>
+        <div class="box key">
+          <span class="lbl">The table is a dictionary</span>
+          <p>Each <b>key</b> is a word; its <b>value</b> is the list of words that followed it &mdash; repeats kept, so common pairs are more likely to be chosen.</p>
+        </div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="sub:8.1">63</span> &middot; §8.1–8.2</span></button>
+  </section>
+
+  <section class="slide" data-menu="I do — building the table">
+    <p class="eyebrow">Part C &middot; worked example</p>
+    <h2><span class="phase-tag ido">I do</span> Building the table</h2>
+    <div class="cols">
+      <div>
+        <p>Corpus: <i>the rover saw the dome and the rover stopped</i></p>
+    <pre class="code"><span>text = (<u>"the rover saw the dome "</u></span><span>        <u>"and the rover stopped"</u>)</span><span>words = text.split()</span><span>nxt = {}</span><span><b>for</b> i <b>in</b> range(len(words) - 1):</span><span>    w = words[i]</span><span>    <b>if</b> w <b>not</b> <b>in</b> nxt:</span><span>        nxt[w] = []</span><span>    nxt[w].append(words[i + 1])</span></pre>
+      </div>
+      <div>
+    <ol class="steps" id="u4d8ido">
+      <li><span class="stepno">1</span> <code>text.split()</code> breaks the text into a list of words.</li>
+      <li><span class="stepno">2</span> For each word (but the last), look at the word <b>after</b> it: <code>words[i + 1]</code>.</li>
+      <li><span class="stepno">3</span> First time we meet a word, give it an empty list.</li>
+      <li><span class="stepno">4</span> Add the next word to its list.</li>
+    </ol>
+    <button class="reveal-btn" data-target="#u4d8ido">Work it through</button>
+        <table class="tbl frag">
+          <thead><tr><th>Key</th><th>Value</th></tr></thead>
+          <tbody><tr><td>the</td><td>[rover, dome, rover]</td></tr><tr><td>rover</td><td>[saw, stopped]</td></tr><tr><td>saw</td><td>[the]</td></tr><tr><td>dome</td><td>[and]</td></tr><tr><td>and</td><td>[the]</td></tr></tbody>
+        </table>
+        <p class="frag">After &ldquo;the&rdquo;, &ldquo;rover&rdquo; has a <b>2 in 3</b> chance.</p>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="wex:8">64</span> &middot; Part C</span></button>
+  </section>
+
+  <section class="slide" data-menu="The table, built live">
+    <p class="eyebrow">Part C &middot; see it work</p>
+    <h2>The table, built for you</h2>
+    <div class="markovsim" data-corpus="the rover saw the dome and the rover stopped" data-seed="the" data-edit="on"></div>
+    <p class="figcap">Type your own radio chatter in the box and the table rebuilds. Step through it to see each choice.</p>
+  </section>
+
+  <section class="slide" data-menu="We do — together">
+    <p class="eyebrow">Part C &middot; together</p>
+    <h2><span class="phase-tag wedo">We do</span> Together</h2>
+    <div class="cols">
+      <div>
+    <pre class="code"><span><b>for</b> i <b>in</b> range(len(words) - 1):</span><span>    w = words[i]</span><span>    ...</span><span>    nxt[w].append(words[i + 1])</span></pre>
+      </div>
+      <div>
+        <div class="qcard">
+          <p class="q">(a) Why does the loop stop at <code>len(words) - 1</code>?</p>
+          <p class="a">The <b>last</b> word has no word after it. At the last <code>i</code>, <code>words[i + 1]</code> would be past the end of the list: an <code>IndexError</code>.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+        <div class="qcard">
+          <p class="q">(b) Why does &ldquo;stopped&rdquo; have no entry?</p>
+          <p class="a">It is the <b>last word</b>, so nothing ever follows it: it never gets a list of next words.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="wd:8.1">65</span> &middot; We do 8.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="You do — practice">
+    <p class="eyebrow">Part D &middot; on your own</p>
+    <h2><span class="phase-tag youdo">You do</span> Practice</h2>
+    <div class="cols">
+      <div>
+        <ol>
+          <li><b>Task 8.1</b> &mdash; build the next-word table</li>
+          <li><b>Task 8.2</b> &mdash; the chance &ldquo;cold&rdquo; follows &ldquo;is&rdquo;</li>
+          <li><b>Task 8.3</b> &mdash; why a dictionary, not a list?</li>
+        </ol>
+      </div>
+      <div>
+        <div class="box hint">
+          <span class="lbl">Stretch 8.4</span>
+          <p>A better model looks at the last <b>two</b> words. What would the keys of its table be, and why would its text make more sense?</p>
+        </div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="prac:8">66</span> &middot; Part D</span></button>
+  </section>
+
+  <section class="slide" data-menu="Mission check — Tasks 8.1 and 8.2">
+    <p class="eyebrow">Mission check</p>
+    <h2>Check and correct</h2>
+    <div class="cols">
+      <div>
+        <p><i>ice is cold and ice is hard and dust is soft</i></p>
+    <table class="tbl">
+      <thead><tr><th>Key</th><th>Value</th></tr></thead>
+      <tbody>
+        <tr><td>ice</td><td>[is, is]</td></tr>
+        <tr class="frag"><td>is</td><td><b>[cold, hard, soft]</b></td></tr>
+        <tr class="frag"><td>cold</td><td><b>[and]</b></td></tr>
+        <tr class="frag"><td>and</td><td><b>[ice, dust]</b></td></tr>
+        <tr class="frag"><td>hard</td><td><b>[and]</b></td></tr>
+        <tr class="frag"><td>dust</td><td><b>[is]</b></td></tr>
+      </tbody>
+    </table>
+    <p class="figcap">&ldquo;soft&rdquo; is the last word, so it has no row.</p>
+      </div>
+      <div>
+        <div class="box question">
+          <span class="lbl">Task 8.2</span>
+          <p>The chance the word after &ldquo;is&rdquo; is &ldquo;cold&rdquo;?</p>
+          <button class="reveal-btn" data-answer="#u4d8t2">Show answer</button>
+          <div class="a" id="u4d8t2"><span class="lbl-a">Answer</span>&ldquo;is&rdquo; was followed by cold, hard and soft &mdash; three words, one of them cold: <b>1 in 3</b>, or &frac13;.</div>
+        </div>
+
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="task:8.1">66</span> &middot; Task 8.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="Mission check — Task 8.3 and Stretch 8.4">
+    <p class="eyebrow">Mission check</p>
+    <h2>Why a dictionary, and two words of context</h2>
+    <div class="cols">
+      <div>
+        <div class="box question">
+          <span class="lbl">Task 8.3</span>
+          <p>Why is a dictionary better than a list for the table?</p>
+          <button class="reveal-btn" data-answer="#u4d8t3">Show answer</button>
+          <div class="a" id="u4d8t3"><span class="lbl-a">Answer</span>We always ask &ldquo;which words follow <b>this</b> word?&rdquo; &mdash; finding by <b>name</b>. A dictionary goes straight to the word; with a list you would have to search through every entry.</div>
+        </div>
+
+      </div>
+      <div>
+        <div class="box question">
+          <span class="lbl">Stretch 8.4</span>
+          <p>A model that looks at the last two words.</p>
+          <button class="reveal-btn" data-answer="#u4d8x4">What to listen for</button>
+          <div class="a" id="u4d8x4"><span class="lbl-a">What we're listening for</span>Its keys would be <b>pairs</b> of words, such as (the, rover). The next word then fits <b>two</b> words of context, not one, so it more often makes sense &mdash; though it needs much more text to learn from.</div>
+        </div>
+
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="task:8.3">67</span> &middot; Task 8.3</span></button>
+  </section>
+
+  <section class="slide exit-slide" data-menu="Exit ticket">
+    <div class="exit-wrap">
+      <p class="eyebrow">Exit ticket</p>
+      <h1>Before you go&hellip;</h1>
+      <ol>
+        <li>Build the next-word table for: <i>dust storm coming dust storm over</i>.</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<div class="keyhint"><span class="key">&rarr;</span> reveals then advances &middot; <span class="key">&larr;</span> back &middot; <span class="key">M</span> menu &middot; <span class="key">R</span> reveal &middot; <span class="key">B</span> booklet page &middot; <span class="key">N</span> site nav</div>
+<div class="chrome">
+  <button class="navbtn menubtn" aria-label="Slide menu">&#9776;</button>
+  <button class="navbtn" data-nav="prev" aria-label="Previous slide">&larr;</button>
+  <span class="counter"></span>
+  <button class="navbtn" data-nav="next" aria-label="Next slide">&rarr;</button>
+</div>
+<div class="slidemenu" hidden>
+  <button class="menuclose" aria-label="Close menu">&times;</button>
+  <h2>Lesson 8 &mdash; slide overview</h2>
+  <div class="menugrid"></div>
+</div>
+
+<script src="../../assets/js/deck.js" defer></script>
+<script src="../../assets/js/markovsim.js" defer></script>
+</body>
+</html>

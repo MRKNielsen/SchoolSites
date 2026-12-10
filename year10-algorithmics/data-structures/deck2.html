@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 2 &middot; Dictionaries: the supply inventory | Unit 4 &middot; Data Structures</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=Outfit:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/deck.css">
+<link rel="stylesheet" href="../../assets/css/workbook.css">
+<script src="../../assets/js/workbook.js"></script>
+<link rel="stylesheet" href="../../assets/css/sitenav.css">
+<script src="../../assets/js/sitenav.js" defer></script>
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/icons/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<meta name="theme-color" content="#24576f">
+</head>
+<body class="deck-page theme-algorithmics workbook wb-algorithmics">
+
+<div class="progress"></div>
+<div class="lessontag">Unit 4 &middot; Lesson 2</div>
+<a class="homebtn" href="index.html">&#8962; Unit home</a>
+
+<main class="deck" data-booklet="booklet/Data_Structures_Booklet_Yr10.tex" data-booklet-pages="booklet/pages/">
+
+  <section class="slide title-slide active" data-menu="Title">
+    <p class="eyebrow">Intro to Algorithms &amp; Computer Science <b>&middot;</b> Unit 4</p>
+    <h1>Dictionaries: the supply inventory</h1>
+    <p class="subtitle">Looking things up by name.</p>
+    <div class="head-meta">
+      <span class="pill">Key&ndash;value pairs</span>
+      <span class="pill">Looping over a dictionary</span>
+      <span class="pill">List or dictionary?</span>
+    </div>
+    <p class="slide-foot">Unit 4 &middot; Data Structures &middot; Outpost Kepler, Mission 4</p>
+    <p class="start-hint">Press <span class="key">&rarr;</span> to begin.</p>
+    <img class="title-cover" src="../covers/data-structures-480.jpg" alt="">
+  </section>
+
+  <section class="slide" data-menu="Starter — slices and grids">
+    <p class="eyebrow">Starter &middot; from last lesson</p>
+    <h2>Quick recall</h2>
+    <div class="cols">
+      <div>
+        <div class="qcard">
+          <p class="q"><code>p = [3, 6, 9, 12, 15]</code>. What is <code>p[1:4]</code>?</p>
+          <p class="a"><b><code>[6, 9, 12]</code></b> &mdash; indexes 1, 2 and 3.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+        <div class="qcard">
+          <p class="q">In <code>grid[r][c]</code>, which comes first?</p>
+          <p class="a">The <b>row</b>, then the column.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+
+      </div>
+      <div>
+        <p>The supply log is a list of lists:</p>
+    <pre class="code"><span>supplies = [[<u>"oxygen"</u>, 12], [<u>"water"</u>, 40], [<u>"food"</u>, 25]]</span></pre>
+        <p class="frag">To find the water you search the list until you hit it. With 300 items that&rsquo;s slow &mdash; and you have to remember it&rsquo;s at <code>[1][1]</code>. There&rsquo;s a better structure for finding things <b>by name</b>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-menu="Learning intentions">
+    <p class="eyebrow">Today</p>
+    <h2>Learning intentions and success criteria</h2>
+    <div class="cols">
+      <div>
+        <div class="box key">
+          <span class="lbl">We are learning to</span>
+          <ul>
+            <li>create, look up, update and loop over dictionaries</li>
+            <li>choose between a list and a dictionary for a task</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="box defn">
+          <span class="lbl">I can</span>
+          <ul>
+            <li>keep the supply inventory in a dictionary and update it as supplies are used</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-menu="Key vocabulary">
+    <p class="eyebrow">Part A &middot; copy into your booklet</p>
+    <h2>Key vocabulary</h2>
+    <p>Copy each meaning into your key vocabulary table. The first is done for you in the booklet.</p>
+    <ol class="steps" id="u4d2vocab">
+      <li><span class="stepno">1</span> <b>Dictionary</b> &mdash; a collection of key--value pairs, written in curly brackets.</li>
+      <li><span class="stepno">2</span> <b>Key</b> &mdash; the name used to look a value up; each key appears once.</li>
+      <li><span class="stepno">3</span> <b>Value</b> &mdash; the data stored against a key.</li>
+      <li><span class="stepno">4</span> <b>Look up</b> &mdash; find the value for a key, as in stock["water"].</li>
+      <li><span class="stepno">5</span> <b>KeyError</b> &mdash; the error when you look up a key that isn't there.</li>
+    </ol>
+    <button class="reveal-btn" data-target="#u4d2vocab">Show the next word</button>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="vocab:2">11</span> &middot; Part A</span></button>
+  </section>
+
+  <section class="slide" data-menu="Making and using a dictionary">
+    <p class="eyebrow">Part B &middot; key knowledge</p>
+    <h2>Making and using a dictionary</h2>
+    <div class="cols">
+      <div>
+    <pre class="code"><span>stock = {<u>"oxygen"</u>: 12, <u>"water"</u>: 40, <u>"food"</u>: 25}</span><span>stock[<u>"water"</u>]          <i># 40</i></span><span>stock[<u>"water"</u>] = 38     <i># change a value</i></span><span>stock[<u>"filters"</u>] = 6    <i># add a new pair</i></span><span><u>"food"</u> <b>in</b> stock         <i># True</i></span></pre>
+      </div>
+      <div>
+        <ul>
+          <li>Curly brackets; each pair is <code>key: value</code>.</li>
+          <li><b>Look up</b> with the key in square brackets: no searching, no index to remember.</li>
+          <li>Assigning to a key that isn't there <b>adds</b> it.</li>
+          <li>Each key appears <b>once</b>.</li>
+        </ul>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="sub:2.1">13</span> &middot; §2.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="Looping, and choosing">
+    <p class="eyebrow">Part B &middot; key knowledge</p>
+    <h2>Looping, and list or dictionary?</h2>
+    <div class="cols">
+      <div>
+        <p><code>for item in stock:</code> gives each <b>key</b>. Look up its value inside the loop: <code>stock[item]</code>.</p>
+      </div>
+      <div>
+        <div class="box key">
+          <span class="lbl">List</span>
+          <p>Order matters, and you find things by <b>position</b>: readings in time order.</p>
+        </div>
+        <div class="box key">
+          <span class="lbl">Dictionary</span>
+          <p>You find things by <b>name</b>: stock by item.</p>
+        </div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="sub:2.2">13</span> &middot; §2.2–2.3</span></button>
+  </section>
+
+  <section class="slide" data-menu="I do — the low-stock report">
+    <p class="eyebrow">Part C &middot; worked example</p>
+    <h2><span class="phase-tag ido">I do</span> The low-stock report</h2>
+    <div class="cols">
+      <div>
+    <pre class="code"><span>stock = {<u>"oxygen"</u>: 12, <u>"water"</u>: 40, <u>"food"</u>: 8}</span><span><b>for</b> item <b>in</b> stock:</span><span>    n = stock[item]</span><span>    <b>if</b> n &lt; 10:</span><span>        print(<u>f"Reorder {item}: only {n}"</u>)</span></pre>
+    <pre class="code out frag"><span>Reorder food: only 8</span></pre>
+      </div>
+      <div>
+    <ol class="steps" id="u4d2ido">
+      <li><span class="stepno">1</span> <code>item</code> is <code>"oxygen"</code>: <code>n</code> is 12, not below 10.</li>
+      <li><span class="stepno">2</span> <code>item</code> is <code>"water"</code>: 40, no.</li>
+      <li><span class="stepno">3</span> <code>item</code> is <code>"food"</code>: 8 &lt; 10, so print.</li>
+    </ol>
+    <button class="reveal-btn" data-target="#u4d2ido">Work it through</button>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="wex:2">14</span> &middot; Part C</span></button>
+  </section>
+
+  <section class="slide" data-menu="We do — your turn, together">
+    <p class="eyebrow">Part C &middot; together</p>
+    <h2><span class="phase-tag wedo">We do</span> Your turn, together</h2>
+    <div class="cols">
+      <div>
+    <pre class="code"><span>stock = {<u>"oxygen"</u>: 12, <u>"water"</u>: 40, <u>"food"</u>: 8}</span></pre>
+      </div>
+      <div>
+        <div class="qcard">
+          <p class="q">(a) One line that uses 3 oxygen canisters.</p>
+          <p class="a"><code>stock["oxygen"] = stock["oxygen"] - 3</code> &mdash; oxygen is now 9.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+        <div class="qcard">
+          <p class="q">(b) What happens if you run <code>stock["fuel"]</code>?</p>
+          <p class="a">A <b>KeyError</b>: <code>KeyError: 'fuel'</code>. There is no key <code>"fuel"</code>. Check first with <code>"fuel" in stock</code>.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="wd:2.1">14</span> &middot; We do 2.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="You do — practice">
+    <p class="eyebrow">Part D &middot; on your own</p>
+    <h2><span class="phase-tag youdo">You do</span> Practice</h2>
+    <div class="cols">
+      <div>
+        <ol>
+          <li><b>Task 2.1</b> &mdash; results from the crew dictionary</li>
+          <li><b>Task 2.2</b> &mdash; list or dictionary? and why</li>
+          <li><b>Task 2.3</b> &mdash; count each word with a dictionary</li>
+        </ol>
+      </div>
+      <div>
+        <div class="box hint">
+          <span class="lbl">Stretch 2.4</span>
+          <p>Write <code>total_stock(stock)</code>, returning the sum of every value in a stock dictionary.</p>
+        </div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="prac:2">15</span> &middot; Part D</span></button>
+  </section>
+
+  <section class="slide" data-menu="Mission check — Tasks 2.1 and 2.2">
+    <p class="eyebrow">Mission check</p>
+    <h2>Check and correct</h2>
+    <div class="cols">
+      <div>
+        <p><code>crew = {"Ava": "pilot", "Lee": "medic", "Sam": "engineer"}</code></p>
+    <table class="tbl">
+      <thead><tr><th>Code</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td><code>crew["Lee"]</code></td><td><code>"medic"</code></td></tr>
+        <tr class="frag"><td><code>len(crew)</code></td><td><b><code>3</code></b> &mdash; three pairs</td></tr>
+        <tr class="frag"><td><code>"Jo" in crew</code></td><td><b><code>False</code></b></td></tr>
+        <tr class="frag"><td><code>crew["Sam"].upper()</code></td><td><b><code>"ENGINEER"</code></b></td></tr>
+      </tbody>
+    </table>
+      </div>
+      <div>
+    <table class="tbl">
+      <thead><tr><th>Data</th><th>Which?</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>Each crew member's room</td><td>Dictionary</td><td>Looked up by name.</td></tr>
+        <tr class="frag"><td>Hourly temperatures for one sol</td><td><b>List</b></td><td><b>In time order; found by position.</b></td></tr>
+        <tr class="frag"><td>The price of each spare part</td><td><b>Dictionary</b></td><td><b>Looked up by the part's name.</b></td></tr>
+        <tr class="frag"><td>The order rovers left the garage</td><td><b>List</b></td><td><b>The order is the point.</b></td></tr>
+      </tbody>
+    </table>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="task:2.1">15</span> &middot; Task 2.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="Mission check — Task 2.3 and Stretch 2.4">
+    <p class="eyebrow">Mission check</p>
+    <h2>Counting, and a total</h2>
+    <div class="cols">
+      <div>
+        <p><b>Task 2.3</b> &mdash; one way</p>
+    <pre class="code"><span>words = [<u>"ice"</u>, <u>"dust"</u>, <u>"ice"</u>, <u>"rock"</u>, <u>"ice"</u>]</span><span>counts = {}</span><span><b>for</b> w <b>in</b> words:</span><span>    <b>if</b> w <b>in</b> counts:</span><span>        counts[w] = counts[w] + 1</span><span>    <b>else</b>:</span><span>        counts[w] = 1</span><span>print(counts)</span></pre>
+    <pre class="code out frag"><span>{'ice': 3, 'dust': 1, 'rock': 1}</span></pre>
+    <p class="frag">The first time a word appears it isn't a key yet, so it starts at 1. Python prints strings in <b>single</b> quotes.</p>
+      </div>
+      <div>
+        <p><b>Stretch 2.4</b></p>
+    <pre class="code"><span><b>def</b> total_stock(stock):</span><span>    total = 0</span><span>    <b>for</b> item <b>in</b> stock:</span><span>        total = total + stock[item]</span><span>    <b>return</b> total</span></pre>
+    <p class="frag">The accumulator from Unit 3, with a dictionary lookup inside the loop. Python also has <code>sum(stock.values())</code>.</p>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="task:2.3">16</span> &middot; Task 2.3</span></button>
+  </section>
+
+  <section class="slide exit-slide" data-menu="Exit ticket">
+    <div class="exit-wrap">
+      <p class="eyebrow">Exit ticket</p>
+      <h1>Before you go&hellip;</h1>
+      <ol>
+        <li>List or dictionary? <b>(a)</b> the crew's birthdays &middot; <b>(b)</b> the last 24 dust readings &middot; <b>(c)</b> the password for each door. Give a reason for each.</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<div class="keyhint"><span class="key">&rarr;</span> reveals then advances &middot; <span class="key">&larr;</span> back &middot; <span class="key">M</span> menu &middot; <span class="key">R</span> reveal &middot; <span class="key">B</span> booklet page &middot; <span class="key">N</span> site nav</div>
+<div class="chrome">
+  <button class="navbtn menubtn" aria-label="Slide menu">&#9776;</button>
+  <button class="navbtn" data-nav="prev" aria-label="Previous slide">&larr;</button>
+  <span class="counter"></span>
+  <button class="navbtn" data-nav="next" aria-label="Next slide">&rarr;</button>
+</div>
+<div class="slidemenu" hidden>
+  <button class="menuclose" aria-label="Close menu">&times;</button>
+  <h2>Lesson 2 &mdash; slide overview</h2>
+  <div class="menugrid"></div>
+</div>
+
+<script src="../../assets/js/deck.js" defer></script>
+</body>
+</html>

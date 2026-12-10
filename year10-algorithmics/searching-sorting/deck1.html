@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 1 &middot; Linear search | Unit 5 &middot; Searching &amp; Sorting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=Outfit:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/deck.css">
+<link rel="stylesheet" href="../../assets/css/sortsim.css">
+<link rel="stylesheet" href="../../assets/css/workbook.css">
+<script src="../../assets/js/workbook.js"></script>
+<link rel="stylesheet" href="../../assets/css/sitenav.css">
+<script src="../../assets/js/sitenav.js" defer></script>
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/icons/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<meta name="theme-color" content="#24576f">
+</head>
+<body class="deck-page theme-algorithmics workbook wb-algorithmics">
+
+<div class="progress"></div>
+<div class="lessontag">Unit 5 &middot; Lesson 1</div>
+<a class="homebtn" href="index.html">&#8962; Unit home</a>
+
+<main class="deck" data-booklet="booklet/Searching_Sorting_Booklet_Yr10.tex" data-booklet-pages="booklet/pages/">
+
+  <section class="slide title-slide active" data-menu="Title">
+    <p class="eyebrow">Intro to Algorithms &amp; Computer Science <b>&middot;</b> Unit 5</p>
+    <h1>Linear search</h1>
+    <p class="subtitle">Checking every item, one by one.</p>
+    <div class="head-meta">
+      <span class="pill">The algorithm</span>
+      <span class="pill">Best and worst case</span>
+      <span class="pill">In Python</span>
+    </div>
+    <p class="slide-foot">Unit 5 &middot; Searching &amp; Sorting &middot; Outpost Kepler, Mission 5</p>
+    <p class="start-hint">Press <span class="key">&rarr;</span> to begin.</p>
+    <img class="title-cover" src="../covers/searching-sorting-480.jpg" alt="">
+  </section>
+
+  <section class="slide" data-menu="Mission 5">
+    <p class="eyebrow">Mission 5 &middot; Find it, then sort it</p>
+    <h2>A faulty part, and a pile of crates</h2>
+    <div class="cols">
+      <div>
+        <div class="box key">
+          <span class="lbl">The brief</span>
+          <p>A faulty part is somewhere in the cargo manifest, and the supply crates must be in order before the next delivery. Both jobs are as old as computing: <b>searching</b> and <b>sorting</b>.</p>
+        </div>
+        <p>This unit is about doing them well &mdash; and about how to tell one method is <b>faster</b> than another without a stopwatch.</p>
+      </div>
+      <div>
+        <div class="box question">
+          <span class="lbl">Think</span>
+          <p>You need one name from a list of 500, in no particular order. What's the only sure way to find it?</p>
+          <button class="reveal-btn" data-answer="#u5d1think">What to listen for</button>
+          <div class="a" id="u5d1think"><span class="lbl-a">What we're listening for</span>Check them one at a time from the start. If it's not in order there's no shortcut: it could be anywhere, so every name might need looking at.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-menu="Learning intentions">
+    <p class="eyebrow">Today</p>
+    <h2>Learning intentions and success criteria</h2>
+    <div class="cols">
+      <div>
+        <div class="box key">
+          <span class="lbl">We are learning to</span>
+          <ul>
+            <li>implement linear search</li>
+            <li>count the comparisons it makes in the best and worst cases</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="box defn">
+          <span class="lbl">I can</span>
+          <ul>
+            <li>search the cargo manifest for a faulty part and say how many checks the worst case takes</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-menu="Key vocabulary">
+    <p class="eyebrow">Part A &middot; copy into your booklet</p>
+    <h2>Key vocabulary</h2>
+    <p>Copy each meaning into your key vocabulary table. The first is done for you in the booklet.</p>
+    <ol class="steps" id="u5d1vocab">
+      <li><span class="stepno">1</span> <b>Search</b> &mdash; find whether an item is in a collection, and where.</li>
+      <li><span class="stepno">2</span> <b>Linear search</b> &mdash; checking each item in turn from the start until the target is found or the list ends.</li>
+      <li><span class="stepno">3</span> <b>Target</b> &mdash; the item being searched for.</li>
+      <li><span class="stepno">4</span> <b>Comparison</b> &mdash; one check of an item against the target.</li>
+      <li><span class="stepno">5</span> <b>Best case</b> &mdash; the input that makes an algorithm do the least work.</li>
+      <li><span class="stepno">6</span> <b>Worst case</b> &mdash; the input that makes an algorithm do the most work.</li>
+    </ol>
+    <button class="reveal-btn" data-target="#u5d1vocab">Show the next word</button>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="vocab:1">5</span> &middot; Part A</span></button>
+  </section>
+
+  <section class="slide" data-menu="The algorithm">
+    <p class="eyebrow">Part B &middot; key knowledge</p>
+    <h2>Linear search</h2>
+    <div class="cols">
+      <div>
+    <pre class="code"><span><b>Algorithm</b> LinearSearch(L, target)</span><span>  <b>For</b> i <b>from</b> 0 <b>To</b> length(L) - 1 <b>Do</b></span><span>    <b>If</b> L[i] = target <b>Do</b></span><span>      <b>Return</b> i</span><span>  <b>Return</b> -1   <i>// not found</i></span></pre>
+      </div>
+      <div>
+        <p>Check each item in turn from the start. Stop as soon as one is the <b>target</b>.</p>
+        <p class="frag">It works on <b>any</b> list, sorted or not. <code>-1</code> is the signal for &ldquo;not found&rdquo;, because no real index is &minus;1.</p>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="sub:1.1">7</span> &middot; §1.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="Counting comparisons">
+    <p class="eyebrow">Part B &middot; key knowledge</p>
+    <h2>Counting comparisons</h2>
+    <div class="cols">
+      <div>
+        <p>With <b>n</b> items:</p>
+        <ul>
+          <li><b>Best case:</b> 1 comparison &mdash; the target is first.</li>
+          <li><b>Worst case:</b> n comparisons &mdash; the target is last, or <b>not there at all</b>.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="box key frag">
+          <span class="lbl">Doubling</span>
+          <p>Double the list and the worst case <b>doubles</b> too.</p>
+        </div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="sub:1.2">7</span> &middot; §1.2</span></button>
+  </section>
+
+  <section class="slide" data-menu="I do — find sample 31">
+    <p class="eyebrow">Part C &middot; worked example</p>
+    <h2><span class="phase-tag ido">I do</span> Find sample 31</h2>
+    <div class="sortsim" data-algo="linear" data-list="17,42,8,31,26" data-target="31"></div>
+    <p class="figcap">Step through it. <code>L = [17, 42, 8, 31, 26]</code>, target 31: returns <b>3</b>, after <b>4</b> comparisons.</p>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="wex:1">8</span> &middot; Part C</span></button>
+  </section>
+
+  <section class="slide" data-menu="We do — same list">
+    <p class="eyebrow">Part C &middot; together</p>
+    <h2><span class="phase-tag wedo">We do</span> Same list</h2>
+    <div class="cols">
+      <div>
+        <p><code>L = [17, 42, 8, 31, 26]</code></p>
+        <div class="qcard">
+          <p class="q">(a) Comparisons to search for 26?</p>
+          <p class="a"><b>5</b> &mdash; it is last.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+        <div class="qcard">
+          <p class="q">(b) Comparisons to search for 50, and what is returned?</p>
+          <p class="a"><b>5</b>, and it returns <b>&minus;1</b>: every item had to be checked to be sure it isn't there.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+
+      </div>
+      <div>
+    <div class="sortsim" data-algo="linear" data-list="17,42,8,31,26" data-target="50"></div>
+    <p class="figcap">Check (b): target 50.</p>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="wd:1.1">8</span> &middot; We do 1.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="You do — practice">
+    <p class="eyebrow">Part D &middot; on your own</p>
+    <h2><span class="phase-tag youdo">You do</span> Practice</h2>
+    <div class="cols">
+      <div>
+        <ol>
+          <li><b>Task 1.1</b> &mdash; comparisons and the value returned</li>
+          <li><b>Task 1.2</b> &mdash; <code>linear_search</code> in Python</li>
+          <li><b>Task 1.3</b> &mdash; the worst case for 10&nbsp;000 samples</li>
+        </ol>
+      </div>
+      <div>
+        <div class="box hint">
+          <span class="lbl">Stretch 1.4</span>
+          <p>Change the algorithm so it returns how many times the target appears, not where. How many comparisons does it always make, and why?</p>
+        </div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="prac:1">9</span> &middot; Part D</span></button>
+  </section>
+
+  <section class="slide" data-menu="Mission check — Tasks 1.1 and 1.2">
+    <p class="eyebrow">Mission check</p>
+    <h2>Check and correct</h2>
+    <div class="cols">
+      <div>
+        <p><code>L = [5, 19, 3, 27, 11, 8, 30]</code></p>
+    <table class="tbl">
+      <thead><tr><th>Target</th><th>Comparisons</th><th>Returned</th></tr></thead>
+      <tbody>
+        <tr><td>19</td><td>2</td><td>1</td></tr>
+        <tr class="frag"><td>5</td><td><b>1</b></td><td><b>0</b></td></tr>
+        <tr class="frag"><td>11</td><td><b>5</b></td><td><b>4</b></td></tr>
+        <tr class="frag"><td>30</td><td><b>7</b></td><td><b>6</b></td></tr>
+        <tr class="frag"><td>4</td><td><b>7</b></td><td><b>&minus;1</b></td></tr>
+      </tbody>
+    </table>
+    <p class="figcap">Comparisons are always one more than the index &mdash; until it isn't there.</p>
+      </div>
+      <div>
+        <p><b>Task 1.2</b></p>
+    <pre class="code"><span><b>def</b> linear_search(L, target):</span><span>    <b>for</b> i <b>in</b> range(len(L)):</span><span>        <b>if</b> L[i] == target:</span><span>            <b>return</b> i</span><span>    <b>return</b> -1</span></pre>
+    <p class="frag">Line 5 is <b>outside</b> the loop: return &minus;1 only after every item has been checked.</p>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="task:1.1">9</span> &middot; Task 1.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="Mission check — Task 1.3 and Stretch 1.4">
+    <p class="eyebrow">Mission check</p>
+    <h2>The worst case, and counting</h2>
+    <div class="cols">
+      <div>
+        <div class="box question">
+          <span class="lbl">Task 1.3</span>
+          <p>10&nbsp;000 samples: the worst case, and when?</p>
+          <button class="reveal-btn" data-answer="#u5d1t3">Show answer</button>
+          <div class="a" id="u5d1t3"><span class="lbl-a">Answer</span><b>10&nbsp;000</b> comparisons, when the sample is <b>last</b> or <b>not there</b>.</div>
+        </div>
+
+      </div>
+      <div>
+        <p><b>Stretch 1.4</b></p>
+    <pre class="code"><span><b>def</b> count(L, target):</span><span>    n = 0</span><span>    <b>for</b> x <b>in</b> L:</span><span>        <b>if</b> x == target:</span><span>            n = n + 1</span><span>    <b>return</b> n</span></pre>
+    <p class="frag">It <b>always</b> makes n comparisons: it can't stop at the first match, because there might be more further on.</p>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="task:1.3">10</span> &middot; Task 1.3</span></button>
+  </section>
+
+  <section class="slide exit-slide" data-menu="Exit ticket">
+    <div class="exit-wrap">
+      <p class="eyebrow">Exit ticket</p>
+      <h1>Before you go&hellip;</h1>
+      <ol>
+        <li>A list has 200 items. Give the best and worst case for linear search, and say when each happens.</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<div class="keyhint"><span class="key">&rarr;</span> reveals then advances &middot; <span class="key">&larr;</span> back &middot; <span class="key">M</span> menu &middot; <span class="key">R</span> reveal &middot; <span class="key">B</span> booklet page &middot; <span class="key">N</span> site nav</div>
+<div class="chrome">
+  <button class="navbtn menubtn" aria-label="Slide menu">&#9776;</button>
+  <button class="navbtn" data-nav="prev" aria-label="Previous slide">&larr;</button>
+  <span class="counter"></span>
+  <button class="navbtn" data-nav="next" aria-label="Next slide">&rarr;</button>
+</div>
+<div class="slidemenu" hidden>
+  <button class="menuclose" aria-label="Close menu">&times;</button>
+  <h2>Lesson 1 &mdash; slide overview</h2>
+  <div class="menugrid"></div>
+</div>
+
+<script src="../../assets/js/deck.js" defer></script>
+<script src="../../assets/js/sortsim.js" defer></script>
+</body>
+</html>

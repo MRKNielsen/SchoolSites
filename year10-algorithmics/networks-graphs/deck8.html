@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 8 &middot; Greedy versus brute force | Unit 6 &middot; Networks &amp; Graphs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=Outfit:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/deck.css">
+<link rel="stylesheet" href="../../assets/css/workbook.css">
+<script src="../../assets/js/workbook.js"></script>
+<link rel="stylesheet" href="../../assets/css/sitenav.css">
+<script src="../../assets/js/sitenav.js" defer></script>
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/icons/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<meta name="theme-color" content="#24576f">
+</head>
+<body class="deck-page theme-algorithmics workbook wb-algorithmics">
+
+<div class="progress"></div>
+<div class="lessontag">Unit 6 &middot; Lesson 8</div>
+<a class="homebtn" href="index.html">&#8962; Unit home</a>
+
+<main class="deck" data-booklet="booklet/Networks_Graphs_Booklet_Yr10.tex" data-booklet-pages="booklet/pages/">
+
+  <section class="slide title-slide active" data-menu="Title">
+    <p class="eyebrow">Intro to Algorithms &amp; Computer Science <b>&middot;</b> Unit 6</p>
+    <h1>Greedy versus brute force</h1>
+    <p class="subtitle">Good enough, or the very best?</p>
+    <div class="head-meta">
+      <span class="pill">The travelling salesperson</span>
+      <span class="pill">Brute force</span>
+      <span class="pill">Greedy</span>
+    </div>
+    <p class="slide-foot">Unit 6 &middot; Networks &amp; Graphs &middot; Outpost Kepler, Mission 6</p>
+    <p class="start-hint">Press <span class="key">&rarr;</span> to begin.</p>
+    <img class="title-cover" src="../covers/networks-graphs-480.jpg" alt="">
+  </section>
+
+  <section class="slide" data-menu="Starter — spanning trees">
+    <p class="eyebrow">Starter &middot; from last lesson</p>
+    <h2>Quick recall</h2>
+    <div class="cols">
+      <div>
+        <div class="graph-card">
+<svg viewBox="0 0 425 310" role="img" aria-label="The outpost graph: domes G, F, P, H, L, M; tunnels G–F, G–H, H–L, H–M, L–M, L–F, F–P, M–P"><line x1="40.0" y1="198.1" x2="83.1" y2="40.0" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><line x1="40.0" y1="198.1" x2="169.4" y2="155.0" stroke-width="7" style="stroke:var(--wb-fill-navy)"/><line x1="169.4" y1="155.0" x2="270.0" y2="126.2" stroke-width="7" style="stroke:var(--wb-fill-navy)"/><line x1="169.4" y1="155.0" x2="255.6" y2="270.0" stroke-width="7" style="stroke:var(--wb-fill-navy)"/><line x1="270.0" y1="126.2" x2="255.6" y2="270.0" stroke-width="7" style="stroke:var(--wb-fill-navy)"/><line x1="270.0" y1="126.2" x2="83.1" y2="40.0" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><line x1="83.1" y1="40.0" x2="385.0" y2="40.0" stroke-width="7" style="stroke:var(--wb-fill-navy)"/><line x1="255.6" y1="270.0" x2="385.0" y2="40.0" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><circle cx="40.0" cy="198.1" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="40.0" y="205.1" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">G</text><circle cx="83.1" cy="40.0" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="83.1" y="47.0" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">F</text><circle cx="385.0" cy="40.0" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="385.0" y="47.0" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">P</text><circle cx="169.4" cy="155.0" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="169.4" y="162.0" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">H</text><circle cx="270.0" cy="126.2" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="270.0" y="133.2" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">L</text><circle cx="255.6" cy="270.0" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="255.6" y="277.0" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">M</text></svg>
+        </div>
+    <p class="figcap">G&ndash;H, H&ndash;L, L&ndash;M, H&ndash;M, F&ndash;P</p>
+      </div>
+      <div>
+        <div class="qcard">
+          <p class="q">Is it a spanning tree?</p>
+          <p class="a"><b>No.</b> H&ndash;L&ndash;M&ndash;H is a <b>cycle</b>, and F and P aren't connected to the rest. 5 edges isn't enough on its own.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-menu="Learning intentions">
+    <p class="eyebrow">Today</p>
+    <h2>Learning intentions and success criteria</h2>
+    <div class="cols">
+      <div>
+        <div class="box key">
+          <span class="lbl">We are learning to</span>
+          <ul>
+            <li>solve a small route-planning problem by brute force and by a greedy rule</li>
+            <li>explain when greedy fails</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="box defn">
+          <span class="lbl">I can</span>
+          <ul>
+            <li>compare a greedy route with the best route and explain the difference</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-menu="Reading R15">
+    <p class="eyebrow">Part A &middot; before the lesson</p>
+    <h2>Reading R15 &mdash; Good enough or best?</h2>
+    <div class="cols">
+      <div>
+        <p>You read this at home. Two minutes with a partner:</p>
+        <ol>
+          <li>Why is brute force fine for 5 domes but hopeless for 25?</li>
+          <li>What is the difference between an optimal algorithm and a heuristic?</li>
+        </ol>
+      </div>
+      <div>
+        <div class="box hint">
+          <span class="lbl">Didn't read it?</span>
+          <p>Read it now, on the booklet page. Your vocabulary table and key questions are straight after it.</p>
+        </div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="read:8">65</span> &middot; Part A</span></button>
+  </section>
+
+  <section class="slide" data-menu="Key vocabulary — check">
+    <p class="eyebrow">Part B &middot; check and correct</p>
+    <h2>Key vocabulary</h2>
+    <p>Check each meaning against yours. Correct it <b>in another colour</b> &mdash; don't rub anything out.</p>
+    <ol class="steps" id="u6d8vocab">
+      <li><span class="stepno">1</span> <b>Travelling salesperson problem</b> &mdash; finding the shortest trip that visits every place once and returns to the start.</li>
+      <li><span class="stepno">2</span> <b>Brute force</b> &mdash; trying every possibility until the answer is found.</li>
+      <li><span class="stepno">3</span> <b>Greedy algorithm</b> &mdash; an algorithm that always makes the choice that looks best right now.</li>
+      <li><span class="stepno">4</span> <b>Heuristic</b> &mdash; a rule of thumb that is fast and usually good, but not guaranteed best.</li>
+      <li><span class="stepno">5</span> <b>Optimal</b> &mdash; the best possible.</li>
+    </ol>
+    <button class="reveal-btn" data-target="#u6d8vocab">Show the next word</button>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="vocab:8">67</span> &middot; Part B</span></button>
+  </section>
+
+  <section class="slide" data-menu="Key questions">
+    <p class="eyebrow">Part C &middot; what we start from</p>
+    <h2>Key questions</h2>
+    <div class="cols">
+      <div>
+        <div class="qcard">
+          <p class="q">8.1 Why is brute force fine for 5 domes but hopeless for 25?</p>
+          <p class="a">5 domes have 120 orders. 25 have about 1.5 &times; 10<sup>25</sup>: a billion a second would still be going after the Sun burns out.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+        <div class="qcard">
+          <p class="q">8.2 What does a greedy algorithm do at each step?</p>
+          <p class="a">Takes the choice that looks <b>best right now</b>, and never reconsiders it.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+
+      </div>
+      <div>
+        <div class="qcard">
+          <p class="q">8.3 How can the nearest-neighbour rule be fooled?</p>
+          <p class="a">Grabbing a nearby dome early can <b>strand</b> the rover far from the rest, so it pays a long trip later.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+        <div class="qcard">
+          <p class="q">8.4 Optimal algorithm versus heuristic?</p>
+          <p class="a">An <b>optimal</b> algorithm is guaranteed the best answer. A <b>heuristic</b> is a fast rule of thumb: usually good, with no promise of best.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="kq:8">68</span> &middot; Part C</span></button>
+  </section>
+
+  <section class="slide" data-menu="Counting orders">
+    <p class="eyebrow">Part D &middot; key knowledge</p>
+    <h2>Counting orders</h2>
+    <div class="cols">
+      <div>
+    <table class="tbl">
+      <thead><tr><th>Domes n</th><th>Orders n!</th></tr></thead>
+      <tbody>
+        <tr><td>3</td><td>6</td></tr>
+        <tr><td>5</td><td>120</td></tr>
+        <tr><td>10</td><td>3&nbsp;628&nbsp;800</td></tr>
+        <tr><td>20</td><td>about 2.4 &times; 10<sup>18</sup></td></tr>
+      </tbody>
+    </table>
+      </div>
+      <div>
+        <p>With n domes to visit there are n &times; (n &minus; 1) &times; &hellip; &times; 1 orders, written <b>n!</b> (&ldquo;n factorial&rdquo;).</p>
+        <div class="box key frag">
+          <span class="lbl">Nearest neighbour</span>
+          <p>The greedy rule: from where you are, go to the <b>closest place not yet visited</b>. When all are visited, go home.</p>
+        </div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="sub:8.1">70</span> &middot; §8.1–8.2</span></button>
+  </section>
+
+  <section class="slide" data-menu="I do — three sites">
+    <p class="eyebrow">Part E &middot; worked example</p>
+    <h2><span class="phase-tag ido">I do</span> Greedy and brute force on three sites</h2>
+    <div class="cols">
+      <div>
+    <table class="tbl">
+      <thead><tr><th></th><th>G</th><th>A</th><th>B</th><th>C</th></tr></thead>
+      <tbody>
+        <tr><td><b>G</b></td><td>&ndash;</td><td>1</td><td>4</td><td>3</td></tr>
+        <tr><td><b>A</b></td><td>1</td><td>&ndash;</td><td>2</td><td>6</td></tr>
+        <tr><td><b>B</b></td><td>4</td><td>2</td><td>&ndash;</td><td>2</td></tr>
+        <tr><td><b>C</b></td><td>3</td><td>6</td><td>2</td><td>&ndash;</td></tr>
+      </tbody>
+    </table>
+      </div>
+      <div>
+    <ol class="steps" id="u6d8ido">
+      <li><span class="stepno">1</span> <b>Greedy:</b> from G the nearest is A (1); from A, B (2); from B, C (2); home (3). Total <b>8</b>.</li>
+      <li><span class="stepno">2</span> <b>Brute force:</b> G&ndash;A&ndash;B&ndash;C&ndash;G 8, G&ndash;A&ndash;C&ndash;B&ndash;G 13, G&ndash;B&ndash;A&ndash;C&ndash;G 15 (the other three are these reversed).</li>
+      <li class="ans"><span class="stepno">&#10003;</span> The best is 8, so here greedy found it &mdash; with 3 quick choices instead of 6 whole trips.</li>
+    </ol>
+    <button class="reveal-btn" data-target="#u6d8ido">Work it through</button>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="wex:8">71</span> &middot; Part E</span></button>
+  </section>
+
+  <section class="slide" data-menu="We do — together">
+    <p class="eyebrow">Part E &middot; together</p>
+    <h2><span class="phase-tag wedo">We do</span> Together</h2>
+    <div class="cols">
+      <div>
+        <div class="qcard">
+          <p class="q">(a) How many orders must brute force check for 4 sites?</p>
+          <p class="a">4! = 4 &times; 3 &times; 2 &times; 1 = <b>24</b>.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+
+      </div>
+      <div>
+        <div class="qcard">
+          <p class="q">(b) Why does greedy never need to check them all?</p>
+          <p class="a">It makes <b>one choice per step</b> &mdash; the nearest &mdash; and never goes back to try the others. It builds one trip, not every trip.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="wd:8.1">71</span> &middot; We do 8.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="You do — practice">
+    <p class="eyebrow">Part F &middot; on your own</p>
+    <h2><span class="phase-tag youdo">You do</span> Practice</h2>
+    <div class="cols">
+      <div>
+        <ol>
+          <li><b>Task 8.1</b> &mdash; the greedy trip and its length</li>
+          <li><b>Task 8.2</b> &mdash; all 6 trips</li>
+          <li><b>Task 8.3</b> &mdash; what greedy got wrong</li>
+        </ol>
+      </div>
+      <div>
+        <div class="box hint">
+          <span class="lbl">Stretch 8.4</span>
+          <p>Write the nearest-neighbour rule as a Python function that takes a distance dictionary and a start, and returns the trip as a list.</p>
+        </div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="prac:8">73</span> &middot; Part F</span></button>
+  </section>
+
+  <section class="slide" data-menu="Mission check — Tasks 8.1 and 8.2">
+    <p class="eyebrow">Mission check</p>
+    <h2>Greedy against brute force</h2>
+    <div class="cols">
+      <div>
+    <table class="tbl">
+      <thead><tr><th></th><th>G</th><th>A</th><th>B</th><th>C</th></tr></thead>
+      <tbody>
+        <tr><td><b>G</b></td><td>&ndash;</td><td>1</td><td>3</td><td>10</td></tr>
+        <tr><td><b>A</b></td><td>1</td><td>&ndash;</td><td>1</td><td>4</td></tr>
+        <tr><td><b>B</b></td><td>3</td><td>1</td><td>&ndash;</td><td>2</td></tr>
+        <tr><td><b>C</b></td><td>10</td><td>4</td><td>2</td><td>&ndash;</td></tr>
+      </tbody>
+    </table>
+        <div class="box question">
+          <span class="lbl">Task 8.1</span>
+          <p>The greedy trip from G.</p>
+          <button class="reveal-btn" data-answer="#u6d8t1">Show answer</button>
+          <div class="a" id="u6d8t1"><span class="lbl-a">Answer</span>G &rarr; A (1) &rarr; B (1) &rarr; C (2) &rarr; G (10): <b>G&ndash;A&ndash;B&ndash;C&ndash;G, 14</b>.</div>
+        </div>
+
+      </div>
+      <div>
+    <table class="tbl">
+      <thead><tr><th>Trip</th><th>Length</th></tr></thead>
+      <tbody>
+        <tr><td>G&ndash;A&ndash;B&ndash;C&ndash;G</td><td>1 + 1 + 2 + 10 = 14</td></tr>
+        <tr class="frag"><td>G&ndash;A&ndash;C&ndash;B&ndash;G</td><td><b>1 + 4 + 2 + 3 = 10</b></td></tr>
+        <tr class="frag"><td>G&ndash;B&ndash;A&ndash;C&ndash;G</td><td><b>3 + 1 + 4 + 10 = 18</b></td></tr>
+        <tr class="frag"><td>G&ndash;B&ndash;C&ndash;A&ndash;G</td><td><b>3 + 2 + 4 + 1 = 10</b></td></tr>
+        <tr class="frag"><td>G&ndash;C&ndash;A&ndash;B&ndash;G</td><td><b>10 + 4 + 1 + 3 = 18</b></td></tr>
+        <tr class="frag"><td>G&ndash;C&ndash;B&ndash;A&ndash;G</td><td><b>10 + 2 + 1 + 1 = 14</b></td></tr>
+      </tbody>
+    </table>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="task:8.1">73</span> &middot; Task 8.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="Mission check — Task 8.3 and Stretch 8.4">
+    <p class="eyebrow">Mission check</p>
+    <h2>What greedy missed, and in Python</h2>
+    <div class="cols">
+      <div>
+        <div class="box question">
+          <span class="lbl">Task 8.3</span>
+          <p>Greedy against the best.</p>
+          <button class="reveal-btn" data-answer="#u6d8t3">Show answer</button>
+          <div class="a" id="u6d8t3"><span class="lbl-a">Answer</span>Greedy: <b>14</b>. Best: <b>10</b>. Greedy grabbed the cheap hops to A and B first, which left it at C &mdash; <b>10</b> from home. The best trips visit C in the middle, while it's near.</div>
+        </div>
+
+      </div>
+      <div>
+        <p><b>Stretch 8.4</b></p>
+    <pre class="code"><span><b>def</b> nearest_neighbour(dist, start):</span><span>    trip = [start]</span><span>    <b>while</b> len(trip) &lt; len(dist):</span><span>        here = trip[-1]</span><span>        best = <b>None</b></span><span>        <b>for</b> place <b>in</b> dist[here]:</span><span>            <b>if</b> place <b>not</b> <b>in</b> trip:</span><span>                <b>if</b> best is <b>None</b> <b>or</b> dist[here][place] &lt; dist[here][best]:</span><span>                    best = place</span><span>        trip.append(best)</span><span>    trip.append(start)</span><span>    <b>return</b> trip</span></pre>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="task:8.3">75</span> &middot; Task 8.3</span></button>
+  </section>
+
+  <section class="slide exit-slide" data-menu="Exit ticket">
+    <div class="exit-wrap">
+      <p class="eyebrow">Exit ticket</p>
+      <h1>Before you go&hellip;</h1>
+      <ol>
+        <li>Give one situation where greedy gives the wrong answer, and say why it was fooled.</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<div class="keyhint"><span class="key">&rarr;</span> reveals then advances &middot; <span class="key">&larr;</span> back &middot; <span class="key">M</span> menu &middot; <span class="key">R</span> reveal &middot; <span class="key">B</span> booklet page &middot; <span class="key">N</span> site nav</div>
+<div class="chrome">
+  <button class="navbtn menubtn" aria-label="Slide menu">&#9776;</button>
+  <button class="navbtn" data-nav="prev" aria-label="Previous slide">&larr;</button>
+  <span class="counter"></span>
+  <button class="navbtn" data-nav="next" aria-label="Next slide">&rarr;</button>
+</div>
+<div class="slidemenu" hidden>
+  <button class="menuclose" aria-label="Close menu">&times;</button>
+  <h2>Lesson 8 &mdash; slide overview</h2>
+  <div class="menugrid"></div>
+</div>
+
+<script src="../../assets/js/deck.js" defer></script>
+</body>
+</html>

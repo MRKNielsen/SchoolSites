@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 7 &middot; Classes: building a Stack | Unit 4 &middot; Data Structures</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=Outfit:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/deck.css">
+<link rel="stylesheet" href="../../assets/css/workbook.css">
+<script src="../../assets/js/workbook.js"></script>
+<link rel="stylesheet" href="../../assets/css/sitenav.css">
+<script src="../../assets/js/sitenav.js" defer></script>
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/icons/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<meta name="theme-color" content="#24576f">
+</head>
+<body class="deck-page theme-algorithmics workbook wb-algorithmics">
+
+<div class="progress"></div>
+<div class="lessontag">Unit 4 &middot; Lesson 7</div>
+<a class="homebtn" href="index.html">&#8962; Unit home</a>
+
+<main class="deck" data-booklet="booklet/Data_Structures_Booklet_Yr10.tex" data-booklet-pages="booklet/pages/">
+
+  <section class="slide title-slide active" data-menu="Title">
+    <p class="eyebrow">Intro to Algorithms &amp; Computer Science <b>&middot;</b> Unit 4</p>
+    <h1>Classes: building a Stack</h1>
+    <p class="subtitle">Your own types, with data and methods together.</p>
+    <div class="head-meta">
+      <span class="pill">Objects and classes</span>
+      <span class="pill">self</span>
+      <span class="pill">The Stack ADT as a class</span>
+    </div>
+    <p class="slide-foot">Unit 4 &middot; Data Structures &middot; Outpost Kepler, Mission 4</p>
+    <p class="start-hint">Press <span class="key">&rarr;</span> to begin.</p>
+    <img class="title-cover" src="../covers/data-structures-480.jpg" alt="">
+  </section>
+
+  <section class="slide" data-menu="Starter — queues">
+    <p class="eyebrow">Starter &middot; from last lesson</p>
+    <h2>Quick recall</h2>
+    <div class="cols">
+      <div>
+        <div class="qcard">
+          <p class="q">Why is a queue fair for the airlock?</p>
+          <p class="a">First in, first out: whoever asked <b>first</b> is served first. A stack would serve the newest first.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+        <div class="qcard">
+          <p class="q">Enqueue A, enqueue B, dequeue, enqueue C. What's left?</p>
+          <p class="a"><b>B, C</b> (front to back).</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+
+      </div>
+      <div>
+        <p>You've been using objects since Unit 3:</p>
+    <pre class="code"><span>crew = [<u>"Ava"</u>, <u>"Lee"</u>]</span><span>crew.append(<u>"Sam"</u>)</span></pre>
+        <p class="frag"><code>crew</code> is an <b>object</b>; <code>append</code> is one of its <b>methods</b>. Today you make your own.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-menu="Learning intentions">
+    <p class="eyebrow">Today</p>
+    <h2>Learning intentions and success criteria</h2>
+    <div class="cols">
+      <div>
+        <div class="box key">
+          <span class="lbl">We are learning to</span>
+          <ul>
+            <li>define a class with attributes and methods</li>
+            <li>implement the Stack ADT as a class</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="box defn">
+          <span class="lbl">I can</span>
+          <ul>
+            <li>write a Stack class with push, pop, peek and is_empty, and use it</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-menu="Reading R10">
+    <p class="eyebrow">Part A &middot; before the lesson</p>
+    <h2>Reading R10 &mdash; Objects and classes</h2>
+    <div class="cols">
+      <div>
+        <p>You read this at home. Two minutes with a partner:</p>
+        <ol>
+          <li>What is the difference between an attribute and a method?</li>
+          <li>How is a class like a blueprint?</li>
+        </ol>
+      </div>
+      <div>
+        <div class="box hint">
+          <span class="lbl">Didn't read it?</span>
+          <p>Read it now, on the booklet page. Your vocabulary table and key questions are straight after it.</p>
+        </div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="read:7">50</span> &middot; Part A</span></button>
+  </section>
+
+  <section class="slide" data-menu="Key vocabulary — check">
+    <p class="eyebrow">Part B &middot; check and correct</p>
+    <h2>Key vocabulary</h2>
+    <p>Check each meaning against yours. Correct it <b>in another colour</b> &mdash; don't rub anything out.</p>
+    <ol class="steps" id="u4d7vocab">
+      <li><span class="stepno">1</span> <b>Object</b> &mdash; a bundle of data and the methods that act on it.</li>
+      <li><span class="stepno">2</span> <b>Attribute</b> &mdash; a piece of data that belongs to an object.</li>
+      <li><span class="stepno">3</span> <b>Method</b> &mdash; a function that belongs to an object.</li>
+      <li><span class="stepno">4</span> <b>Class</b> &mdash; a blueprint describing the attributes and methods of a type of object.</li>
+      <li><span class="stepno">5</span> <b>Instance</b> &mdash; one object made from a class.</li>
+      <li><span class="stepno">6</span> <b>Constructor</b> &mdash; the method \_\_init\_\_ that sets up a new object's attributes.</li>
+    </ol>
+    <button class="reveal-btn" data-target="#u4d7vocab">Show the next word</button>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="vocab:7">52</span> &middot; Part B</span></button>
+  </section>
+
+  <section class="slide" data-menu="Key questions">
+    <p class="eyebrow">Part C &middot; what we start from</p>
+    <h2>Key questions</h2>
+    <div class="cols">
+      <div>
+        <div class="qcard">
+          <p class="q">7.1 Why might a program need a type of its own?</p>
+          <p class="a">To keep related data and actions <b>together as one thing</b>: a rover's name, battery and position, with drive, charge and report.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+        <div class="qcard">
+          <p class="q">7.2 What is the difference between an attribute and a method?</p>
+          <p class="a">An <b>attribute</b> is data belonging to an object (<code>battery</code>); a <b>method</b> is a function belonging to it (<code>drive</code>).</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+
+      </div>
+      <div>
+        <div class="qcard">
+          <p class="q">7.3 How is a class like a blueprint?</p>
+          <p class="a">It says what <b>every</b> object of that type has and does. From one class you build as many <b>instances</b> as you like, each with its own data.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+        <div class="qcard">
+          <p class="q">7.4 How does a Stack class keep the details hidden?</p>
+          <p class="a">The list is <b>inside</b> the object. Other code only calls push, pop, peek and is_empty, and never touches the list.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="kq:7">54</span> &middot; Part C</span></button>
+  </section>
+
+  <section class="slide" data-menu="A class">
+    <p class="eyebrow">Part D &middot; key knowledge</p>
+    <h2>A class</h2>
+    <div class="cols">
+      <div>
+    <pre class="code"><span>class Rover:</span><span>    <b>def</b> __init__(self, name):</span><span>        self.name = name</span><span>        self.battery = 100</span><span> </span><span>    <b>def</b> drive(self, km):</span><span>        self.battery = self.battery - km * 5</span><span> </span><span>r1 = Rover(<u>"Dusty"</u>)</span><span>r1.drive(4)</span><span>print(r1.battery)    <i># 80</i></span></pre>
+      </div>
+      <div>
+        <ul>
+          <li><code>class Rover:</code> starts the blueprint.</li>
+          <li><code>__init__</code> is the <b>constructor</b>: it runs when an object is made (line 9), setting its attributes.</li>
+          <li><code>self</code> means &ldquo;<b>this</b> object&rdquo;, so <code>self.battery</code> is this rover's battery.</li>
+        </ul>
+        <p class="frag">Line 10: 100 &minus; 4 &times; 5 = 80.</p>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="sub:7.1">56</span> &middot; §7.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="Two instances">
+    <p class="eyebrow">Part D &middot; key knowledge</p>
+    <h2>Two instances</h2>
+    <div class="cols">
+      <div>
+    <pre class="code"><span>r1 = Rover(<u>"Dusty"</u>)</span><span>r2 = Rover(<u>"Spark"</u>)</span><span>r1.drive(4)</span><span>print(r1.battery, r2.battery)</span></pre>
+    <pre class="code out frag"><span>80 100</span></pre>
+      </div>
+      <div>
+        <p>Each instance has <b>its own</b> attributes. Driving <code>r1</code> doesn't change <code>r2</code>.</p>
+        <p class="frag">That's the point of <code>self</code>: inside <code>drive</code>, <code>self</code> is whichever rover the method was called on.</p>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="sub:7.2">56</span> &middot; §7.2</span></button>
+  </section>
+
+  <section class="slide" data-menu="I do — the Stack ADT as a class">
+    <p class="eyebrow">Part E &middot; worked example</p>
+    <h2><span class="phase-tag ido">I do</span> The Stack ADT as a class</h2>
+    <div class="cols">
+      <div>
+    <pre class="code"><span>class Stack:</span><span>    <b>def</b> __init__(self):</span><span>        self.items = []</span><span>    <b>def</b> push(self, x):</span><span>        self.items.append(x)</span><span>    <b>def</b> pop(self):</span><span>        <b>return</b> self.items.pop()</span><span>    <b>def</b> peek(self):</span><span>        <b>return</b> self.items[-1]</span><span>    <b>def</b> is_empty(self):</span><span>        <b>return</b> len(self.items) == 0</span></pre>
+      </div>
+      <div>
+    <ol class="steps" id="u4d7ido">
+      <li><span class="stepno">1</span> The constructor makes an empty list, <code>self.items</code>, inside the object.</li>
+      <li><span class="stepno">2</span> Each <b>operation</b> from Lesson 4 becomes a <b>method</b>.</li>
+      <li><span class="stepno">3</span> Code using it writes <code>s = Stack()</code>, <code>s.push(5)</code>, <code>s.pop()</code>.</li>
+      <li class="ans"><span class="stepno">&#10003;</span> The list stays hidden: the specification is the four methods; the list is the implementation.</li>
+    </ol>
+    <button class="reveal-btn" data-target="#u4d7ido">Work it through</button>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="wex:7">57</span> &middot; Part E</span></button>
+  </section>
+
+  <section class="slide" data-menu="We do — use it together">
+    <p class="eyebrow">Part E &middot; together</p>
+    <h2><span class="phase-tag wedo">We do</span> Use it together</h2>
+    <div class="cols">
+      <div>
+    <pre class="code"><span>s = Stack()</span><span>s.push(3)</span><span>s.push(8)</span><span>print(s.pop() + s.peek())</span></pre>
+      </div>
+      <div>
+        <div class="qcard">
+          <p class="q">(a) What does it print?</p>
+          <p class="a"><code>s.pop()</code> returns 8 (and removes it); <code>s.peek()</code> returns 3. So <b>11</b>.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+        <div class="qcard">
+          <p class="q">(b) What does <code>s.is_empty()</code> return afterwards?</p>
+          <p class="a"><b><code>False</code></b> &mdash; 3 is still in it. Peek doesn't remove.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="wd:7.1">57</span> &middot; We do 7.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="You do — practice">
+    <p class="eyebrow">Part F &middot; on your own</p>
+    <h2><span class="phase-tag youdo">You do</span> Practice</h2>
+    <div class="cols">
+      <div>
+        <ol>
+          <li><b>Task 7.1</b> &mdash; predict the output</li>
+          <li><b>Task 7.2</b> &mdash; add <code>charge</code>, capped at 100</li>
+          <li><b>Task 7.3</b> &mdash; a <code>Queue</code> class</li>
+        </ol>
+      </div>
+      <div>
+        <div class="box hint">
+          <span class="lbl">Stretch 7.4</span>
+          <p>Change <code>Stack</code> so <code>pop</code> on an empty stack returns <code>None</code> instead of crashing. Explain why code using the stack needn't change.</p>
+        </div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="prac:7">58</span> &middot; Part F</span></button>
+  </section>
+
+  <section class="slide" data-menu="Mission check — Tasks 7.1 and 7.2">
+    <p class="eyebrow">Mission check</p>
+    <h2>Check and correct</h2>
+    <div class="cols">
+      <div>
+    <pre class="code"><span>a = Rover(<u>"Dusty"</u>)</span><span>b = Rover(<u>"Spark"</u>)</span><span>a.drive(2)</span><span>b.drive(6)</span><span>a.drive(1)</span><span>print(a.name, a.battery)</span><span>print(b.name, b.battery)</span></pre>
+    <pre class="code out frag"><span>Dusty 85</span><span>Spark 70</span></pre>
+    <p class="frag">a: 100 &minus; 10 &minus; 5 = 85. b: 100 &minus; 30 = 70. Separate batteries.</p>
+      </div>
+      <div>
+        <p><b>Task 7.2</b> &mdash; inside <code>class Rover</code></p>
+    <pre class="code"><span>    <b>def</b> charge(self, amount):</span><span>        self.battery = self.battery + amount</span><span>        <b>if</b> self.battery &gt; 100:</span><span>            self.battery = 100</span></pre>
+    <p class="frag">At 90, <code>charge(10)</code> gives 100; <code>charge(50)</code> also gives 100.</p>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="task:7.1">58</span> &middot; Task 7.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="Mission check — Task 7.3 and Stretch 7.4">
+    <p class="eyebrow">Mission check</p>
+    <h2>A Queue class, and a safer pop</h2>
+    <div class="cols">
+      <div>
+        <p><b>Task 7.3</b></p>
+    <pre class="code"><span>class Queue:</span><span>    <b>def</b> __init__(self):</span><span>        self.items = []</span><span>    <b>def</b> enqueue(self, x):</span><span>        self.items.append(x)</span><span>    <b>def</b> dequeue(self):</span><span>        <b>return</b> self.items.pop(0)</span><span>    <b>def</b> is_empty(self):</span><span>        <b>return</b> len(self.items) == 0</span></pre>
+      </div>
+      <div>
+        <p><b>Stretch 7.4</b> &mdash; inside <code>class Stack</code></p>
+    <pre class="code"><span>    <b>def</b> pop(self):</span><span>        <b>if</b> self.is_empty():</span><span>            <b>return</b> <b>None</b></span><span>        <b>return</b> self.items.pop()</span></pre>
+        <div class="box question">
+          <span class="lbl">Why nothing else changes</span>
+          <p>Why doesn't code using the stack need to change?</p>
+          <button class="reveal-btn" data-answer="#u4d7x4">Show answer</button>
+          <div class="a" id="u4d7x4"><span class="lbl-a">Answer</span>The method still has the same <b>name</b> and is called the same way: <code>s.pop()</code>. Only the <b>inside</b> changed. That is abstraction at work.</div>
+        </div>
+
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="task:7.3">59</span> &middot; Task 7.3</span></button>
+  </section>
+
+  <section class="slide exit-slide" data-menu="Exit ticket">
+    <div class="exit-wrap">
+      <p class="eyebrow">Exit ticket</p>
+      <h1>Before you go&hellip;</h1>
+      <ol>
+        <li>In <code>self.battery = 100</code>, what is <code>self</code>?</li>
+        <li>Name one attribute and one method of the <code>Rover</code> class.</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<div class="keyhint"><span class="key">&rarr;</span> reveals then advances &middot; <span class="key">&larr;</span> back &middot; <span class="key">M</span> menu &middot; <span class="key">R</span> reveal &middot; <span class="key">B</span> booklet page &middot; <span class="key">N</span> site nav</div>
+<div class="chrome">
+  <button class="navbtn menubtn" aria-label="Slide menu">&#9776;</button>
+  <button class="navbtn" data-nav="prev" aria-label="Previous slide">&larr;</button>
+  <span class="counter"></span>
+  <button class="navbtn" data-nav="next" aria-label="Next slide">&rarr;</button>
+</div>
+<div class="slidemenu" hidden>
+  <button class="menuclose" aria-label="Close menu">&times;</button>
+  <h2>Lesson 7 &mdash; slide overview</h2>
+  <div class="menugrid"></div>
+</div>
+
+<script src="../../assets/js/deck.js" defer></script>
+</body>
+</html>

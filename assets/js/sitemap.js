@@ -1516,6 +1516,81 @@ window.SITEMAP = {
      "t": "Intro to Algorithms & Computer Science",
      "c": [
       {
+       "t": "Unit 4 · Data Structures",
+       "h": "year10-algorithmics/data-structures/index.html",
+       "u": 1,
+       "c": [
+        {
+         "t": "Lessons",
+         "g": 1,
+         "c": [
+          {
+           "t": "Lesson 1 · Lists deeper: slicing and grids",
+           "h": "year10-algorithmics/data-structures/deck1.html",
+           "k": "algorithmics"
+          },
+          {
+           "t": "Lesson 2 · Dictionaries: the supply inventory",
+           "h": "year10-algorithmics/data-structures/deck2.html",
+           "k": "algorithmics"
+          },
+          {
+           "t": "Lesson 3 · Sets: crew skills",
+           "h": "year10-algorithmics/data-structures/deck3.html",
+           "k": "algorithmics"
+          },
+          {
+           "t": "Lesson 4 · What is an ADT?",
+           "h": "year10-algorithmics/data-structures/deck4.html",
+           "k": "algorithmics"
+          },
+          {
+           "t": "Lesson 5 · Stacks",
+           "h": "year10-algorithmics/data-structures/deck5.html",
+           "k": "algorithmics"
+          },
+          {
+           "t": "Lesson 6 · Queues: airlock requests",
+           "h": "year10-algorithmics/data-structures/deck6.html",
+           "k": "algorithmics"
+          },
+          {
+           "t": "Lesson 7 · Classes: building a Stack",
+           "h": "year10-algorithmics/data-structures/deck7.html",
+           "k": "algorithmics"
+          },
+          {
+           "t": "Lesson 8 · Markov text generator, part 1",
+           "h": "year10-algorithmics/data-structures/deck8.html",
+           "k": "algorithmics"
+          },
+          {
+           "t": "Lesson 9 · Markov text generator, part 2",
+           "h": "year10-algorithmics/data-structures/deck9.html",
+           "k": "algorithmics"
+          },
+          {
+           "t": "Lesson 10 · Revision for CAT 2",
+           "h": "year10-algorithmics/data-structures/deck10.html",
+           "k": "algorithmics"
+          }
+         ]
+        },
+        {
+         "t": "Resources",
+         "g": 1,
+         "c": [
+          {
+           "t": "Unit Plan",
+           "h": "year10-algorithmics/data-structures/planner.html",
+           "k": "algorithmics"
+          }
+         ]
+        }
+       ],
+       "k": "algorithmics"
+      },
+      {
        "t": "Unit 3 · First Programs",
        "h": "year10-algorithmics/first-programs/index.html",
        "u": 1,
@@ -1613,6 +1688,166 @@ window.SITEMAP = {
           {
            "t": "Unit Plan",
            "h": "year10-algorithmics/first-programs/planner.html",
+           "k": "algorithmics"
+          }
+         ]
+        }
+       ],
+       "k": "algorithmics"
+      },
+      {
+       "t": "Unit 6 · Networks & Graphs",
+       "h": "year10-algorithmics/networks-graphs/index.html",
+       "u": 1,
+       "c": [
+        {
+         "t": "Lessons",
+         "g": 1,
+         "c": [
+          {
+           "t": "Lesson 1 · Graph language: domes and tunnels",
+           "h": "year10-algorithmics/networks-graphs/deck1.html",
+           "k": "algorithmics"
+          },
+          {
+           "t": "Lesson 2 · Modelling with graphs",
+           "h": "year10-algorithmics/networks-graphs/deck2.html",
+           "k": "algorithmics"
+          },
+          {
+           "t": "Lesson 3 · Storing a graph",
+           "h": "year10-algorithmics/networks-graphs/deck3.html",
+           "k": "algorithmics"
+          },
+          {
+           "t": "Lesson 4 · Breadth-first search",
+           "h": "year10-algorithmics/networks-graphs/deck4.html",
+           "k": "algorithmics"
+          },
+          {
+           "t": "Lesson 5 · Depth-first search",
+           "h": "year10-algorithmics/networks-graphs/deck5.html",
+           "k": "algorithmics"
+          },
+          {
+           "t": "Lesson 6 · Shortest routes",
+           "h": "year10-algorithmics/networks-graphs/deck6.html",
+           "k": "algorithmics"
+          },
+          {
+           "t": "Lesson 7 · Connecting every dome",
+           "h": "year10-algorithmics/networks-graphs/deck7.html",
+           "k": "algorithmics"
+          },
+          {
+           "t": "Lesson 8 · Greedy versus brute force",
+           "h": "year10-algorithmics/networks-graphs/deck8.html",
+           "k": "algorithmics"
+          },
+          {
+           "t": "Lesson 9 · Rescue mission",
+           "h": "year10-algorithmics/networks-graphs/deck9.html",
+           "k": "algorithmics"
+          },
+          {
+           "t": "Lesson 10 · Unit review",
+           "h": "year10-algorithmics/networks-graphs/deck10.html",
+           "k": "algorithmics"
+          },
+          {
+           "t": "Lesson 11 · Revision for CAT 3",
+           "h": "year10-algorithmics/networks-graphs/deck11.html",
+           "k": "algorithmics"
+          }
+         ]
+        },
+        {
+         "t": "Resources",
+         "g": 1,
+         "c": [
+          {
+           "t": "Unit Plan",
+           "h": "year10-algorithmics/networks-graphs/planner.html",
+           "k": "algorithmics"
+          }
+         ]
+        }
+       ],
+       "k": "algorithmics"
+      },
+      {
+       "t": "Unit 5 · Searching & Sorting",
+       "h": "year10-algorithmics/searching-sorting/index.html",
+       "u": 1,
+       "c": [
+        {
+         "t": "Lessons",
+         "g": 1,
+         "c": [
+          {
+           "t": "Lesson 1 · Linear search",
+           "h": "year10-algorithmics/searching-sorting/deck1.html",
+           "k": "algorithmics"
+          },
+          {
+           "t": "Lesson 2 · Binary search",
+           "h": "year10-algorithmics/searching-sorting/deck2.html",
+           "k": "algorithmics"
+          },
+          {
+           "t": "Lesson 3 · How fast is fast?",
+           "h": "year10-algorithmics/searching-sorting/deck3.html",
+           "k": "algorithmics"
+          },
+          {
+           "t": "Lesson 4 · Selection sort",
+           "h": "year10-algorithmics/searching-sorting/deck4.html",
+           "k": "algorithmics"
+          },
+          {
+           "t": "Lesson 5 · Insertion sort",
+           "h": "year10-algorithmics/searching-sorting/deck5.html",
+           "k": "algorithmics"
+          },
+          {
+           "t": "Lesson 6 · Bubble sort",
+           "h": "year10-algorithmics/searching-sorting/deck6.html",
+           "k": "algorithmics"
+          },
+          {
+           "t": "Lesson 7 · Sorting in pseudocode",
+           "h": "year10-algorithmics/searching-sorting/deck7.html",
+           "k": "algorithmics"
+          },
+          {
+           "t": "Lesson 8 · Testing algorithms",
+           "h": "year10-algorithmics/searching-sorting/deck8.html",
+           "k": "algorithmics"
+          },
+          {
+           "t": "Lesson 9 · Divide and conquer",
+           "h": "year10-algorithmics/searching-sorting/deck9.html",
+           "k": "algorithmics"
+          },
+          {
+           "t": "Lesson 10 · Choosing an algorithm",
+           "h": "year10-algorithmics/searching-sorting/deck10.html",
+           "k": "algorithmics"
+          },
+          {
+           "t": "Lesson 11 · Unit review",
+           "h": "year10-algorithmics/searching-sorting/deck11.html",
+           "k": "algorithmics"
+          }
+         ]
+        },
+        {
+         "t": "Resources",
+         "g": 1,
+         "c": [
+          {
+           "t": "Unit Plan",
+           "h": "year10-algorithmics/searching-sorting/planner.html",
            "k": "algorithmics"
           }
          ]
@@ -1748,21 +1983,6 @@ window.SITEMAP = {
          ]
         }
        ],
-       "k": "algorithmics"
-      },
-      {
-       "t": "Unit Plan · Unit 4 · Data Structures",
-       "h": "year10-algorithmics/data-structures/planner.html",
-       "k": "algorithmics"
-      },
-      {
-       "t": "Unit Plan · Unit 5 · Searching & Sorting",
-       "h": "year10-algorithmics/searching-sorting/planner.html",
-       "k": "algorithmics"
-      },
-      {
-       "t": "Unit Plan · Unit 6 · Networks & Graphs",
-       "h": "year10-algorithmics/networks-graphs/planner.html",
        "k": "algorithmics"
       }
      ],

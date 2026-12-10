@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 4 &middot; What is an ADT? | Unit 4 &middot; Data Structures</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=Outfit:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/deck.css">
+<link rel="stylesheet" href="../../assets/css/adtsim.css">
+<link rel="stylesheet" href="../../assets/css/workbook.css">
+<script src="../../assets/js/workbook.js"></script>
+<link rel="stylesheet" href="../../assets/css/sitenav.css">
+<script src="../../assets/js/sitenav.js" defer></script>
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/icons/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<meta name="theme-color" content="#24576f">
+</head>
+<body class="deck-page theme-algorithmics workbook wb-algorithmics">
+
+<div class="progress"></div>
+<div class="lessontag">Unit 4 &middot; Lesson 4</div>
+<a class="homebtn" href="index.html">&#8962; Unit home</a>
+
+<main class="deck" data-booklet="booklet/Data_Structures_Booklet_Yr10.tex" data-booklet-pages="booklet/pages/">
+
+  <section class="slide title-slide active" data-menu="Title">
+    <p class="eyebrow">Intro to Algorithms &amp; Computer Science <b>&middot;</b> Unit 4</p>
+    <h1>What is an ADT?</h1>
+    <p class="subtitle">What a structure does, apart from how it is built.</p>
+    <div class="head-meta">
+      <span class="pill">Abstraction</span>
+      <span class="pill">Five ADTs</span>
+      <span class="pill">Specification and implementation</span>
+    </div>
+    <p class="slide-foot">Unit 4 &middot; Data Structures &middot; Outpost Kepler, Mission 4</p>
+    <p class="start-hint">Press <span class="key">&rarr;</span> to begin.</p>
+    <img class="title-cover" src="../covers/data-structures-480.jpg" alt="">
+  </section>
+
+  <section class="slide" data-menu="Starter — sets">
+    <p class="eyebrow">Starter &middot; from last lesson</p>
+    <h2>Quick recall</h2>
+    <div class="cols">
+      <div>
+    <pre class="code"><span>X = {<u>"ice"</u>, <u>"dust"</u>}</span><span>Y = {<u>"dust"</u>, <u>"rock"</u>}</span></pre>
+      </div>
+      <div>
+        <div class="qcard">
+          <p class="q"><code>X &amp; Y</code>, <code>X | Y</code>, <code>X - Y</code>?</p>
+          <p class="a"><code>{'dust'}</code> &middot; <code>{'ice', 'dust', 'rock'}</code> &middot; <code>{'ice'}</code></p>
+          <button class="reveal-btn">Show</button>
+        </div>
+        <div class="qcard">
+          <p class="q">Why does <code>X[0]</code> fail?</p>
+          <p class="a">A set has <b>no order</b>, so no indexes.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-menu="Learning intentions">
+    <p class="eyebrow">Today</p>
+    <h2>Learning intentions and success criteria</h2>
+    <div class="cols">
+      <div>
+        <div class="box key">
+          <span class="lbl">We are learning to</span>
+          <ul>
+            <li>explain an abstract data type as a specification of operations, separate from how it is built</li>
+            <li>describe the operations of a list, dictionary, set, stack and queue</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="box defn">
+          <span class="lbl">I can</span>
+          <ul>
+            <li>describe a stack and a queue by their operations, without mentioning Python</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-menu="Key vocabulary">
+    <p class="eyebrow">Part A &middot; copy into your booklet</p>
+    <h2>Key vocabulary</h2>
+    <p>Copy each meaning into your key vocabulary table. The first is done for you in the booklet.</p>
+    <ol class="steps" id="u4d4vocab">
+      <li><span class="stepno">1</span> <b>Abstract data type</b> &mdash; a description of a data structure by the operations it offers, not how it is built.</li>
+      <li><span class="stepno">2</span> <b>Operation</b> &mdash; something you can do to an ADT, such as add or remove.</li>
+      <li><span class="stepno">3</span> <b>Specification</b> &mdash; an exact description of what each operation does.</li>
+      <li><span class="stepno">4</span> <b>Implementation</b> &mdash; the actual code that makes the operations work.</li>
+      <li><span class="stepno">5</span> <b>Abstraction</b> &mdash; hiding the details so you can think about what something does.</li>
+    </ol>
+    <button class="reveal-btn" data-target="#u4d4vocab">Show the next word</button>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="vocab:4">28</span> &middot; Part A</span></button>
+  </section>
+
+  <section class="slide" data-menu="Abstraction">
+    <p class="eyebrow">Part B &middot; key knowledge</p>
+    <h2>Abstraction: what, not how</h2>
+    <div class="cols">
+      <div>
+        <p>You drive a rover with a stick and two pedals without knowing how its motors are wired.</p>
+        <p class="frag">An <b>abstract data type</b> is the same idea for data: a list of <b>operations</b> and what each does, with the inner workings hidden.</p>
+        <p class="frag">The same ADT can be <b>built</b> different ways without changing the code that uses it.</p>
+      </div>
+      <div>
+        <div class="box key">
+          <span class="lbl">Specification</span>
+          <p>Exactly what each operation does. &ldquo;<b>pop</b>: remove and return the top item.&rdquo;</p>
+        </div>
+        <div class="box key frag">
+          <span class="lbl">Implementation</span>
+          <p>The code that makes it work. &ldquo;A Python list, with its end as the top.&rdquo;</p>
+        </div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="sub:4.1">30</span> &middot; §4.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="Five ADTs">
+    <p class="eyebrow">Part B &middot; key knowledge</p>
+    <h2>Five ADTs</h2>
+    <table class="tbl">
+      <thead><tr><th>ADT</th><th>Main operations</th><th>Good for</th></tr></thead>
+      <tbody>
+        <tr><td>List</td><td>get/set by position, append, length</td><td>things in order</td></tr>
+        <tr class="frag"><td>Dictionary</td><td>look up, add, remove by key</td><td>finding by name</td></tr>
+        <tr class="frag"><td>Set</td><td>add, remove, contains, union</td><td>membership, no repeats</td></tr>
+        <tr class="frag"><td>Stack</td><td>push, pop, peek, is empty</td><td>last in, first out</td></tr>
+        <tr class="frag"><td>Queue</td><td>enqueue, dequeue, is empty</td><td>first in, first out</td></tr>
+      </tbody>
+    </table>
+    <p class="frag">VCE Algorithmics describes every structure this way, so you will see these tables again.</p>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="sub:4.2">30</span> &middot; §4.2</span></button>
+  </section>
+
+  <section class="slide" data-menu="Stack and queue, by their operations">
+    <p class="eyebrow">Part B &middot; key knowledge</p>
+    <h2>A stack and a queue, by what they do</h2>
+    <div class="cols">
+      <div>
+        <p class="figcap">Stack: in and out at the <b>top</b></p>
+        <div class="adtsim" data-kind="stack" data-items="A,B,C,D,E"></div>
+      </div>
+      <div>
+        <p class="figcap">Queue: in at the <b>back</b>, out at the <b>front</b></p>
+        <div class="adtsim" data-kind="queue" data-items="A,B,C,D,E"></div>
+      </div>
+    </div>
+    <p class="frag">Add A, B, C to each, then take one from each. The stack gives back <b>C</b>; the queue gives back <b>A</b>. Same items, different <i>operations</i> &mdash; that difference is the whole ADT.</p>
+  </section>
+
+  <section class="slide" data-menu="I do — which ADT?">
+    <p class="eyebrow">Part C &middot; worked example</p>
+    <h2><span class="phase-tag ido">I do</span> Which ADT?</h2>
+    <div class="box key">
+      <span class="lbl">The job</span>
+      <p>The medical bay records which crew have had their check-up this month.</p>
+    </div>
+    <ol class="steps" id="u4d4ido">
+      <li><span class="stepno">1</span> What is the <b>only question</b> ever asked? &ldquo;Has this person had it?&rdquo;</li>
+      <li><span class="stepno">2</span> Does <b>order</b> matter? No. Can someone appear <b>twice</b>? No.</li>
+      <li><span class="stepno">3</span> A yes/no &ldquo;is it in there?&rdquo; is <b>membership</b>.</li>
+      <li class="ans"><span class="stepno">&#10003;</span> A <b>set</b> fits: its main operation is <i>contains</i>.</li>
+    </ol>
+    <button class="reveal-btn" data-target="#u4d4ido">Work it through</button>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="wex:4">31</span> &middot; Part C</span></button>
+  </section>
+
+  <section class="slide" data-menu="We do — which ADT?">
+    <p class="eyebrow">Part C &middot; together</p>
+    <h2><span class="phase-tag wedo">We do</span> Which ADT?</h2>
+    <div class="box key">
+      <span class="lbl">The job</span>
+      <p>Messages arrive from Earth and must be read in the order they arrived.</p>
+    </div>
+    <div class="cols">
+      <div>
+        <div class="qcard">
+          <p class="q">(a) Name the ADT that fits.</p>
+          <p class="a">A <b>queue</b>.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+
+      </div>
+      <div>
+        <div class="qcard">
+          <p class="q">(b) Explain using its operations.</p>
+          <p class="a">Each message is <b>enqueued</b> at the back as it arrives; reading one <b>dequeues</b> from the front, so the earliest is always read first: <b>first in, first out</b>.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="wd:4.1">31</span> &middot; We do 4.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="You do — practice">
+    <p class="eyebrow">Part D &middot; on your own</p>
+    <h2><span class="phase-tag youdo">You do</span> Practice</h2>
+    <div class="cols">
+      <div>
+        <ol>
+          <li><b>Task 4.1</b> &mdash; the ADT and main operation for each job</li>
+          <li><b>Task 4.2</b> &mdash; specification versus implementation</li>
+          <li><b>Task 4.3</b> &mdash; why hiding how a stack is built helps</li>
+        </ol>
+      </div>
+      <div>
+        <div class="box hint">
+          <span class="lbl">Stretch 4.4</span>
+          <p>A <b>priority queue</b> serves the most urgent item first, not the earliest. Give an outpost job it would suit, and list its operations.</p>
+        </div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="prac:4">32</span> &middot; Part D</span></button>
+  </section>
+
+  <section class="slide" data-menu="Mission check — Task 4.1">
+    <p class="eyebrow">Mission check</p>
+    <h2>Task 4.1 &mdash; the right ADT</h2>
+    <table class="tbl">
+      <thead><tr><th>Job</th><th>ADT</th><th>Main operation</th></tr></thead>
+      <tbody>
+        <tr><td>Undo the last edit to a map</td><td>Stack</td><td>pop</td></tr>
+        <tr class="frag"><td>Each crew member's blood type</td><td><b>Dictionary</b></td><td><b>look up</b> (by name)</td></tr>
+        <tr class="frag"><td>Rovers waiting to charge, in order</td><td><b>Queue</b></td><td><b>enqueue / dequeue</b></td></tr>
+        <tr class="frag"><td>The different minerals found so far</td><td><b>Set</b></td><td><b>add / contains</b></td></tr>
+        <tr class="frag"><td>Oxygen readings every hour</td><td><b>List</b></td><td><b>append</b> (kept in time order)</td></tr>
+      </tbody>
+    </table>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="task:4.1">32</span> &middot; Task 4.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="Mission check — Tasks 4.2–4.4">
+    <p class="eyebrow">Mission check</p>
+    <h2>Specification, implementation, priority</h2>
+    <div class="cols">
+      <div>
+        <div class="box question">
+          <span class="lbl">Task 4.2</span>
+          <p>Specification versus implementation?</p>
+          <button class="reveal-btn" data-answer="#u4d4t2">Show answer</button>
+          <div class="a" id="u4d4t2"><span class="lbl-a">Answer</span>The <b>specification</b> says <i>what</i> each operation does (&ldquo;pop removes and returns the top item&rdquo;). The <b>implementation</b> is the actual code that makes it happen (a list whose end is the top).</div>
+        </div>
+        <div class="box question">
+          <span class="lbl">Task 4.3</span>
+          <p>Why is it good that code using a stack needn't know how it's built?</p>
+          <button class="reveal-btn" data-answer="#u4d4t3">Show answer</button>
+          <div class="a" id="u4d4t3"><span class="lbl-a">Answer</span>The stack can be <b>rebuilt</b> &mdash; faster, or fixed &mdash; without changing any code that uses it. And people using it only need to learn four operations.</div>
+        </div>
+
+      </div>
+      <div>
+        <div class="box question">
+          <span class="lbl">Stretch 4.4</span>
+          <p>A job for a priority queue, and its operations.</p>
+          <button class="reveal-btn" data-answer="#u4d4x4">What to listen for</button>
+          <div class="a" id="u4d4x4"><span class="lbl-a">What we're listening for</span>e.g. the <b>medical bay</b>: the most serious injury is seen first, not whoever arrived first. Operations: <b>insert</b> (with a priority), <b>remove the highest priority</b>, <b>peek</b> at it, <b>is empty</b>.</div>
+        </div>
+
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="task:4.2">33</span> &middot; Task 4.2</span></button>
+  </section>
+
+  <section class="slide exit-slide" data-menu="Exit ticket">
+    <div class="exit-wrap">
+      <p class="eyebrow">Exit ticket</p>
+      <h1>Before you go&hellip;</h1>
+      <ol>
+        <li>Describe a <b>stack</b> by its operations, without mentioning Python.</li>
+        <li>Specification or implementation: &ldquo;the queue keeps its items in a Python list&rdquo;?</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<div class="keyhint"><span class="key">&rarr;</span> reveals then advances &middot; <span class="key">&larr;</span> back &middot; <span class="key">M</span> menu &middot; <span class="key">R</span> reveal &middot; <span class="key">B</span> booklet page &middot; <span class="key">N</span> site nav</div>
+<div class="chrome">
+  <button class="navbtn menubtn" aria-label="Slide menu">&#9776;</button>
+  <button class="navbtn" data-nav="prev" aria-label="Previous slide">&larr;</button>
+  <span class="counter"></span>
+  <button class="navbtn" data-nav="next" aria-label="Next slide">&rarr;</button>
+</div>
+<div class="slidemenu" hidden>
+  <button class="menuclose" aria-label="Close menu">&times;</button>
+  <h2>Lesson 4 &mdash; slide overview</h2>
+  <div class="menugrid"></div>
+</div>
+
+<script src="../../assets/js/deck.js" defer></script>
+<script src="../../assets/js/adtsim.js" defer></script>
+</body>
+</html>

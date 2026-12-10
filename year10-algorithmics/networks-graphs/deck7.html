@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 7 &middot; Connecting every dome | Unit 6 &middot; Networks &amp; Graphs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=Outfit:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/deck.css">
+<link rel="stylesheet" href="../../assets/css/workbook.css">
+<script src="../../assets/js/workbook.js"></script>
+<link rel="stylesheet" href="../../assets/css/sitenav.css">
+<script src="../../assets/js/sitenav.js" defer></script>
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/icons/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<meta name="theme-color" content="#24576f">
+</head>
+<body class="deck-page theme-algorithmics workbook wb-algorithmics">
+
+<div class="progress"></div>
+<div class="lessontag">Unit 6 &middot; Lesson 7</div>
+<a class="homebtn" href="index.html">&#8962; Unit home</a>
+
+<main class="deck" data-booklet="booklet/Networks_Graphs_Booklet_Yr10.tex" data-booklet-pages="booklet/pages/">
+
+  <section class="slide title-slide active" data-menu="Title">
+    <p class="eyebrow">Intro to Algorithms &amp; Computer Science <b>&middot;</b> Unit 6</p>
+    <h1>Connecting every dome</h1>
+    <p class="subtitle">Spanning trees, and the cheapest one.</p>
+    <div class="head-meta">
+      <span class="pill">Spanning trees</span>
+      <span class="pill">Minimum spanning trees</span>
+      <span class="pill">Prim's algorithm (stretch)</span>
+    </div>
+    <p class="slide-foot">Unit 6 &middot; Networks &amp; Graphs &middot; Outpost Kepler, Mission 6</p>
+    <p class="start-hint">Press <span class="key">&rarr;</span> to begin.</p>
+    <img class="title-cover" src="../covers/networks-graphs-480.jpg" alt="">
+  </section>
+
+  <section class="slide" data-menu="Starter — routes">
+    <p class="eyebrow">Starter &middot; from last lesson</p>
+    <h2>Quick recall</h2>
+    <div class="cols">
+      <div>
+        <div class="graph-card">
+<svg viewBox="0 0 425 310" role="img" aria-label="The outpost graph: domes G, F, P, H, L, M; tunnels G–F, G–H, H–L, H–M, L–M, L–F, F–P, M–P, with lengths 6, 3, 2, 4, 1, 5, 2, 3"><line x1="40.0" y1="198.1" x2="83.1" y2="40.0" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><text x="48.1" y="121.4" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-fill-rust)">6</text><line x1="40.0" y1="198.1" x2="169.4" y2="155.0" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><text x="100.3" y="169.3" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-fill-rust)">3</text><line x1="169.4" y1="155.0" x2="270.0" y2="126.2" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><text x="215.8" y="133.2" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-fill-rust)">2</text><line x1="169.4" y1="155.0" x2="255.6" y2="270.0" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><text x="223.7" y="210.1" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-fill-rust)">4</text><line x1="270.0" y1="126.2" x2="255.6" y2="270.0" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><text x="276.7" y="205.5" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-fill-rust)">1</text><line x1="270.0" y1="126.2" x2="83.1" y2="40.0" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><text x="170.7" y="101.8" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-fill-rust)">5</text><line x1="83.1" y1="40.0" x2="385.0" y2="40.0" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><text x="234.1" y="32.0" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-fill-rust)">2</text><line x1="255.6" y1="270.0" x2="385.0" y2="40.0" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><text x="308.1" y="154.1" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-fill-rust)">3</text><circle cx="40.0" cy="198.1" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="40.0" y="205.1" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">G</text><circle cx="83.1" cy="40.0" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="83.1" y="47.0" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">F</text><circle cx="385.0" cy="40.0" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="385.0" y="47.0" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">P</text><circle cx="169.4" cy="155.0" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="169.4" y="162.0" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">H</text><circle cx="270.0" cy="126.2" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="270.0" y="133.2" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">L</text><circle cx="255.6" cy="270.0" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="255.6" y="277.0" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">M</text></svg>
+        </div>
+      </div>
+      <div>
+        <div class="qcard">
+          <p class="q">Fewest-tunnel route from P to H?</p>
+          <p class="a"><b>P&ndash;M&ndash;H</b>: 2 tunnels.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+        <div class="qcard">
+          <p class="q">Is it the shortest by distance?</p>
+          <p class="a"><b>No:</b> P&ndash;M&ndash;H is 3 + 4 = 7; P&ndash;M&ndash;L&ndash;H is 3 + 1 + 2 = <b>6</b>.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-menu="Learning intentions">
+    <p class="eyebrow">Today</p>
+    <h2>Learning intentions and success criteria</h2>
+    <div class="cols">
+      <div>
+        <div class="box key">
+          <span class="lbl">We are learning to</span>
+          <ul>
+            <li>explain what a spanning tree is and find one</li>
+            <li>stretch: Prim's algorithm for the cheapest spanning tree</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="box defn">
+          <span class="lbl">I can</span>
+          <ul>
+            <li>find a spanning tree that connects every dome without a cycle</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-menu="Key vocabulary">
+    <p class="eyebrow">Part A &middot; copy into your booklet</p>
+    <h2>Key vocabulary</h2>
+    <p>Copy each meaning into your key vocabulary table. The first is done for you in the booklet.</p>
+    <ol class="steps" id="u6d7vocab">
+      <li><span class="stepno">1</span> <b>Subgraph</b> &mdash; a graph made from some of another graph's vertices and edges.</li>
+      <li><span class="stepno">2</span> <b>Spanning tree</b> &mdash; a tree that includes every vertex of a graph.</li>
+      <li><span class="stepno">3</span> <b>Minimum spanning tree</b> &mdash; the spanning tree with the smallest total weight.</li>
+      <li><span class="stepno">4</span> <b>Prim's algorithm</b> &mdash; builds a minimum spanning tree by repeatedly adding the cheapest edge from the tree to a new vertex.</li>
+    </ol>
+    <button class="reveal-btn" data-target="#u6d7vocab">Show the next word</button>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="vocab:7">57</span> &middot; Part A</span></button>
+  </section>
+
+  <section class="slide" data-menu="Spanning trees">
+    <p class="eyebrow">Part B &middot; key knowledge</p>
+    <h2>Spanning trees</h2>
+    <div class="cols">
+      <div>
+        <p>A <b>spanning tree</b> keeps every vertex connected using as few edges as possible: <b>no cycles</b>.</p>
+        <p class="frag">A graph with n vertices has spanning trees of exactly <b>n &minus; 1</b> edges. The outpost has 6 domes, so any spanning tree has <b>5</b> tunnels.</p>
+        <div class="box key frag">
+          <span class="lbl">Why the cheapest?</span>
+          <p>A power cable to every dome needs a spanning tree. Cable costs money per metre, so you want the <b>minimum spanning tree</b>.</p>
+        </div>
+      </div>
+      <div>
+        <div class="graph-card">
+<svg viewBox="0 0 425 310" role="img" aria-label="The outpost graph: domes G, F, P, H, L, M; tunnels G–F, G–H, H–L, H–M, L–M, L–F, F–P, M–P, with lengths 6, 3, 2, 4, 1, 5, 2, 3"><line x1="40.0" y1="198.1" x2="83.1" y2="40.0" stroke-width="7" style="stroke:var(--wb-fill-navy)"/><text x="48.1" y="121.4" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-fill-rust)">6</text><line x1="40.0" y1="198.1" x2="169.4" y2="155.0" stroke-width="7" style="stroke:var(--wb-fill-navy)"/><text x="100.3" y="169.3" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-fill-rust)">3</text><line x1="169.4" y1="155.0" x2="270.0" y2="126.2" stroke-width="7" style="stroke:var(--wb-fill-navy)"/><text x="215.8" y="133.2" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-fill-rust)">2</text><line x1="169.4" y1="155.0" x2="255.6" y2="270.0" stroke-width="7" style="stroke:var(--wb-fill-navy)"/><text x="223.7" y="210.1" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-fill-rust)">4</text><line x1="270.0" y1="126.2" x2="255.6" y2="270.0" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><text x="276.7" y="205.5" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-fill-rust)">1</text><line x1="270.0" y1="126.2" x2="83.1" y2="40.0" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><text x="170.7" y="101.8" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-fill-rust)">5</text><line x1="83.1" y1="40.0" x2="385.0" y2="40.0" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><text x="234.1" y="32.0" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-fill-rust)">2</text><line x1="255.6" y1="270.0" x2="385.0" y2="40.0" stroke-width="7" style="stroke:var(--wb-fill-navy)"/><text x="308.1" y="154.1" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-fill-rust)">3</text><circle cx="40.0" cy="198.1" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="40.0" y="205.1" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">G</text><circle cx="83.1" cy="40.0" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="83.1" y="47.0" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">F</text><circle cx="385.0" cy="40.0" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="385.0" y="47.0" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">P</text><circle cx="169.4" cy="155.0" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="169.4" y="162.0" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">H</text><circle cx="270.0" cy="126.2" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="270.0" y="133.2" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">L</text><circle cx="255.6" cy="270.0" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="255.6" y="277.0" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">M</text></svg>
+        </div>
+    <p class="figcap">One spanning tree: 5 tunnels, every dome reached, no cycle.</p>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="sub:7.1">59</span> &middot; §7.1–7.2</span></button>
+  </section>
+
+  <section class="slide" data-menu="Prim's algorithm (stretch)">
+    <p class="eyebrow">Part B &middot; stretch</p>
+    <h2>Prim's algorithm</h2>
+    <ol class="steps" id="u6d7prim">
+      <li><span class="stepno">1</span> Start at <b>any</b> vertex.</li>
+      <li><span class="stepno">2</span> Add the <b>cheapest edge</b> joining a vertex in the tree to a vertex not yet in it.</li>
+      <li><span class="stepno">3</span> Repeat until every vertex is in.</li>
+    </ol>
+    <button class="reveal-btn" data-target="#u6d7prim">Show the rule</button>
+    <p class="frag">It is <b>greedy</b> &mdash; it always takes the cheapest edge on offer &mdash; and for spanning trees, greedy is guaranteed to give the best answer.</p>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="sub:7.3">59</span> &middot; §7.3</span></button>
+  </section>
+
+  <section class="slide" data-menu="I do — a spanning tree from BFS">
+    <p class="eyebrow">Part C &middot; worked example</p>
+    <h2><span class="phase-tag ido">I do</span> A spanning tree from BFS</h2>
+    <div class="cols">
+      <div>
+        <div class="graph-card">
+<svg viewBox="0 0 425 310" role="img" aria-label="The outpost graph: domes G, F, P, H, L, M; tunnels G–F, G–H, H–L, H–M, L–M, L–F, F–P, M–P, with lengths 6, 3, 2, 4, 1, 5, 2, 3"><line x1="40.0" y1="198.1" x2="83.1" y2="40.0" stroke-width="7" style="stroke:var(--wb-fill-navy)"/><text x="48.1" y="121.4" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-fill-rust)">6</text><line x1="40.0" y1="198.1" x2="169.4" y2="155.0" stroke-width="7" style="stroke:var(--wb-fill-navy)"/><text x="100.3" y="169.3" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-fill-rust)">3</text><line x1="169.4" y1="155.0" x2="270.0" y2="126.2" stroke-width="7" style="stroke:var(--wb-fill-navy)"/><text x="215.8" y="133.2" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-fill-rust)">2</text><line x1="169.4" y1="155.0" x2="255.6" y2="270.0" stroke-width="7" style="stroke:var(--wb-fill-navy)"/><text x="223.7" y="210.1" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-fill-rust)">4</text><line x1="270.0" y1="126.2" x2="255.6" y2="270.0" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><text x="276.7" y="205.5" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-fill-rust)">1</text><line x1="270.0" y1="126.2" x2="83.1" y2="40.0" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><text x="170.7" y="101.8" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-fill-rust)">5</text><line x1="83.1" y1="40.0" x2="385.0" y2="40.0" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><text x="234.1" y="32.0" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-fill-rust)">2</text><line x1="255.6" y1="270.0" x2="385.0" y2="40.0" stroke-width="7" style="stroke:var(--wb-fill-navy)"/><text x="308.1" y="154.1" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-fill-rust)">3</text><circle cx="40.0" cy="198.1" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="40.0" y="205.1" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">G</text><circle cx="83.1" cy="40.0" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="83.1" y="47.0" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">F</text><circle cx="385.0" cy="40.0" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="385.0" y="47.0" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">P</text><circle cx="169.4" cy="155.0" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="169.4" y="162.0" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">H</text><circle cx="270.0" cy="126.2" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="270.0" y="133.2" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">L</text><circle cx="255.6" cy="270.0" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="255.6" y="277.0" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">M</text></svg>
+        </div>
+      </div>
+      <div>
+    <ol class="steps" id="u6d7ido">
+      <li><span class="stepno">1</span> BFS from H reached each dome first by H&ndash;G, H&ndash;L, H&ndash;M, G&ndash;F, M&ndash;P.</li>
+      <li><span class="stepno">2</span> Those 5 edges connect all 6 domes, with no cycle: a <b>spanning tree</b>.</li>
+      <li class="ans"><span class="stepno">&#10003;</span> Its weight: 3 + 2 + 4 + 6 + 3 = <b>18</b>.</li>
+    </ol>
+    <button class="reveal-btn" data-target="#u6d7ido">Work it through</button>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="wex:7">60</span> &middot; Part C</span></button>
+  </section>
+
+  <section class="slide" data-menu="We do — Prim's from H">
+    <p class="eyebrow">Part C &middot; together</p>
+    <h2><span class="phase-tag wedo">We do</span> Prim's algorithm from H</h2>
+    <div class="cols">
+      <div>
+        <div class="graph-card">
+<svg viewBox="0 0 425 310" role="img" aria-label="The outpost graph: domes G, F, P, H, L, M; tunnels G–F, G–H, H–L, H–M, L–M, L–F, F–P, M–P, with lengths 6, 3, 2, 4, 1, 5, 2, 3"><line x1="40.0" y1="198.1" x2="83.1" y2="40.0" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><text x="48.1" y="121.4" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-fill-rust)">6</text><line x1="40.0" y1="198.1" x2="169.4" y2="155.0" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><text x="100.3" y="169.3" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-fill-rust)">3</text><line x1="169.4" y1="155.0" x2="270.0" y2="126.2" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><text x="215.8" y="133.2" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-fill-rust)">2</text><line x1="169.4" y1="155.0" x2="255.6" y2="270.0" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><text x="223.7" y="210.1" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-fill-rust)">4</text><line x1="270.0" y1="126.2" x2="255.6" y2="270.0" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><text x="276.7" y="205.5" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-fill-rust)">1</text><line x1="270.0" y1="126.2" x2="83.1" y2="40.0" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><text x="170.7" y="101.8" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-fill-rust)">5</text><line x1="83.1" y1="40.0" x2="385.0" y2="40.0" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><text x="234.1" y="32.0" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-fill-rust)">2</text><line x1="255.6" y1="270.0" x2="385.0" y2="40.0" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><text x="308.1" y="154.1" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-fill-rust)">3</text><circle cx="40.0" cy="198.1" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="40.0" y="205.1" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">G</text><circle cx="83.1" cy="40.0" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="83.1" y="47.0" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">F</text><circle cx="385.0" cy="40.0" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="385.0" y="47.0" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">P</text><circle cx="169.4" cy="155.0" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="169.4" y="162.0" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">H</text><circle cx="270.0" cy="126.2" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="270.0" y="133.2" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">L</text><circle cx="255.6" cy="270.0" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="255.6" y="277.0" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">M</text></svg>
+        </div>
+      </div>
+      <div>
+        <div class="box question">
+          <span class="lbl">Answer</span>
+          <p>Each edge, then the total.</p>
+          <button class="reveal-btn" data-answer="#u6d7wd">Show answer</button>
+          <div class="a" id="u6d7wd"><span class="lbl-a">Answer</span><b>H&ndash;L</b> 2 &middot; <b>L&ndash;M</b> 1 &middot; <b>H&ndash;G</b> 3 &middot; <b>M&ndash;P</b> 3 &middot; <b>P&ndash;F</b> 2<br>(H&ndash;G and M&ndash;P tie at 3: take either first.)<br>Total <b>11</b>, against 18 for the BFS tree.</div>
+        </div>
+
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="wd:7.1">60</span> &middot; We do 7.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="You do — practice">
+    <p class="eyebrow">Part D &middot; on your own</p>
+    <h2><span class="phase-tag youdo">You do</span> Practice</h2>
+    <div class="cols">
+      <div>
+        <ol>
+          <li><b>Task 7.1</b> &mdash; two spanning trees and their weights</li>
+          <li><b>Task 7.2</b> &mdash; why not 6 tunnels?</li>
+          <li><b>Task 7.3</b> &mdash; why the crew dislike a spanning tree</li>
+        </ol>
+      </div>
+      <div>
+        <div class="box hint">
+          <span class="lbl">Stretch 7.4</span>
+          <p>Run Prim's algorithm starting from P. Do you get the same tree as from H?</p>
+        </div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="prac:7">62</span> &middot; Part D</span></button>
+  </section>
+
+  <section class="slide" data-menu="Mission check — Task 7.1">
+    <p class="eyebrow">Mission check</p>
+    <h2>Task 7.1 &mdash; two spanning trees</h2>
+    <div class="cols">
+      <div>
+        <div class="graph-card">
+<svg viewBox="0 0 425 310" role="img" aria-label="The outpost graph: domes G, F, P, H, L, M; tunnels G–F, G–H, H–L, H–M, L–M, L–F, F–P, M–P, with lengths 6, 3, 2, 4, 1, 5, 2, 3"><line x1="40.0" y1="198.1" x2="83.1" y2="40.0" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><text x="48.1" y="121.4" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-fill-rust)">6</text><line x1="40.0" y1="198.1" x2="169.4" y2="155.0" stroke-width="7" style="stroke:var(--wb-fill-navy)"/><text x="100.3" y="169.3" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-fill-rust)">3</text><line x1="169.4" y1="155.0" x2="270.0" y2="126.2" stroke-width="7" style="stroke:var(--wb-fill-navy)"/><text x="215.8" y="133.2" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-fill-rust)">2</text><line x1="169.4" y1="155.0" x2="255.6" y2="270.0" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><text x="223.7" y="210.1" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-fill-rust)">4</text><line x1="270.0" y1="126.2" x2="255.6" y2="270.0" stroke-width="7" style="stroke:var(--wb-fill-navy)"/><text x="276.7" y="205.5" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-fill-rust)">1</text><line x1="270.0" y1="126.2" x2="83.1" y2="40.0" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><text x="170.7" y="101.8" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-fill-rust)">5</text><line x1="83.1" y1="40.0" x2="385.0" y2="40.0" stroke-width="7" style="stroke:var(--wb-fill-navy)"/><text x="234.1" y="32.0" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-fill-rust)">2</text><line x1="255.6" y1="270.0" x2="385.0" y2="40.0" stroke-width="7" style="stroke:var(--wb-fill-navy)"/><text x="308.1" y="154.1" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-fill-rust)">3</text><circle cx="40.0" cy="198.1" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="40.0" y="205.1" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">G</text><circle cx="83.1" cy="40.0" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="83.1" y="47.0" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">F</text><circle cx="385.0" cy="40.0" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="385.0" y="47.0" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">P</text><circle cx="169.4" cy="155.0" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="169.4" y="162.0" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">H</text><circle cx="270.0" cy="126.2" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="270.0" y="133.2" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">L</text><circle cx="255.6" cy="270.0" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="255.6" y="277.0" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">M</text></svg>
+        </div>
+    <p class="figcap">G&ndash;H, H&ndash;L, L&ndash;M, M&ndash;P, P&ndash;F: <b>11</b> (the cheapest)</p>
+      </div>
+      <div>
+        <div class="graph-card">
+<svg viewBox="0 0 425 310" role="img" aria-label="The outpost graph: domes G, F, P, H, L, M; tunnels G–F, G–H, H–L, H–M, L–M, L–F, F–P, M–P, with lengths 6, 3, 2, 4, 1, 5, 2, 3"><line x1="40.0" y1="198.1" x2="83.1" y2="40.0" stroke-width="7" style="stroke:var(--wb-fill-navy)"/><text x="48.1" y="121.4" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-fill-rust)">6</text><line x1="40.0" y1="198.1" x2="169.4" y2="155.0" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><text x="100.3" y="169.3" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-fill-rust)">3</text><line x1="169.4" y1="155.0" x2="270.0" y2="126.2" stroke-width="7" style="stroke:var(--wb-fill-navy)"/><text x="215.8" y="133.2" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-fill-rust)">2</text><line x1="169.4" y1="155.0" x2="255.6" y2="270.0" stroke-width="7" style="stroke:var(--wb-fill-navy)"/><text x="223.7" y="210.1" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-fill-rust)">4</text><line x1="270.0" y1="126.2" x2="255.6" y2="270.0" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><text x="276.7" y="205.5" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-fill-rust)">1</text><line x1="270.0" y1="126.2" x2="83.1" y2="40.0" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><text x="170.7" y="101.8" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-fill-rust)">5</text><line x1="83.1" y1="40.0" x2="385.0" y2="40.0" stroke-width="7" style="stroke:var(--wb-fill-navy)"/><text x="234.1" y="32.0" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-fill-rust)">2</text><line x1="255.6" y1="270.0" x2="385.0" y2="40.0" stroke-width="7" style="stroke:var(--wb-fill-navy)"/><text x="308.1" y="154.1" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-fill-rust)">3</text><circle cx="40.0" cy="198.1" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="40.0" y="205.1" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">G</text><circle cx="83.1" cy="40.0" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="83.1" y="47.0" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">F</text><circle cx="385.0" cy="40.0" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="385.0" y="47.0" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">P</text><circle cx="169.4" cy="155.0" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="169.4" y="162.0" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">H</text><circle cx="270.0" cy="126.2" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="270.0" y="133.2" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">L</text><circle cx="255.6" cy="270.0" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="255.6" y="277.0" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">M</text></svg>
+        </div>
+    <p class="figcap">G&ndash;F, F&ndash;P, P&ndash;M, M&ndash;H, H&ndash;L: <b>17</b></p>
+      </div>
+    </div>
+    <p class="frag">Yours will differ. Check: 5 tunnels, all 6 domes, no cycle.</p>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="task:7.1">62</span> &middot; Task 7.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="Mission check — Tasks 7.2–7.4">
+    <p class="eyebrow">Mission check</p>
+    <h2>Six tunnels, robustness, and Prim from P</h2>
+    <div class="cols">
+      <div>
+        <div class="box question">
+          <span class="lbl">Task 7.2</span>
+          <p>Why can't a spanning tree of the outpost have 6 tunnels?</p>
+          <button class="reveal-btn" data-answer="#u6d7t2">Show answer</button>
+          <div class="a" id="u6d7t2"><span class="lbl-a">Answer</span>5 tunnels already connect all 6 domes. A 6th would join two domes that are <b>already connected</b>, making a <b>cycle</b> &mdash; so it wouldn't be a tree.</div>
+        </div>
+        <div class="box question">
+          <span class="lbl">Task 7.3</span>
+          <p>Why do the crew dislike a spanning tree?</p>
+          <button class="reveal-btn" data-answer="#u6d7t3">What to listen for</button>
+          <div class="a" id="u6d7t3"><span class="lbl-a">What we're listening for</span>Every tunnel in a tree is the <b>only</b> link between two parts of the outpost. If <b>any one collapses</b>, some domes are cut off. The extra tunnels give a second way round.</div>
+        </div>
+
+      </div>
+      <div>
+        <div class="box question">
+          <span class="lbl">Stretch 7.4</span>
+          <p>Prim's from P: the same tree?</p>
+          <button class="reveal-btn" data-answer="#u6d7x4">Show answer</button>
+          <div class="a" id="u6d7x4"><span class="lbl-a">Answer</span><b>P&ndash;F</b> 2 &middot; <b>P&ndash;M</b> 3 &middot; <b>M&ndash;L</b> 1 &middot; <b>L&ndash;H</b> 2 &middot; <b>H&ndash;G</b> 3 = <b>11</b>.<br>The <b>same tree</b>, built in a different order. (With no tied weights a graph has only one minimum spanning tree, so the start can't matter; here the ties happen not to change it.)</div>
+        </div>
+
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="task:7.2">63</span> &middot; Task 7.2</span></button>
+  </section>
+
+  <section class="slide exit-slide" data-menu="Exit ticket">
+    <div class="exit-wrap">
+      <p class="eyebrow">Exit ticket</p>
+      <h1>Before you go&hellip;</h1>
+      <ol>
+        <li>Is this a spanning tree of the outpost: G&ndash;H, H&ndash;L, L&ndash;M, H&ndash;M, F&ndash;P? Explain.</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<div class="keyhint"><span class="key">&rarr;</span> reveals then advances &middot; <span class="key">&larr;</span> back &middot; <span class="key">M</span> menu &middot; <span class="key">R</span> reveal &middot; <span class="key">B</span> booklet page &middot; <span class="key">N</span> site nav</div>
+<div class="chrome">
+  <button class="navbtn menubtn" aria-label="Slide menu">&#9776;</button>
+  <button class="navbtn" data-nav="prev" aria-label="Previous slide">&larr;</button>
+  <span class="counter"></span>
+  <button class="navbtn" data-nav="next" aria-label="Next slide">&rarr;</button>
+</div>
+<div class="slidemenu" hidden>
+  <button class="menuclose" aria-label="Close menu">&times;</button>
+  <h2>Lesson 7 &mdash; slide overview</h2>
+  <div class="menugrid"></div>
+</div>
+
+<script src="../../assets/js/deck.js" defer></script>
+</body>
+</html>

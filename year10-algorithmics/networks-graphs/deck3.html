@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 3 &middot; Storing a graph | Unit 6 &middot; Networks &amp; Graphs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=Outfit:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/deck.css">
+<link rel="stylesheet" href="../../assets/css/workbook.css">
+<script src="../../assets/js/workbook.js"></script>
+<link rel="stylesheet" href="../../assets/css/sitenav.css">
+<script src="../../assets/js/sitenav.js" defer></script>
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/icons/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<meta name="theme-color" content="#24576f">
+</head>
+<body class="deck-page theme-algorithmics workbook wb-algorithmics">
+
+<div class="progress"></div>
+<div class="lessontag">Unit 6 &middot; Lesson 3</div>
+<a class="homebtn" href="index.html">&#8962; Unit home</a>
+
+<main class="deck" data-booklet="booklet/Networks_Graphs_Booklet_Yr10.tex" data-booklet-pages="booklet/pages/">
+
+  <section class="slide title-slide active" data-menu="Title">
+    <p class="eyebrow">Intro to Algorithms &amp; Computer Science <b>&middot;</b> Unit 6</p>
+    <h1>Storing a graph</h1>
+    <p class="subtitle">Adjacency matrices and adjacency lists.</p>
+    <div class="head-meta">
+      <span class="pill">Adjacency matrix</span>
+      <span class="pill">Adjacency list</span>
+      <span class="pill">Which to use?</span>
+    </div>
+    <p class="slide-foot">Unit 6 &middot; Networks &amp; Graphs &middot; Outpost Kepler, Mission 6</p>
+    <p class="start-hint">Press <span class="key">&rarr;</span> to begin.</p>
+    <img class="title-cover" src="../covers/networks-graphs-480.jpg" alt="">
+  </section>
+
+  <section class="slide" data-menu="Starter — kinds of graph">
+    <p class="eyebrow">Starter &middot; from last lesson</p>
+    <h2>Quick recall</h2>
+    <div class="cols">
+      <div>
+        <div class="qcard">
+          <p class="q">One-way air vents?</p>
+          <p class="a"><b>Directed.</b></p>
+          <button class="reveal-btn">Show</button>
+        </div>
+        <div class="qcard">
+          <p class="q">Tunnel lengths?</p>
+          <p class="a"><b>Weighted.</b></p>
+          <button class="reveal-btn">Show</button>
+        </div>
+
+      </div>
+      <div>
+        <div class="qcard">
+          <p class="q">Time to send a message from each dome to the hub?</p>
+          <p class="a"><b>Both</b>: directed (to the hub) and weighted (time).</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+        <p class="frag">You can draw a graph. How does a <b>program</b> store one?</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-menu="Learning intentions">
+    <p class="eyebrow">Today</p>
+    <h2>Learning intentions and success criteria</h2>
+    <div class="cols">
+      <div>
+        <div class="box key">
+          <span class="lbl">We are learning to</span>
+          <ul>
+            <li>represent a graph as an adjacency matrix and an adjacency list</li>
+            <li>store an adjacency list as a Python dictionary</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="box defn">
+          <span class="lbl">I can</span>
+          <ul>
+            <li>convert between a drawn graph, a matrix and a dictionary</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-menu="Key vocabulary">
+    <p class="eyebrow">Part A &middot; copy into your booklet</p>
+    <h2>Key vocabulary</h2>
+    <p>Copy each meaning into your key vocabulary table. The first is done for you in the booklet.</p>
+    <ol class="steps" id="u6d3vocab">
+      <li><span class="stepno">1</span> <b>Adjacent</b> &mdash; joined by an edge.</li>
+      <li><span class="stepno">2</span> <b>Adjacency matrix</b> &mdash; a table with a row and column for each vertex, with 1 where two vertices are joined.</li>
+      <li><span class="stepno">3</span> <b>Adjacency list</b> &mdash; for each vertex, a list of its neighbours.</li>
+      <li><span class="stepno">4</span> <b>Neighbour</b> &mdash; a vertex joined to a given vertex by an edge.</li>
+      <li><span class="stepno">5</span> <b>Symmetric</b> &mdash; the same when reflected across the diagonal: true of every undirected graph's matrix.</li>
+    </ol>
+    <button class="reveal-btn" data-target="#u6d3vocab">Show the next word</button>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="vocab:3">23</span> &middot; Part A</span></button>
+  </section>
+
+  <section class="slide" data-menu="Matrix and list">
+    <p class="eyebrow">Part B &middot; key knowledge</p>
+    <h2>Two ways to store a graph</h2>
+    <div class="cols">
+      <div>
+        <div class="box key">
+          <span class="lbl">Adjacency matrix</span>
+          <p>One row and one column per vertex. <b>1</b> where they're joined, <b>0</b> elsewhere. (For a weighted graph, the weight instead of 1.)</p>
+        </div>
+        <div class="box key frag">
+          <span class="lbl">Which to use?</span>
+          <p>A matrix answers &ldquo;are X and Y joined?&rdquo; in one look, but stores <b>every pair</b>. A list stores only real edges, so it suits big graphs with few edges each &mdash; most real ones.</p>
+        </div>
+      </div>
+      <div>
+        <p><b>Adjacency list</b>: each vertex's neighbours. In Python, a dictionary of lists:</p>
+    <pre class="code"><span>outpost = {</span><span>    <u>"F"</u>: [<u>"G"</u>, <u>"L"</u>, <u>"P"</u>],</span><span>    <u>"G"</u>: [<u>"F"</u>, <u>"H"</u>],</span><span>    <u>"H"</u>: [<u>"G"</u>, <u>"L"</u>, <u>"M"</u>],</span><span>    <u>"L"</u>: [<u>"F"</u>, <u>"H"</u>, <u>"M"</u>],</span><span>    <u>"M"</u>: [<u>"H"</u>, <u>"L"</u>, <u>"P"</u>],</span><span>    <u>"P"</u>: [<u>"F"</u>, <u>"M"</u>],</span><span>}</span></pre>
+    <p><code>outpost["H"]</code> gives H's neighbours; <code>len(outpost["H"])</code> is its degree.</p>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="sub:3.1">25</span> &middot; §3.1–3.3</span></button>
+  </section>
+
+  <section class="slide" data-menu="I do — a matrix for four domes">
+    <p class="eyebrow">Part C &middot; worked example</p>
+    <h2><span class="phase-tag ido">I do</span> A matrix for four domes</h2>
+    <div class="cols">
+      <div>
+        <p>Tunnels: G&ndash;H, H&ndash;L, H&ndash;M, L&ndash;M.</p>
+        <div class="graph-card">
+<svg viewBox="0 0 320 230" role="img" aria-label="Graph of four domes: G joins H; H joins L and M; L joins M"><line x1="40.0" y1="115.0" x2="175.0" y2="70.0" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><line x1="175.0" y1="70.0" x2="280.0" y2="40.0" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><line x1="175.0" y1="70.0" x2="265.0" y2="190.0" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><line x1="280.0" y1="40.0" x2="265.0" y2="190.0" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><circle cx="40.0" cy="115.0" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="40.0" y="122.0" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">G</text><circle cx="175.0" cy="70.0" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="175.0" y="77.0" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">H</text><circle cx="280.0" cy="40.0" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="280.0" y="47.0" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">L</text><circle cx="265.0" cy="190.0" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="265.0" y="197.0" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">M</text></svg>
+        </div>
+      </div>
+      <div>
+    <table class="tbl">
+      <thead><tr><th></th><th>G</th><th>H</th><th>L</th><th>M</th></tr></thead>
+      <tbody>
+        <tr><td><b>G</b></td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+        <tr class="frag"><td><b>H</b></td><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+        <tr class="frag"><td><b>L</b></td><td>0</td><td>1</td><td>0</td><td>1</td></tr>
+        <tr class="frag"><td><b>M</b></td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+      </tbody>
+    </table>
+    <p class="frag">Each row adds up to that dome's degree. The matrix is <b>symmetric</b> (a mirror image across the diagonal) because tunnels go both ways.</p>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="wex:3">26</span> &middot; Part C</span></button>
+  </section>
+
+  <section class="slide" data-menu="We do — together">
+    <p class="eyebrow">Part C &middot; together</p>
+    <h2><span class="phase-tag wedo">We do</span> The same four domes, as a list</h2>
+    <p>Write the adjacency list for G, H, L and M as a Python dictionary.</p>
+        <div class="box question">
+          <span class="lbl">Answer</span>
+          <p>The dictionary.</p>
+          <button class="reveal-btn" data-answer="#u6d3wd">Show answer</button>
+          <div class="a" id="u6d3wd"><span class="lbl-a">Answer</span>    <pre class="code"><span>domes = {</span><span>    <u>"G"</u>: [<u>"H"</u>],</span><span>    <u>"H"</u>: [<u>"G"</u>, <u>"L"</u>, <u>"M"</u>],</span><span>    <u>"L"</u>: [<u>"H"</u>, <u>"M"</u>],</span><span>    <u>"M"</u>: [<u>"H"</u>, <u>"L"</u>],</span><span>}</span></pre><p>Each tunnel appears <b>twice</b> &mdash; once in each dome's list.</p></div>
+        </div>
+
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="wd:3.1">26</span> &middot; We do 3.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="You do — practice">
+    <p class="eyebrow">Part D &middot; on your own</p>
+    <h2><span class="phase-tag youdo">You do</span> Practice</h2>
+    <div class="cols">
+      <div>
+        <ol>
+          <li><b>Task 3.1</b> &mdash; the matrix for the outpost</li>
+          <li><b>Task 3.2</b> &mdash; draw the graph in a dictionary</li>
+          <li><b>Task 3.3</b> &mdash; <code>degree(graph, v)</code></li>
+        </ol>
+      </div>
+      <div>
+        <div class="box hint">
+          <span class="lbl">Stretch 3.4</span>
+          <p>A social app has a billion users, each with about 200 friends. Why does it store friendships as lists, not a matrix?</p>
+        </div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="prac:3">27</span> &middot; Part D</span></button>
+  </section>
+
+  <section class="slide" data-menu="Mission check — Task 3.1">
+    <p class="eyebrow">Mission check</p>
+    <h2>Task 3.1 &mdash; the outpost matrix</h2>
+    <div class="cols">
+      <div>
+        <div class="graph-card">
+<svg viewBox="0 0 425 310" role="img" aria-label="The outpost graph: domes G, F, P, H, L, M; tunnels G–F, G–H, H–L, H–M, L–M, L–F, F–P, M–P"><line x1="40.0" y1="198.1" x2="83.1" y2="40.0" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><line x1="40.0" y1="198.1" x2="169.4" y2="155.0" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><line x1="169.4" y1="155.0" x2="270.0" y2="126.2" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><line x1="169.4" y1="155.0" x2="255.6" y2="270.0" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><line x1="270.0" y1="126.2" x2="255.6" y2="270.0" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><line x1="270.0" y1="126.2" x2="83.1" y2="40.0" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><line x1="83.1" y1="40.0" x2="385.0" y2="40.0" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><line x1="255.6" y1="270.0" x2="385.0" y2="40.0" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><circle cx="40.0" cy="198.1" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="40.0" y="205.1" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">G</text><circle cx="83.1" cy="40.0" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="83.1" y="47.0" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">F</text><circle cx="385.0" cy="40.0" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="385.0" y="47.0" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">P</text><circle cx="169.4" cy="155.0" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="169.4" y="162.0" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">H</text><circle cx="270.0" cy="126.2" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="270.0" y="133.2" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">L</text><circle cx="255.6" cy="270.0" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="255.6" y="277.0" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">M</text></svg>
+        </div>
+      </div>
+      <div>
+    <table class="tbl">
+      <thead><tr><th></th><th>F</th><th>G</th><th>H</th><th>L</th><th>M</th><th>P</th></tr></thead>
+      <tbody>
+        <tr><td><b>F</b></td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td></tr>
+        <tr class="frag"><td><b>G</b></td><td><b>1</b></td><td><b>0</b></td><td><b>1</b></td><td><b>0</b></td><td><b>0</b></td><td><b>0</b></td></tr>
+        <tr class="frag"><td><b>H</b></td><td><b>0</b></td><td><b>1</b></td><td><b>0</b></td><td><b>1</b></td><td><b>1</b></td><td><b>0</b></td></tr>
+        <tr class="frag"><td><b>L</b></td><td><b>1</b></td><td><b>0</b></td><td><b>1</b></td><td><b>0</b></td><td><b>1</b></td><td><b>0</b></td></tr>
+        <tr class="frag"><td><b>M</b></td><td><b>0</b></td><td><b>0</b></td><td><b>1</b></td><td><b>1</b></td><td><b>0</b></td><td><b>1</b></td></tr>
+        <tr class="frag"><td><b>P</b></td><td><b>1</b></td><td><b>0</b></td><td><b>0</b></td><td><b>0</b></td><td><b>1</b></td><td><b>0</b></td></tr>
+      </tbody>
+    </table>
+    <p class="frag">Check: it's symmetric, and the rows add to 3, 2, 3, 3, 3, 2 &mdash; the degrees.</p>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="task:3.1">27</span> &middot; Task 3.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="Mission check — Tasks 3.2–3.4">
+    <p class="eyebrow">Mission check</p>
+    <h2>Drawing, degree, and a billion users</h2>
+    <div class="cols">
+      <div>
+        <p><b>Task 3.2</b></p>
+        <div class="graph-card">
+<svg viewBox="0 0 250 250" role="img" aria-label="Graph: A joins B and D; B joins C; C joins D; D joins E. A, B, C, D form a square"><line x1="40.0" y1="85.3" x2="130.7" y2="40.0" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><line x1="40.0" y1="85.3" x2="130.7" y2="142.0" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><line x1="130.7" y1="40.0" x2="210.0" y2="85.3" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><line x1="210.0" y1="85.3" x2="130.7" y2="142.0" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><line x1="130.7" y1="142.0" x2="130.7" y2="210.0" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><circle cx="40.0" cy="85.3" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="40.0" y="92.3" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">A</text><circle cx="130.7" cy="40.0" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="130.7" y="47.0" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">B</text><circle cx="210.0" cy="85.3" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="210.0" y="92.3" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">C</text><circle cx="130.7" cy="142.0" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="130.7" y="149.0" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">D</text><circle cx="130.7" cy="210.0" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="130.7" y="217.0" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">E</text></svg>
+        </div>
+    <p class="frag">A square A&ndash;B&ndash;C&ndash;D, with E hanging off D. Any layout with the same connections is right.</p>
+      </div>
+      <div>
+        <p><b>Task 3.3</b></p>
+    <pre class="code"><span><b>def</b> degree(graph, v):</span><span>    <b>return</b> len(graph[v])</span></pre>
+        <div class="box question">
+          <span class="lbl">Stretch 3.4</span>
+          <p>A billion users: why lists?</p>
+          <button class="reveal-btn" data-answer="#u6d3x4">Show answer</button>
+          <div class="a" id="u6d3x4"><span class="lbl-a">Answer</span>A matrix needs a cell for <b>every pair</b>: 10<sup>9</sup> &times; 10<sup>9</sup> = 10<sup>18</sup> cells, almost all 0. Lists store only real friendships: about 10<sup>9</sup> &times; 200 = 2 &times; 10<sup>11</sup> entries &mdash; millions of times less.</div>
+        </div>
+
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="task:3.2">28</span> &middot; Task 3.2</span></button>
+  </section>
+
+  <section class="slide exit-slide" data-menu="Exit ticket">
+    <div class="exit-wrap">
+      <p class="eyebrow">Exit ticket</p>
+      <h1>Before you go&hellip;</h1>
+      <ol>
+        <li>Write the adjacency list for the triangle A&ndash;B, B&ndash;C, A&ndash;C as a dictionary. What is <code>len(g["A"])</code>?</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<div class="keyhint"><span class="key">&rarr;</span> reveals then advances &middot; <span class="key">&larr;</span> back &middot; <span class="key">M</span> menu &middot; <span class="key">R</span> reveal &middot; <span class="key">B</span> booklet page &middot; <span class="key">N</span> site nav</div>
+<div class="chrome">
+  <button class="navbtn menubtn" aria-label="Slide menu">&#9776;</button>
+  <button class="navbtn" data-nav="prev" aria-label="Previous slide">&larr;</button>
+  <span class="counter"></span>
+  <button class="navbtn" data-nav="next" aria-label="Next slide">&rarr;</button>
+</div>
+<div class="slidemenu" hidden>
+  <button class="menuclose" aria-label="Close menu">&times;</button>
+  <h2>Lesson 3 &mdash; slide overview</h2>
+  <div class="menugrid"></div>
+</div>
+
+<script src="../../assets/js/deck.js" defer></script>
+</body>
+</html>

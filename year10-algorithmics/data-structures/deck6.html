@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 6 &middot; Queues: airlock requests | Unit 4 &middot; Data Structures</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=Outfit:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/deck.css">
+<link rel="stylesheet" href="../../assets/css/adtsim.css">
+<link rel="stylesheet" href="../../assets/css/workbook.css">
+<script src="../../assets/js/workbook.js"></script>
+<link rel="stylesheet" href="../../assets/css/sitenav.css">
+<script src="../../assets/js/sitenav.js" defer></script>
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/icons/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<meta name="theme-color" content="#24576f">
+</head>
+<body class="deck-page theme-algorithmics workbook wb-algorithmics">
+
+<div class="progress"></div>
+<div class="lessontag">Unit 4 &middot; Lesson 6</div>
+<a class="homebtn" href="index.html">&#8962; Unit home</a>
+
+<main class="deck" data-booklet="booklet/Data_Structures_Booklet_Yr10.tex" data-booklet-pages="booklet/pages/">
+
+  <section class="slide title-slide active" data-menu="Title">
+    <p class="eyebrow">Intro to Algorithms &amp; Computer Science <b>&middot;</b> Unit 4</p>
+    <h1>Queues: airlock requests</h1>
+    <p class="subtitle">First in, first out.</p>
+    <div class="head-meta">
+      <span class="pill">Enqueue and dequeue</span>
+      <span class="pill">A queue in Python</span>
+      <span class="pill">Simulating the airlock</span>
+    </div>
+    <p class="slide-foot">Unit 4 &middot; Data Structures &middot; Outpost Kepler, Mission 4</p>
+    <p class="start-hint">Press <span class="key">&rarr;</span> to begin.</p>
+    <img class="title-cover" src="../covers/data-structures-480.jpg" alt="">
+  </section>
+
+  <section class="slide" data-menu="Starter — stacks">
+    <p class="eyebrow">Starter &middot; from last lesson</p>
+    <h2>Quick recall</h2>
+    <div class="cols">
+      <div>
+        <p>Push 1, push 2, pop, push 3, peek, pop.</p>
+        <div class="qcard">
+          <p class="q">What was returned each time?</p>
+          <p class="a">pop &rarr; <b>2</b>; peek &rarr; <b>3</b>; pop &rarr; <b>3</b>.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+        <div class="qcard">
+          <p class="q">What is left?</p>
+          <p class="a"><b>1</b></p>
+          <button class="reveal-btn">Show</button>
+        </div>
+
+      </div>
+      <div>
+        <div class="qcard">
+          <p class="q">Do <code>(()</code> brackets match?</p>
+          <p class="a"><b>No</b> &mdash; the stack still holds a <code>(</code> at the end.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+        <p class="frag">Now: three crew want the airlock. Would a stack be fair?</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-menu="Learning intentions">
+    <p class="eyebrow">Today</p>
+    <h2>Learning intentions and success criteria</h2>
+    <div class="cols">
+      <div>
+        <div class="box key">
+          <span class="lbl">We are learning to</span>
+          <ul>
+            <li>use enqueue and dequeue, and trace a queue</li>
+            <li>simulate the airlock request queue</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="box defn">
+          <span class="lbl">I can</span>
+          <ul>
+            <li>simulate the airlock queue and explain why a queue, not a stack, is fair here</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-menu="Key vocabulary">
+    <p class="eyebrow">Part A &middot; copy into your booklet</p>
+    <h2>Key vocabulary</h2>
+    <p>Copy each meaning into your key vocabulary table. The first is done for you in the booklet.</p>
+    <ol class="steps" id="u4d6vocab">
+      <li><span class="stepno">1</span> <b>Queue</b> &mdash; an ADT where the first item added is the first removed (FIFO).</li>
+      <li><span class="stepno">2</span> <b>Enqueue</b> &mdash; add an item to the back of a queue.</li>
+      <li><span class="stepno">3</span> <b>Dequeue</b> &mdash; remove and return the item at the front of a queue.</li>
+      <li><span class="stepno">4</span> <b>Front</b> &mdash; the end of a queue where items leave.</li>
+      <li><span class="stepno">5</span> <b>FIFO</b> &mdash; first in, first out.</li>
+    </ol>
+    <button class="reveal-btn" data-target="#u4d6vocab">Show the next word</button>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="vocab:6">43</span> &middot; Part A</span></button>
+  </section>
+
+  <section class="slide" data-menu="The airlock queue">
+    <p class="eyebrow">Part B &middot; key knowledge</p>
+    <h2>The airlock queue</h2>
+    <div class="cols">
+      <div>
+        <p>Only one crew member can use the airlock at a time. Requests join the <b>back</b> and are served from the <b>front</b>, so whoever asked first goes first.</p>
+        <p class="frag">Print jobs, messages and network packets are all queued the same way.</p>
+      </div>
+      <div>
+        <div class="adtsim" data-kind="queue" data-items="Ava,Lee,Sam,Jo,Kai"></div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="sub:6.1">45</span> &middot; §6.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="A queue in Python">
+    <p class="eyebrow">Part B &middot; key knowledge</p>
+    <h2>A queue in Python</h2>
+    <div class="cols">
+      <div>
+    <pre class="code"><span><b>from</b> collections <b>import</b> deque</span><span>q = deque()</span><span>q.append(<u>"Ava"</u>)       <i># enqueue</i></span><span>q.append(<u>"Lee"</u>)       <i># enqueue</i></span><span>first = q.popleft()   <i># dequeue: &quot;Ava&quot;</i></span></pre>
+      </div>
+      <div>
+        <p>A <code>deque</code> (say &ldquo;deck&rdquo;) is a list built to remove from the <b>front</b> quickly.</p>
+        <p class="frag"><code>list.pop(0)</code> works too, but slowly for long queues: every item behind the front has to shuffle forward one place.</p>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="sub:6.2">45</span> &middot; §6.2</span></button>
+  </section>
+
+  <section class="slide" data-menu="I do — a morning at the airlock">
+    <p class="eyebrow">Part C &middot; worked example</p>
+    <h2><span class="phase-tag ido">I do</span> A morning at the airlock</h2>
+    <p><i>Ava, Lee and Sam ask for the airlock, one each minute. Each use takes 2 minutes.</i></p>
+    <table class="tbl">
+      <thead><tr><th>Minute</th><th>What happens</th><th>Queue</th></tr></thead>
+      <tbody>
+        <tr><td>0</td><td>Ava joins and is served at once</td><td>empty</td></tr>
+        <tr class="frag"><td>1</td><td>Lee joins</td><td>[Lee]</td></tr>
+        <tr class="frag"><td>2</td><td>Ava done; Lee served; Sam joins</td><td>[Sam]</td></tr>
+        <tr class="frag"><td>4</td><td>Lee done; Sam served</td><td>empty</td></tr>
+        <tr class="frag"><td>6</td><td>Sam done</td><td>empty</td></tr>
+      </tbody>
+    </table>
+    <p class="frag">Sam waited from minute 2 to minute 4: <b>2 minutes</b>. With a stack, the newest request would keep jumping ahead &mdash; the first to ask could wait for ever.</p>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="wex:6">46</span> &middot; Part C</span></button>
+  </section>
+
+  <section class="slide" data-menu="We do — trace it together">
+    <p class="eyebrow">Part C &middot; together</p>
+    <h2><span class="phase-tag wedo">We do</span> Trace it together</h2>
+    <p><i>Empty queue. Enqueue R1, enqueue R2, dequeue, enqueue R3, dequeue.</i></p>
+    <div class="cols">
+      <div>
+        <div class="adtsim" data-kind="queue"></div>
+        <p class="figcap">Its enqueue button follows R1, R2, R3&hellip;</p>
+      </div>
+      <div>
+        <div class="qcard">
+          <p class="q">(a) Which were dequeued, in order?</p>
+          <p class="a"><b>R1</b>, then <b>R2</b>.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+        <div class="qcard">
+          <p class="q">(b) What is left?</p>
+          <p class="a"><b>R3</b></p>
+          <button class="reveal-btn">Show</button>
+        </div>
+
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="wd:6.1">46</span> &middot; We do 6.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="You do — practice">
+    <p class="eyebrow">Part D &middot; on your own</p>
+    <h2><span class="phase-tag youdo">You do</span> Practice</h2>
+    <div class="cols">
+      <div>
+        <ol>
+          <li><b>Task 6.1</b> &mdash; trace the queue</li>
+          <li><b>Task 6.2</b> &mdash; stack or queue? and why</li>
+          <li><b>Task 6.3</b> &mdash; when does each crew member finish?</li>
+        </ol>
+      </div>
+      <div>
+        <div class="box hint">
+          <span class="lbl">Stretch 6.4</span>
+          <p>Write code that serves every name in a queue, printing <code>Now serving ...</code> for each, until it is empty.</p>
+        </div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="prac:6">47</span> &middot; Part D</span></button>
+  </section>
+
+  <section class="slide" data-menu="Mission check — Tasks 6.1 and 6.2">
+    <p class="eyebrow">Mission check</p>
+    <h2>Check and correct</h2>
+    <div class="cols">
+      <div>
+    <table class="tbl">
+      <thead><tr><th>Operation</th><th>Queue (front to back)</th><th>Returned</th></tr></thead>
+      <tbody>
+        <tr><td>enqueue("Jo")</td><td>Jo</td><td></td></tr>
+        <tr class="frag"><td>enqueue("Kai")</td><td><b>Jo Kai</b></td><td></td></tr>
+        <tr class="frag"><td>dequeue()</td><td><b>Kai</b></td><td><b>Jo</b></td></tr>
+        <tr class="frag"><td>enqueue("Mo")</td><td><b>Kai Mo</b></td><td></td></tr>
+        <tr class="frag"><td>enqueue("Ida")</td><td><b>Kai Mo Ida</b></td><td></td></tr>
+        <tr class="frag"><td>dequeue()</td><td><b>Mo Ida</b></td><td><b>Kai</b></td></tr>
+      </tbody>
+    </table>
+      </div>
+      <div>
+    <table class="tbl">
+      <thead><tr><th>Situation</th><th>Which?</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>Rovers at one charger</td><td>Queue</td><td>Fair: first come, first served.</td></tr>
+        <tr class="frag"><td>The back button in a browser</td><td><b>Stack</b></td><td><b>The last page visited is the first you go back to.</b></td></tr>
+        <tr class="frag"><td>Messages from Earth</td><td><b>Queue</b></td><td><b>Read in the order they arrived.</b></td></tr>
+        <tr class="frag"><td>Plates in the galley</td><td><b>Stack</b></td><td><b>You take the top plate &mdash; the last one put on.</b></td></tr>
+      </tbody>
+    </table>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="task:6.1">47</span> &middot; Task 6.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="Mission check — Task 6.3 and Stretch 6.4">
+    <p class="eyebrow">Mission check</p>
+    <h2>The airlock, and serving everyone</h2>
+    <div class="cols">
+      <div>
+        <p><b>Task 6.3</b> &mdash; requests at 0, 1, 1 and 5; each use takes 3 minutes.</p>
+    <table class="tbl">
+      <thead><tr><th>Crew</th><th>Asks</th><th>Starts</th><th>Finishes</th></tr></thead>
+      <tbody>
+        <tr><td>1st</td><td>0</td><td>0</td><td><b>3</b></td></tr>
+        <tr class="frag"><td>2nd</td><td>1</td><td>3</td><td><b>6</b></td></tr>
+        <tr class="frag"><td>3rd</td><td>1</td><td>6</td><td><b>9</b></td></tr>
+        <tr class="frag"><td>4th</td><td>5</td><td>9</td><td><b>12</b></td></tr>
+      </tbody>
+    </table>
+    <p class="frag">Each starts at the later of: when they asked, and when the one before finished.</p>
+      </div>
+      <div>
+        <p><b>Stretch 6.4</b></p>
+    <pre class="code"><span><b>from</b> collections <b>import</b> deque</span><span>q = deque([<u>"Ava"</u>, <u>"Lee"</u>, <u>"Sam"</u>])</span><span><b>while</b> len(q) &gt; 0:</span><span>    print(<u>f"Now serving {q.popleft()}"</u>)</span></pre>
+    <pre class="code out frag"><span>Now serving Ava</span><span>Now serving Lee</span><span>Now serving Sam</span></pre>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="task:6.3">48</span> &middot; Task 6.3</span></button>
+  </section>
+
+  <section class="slide exit-slide" data-menu="Exit ticket">
+    <div class="exit-wrap">
+      <p class="eyebrow">Exit ticket</p>
+      <h1>Before you go&hellip;</h1>
+      <ol>
+        <li>Why is a queue, not a stack, fair for the airlock?</li>
+        <li>Trace: enqueue A, enqueue B, dequeue, enqueue C. What is left, front to back?</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<div class="keyhint"><span class="key">&rarr;</span> reveals then advances &middot; <span class="key">&larr;</span> back &middot; <span class="key">M</span> menu &middot; <span class="key">R</span> reveal &middot; <span class="key">B</span> booklet page &middot; <span class="key">N</span> site nav</div>
+<div class="chrome">
+  <button class="navbtn menubtn" aria-label="Slide menu">&#9776;</button>
+  <button class="navbtn" data-nav="prev" aria-label="Previous slide">&larr;</button>
+  <span class="counter"></span>
+  <button class="navbtn" data-nav="next" aria-label="Next slide">&rarr;</button>
+</div>
+<div class="slidemenu" hidden>
+  <button class="menuclose" aria-label="Close menu">&times;</button>
+  <h2>Lesson 6 &mdash; slide overview</h2>
+  <div class="menugrid"></div>
+</div>
+
+<script src="../../assets/js/deck.js" defer></script>
+<script src="../../assets/js/adtsim.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 4 &middot; Selection sort | Unit 5 &middot; Searching &amp; Sorting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=Outfit:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/deck.css">
+<link rel="stylesheet" href="../../assets/css/sortsim.css">
+<link rel="stylesheet" href="../../assets/css/workbook.css">
+<script src="../../assets/js/workbook.js"></script>
+<link rel="stylesheet" href="../../assets/css/sitenav.css">
+<script src="../../assets/js/sitenav.js" defer></script>
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/icons/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<meta name="theme-color" content="#24576f">
+</head>
+<body class="deck-page theme-algorithmics workbook wb-algorithmics">
+
+<div class="progress"></div>
+<div class="lessontag">Unit 5 &middot; Lesson 4</div>
+<a class="homebtn" href="index.html">&#8962; Unit home</a>
+
+<main class="deck" data-booklet="booklet/Searching_Sorting_Booklet_Yr10.tex" data-booklet-pages="booklet/pages/">
+
+  <section class="slide title-slide active" data-menu="Title">
+    <p class="eyebrow">Intro to Algorithms &amp; Computer Science <b>&middot;</b> Unit 5</p>
+    <h1>Selection sort</h1>
+    <p class="subtitle">Find the smallest, put it next.</p>
+    <div class="head-meta">
+      <span class="pill">The method</span>
+      <span class="pill">Passes</span>
+      <span class="pill">In Python</span>
+    </div>
+    <p class="slide-foot">Unit 5 &middot; Searching &amp; Sorting &middot; Outpost Kepler, Mission 5</p>
+    <p class="start-hint">Press <span class="key">&rarr;</span> to begin.</p>
+    <img class="title-cover" src="../covers/searching-sorting-480.jpg" alt="">
+  </section>
+
+  <section class="slide" data-menu="Starter — growth">
+    <p class="eyebrow">Starter &middot; from last lesson</p>
+    <h2>Quick recall</h2>
+    <div class="cols">
+      <div>
+        <div class="qcard">
+          <p class="q">As n doubles: linear or binary search grows faster?</p>
+          <p class="a"><b>Linear</b> doubles; binary grows by <b>one</b> step.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+        <div class="qcard">
+          <p class="q">Worst case for each at n = 2000?</p>
+          <p class="a">Linear <b>2000</b>; binary <b>11</b>.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+
+      </div>
+      <div>
+        <div class="box question">
+          <span class="lbl">Unplugged</span>
+          <p>Five crates with masses on them, in a row. Sort them, lightest on the left &mdash; but you may only <b>swap</b> two crates at a time. Describe your method.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-menu="Learning intentions">
+    <p class="eyebrow">Today</p>
+    <h2>Learning intentions and success criteria</h2>
+    <div class="cols">
+      <div>
+        <div class="box key">
+          <span class="lbl">We are learning to</span>
+          <ul>
+            <li>sort by hand with selection sort, recording each pass</li>
+            <li>implement selection sort</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="box defn">
+          <span class="lbl">I can</span>
+          <ul>
+            <li>show every pass of selection sort on the supply crates and code it</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-menu="Key vocabulary">
+    <p class="eyebrow">Part A &middot; copy into your booklet</p>
+    <h2>Key vocabulary</h2>
+    <p>Copy each meaning into your key vocabulary table. The first is done for you in the booklet.</p>
+    <ol class="steps" id="u5d4vocab">
+      <li><span class="stepno">1</span> <b>Sort</b> &mdash; put items in order.</li>
+      <li><span class="stepno">2</span> <b>Selection sort</b> &mdash; repeatedly find the smallest unsorted item and swap it to the front of the unsorted part.</li>
+      <li><span class="stepno">3</span> <b>Pass</b> &mdash; one trip through the list during a sort.</li>
+      <li><span class="stepno">4</span> <b>Swap</b> &mdash; exchange the positions of two items.</li>
+      <li><span class="stepno">5</span> <b>Sorted part</b> &mdash; the section of the list already in its final order.</li>
+    </ol>
+    <button class="reveal-btn" data-target="#u5d4vocab">Show the next word</button>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="vocab:4">29</span> &middot; Part A</span></button>
+  </section>
+
+  <section class="slide" data-menu="The method">
+    <p class="eyebrow">Part B &middot; key knowledge</p>
+    <h2>Selection sort</h2>
+    <div class="cols">
+      <div>
+        <p>On each <b>pass</b>:</p>
+        <ol>
+          <li>look through the <b>unsorted</b> part and find the smallest item;</li>
+          <li>swap it with the first unsorted item.</li>
+        </ol>
+        <p class="frag">The <b>sorted part</b> grows by one each pass. With n items you need <b>n &minus; 1</b> passes.</p>
+      </div>
+      <div>
+    <pre class="code"><span><b>def</b> selection_sort(L):</span><span>    <b>for</b> i <b>in</b> range(len(L) - 1):</span><span>        smallest = i</span><span>        <b>for</b> j <b>in</b> range(i + 1, len(L)):</span><span>            <b>if</b> L[j] &lt; L[smallest]:</span><span>                smallest = j</span><span>        L[i], L[smallest] = L[smallest], L[i]</span></pre>
+    <p class="frag"><code>a, b = b, a</code> swaps two values in one line.</p>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="sub:4.1">31</span> &middot; §4.1–4.2</span></button>
+  </section>
+
+  <section class="slide" data-menu="I do — sort the crates">
+    <p class="eyebrow">Part C &middot; worked example</p>
+    <h2><span class="phase-tag ido">I do</span> Sort <code>[29, 10, 14, 37, 13]</code></h2>
+    <div class="cols">
+      <div>
+    <div class="sortsim" data-algo="selection" data-list="29,10,14,37,13"></div>
+      </div>
+      <div>
+    <table class="tbl">
+      <thead><tr><th>Pass</th><th>Smallest left</th><th>List after</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>10: swap with 29</td><td>[<b>10</b>, 29, 14, 37, 13]</td></tr>
+        <tr class="frag"><td>2</td><td>13: swap with 29</td><td>[<b>10, 13</b>, 14, 37, 29]</td></tr>
+        <tr class="frag"><td>3</td><td>14: already in place</td><td>[<b>10, 13, 14</b>, 37, 29]</td></tr>
+        <tr class="frag"><td>4</td><td>29: swap with 37</td><td>[<b>10, 13, 14, 29</b>, 37]</td></tr>
+      </tbody>
+    </table>
+    <p class="frag">4 passes for 5 items: the last is in place automatically.</p>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="wex:4">32</span> &middot; Part C</span></button>
+  </section>
+
+  <section class="slide" data-menu="We do — together">
+    <p class="eyebrow">Part C &middot; together</p>
+    <h2><span class="phase-tag wedo">We do</span> Sort <code>[8, 3, 6, 1]</code></h2>
+    <div class="cols">
+      <div>
+        <div class="qcard">
+          <p class="q">(a) The list after each pass.</p>
+          <p class="a">Pass 1: <b>[1, 3, 6, 8]</b> (swap 8 and 1)<br>Pass 2: <b>[1, 3, 6, 8]</b> (3 already in place)<br>Pass 3: <b>[1, 3, 6, 8]</b> (6 already in place)</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+
+      </div>
+      <div>
+    <div class="sortsim" data-algo="selection" data-list="8,3,6,1" data-target="Check it step by step."></div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="wd:4.1">32</span> &middot; We do 4.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="You do — practice">
+    <p class="eyebrow">Part D &middot; on your own</p>
+    <h2><span class="phase-tag youdo">You do</span> Practice</h2>
+    <div class="cols">
+      <div>
+        <ol>
+          <li><b>Task 4.1</b> &mdash; every pass of <code>[64, 25, 12, 22, 11]</code></li>
+          <li><b>Task 4.2</b> &mdash; comparisons on 5 items</li>
+          <li><b>Task 4.3</b> &mdash; is it faster on a sorted list?</li>
+        </ol>
+      </div>
+      <div>
+        <div class="box hint">
+          <span class="lbl">Stretch 4.4</span>
+          <p>Change the Python so it sorts from largest to smallest. Which one character changes?</p>
+        </div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="prac:4">33</span> &middot; Part D</span></button>
+  </section>
+
+  <section class="slide" data-menu="Mission check — Tasks 4.1 and 4.2">
+    <p class="eyebrow">Mission check</p>
+    <h2>Check and correct</h2>
+    <div class="cols">
+      <div>
+    <table class="tbl">
+      <thead><tr><th>After pass</th><th>List</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>[11, 25, 12, 22, 64]</td></tr>
+        <tr class="frag"><td>2</td><td><b>[11, 12, 25, 22, 64]</b></td></tr>
+        <tr class="frag"><td>3</td><td><b>[11, 12, 22, 25, 64]</b></td></tr>
+        <tr class="frag"><td>4</td><td><b>[11, 12, 22, 25, 64]</b></td></tr>
+      </tbody>
+    </table>
+    <p class="figcap">Pass 4: 25 is already the smallest left, so nothing moves.</p>
+      </div>
+      <div>
+        <div class="box question">
+          <span class="lbl">Task 4.2</span>
+          <p>Comparisons on 5 items?</p>
+          <button class="reveal-btn" data-answer="#u5d4t2">Show answer</button>
+          <div class="a" id="u5d4t2"><span class="lbl-a">Answer</span>Pass 1 compares 4, pass 2 compares 3, then 2, then 1: <b>4 + 3 + 2 + 1 = 10</b>.</div>
+        </div>
+
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="task:4.1">33</span> &middot; Task 4.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="Mission check — Task 4.3 and Stretch 4.4">
+    <p class="eyebrow">Mission check</p>
+    <h2>Sorted already, and largest first</h2>
+    <div class="cols">
+      <div>
+        <div class="box question">
+          <span class="lbl">Task 4.3</span>
+          <p>Is selection sort faster on an already sorted list?</p>
+          <button class="reveal-btn" data-answer="#u5d4t3">Show answer</button>
+          <div class="a" id="u5d4t3"><span class="lbl-a">Answer</span><b>No.</b> It still has to look through the whole unsorted part on every pass to be <i>sure</i> it found the smallest: 10 comparisons on 5 items, every time. It just makes no swaps.</div>
+        </div>
+
+      </div>
+      <div>
+        <div class="box question">
+          <span class="lbl">Stretch 4.4</span>
+          <p>Largest to smallest: which character changes?</p>
+          <button class="reveal-btn" data-answer="#u5d4x4">Show answer</button>
+          <div class="a" id="u5d4x4"><span class="lbl-a">Answer</span>The <code>&lt;</code> on line 5 becomes <code>&gt;</code>: <code>if L[j] &gt; L[smallest]:</code>. Now each pass finds the <b>largest</b> left. (The name <code>smallest</code> is now misleading &mdash; rename it.)</div>
+        </div>
+
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="task:4.3">34</span> &middot; Task 4.3</span></button>
+  </section>
+
+  <section class="slide exit-slide" data-menu="Exit ticket">
+    <div class="exit-wrap">
+      <p class="eyebrow">Exit ticket</p>
+      <h1>Before you go&hellip;</h1>
+      <ol>
+        <li>Write <code>[7, 2, 9, 4]</code> after pass 2 of selection sort.</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<div class="keyhint"><span class="key">&rarr;</span> reveals then advances &middot; <span class="key">&larr;</span> back &middot; <span class="key">M</span> menu &middot; <span class="key">R</span> reveal &middot; <span class="key">B</span> booklet page &middot; <span class="key">N</span> site nav</div>
+<div class="chrome">
+  <button class="navbtn menubtn" aria-label="Slide menu">&#9776;</button>
+  <button class="navbtn" data-nav="prev" aria-label="Previous slide">&larr;</button>
+  <span class="counter"></span>
+  <button class="navbtn" data-nav="next" aria-label="Next slide">&rarr;</button>
+</div>
+<div class="slidemenu" hidden>
+  <button class="menuclose" aria-label="Close menu">&times;</button>
+  <h2>Lesson 4 &mdash; slide overview</h2>
+  <div class="menugrid"></div>
+</div>
+
+<script src="../../assets/js/deck.js" defer></script>
+<script src="../../assets/js/sortsim.js" defer></script>
+</body>
+</html>

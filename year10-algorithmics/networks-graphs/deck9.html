@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 9 &middot; Rescue mission | Unit 6 &middot; Networks &amp; Graphs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=Outfit:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/deck.css">
+<link rel="stylesheet" href="../../assets/css/graphsim.css">
+<link rel="stylesheet" href="../../assets/css/workbook.css">
+<script src="../../assets/js/workbook.js"></script>
+<link rel="stylesheet" href="../../assets/css/sitenav.css">
+<script src="../../assets/js/sitenav.js" defer></script>
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/icons/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<meta name="theme-color" content="#24576f">
+</head>
+<body class="deck-page theme-algorithmics workbook wb-algorithmics">
+
+<div class="progress"></div>
+<div class="lessontag">Unit 6 &middot; Lesson 9</div>
+<a class="homebtn" href="index.html">&#8962; Unit home</a>
+
+<main class="deck" data-booklet="booklet/Networks_Graphs_Booklet_Yr10.tex" data-booklet-pages="booklet/pages/">
+
+  <section class="slide title-slide active" data-menu="Title">
+    <p class="eyebrow">Intro to Algorithms &amp; Computer Science <b>&middot;</b> Unit 6</p>
+    <h1>Rescue mission</h1>
+    <p class="subtitle">Re-planning when the network changes.</p>
+    <div class="head-meta">
+      <span class="pill">Collapses</span>
+      <span class="pill">Bridges</span>
+      <span class="pill">Robust networks</span>
+    </div>
+    <p class="slide-foot">Unit 6 &middot; Networks &amp; Graphs &middot; Outpost Kepler, Mission 6</p>
+    <p class="start-hint">Press <span class="key">&rarr;</span> to begin.</p>
+    <img class="title-cover" src="../covers/networks-graphs-480.jpg" alt="">
+  </section>
+
+  <section class="slide" data-menu="Starter — greedy">
+    <p class="eyebrow">Starter &middot; from last lesson</p>
+    <h2>Quick recall</h2>
+    <div class="cols">
+      <div>
+        <div class="qcard">
+          <p class="q">A greedy algorithm&hellip;</p>
+          <p class="a">takes the best-looking choice <b>right now</b>, and never reconsiders.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+        <div class="qcard">
+          <p class="q">Optimal or heuristic: nearest neighbour?</p>
+          <p class="a">A <b>heuristic</b>.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+
+      </div>
+      <div>
+        <div class="qcard">
+          <p class="q">Optimal or heuristic: Prim's algorithm?</p>
+          <p class="a"><b>Optimal</b> &mdash; a greedy algorithm that is guaranteed the best spanning tree.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-menu="Learning intentions">
+    <p class="eyebrow">Today</p>
+    <h2>Learning intentions and success criteria</h2>
+    <div class="cols">
+      <div>
+        <div class="box key">
+          <span class="lbl">We are learning to</span>
+          <ul>
+            <li>apply graph algorithms to a changed network</li>
+            <li>re-plan routes when an edge is removed</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="box defn">
+          <span class="lbl">I can</span>
+          <ul>
+            <li>re-plan the rescue route after a tunnel collapses and show my method</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-menu="Key vocabulary">
+    <p class="eyebrow">Part A &middot; copy into your booklet</p>
+    <h2>Key vocabulary</h2>
+    <p>Copy each meaning into your key vocabulary table. The first is done for you in the booklet.</p>
+    <ol class="steps" id="u6d9vocab">
+      <li><span class="stepno">1</span> <b>Remove an edge</b> &mdash; take a connection out of a graph, such as a collapsed tunnel.</li>
+      <li><span class="stepno">2</span> <b>Reachable</b> &mdash; able to be reached from a given vertex by some path.</li>
+      <li><span class="stepno">3</span> <b>Bridge</b> &mdash; an edge whose removal disconnects the graph.</li>
+      <li><span class="stepno">4</span> <b>Robust</b> &mdash; still working when part of it fails.</li>
+    </ol>
+    <button class="reveal-btn" data-target="#u6d9vocab">Show the next word</button>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="vocab:9">77</span> &middot; Part A</span></button>
+  </section>
+
+  <section class="slide" data-menu="When a tunnel collapses">
+    <p class="eyebrow">Part B &middot; key knowledge</p>
+    <h2>When a tunnel collapses</h2>
+    <div class="cols">
+      <div>
+    <pre class="code"><span><b>def</b> remove_tunnel(graph, a, b):</span><span>    graph[a].remove(b)</span><span>    graph[b].remove(a)</span></pre>
+      </div>
+      <div>
+        <p>A collapse <b>removes an edge</b>. To re-plan:</p>
+        <ol>
+          <li>remove it from the adjacency list &mdash; from <b>both</b> domes' lists;</li>
+          <li>run BFS again from where the crew are.</li>
+        </ol>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="sub:9.1">79</span> &middot; §9.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="Bridges">
+    <p class="eyebrow">Part B &middot; key knowledge</p>
+    <h2>Bridges and robust networks</h2>
+    <div class="cols">
+      <div>
+        <p>An edge is a <b>bridge</b> if removing it disconnects the graph.</p>
+        <p class="frag">A network with no bridges is more <b>robust</b>: any one tunnel can fail and every dome can still be reached.</p>
+        <p class="frag"><b>To test an edge:</b> remove it, run BFS, see whether every vertex is visited.</p>
+      </div>
+      <div>
+    <div class="graphsim" data-graph="outpost" data-algo="bfs" data-start="H" data-weights="on" data-cut="on"></div>
+    <p class="figcap">Collapse any one tunnel and run BFS. Does every dome stay reachable?</p>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="sub:9.2">79</span> &middot; §9.2</span></button>
+  </section>
+
+  <section class="slide" data-menu="I do — M–P collapses">
+    <p class="eyebrow">Part C &middot; worked example</p>
+    <h2><span class="phase-tag ido">I do</span> The M&ndash;P tunnel collapses</h2>
+    <div class="cols">
+      <div>
+        <div class="graph-card">
+<svg viewBox="0 0 425 310" role="img" aria-label="The outpost graph: domes G, F, P, H, L, M; tunnels G–F, G–H, H–L, H–M, L–M, L–F, F–P, M–P, with lengths 6, 3, 2, 4, 1, 5, 2, 3"><line x1="40.0" y1="198.1" x2="83.1" y2="40.0" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><text x="48.1" y="121.4" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-fill-rust)">6</text><line x1="40.0" y1="198.1" x2="169.4" y2="155.0" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><text x="100.3" y="169.3" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-fill-rust)">3</text><line x1="169.4" y1="155.0" x2="270.0" y2="126.2" stroke-width="7" style="stroke:var(--wb-fill-navy)"/><text x="215.8" y="133.2" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-fill-rust)">2</text><line x1="169.4" y1="155.0" x2="255.6" y2="270.0" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><text x="223.7" y="210.1" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-fill-rust)">4</text><line x1="270.0" y1="126.2" x2="255.6" y2="270.0" stroke-width="3" opacity=".6" style="stroke:var(--wb-cover-ink)"/><text x="276.7" y="205.5" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-fill-rust)">1</text><line x1="270.0" y1="126.2" x2="83.1" y2="40.0" stroke-width="7" style="stroke:var(--wb-fill-navy)"/><text x="170.7" y="101.8" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-fill-rust)">5</text><line x1="83.1" y1="40.0" x2="385.0" y2="40.0" stroke-width="7" style="stroke:var(--wb-fill-navy)"/><text x="234.1" y="32.0" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-fill-rust)">2</text><line x1="255.6" y1="270.0" x2="385.0" y2="40.0" stroke-width="3" stroke-dasharray="6 7" opacity=".4" style="stroke:var(--wb-cover-ink)"/><text x="308.1" y="154.1" text-anchor="middle" font-size="18" font-weight="700" style="fill:var(--wb-fill-rust)">3</text><circle cx="40.0" cy="198.1" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="40.0" y="205.1" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">G</text><circle cx="83.1" cy="40.0" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="83.1" y="47.0" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">F</text><circle cx="385.0" cy="40.0" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="385.0" y="47.0" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">P</text><circle cx="169.4" cy="155.0" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="169.4" y="162.0" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">H</text><circle cx="270.0" cy="126.2" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="270.0" y="133.2" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">L</text><circle cx="255.6" cy="270.0" r="22" stroke-width="3" style="fill:var(--wb-fill-cream);stroke:var(--wb-cover-ink)"/><text x="255.6" y="277.0" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--wb-cover-ink)">M</text></svg>
+        </div>
+      </div>
+      <div>
+    <ol class="steps" id="u6d9ido">
+      <li><span class="stepno">1</span> Remove M&ndash;P. Before, the fewest-tunnel route H to P was H&ndash;M&ndash;P.</li>
+      <li><span class="stepno">2</span> BFS from H: H, G, L, M, F, P. F is reached from G, and P from F: <b>H&ndash;G&ndash;F&ndash;P</b>, 3 tunnels, 3 + 6 + 2 = 11.</li>
+      <li><span class="stepno">3</span> But H&ndash;L&ndash;F&ndash;P is also 3 tunnels, and only 2 + 5 + 2 = <b>9</b>: when routes tie on tunnels, check the weights.</li>
+      <li class="ans"><span class="stepno">&#10003;</span> Everyone can still reach P, so M&ndash;P is <b>not</b> a bridge.</li>
+    </ol>
+    <button class="reveal-btn" data-target="#u6d9ido">Work it through</button>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="wex:9">80</span> &middot; Part C</span></button>
+  </section>
+
+  <section class="slide" data-menu="We do — together">
+    <p class="eyebrow">Part C &middot; together</p>
+    <h2><span class="phase-tag wedo">We do</span> Together</h2>
+    <div class="cols">
+      <div>
+    <div class="graphsim" data-graph="outpost" data-algo="none" data-start="G" data-cut="on"></div>
+    <p class="figcap">Collapse G&ndash;F and G&ndash;H here to check (a).</p>
+      </div>
+      <div>
+        <div class="qcard">
+          <p class="q">(a) G&ndash;F and G&ndash;H both collapse. Which domes can the garage reach?</p>
+          <p class="a"><b>None.</b> Both of G's tunnels are gone: the garage is cut off.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+        <div class="qcard">
+          <p class="q">(b) Does the outpost graph have any bridges?</p>
+          <p class="a"><b>No.</b> Every tunnel is part of a cycle, so remove any one and there is still a way round. Try each in the explorer.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="wd:9.1">80</span> &middot; We do 9.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="You do — practice">
+    <p class="eyebrow">Part D &middot; on your own</p>
+    <h2><span class="phase-tag youdo">You do</span> Practice</h2>
+    <div class="cols">
+      <div>
+        <ol>
+          <li><b>Task 9.1</b> &mdash; re-plan G to M after each collapse</li>
+          <li><b>Task 9.2</b> &mdash; where should one new tunnel go?</li>
+          <li><b>Task 9.3</b> &mdash; remove H&ndash;M in Python</li>
+        </ol>
+      </div>
+      <div>
+        <div class="box hint">
+          <span class="lbl">Stretch 9.4</span>
+          <p>Describe an algorithm that finds every bridge in a graph using BFS. How many times does it run BFS?</p>
+        </div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="prac:9">82</span> &middot; Part D</span></button>
+  </section>
+
+  <section class="slide" data-menu="Mission check — Task 9.1">
+    <p class="eyebrow">Mission check</p>
+    <h2>Task 9.1 &mdash; re-planning G to M</h2>
+    <div class="cols">
+      <div>
+    <table class="tbl">
+      <thead><tr><th>Collapsed</th><th>New route G to M</th><th>Length</th></tr></thead>
+      <tbody>
+        <tr><td>none</td><td>G&ndash;H&ndash;M</td><td>7</td></tr>
+        <tr class="frag"><td>H&ndash;M</td><td><b>G&ndash;H&ndash;L&ndash;M</b></td><td><b>6</b></td></tr>
+        <tr class="frag"><td>G&ndash;H</td><td><b>G&ndash;F&ndash;P&ndash;M</b></td><td><b>11</b></td></tr>
+        <tr class="frag"><td>H&ndash;M and L&ndash;M</td><td><b>G&ndash;F&ndash;P&ndash;M</b></td><td><b>11</b></td></tr>
+      </tbody>
+    </table>
+    <p class="frag">After G&ndash;H collapses, G&ndash;F&ndash;L&ndash;M also has 3 tunnels, but it is 12 long: the tie goes to the shorter.</p>
+      </div>
+      <div>
+    <div class="graphsim" data-graph="outpost" data-algo="bfs" data-start="G" data-weights="on" data-cut="on" data-pick="off"></div>
+    <p class="figcap">Collapse the tunnels in each row and step BFS from G.</p>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="task:9.1">82</span> &middot; Task 9.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="Mission check — Tasks 9.2–9.4">
+    <p class="eyebrow">Mission check</p>
+    <h2>A new tunnel, Python, and finding bridges</h2>
+    <div class="cols">
+      <div>
+        <div class="box question">
+          <span class="lbl">Task 9.2</span>
+          <p>One new tunnel: where, and why?</p>
+          <button class="reveal-btn" data-answer="#u6d9t2">What to listen for</button>
+          <div class="a" id="u6d9t2"><span class="lbl-a">What we're listening for</span>Somewhere that gives the <b>weakest dome</b> a third way out. G and P have only 2 tunnels each, e.g. <b>G&ndash;L</b> or <b>P&ndash;H</b>: then two collapses are needed to cut either off.</div>
+        </div>
+        <p><b>Task 9.3</b></p>
+    <pre class="code"><span>remove_tunnel(outpost, <u>"H"</u>, <u>"M"</u>)</span><span>print(<u>"M"</u> <b>in</b> bfs(outpost, <u>"G"</u>))</span></pre>
+    <pre class="code out frag"><span>True</span></pre>
+      </div>
+      <div>
+        <div class="box question">
+          <span class="lbl">Stretch 9.4</span>
+          <p>Find every bridge with BFS.</p>
+          <button class="reveal-btn" data-answer="#u6d9x4">Show answer</button>
+          <div class="a" id="u6d9x4"><span class="lbl-a">Answer</span>For <b>each edge</b>: remove it, run BFS from any vertex, and check whether every vertex was visited &mdash; if not, it's a bridge. Put it back and try the next. One BFS <b>per edge</b>: 8 for the outpost.</div>
+        </div>
+
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="task:9.2">83</span> &middot; Task 9.2</span></button>
+  </section>
+
+  <section class="slide exit-slide" data-menu="Exit ticket">
+    <div class="exit-wrap">
+      <p class="eyebrow">Exit ticket</p>
+      <h1>Before you go&hellip;</h1>
+      <ol>
+        <li>Re-plan the route from H to P if L&ndash;M and M&ndash;P both collapse. Show your method.</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<div class="keyhint"><span class="key">&rarr;</span> reveals then advances &middot; <span class="key">&larr;</span> back &middot; <span class="key">M</span> menu &middot; <span class="key">R</span> reveal &middot; <span class="key">B</span> booklet page &middot; <span class="key">N</span> site nav</div>
+<div class="chrome">
+  <button class="navbtn menubtn" aria-label="Slide menu">&#9776;</button>
+  <button class="navbtn" data-nav="prev" aria-label="Previous slide">&larr;</button>
+  <span class="counter"></span>
+  <button class="navbtn" data-nav="next" aria-label="Next slide">&rarr;</button>
+</div>
+<div class="slidemenu" hidden>
+  <button class="menuclose" aria-label="Close menu">&times;</button>
+  <h2>Lesson 9 &mdash; slide overview</h2>
+  <div class="menugrid"></div>
+</div>
+
+<script src="../../assets/js/deck.js" defer></script>
+<script src="../../assets/js/graphsim.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 6 &middot; Bubble sort | Unit 5 &middot; Searching &amp; Sorting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=Outfit:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/deck.css">
+<link rel="stylesheet" href="../../assets/css/sortsim.css">
+<link rel="stylesheet" href="../../assets/css/workbook.css">
+<script src="../../assets/js/workbook.js"></script>
+<link rel="stylesheet" href="../../assets/css/sitenav.css">
+<script src="../../assets/js/sitenav.js" defer></script>
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/icons/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<meta name="theme-color" content="#24576f">
+</head>
+<body class="deck-page theme-algorithmics workbook wb-algorithmics">
+
+<div class="progress"></div>
+<div class="lessontag">Unit 5 &middot; Lesson 6</div>
+<a class="homebtn" href="index.html">&#8962; Unit home</a>
+
+<main class="deck" data-booklet="booklet/Searching_Sorting_Booklet_Yr10.tex" data-booklet-pages="booklet/pages/">
+
+  <section class="slide title-slide active" data-menu="Title">
+    <p class="eyebrow">Intro to Algorithms &amp; Computer Science <b>&middot;</b> Unit 5</p>
+    <h1>Bubble sort</h1>
+    <p class="subtitle">Swap neighbours until nothing moves.</p>
+    <div class="head-meta">
+      <span class="pill">The method</span>
+      <span class="pill">The early stop</span>
+      <span class="pill">In Python</span>
+    </div>
+    <p class="slide-foot">Unit 5 &middot; Searching &amp; Sorting &middot; Outpost Kepler, Mission 5</p>
+    <p class="start-hint">Press <span class="key">&rarr;</span> to begin.</p>
+    <img class="title-cover" src="../covers/searching-sorting-480.jpg" alt="">
+  </section>
+
+  <section class="slide" data-menu="Starter — insertion sort">
+    <p class="eyebrow">Starter &middot; from last lesson</p>
+    <h2>Quick recall</h2>
+    <div class="cols">
+      <div>
+        <div class="qcard">
+          <p class="q">One difference between insertion and selection sort.</p>
+          <p class="a">Insertion is quick on a <b>nearly sorted</b> list (keys barely move); selection always makes the same comparisons.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+
+      </div>
+      <div>
+        <div class="qcard">
+          <p class="q">Shifts on <code>[1, 2, 4, 3]</code>?</p>
+          <p class="a"><b>1</b> &mdash; only 3 moves, past the 4.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-menu="Learning intentions">
+    <p class="eyebrow">Today</p>
+    <h2>Learning intentions and success criteria</h2>
+    <div class="cols">
+      <div>
+        <div class="box key">
+          <span class="lbl">We are learning to</span>
+          <ul>
+            <li>implement bubble sort</li>
+            <li>add an early stop when a pass makes no swaps</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="box defn">
+          <span class="lbl">I can</span>
+          <ul>
+            <li>code bubble sort and make it stop early on sorted data</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-menu="Key vocabulary">
+    <p class="eyebrow">Part A &middot; copy into your booklet</p>
+    <h2>Key vocabulary</h2>
+    <p>Copy each meaning into your key vocabulary table. The first is done for you in the booklet.</p>
+    <ol class="steps" id="u5d6vocab">
+      <li><span class="stepno">1</span> <b>Bubble sort</b> &mdash; repeatedly compare neighbours and swap them if they are in the wrong order.</li>
+      <li><span class="stepno">2</span> <b>Adjacent</b> &mdash; next to each other.</li>
+      <li><span class="stepno">3</span> <b>Early stop</b> &mdash; ending the sort as soon as a pass makes no swaps, because the list is sorted.</li>
+      <li><span class="stepno">4</span> <b>Flag</b> &mdash; a Boolean variable that records whether something happened.</li>
+    </ol>
+    <button class="reveal-btn" data-target="#u5d6vocab">Show the next word</button>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="vocab:6">41</span> &middot; Part A</span></button>
+  </section>
+
+  <section class="slide" data-menu="The method">
+    <p class="eyebrow">Part B &middot; key knowledge</p>
+    <h2>Bubble sort</h2>
+    <div class="cols">
+      <div>
+        <p>Go along the list comparing each pair of <b>adjacent</b> items, swapping any pair in the wrong order.</p>
+        <p class="frag">After one pass the <b>largest</b> item has &ldquo;bubbled&rdquo; to the end. Repeat on the rest.</p>
+      </div>
+      <div>
+        <div class="box key frag">
+          <span class="lbl">Early stop</span>
+          <p>If a whole pass makes <b>no swaps</b>, the list is sorted: stop. A <b>flag</b> records whether a swap happened.</p>
+        </div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="sub:6.1">43</span> &middot; §6.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="In Python">
+    <p class="eyebrow">Part B &middot; key knowledge</p>
+    <h2>With the early stop</h2>
+    <div class="cols">
+      <div>
+    <pre class="code"><span><b>def</b> bubble_sort(L):</span><span>    <b>for</b> end <b>in</b> range(len(L) - 1, 0, -1):</span><span>        swapped = <b>False</b></span><span>        <b>for</b> i <b>in</b> range(end):</span><span>            <b>if</b> L[i] &gt; L[i + 1]:</span><span>                L[i], L[i + 1] = L[i + 1], L[i]</span><span>                swapped = <b>True</b></span><span>        <b>if</b> <b>not</b> swapped:</span><span>            <b>break</b></span></pre>
+      </div>
+      <div>
+        <ul>
+          <li><code>end</code> counts down: each pass can stop one place sooner, because the end is already sorted.</li>
+          <li><code>swapped</code> is the <b>flag</b>: False at the start of each pass, True if anything moved.</li>
+          <li><code>break</code> leaves the outer loop: the early stop.</li>
+        </ul>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="sub:6.2">43</span> &middot; §6.2</span></button>
+  </section>
+
+  <section class="slide" data-menu="I do — passes on [5, 1, 4, 2, 8]">
+    <p class="eyebrow">Part C &middot; worked example</p>
+    <h2><span class="phase-tag ido">I do</span> Bubble sort <code>[5, 1, 4, 2, 8]</code></h2>
+    <div class="cols">
+      <div>
+    <div class="sortsim" data-algo="bubble" data-list="5,1,4,2,8"></div>
+      </div>
+      <div>
+    <table class="tbl">
+      <thead><tr><th>Pass</th><th>List after</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>[1, 4, 2, 5, <b>8</b>] &mdash; 3 swaps</td></tr>
+        <tr class="frag"><td>2</td><td>[1, 2, 4, <b>5, 8</b>] &mdash; 1 swap</td></tr>
+        <tr class="frag"><td>3</td><td>no swaps: <b>stop early</b></td></tr>
+      </tbody>
+    </table>
+    <p class="frag">Pass 1: 5,1 swap; 5,4 swap; 5,2 swap; 5,8 no swap. The 8 is in its final place.</p>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="wex:6">44</span> &middot; Part C</span></button>
+  </section>
+
+  <section class="slide" data-menu="We do — together">
+    <p class="eyebrow">Part C &middot; together</p>
+    <h2><span class="phase-tag wedo">We do</span> Bubble sort <code>[3, 1, 2]</code></h2>
+    <div class="cols">
+      <div>
+        <div class="qcard">
+          <p class="q">(a) The list after each pass.</p>
+          <p class="a">Pass 1: <b>[1, 2, 3]</b> (3,1 swap; 3,2 swap)<br>Pass 2: <b>[1, 2, 3]</b> (no swaps)</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+        <div class="qcard">
+          <p class="q">(b) On which pass does the early stop happen?</p>
+          <p class="a"><b>Pass 2</b>: it makes no swaps.</p>
+          <button class="reveal-btn">Show</button>
+        </div>
+
+      </div>
+      <div>
+    <div class="sortsim" data-algo="bubble" data-list="3,1,2" data-target="Check it step by step."></div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="wd:6.1">44</span> &middot; We do 6.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="You do — practice">
+    <p class="eyebrow">Part D &middot; on your own</p>
+    <h2><span class="phase-tag youdo">You do</span> Practice</h2>
+    <div class="cols">
+      <div>
+        <ol>
+          <li><b>Task 6.1</b> &mdash; every pass of <code>[6, 3, 8, 2, 5]</code></li>
+          <li><b>Task 6.2</b> &mdash; swaps in pass 1 of <code>[5, 4, 3, 2, 1]</code></li>
+          <li><b>Task 6.3</b> &mdash; what the <code>swapped</code> flag is for</li>
+        </ol>
+      </div>
+      <div>
+        <div class="box hint">
+          <span class="lbl">Stretch 6.4</span>
+          <p>Explain why the inner loop stops at <code>end</code> instead of going to the end of the list each time.</p>
+        </div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="prac:6">45</span> &middot; Part D</span></button>
+  </section>
+
+  <section class="slide" data-menu="Mission check — Tasks 6.1 and 6.2">
+    <p class="eyebrow">Mission check</p>
+    <h2>Check and correct</h2>
+    <div class="cols">
+      <div>
+    <table class="tbl">
+      <thead><tr><th>After pass</th><th>List</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>[3, 6, 2, 5, 8]</td></tr>
+        <tr class="frag"><td>2</td><td><b>[3, 2, 5, 6, 8]</b></td></tr>
+        <tr class="frag"><td>3</td><td><b>[2, 3, 5, 6, 8]</b></td></tr>
+        <tr class="frag"><td>4</td><td><b>[2, 3, 5, 6, 8]</b> &mdash; no swaps, stop</td></tr>
+      </tbody>
+    </table>
+      </div>
+      <div>
+        <div class="box question">
+          <span class="lbl">Task 6.2</span>
+          <p>Swaps in pass 1 of <code>[5, 4, 3, 2, 1]</code>?</p>
+          <button class="reveal-btn" data-answer="#u5d6t2">Show answer</button>
+          <div class="a" id="u5d6t2"><span class="lbl-a">Answer</span><b>4</b>: every adjacent pair is the wrong way round, and the 5 is swapped all the way along to the end: [4, 3, 2, 1, 5].</div>
+        </div>
+    <div class="sortsim" data-algo="bubble" data-list="5,4,3,2,1"></div>
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="task:6.1">45</span> &middot; Task 6.1</span></button>
+  </section>
+
+  <section class="slide" data-menu="Mission check — Task 6.3 and Stretch 6.4">
+    <p class="eyebrow">Mission check</p>
+    <h2>The flag, and where the inner loop stops</h2>
+    <div class="cols">
+      <div>
+        <div class="box question">
+          <span class="lbl">Task 6.3</span>
+          <p>What is <code>swapped</code> for?</p>
+          <button class="reveal-btn" data-answer="#u5d6t3">Show answer</button>
+          <div class="a" id="u5d6t3"><span class="lbl-a">Answer</span>It records whether this pass changed anything. If not, the list is sorted and <code>break</code> ends the sort. <b>Without it</b>, on a sorted list bubble sort would still do every pass &mdash; 10 comparisons for 5 items instead of 4.</div>
+        </div>
+
+      </div>
+      <div>
+        <div class="box question">
+          <span class="lbl">Stretch 6.4</span>
+          <p>Why stop at <code>end</code>?</p>
+          <button class="reveal-btn" data-answer="#u5d6x4">Show answer</button>
+          <div class="a" id="u5d6x4"><span class="lbl-a">Answer</span>After each pass the largest item left has bubbled into its <b>final place</b> at the end. Comparing it again can never cause a swap, so each pass can stop one place sooner &mdash; less wasted work.</div>
+        </div>
+
+      </div>
+    </div>
+    <button class="bookview" type="button" aria-label="Show booklet page larger"><img alt="Booklet page"><span class="bv-cap">Booklet p.&nbsp;<span class="bk-page" data-label="task:6.3">46</span> &middot; Task 6.3</span></button>
+  </section>
+
+  <section class="slide exit-slide" data-menu="Exit ticket">
+    <div class="exit-wrap">
+      <p class="eyebrow">Exit ticket</p>
+      <h1>Before you go&hellip;</h1>
+      <ol>
+        <li>How many passes does bubble sort with an early stop make on <code>[1, 2, 3, 4]</code>? Why?</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<div class="keyhint"><span class="key">&rarr;</span> reveals then advances &middot; <span class="key">&larr;</span> back &middot; <span class="key">M</span> menu &middot; <span class="key">R</span> reveal &middot; <span class="key">B</span> booklet page &middot; <span class="key">N</span> site nav</div>
+<div class="chrome">
+  <button class="navbtn menubtn" aria-label="Slide menu">&#9776;</button>
+  <button class="navbtn" data-nav="prev" aria-label="Previous slide">&larr;</button>
+  <span class="counter"></span>
+  <button class="navbtn" data-nav="next" aria-label="Next slide">&rarr;</button>
+</div>
+<div class="slidemenu" hidden>
+  <button class="menuclose" aria-label="Close menu">&times;</button>
+  <h2>Lesson 6 &mdash; slide overview</h2>
+  <div class="menugrid"></div>
+</div>
+
+<script src="../../assets/js/deck.js" defer></script>
+<script src="../../assets/js/sortsim.js" defer></script>
+</body>
+</html>
