@@ -65,6 +65,13 @@ const OPAQUE_DIRS = new Set(["workbooks", "workbooks-web"]);
    so a rule can be scoped to one folder — necessary here because the
    slide decks share the workbooks' U4Wnn stem. */
 const FILE_LABEL_RULES = [
+  /* Year 10 Algorithmics numbers its workbooks by unit and lesson, as the
+     decks and planners do: first-programs/workbooks-web/w02.html is
+     "Workbook 3.2". Listed before the generic rule below, which would say
+     "Workbook 2". */
+  { test: /^\/year10-algorithmics\/(first-programs|data-structures|searching-sorting|networks-graphs)\/workbooks-web\/w(\d+)\.html$/i,
+    label: m => "Workbook " + { "first-programs": 3, "data-structures": 4,
+      "searching-sorting": 5, "networks-graphs": 6 }[m[1]] + "." + Number(m[2]) },
   { test: /\/workbooks\/u4w(\d+)\.html$/i, label: m => "Workbook " + Number(m[1]) },
   { test: /\/workbooks-web\/w(\d+)\.html$/i, label: m => "Workbook " + Number(m[1]) },
 ];

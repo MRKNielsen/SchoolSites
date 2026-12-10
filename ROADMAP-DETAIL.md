@@ -2361,7 +2361,20 @@ re-earn it.
         running the booklet's own code. Cover moved to the live shelf and the
         Coming soon row removed from the course home; planner deck links
         filled. No booklet errors found in Unit 6.
-  - [ ] Marimo workbooks for Units 3–6.
+  - [x] Unit 3 marimo workbooks *(done 2026-12-10)*: 3.2, 3.3, 3.4, 3.5,
+        3.7, 3.8, 3.10, 3.11, 3.12, 3.13, 3.15, 3.16 at
+        `first-programs/workbooks-web/`, generated from `workbooks/spec/` by
+        the new `tools/build-y10-workbooks.py` (see CLAUDE.md, "Year 10
+        Algorithmics workbooks"). 47 tasks; `--test` runs each check against
+        a model answer and 102 wrong answers. Linked from each coding deck's
+        You do slide, the unit page and the planner. Model answers are in
+        the gitignored `spec/solutions.py`: keep a copy somewhere safe.
+        **Open one at school** to confirm Pyodide loads there (not testable
+        from the build container).
+  - [ ] Marimo workbooks for Units 4–6: 4.1–4.3, 4.5–4.9, the practice CAT
+        workbook and the CAT 2 workbook (self-checks off); 5.1, 5.2, 5.4,
+        5.5, 5.6, 5.8 and the Lesson 9 stretch workbook; 6.3, 6.4, 6.5,
+        6.8, 6.9.
   - [ ] Units 2–6, CAT papers and rubrics (add Digital Technologies to
         `tools/build-curriculum.py` first, so the rubric builder has the codes).
   - [x] Unhide the root-page card once Unit 1 lessons land *(done 2026-12-09)*.

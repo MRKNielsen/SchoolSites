@@ -1689,6 +1689,66 @@ window.SITEMAP = {
            "t": "Unit Plan",
            "h": "year10-algorithmics/first-programs/planner.html",
            "k": "algorithmics"
+          },
+          {
+           "t": "Workbook 3.2",
+           "h": "year10-algorithmics/first-programs/workbooks-web/w02.html",
+           "x": 1
+          },
+          {
+           "t": "Workbook 3.3",
+           "h": "year10-algorithmics/first-programs/workbooks-web/w03.html",
+           "x": 1
+          },
+          {
+           "t": "Workbook 3.4",
+           "h": "year10-algorithmics/first-programs/workbooks-web/w04.html",
+           "x": 1
+          },
+          {
+           "t": "Workbook 3.5",
+           "h": "year10-algorithmics/first-programs/workbooks-web/w05.html",
+           "x": 1
+          },
+          {
+           "t": "Workbook 3.7",
+           "h": "year10-algorithmics/first-programs/workbooks-web/w07.html",
+           "x": 1
+          },
+          {
+           "t": "Workbook 3.8",
+           "h": "year10-algorithmics/first-programs/workbooks-web/w08.html",
+           "x": 1
+          },
+          {
+           "t": "Workbook 3.10",
+           "h": "year10-algorithmics/first-programs/workbooks-web/w10.html",
+           "x": 1
+          },
+          {
+           "t": "Workbook 3.11",
+           "h": "year10-algorithmics/first-programs/workbooks-web/w11.html",
+           "x": 1
+          },
+          {
+           "t": "Workbook 3.12",
+           "h": "year10-algorithmics/first-programs/workbooks-web/w12.html",
+           "x": 1
+          },
+          {
+           "t": "Workbook 3.13",
+           "h": "year10-algorithmics/first-programs/workbooks-web/w13.html",
+           "x": 1
+          },
+          {
+           "t": "Workbook 3.15",
+           "h": "year10-algorithmics/first-programs/workbooks-web/w15.html",
+           "x": 1
+          },
+          {
+           "t": "Workbook 3.16",
+           "h": "year10-algorithmics/first-programs/workbooks-web/w16.html",
+           "x": 1
           }
          ]
         }

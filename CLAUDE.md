@@ -943,6 +943,10 @@ path and not a stack of overlapping objects.
   `.chooser`/`.opts`/`.opt.correct` "pick the one that fits" cards,
   `.textflow`/`.figure-right` for prose wrapping a figure. `.key` on its
   own is a *keyboard cap* — a key-idea callout is `.box.key`.
+- A plain link in slide content (`<a>` with no class) inherits the text
+  colour, is bold, and is underlined in the accent, so it reads on any box
+  tint and in dark mode. Give a link a class only when it is a component
+  (`a.chip`, `.homebtn`).
 - **`.bookref` icons are opt-in modifiers, not baked into the chip.**
   `.bookref.book` prefixes 📚, `.bookref.sheet` prefixes 📝, and
   `.bookref.stack` drops the chip onto its own line beneath what it
@@ -1699,6 +1703,82 @@ part that survived — so the second breaks **every validation rule on
 purpose** and requires each to fail. Both need jsdom, installed **outside**
 the repo root (e.g. `npm install --prefix ~/jsdeps jsdom`, then
 `NODE_PATH=~/jsdeps/node_modules`), since `node_modules` in the repo breaks git here.
+
+## Year 10 Algorithmics workbooks (generated marimo notebooks)
+
+Every **coding** lesson in `year10-algorithmics` (the plan's "C" lessons)
+has a self-checking marimo workbook that runs in the browser: students type
+Python into real cells and a box under each task says *correct*, *not yet*
+(with one hint) or *not started*. Units 1, 2 and the unplugged lessons have
+none. Pipeline, per unit folder:
+
+```
+<unit>/workbooks/spec/wNN.py     the source: cells, tasks and checks   (edit this)
+<unit>/workbooks/spec/solutions.py  model + wrong answers, STAFF ONLY (gitignored)
+<unit>/workbooks/WNN-slug.py     the marimo notebook                   (generated)
+<unit>/workbooks-web/wNN.html    the browser page                      (generated)
+```
+
+```bash
+python3 tools/build-y10-workbooks.py year10-algorithmics/first-programs          # spec -> WNN-*.py
+python3 tools/build-y10-workbooks.py year10-algorithmics/first-programs --test   # run every check
+python3 tools/build-y10-workbooks.py year10-algorithmics/first-programs --check  # exit 1 if stale
+python3 tools/build-workbooks-web.py year10-algorithmics/first-programs          # WNN-*.py -> wNN.html
+```
+
+Needs **marimo 0.25.1 exactly** (`pip install marimo==0.25.1`, outside the
+repo root): the pages point at the shared `assets/marimo/` runtime, which is
+that version's build, and `build-workbooks-web.py` refuses an export whose
+runtime files differ. A new marimo means re-exporting every workbook on the
+site and replacing `assets/marimo/` in one go.
+
+- **Never hand-edit `WNN-*.py` or `wNN.html`.** Change the spec (or the
+  generator) and rebuild. One check helper is stamped into every notebook;
+  hand-kept copies drift.
+- **A spec** sets `UNIT, NUMBER, SLUG, TITLE, INTRO` and `CELLS`, built with
+  `md(...)`, `code(...)` (a runnable example) and
+  `task(label, prompt, scaffold, check, stars=0)`. `check` is the body of a
+  function: return `"todo"` while untouched, a list of hints (first one
+  shown), or nothing when right. A `NameError` (the student's cell hasn't
+  made the name yet, or errored) reads as *not started*. `TEST_INPUTS`
+  answers `input()` during the test; `STEP_LIMIT` overrides the loop guard.
+  The booklet page is **read from the unit page's `bk-page data-label="sec:N"`
+  numbers**, never typed.
+- **`--test` is the point.** For each task it requires the shipped scaffold
+  not to pass, the model answer to pass (run through marimo itself), and
+  every listed wrong answer to fail; it also fails a name made in two cells.
+  A check that accepts everything is found here or nowhere. When writing
+  one, list the wrong answers students really give, and choose default
+  values that expose them (3.7c starts at 100 with 20 a move precisely so
+  `>= 20` and `> 20` differ).
+- **Checks work from the student's own values**, so before functions
+  (Lesson 11) a hard-coded answer passes once and fails the moment they
+  change an input, which the task asks them to do. From Lesson 11 the checks
+  call the student's functions with test values of their own.
+- **Loop guard.** On GitHub Pages marimo can't interrupt running code (no
+  cross-origin isolation), so a never-ending loop would freeze the tab. The
+  helper sets a trace that stops any cell after `STEP_LIMIT` lines (default
+  500,000) with a plain message. Never ship a scaffold whose infinite loop
+  *prints*: the guard stops it, but only after flooding the page.
+- **Things that bite in marimo, for beginners.** Each name can be made in
+  only one cell, loop variables included, so every scaffold uses distinct
+  names (and Workbooks 3.2 and 3.8 say so). The helper's names (`mo`,
+  `check_task`, `output_of`, `is_gap`, `wb_results`) are reserved. A `...`
+  gap is safe as a value but crashes arithmetic, comparisons and `range`,
+  so a scaffold that would crash before it's touched is written as a
+  deliberate bug to fix instead. A scaffold with a `SyntaxError` on purpose
+  is fine: the editor shows the error in that cell and its check reads
+  *not started*.
+- **`input()` works** in the browser build: marimo shows a box under the cell.
+- **Links.** Each coding deck's You do slide carries a `Workbook U.N` box
+  (`wbbox()` in the unit's deck build); the unit page has a `.dc-wslink`
+  (keyboard icon, "Python") under the lesson page; the planner's
+  `{{PH:Workbook U.N — …}}` placeholders become links. The nav drawer labels
+  `wNN.html` "Workbook U.N" through a rule in `build-sitemap.js`.
+- **Not verified in this container:** anything after Pyodide starts (the
+  CDN is blocked here). The notebooks are tested headless and in the local
+  marimo editor, and every local asset of the exported pages loads. Open
+  one page at school once to confirm.
 
 ## PDFs
 
