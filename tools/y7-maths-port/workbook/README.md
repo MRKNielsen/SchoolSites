@@ -166,3 +166,25 @@ set work itself isn't printed). Ladders, right/wrong comparisons and
 written working (`TEXTBLOCK` in build_workbook.py) are typeset, not walked —
 that also put back two flow diagrams the Algebra & Equations book had
 dropped (9D; rebuilt).
+
+## Workbook page on every slide (Dec 2026)
+
+Each Year 7 maths deck shows a **"📒 Workbook p. N"** chip (top centre) for
+the slide on screen; it opens the book's PDF at that page. Nothing is written
+into the decks — the pages come from the built books, so **after any rebuild**:
+
+```bash
+python3 ../../tools/y7-maths-port/workbook/wb_pagemap.py Name_Workbook_Yr7.tex ../..
+```
+
+(run where the .aux is, after xelatex). `build_workbook.py` puts a `\wbmark`
+(a zref label) at each slide's content — lesson opener, numeracy, warm-up,
+intentions, key idea, inside each I Do box (so a heading left at the foot of
+a page doesn't count), problem solving, You Do — and writes
+`Name_Workbook_Yr7.slides.json` beside the .tex. `wb_pagemap.py` reads the
+.aux, writes `booklet/Name_Workbook_Yr7.pages.json` (committed) and
+regenerates `assets/js/wbpages.js` from all of them; `deck.js` loads that
+and updates the chip on every slide change. A slide with no content of its
+own (hinge, answers) shows the page before it; the exit ticket shows none;
+a deck in no book (above level) gets no chip. The .slides.json and .aux are
+build files — don't commit them.

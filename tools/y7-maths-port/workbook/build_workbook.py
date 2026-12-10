@@ -30,7 +30,7 @@ numeracy, intentions, warm-up, then every teaching slide up to the hinge (an
 I Do | We Do pair, or a single "Compare" / "Build" slide), then hinge, problem
 solving, textbook, summary, exit ticket as the last five.
 """
-import re, sys, os, html
+import re, json, sys, os, html
 from bs4 import BeautifulSoup, NavigableString, Tag
 
 args = sys.argv[1:]
@@ -279,10 +279,18 @@ def lesson(path, num, of, unit, figs_log):
         return r'\wbpart{%d}{%s}{%s}' % (part[0], t, lead)
     w('\n%% ======================== %s ========================' % code)
     w(r'\lessonopener{%d}{%d}{%s}{%s}{%s}{%s}' % (num, of, code, title, sub, unit))
+    # slide -> workbook page marks (\wbmark is a zref label; wb_pagemap.py reads them from the .aux)
+    marks = {}
+    def mark(sl):
+        i = S.index(sl)
+        marks[i] = '%s:%d' % (code, i)
+        w(r'\wbmark{%s}{%d}' % (code, i))
+    mark(S[0])
 
     # numeracy (V1 decks only)
     if NUM:
         w(wbpart('Numeracy practice', T(NUM.select_one('.cue'))))
+        mark(NUM)
         cols = NUM.select_one('.cols').find_all('div', recursive=False)
         for c in cols:
             w(r'\numhead{%s}' % T(c.h3))
@@ -294,6 +302,7 @@ def lesson(path, num, of, unit, figs_log):
     # warm-up
     wq = WARM.select('.qcard')
     w(wbpart('Warm-up', T(WARM.select_one('.cue'))))
+    mark(WARM)
     w(r'\begin{quickrow}[%d]' % (5 if len(wq) == 5 else 4))
     for q in wq:
         w(r'\quick{%s}{%s}' % (T(q.select_one('.q')), T(q.select_one('.a'))))
@@ -301,11 +310,13 @@ def lesson(path, num, of, unit, figs_log):
 
     # lesson intentions
     w(wbpart('Lesson intentions', ''))
+    mark(LI)
     b = LI.select('.box')
     w(r'\intentions{%s}{%s}{%s}{%s}' % (lbl(b[0]), body(b[0]), lbl(b[1]), body(b[1])))
 
     # key idea (the summary slide)
     w(wbpart('Key idea', T(SUMM.h2)))
+    mark(SUMM)
     sb = SUMM.select('.cols .box')
     w(r'\keyidea{%s}{%s}{%s}{%s}' % (lbl(sb[0]), body(sb[0]), lbl(sb[1]), body(sb[1])))
     for tb in SUMM.find_all('div', class_='box', recursive=False):
@@ -321,12 +332,14 @@ def lesson(path, num, of, unit, figs_log):
         if split:
             ido, wedo = split.find_all('div', recursive=False)
             w(r'\begin{ido}')
+            mark(s)   # inside the box: a heading left at the foot of a page doesn't count
             walk_ido(ido, figs, w, qs, code)
             w(r'\end{ido}')
             qs += wedo.select('.qcard')
         else:
             tag = s.select_one('h2 .phase-tag')
             w(r'\begin{ido}[%s]' % (T(tag).upper() if tag else 'I DO'))
+            mark(s)
             walk_ido(s, figs, w, qs, code)
             w(r'\end{ido}')
         if qs:
@@ -355,12 +368,14 @@ def lesson(path, num, of, unit, figs_log):
         for i, q in enumerate(ydq, 1):
             a = yda[i - 1] if yda else (ydall if i == 1 else '')
             w(r'\psq{%d}{%s}{%s}' % (i, q, a))
+            if i == 1: mark(YD)
 
 
     # You Do: the textbook exercise (a table of levels where the deck has one)
     if TB:
         w(r'\Needspace{16\baselineskip}')   # heading + the whole table
         w(wbpart('You Do', T(TB.select_one('.lede'))))
+        mark(TB)
         tb = TB.select_one('.box')
         rows = []
         for tr in tb.select('tr'):
@@ -373,6 +388,7 @@ def lesson(path, num, of, unit, figs_log):
     elif EX is not None and EX.select_one('p.lede'):
         w(r'\Needspace{5\baselineskip}')
         w(wbpart('You Do', T(EX.select_one('p.lede'))))
+        mark(EX)
 
     # for the reviews
     ex = EXITS
@@ -384,7 +400,8 @@ def lesson(path, num, of, unit, figs_log):
                        for o in hq.select('.hopt')],
                  a=T(hq.select_one('.a')))
     return '\n'.join(L), dict(code=code, title=title, exit=list(zip(exq, exa)), hinge=hinge,
-                              youdo=ydq, youdo_a=yda, youdo_all=ydall), figs.k
+                              youdo=ydq, youdo_a=yda, youdo_all=ydall,
+                              deck=path, nslides=len(S), marks=marks, none=[R.index('exit')]), figs.k
 
 # ---------------------------------------------------------------- reviews
 def P(s):
@@ -448,4 +465,11 @@ if PSSP != 1:
 open(OUT, 'w', encoding='utf-8', newline='\n').write(
     pre.replace('%%BOOK%%', esc(BOOK)).replace('%%COVERTITLE%%', esc(BOOK).replace(' \\& ', '\\par \\& '))
     + '\n\\begin{document}\n\\coverpage\n\\tableofcontents\n' + '\n'.join(body_parts) + '\n\\end{document}\n')
+# sidecar for wb_pagemap.py: which label belongs to which slide of which deck
+def site_rel(p):
+    a = os.path.abspath(p).replace(os.sep, '/')
+    return a[a.index('year7-mathematics/'):]
+json.dump({'book': BOOK, 'pdf': 'year7-mathematics/booklet/' + os.path.basename(OUT)[:-4] + '.pdf',   # the books live in booklet/
+           'decks': {site_rel(d['deck']): dict(n=d['nslides'], marks=d['marks'], none=d['none']) for _, _, ls in units for d in ls}},
+          open(OUT[:-4] + '.slides.json', 'w', encoding='utf-8', newline='\n'), indent=1, ensure_ascii=False)
 print('wrote', OUT)
