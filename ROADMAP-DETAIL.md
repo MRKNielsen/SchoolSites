@@ -2083,6 +2083,9 @@ Recap slide to `.exit-slide`) are written down there.
       `10AB_…_No_WWE_Warmup` variant (17 slides, same deck minus the WWE
       slide) — swap it in by re-running the port on that file if wanted.
       Nine decks became thirteen; no inline-styled content is left.
+      **Chapters 4, 5 and 7 added 2026-12-10** (17 decks: 4A, 4B, 4D, 4F,
+      Gallery of Graphs; 5A–5H, 5G/5H from the V2 sources; 7A–7D), same family
+      and same converter as Chapters 2 and 3; each has an `index.html`.
       **Chapters 2 and 3 added 2026-12-02** from `HTML Lessons` (2B, 2H;
       3D–3L and Domain & Range — 12 decks): a different deck family (own
       `Graph`/`G()` helper, hinge multiple choice, `.sk` answer sketches),

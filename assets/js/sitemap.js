@@ -10,7 +10,7 @@
      p = PDF
    ============================================================ */
 window.SITEMAP = {
- "generated": "2026-12-09",
+ "generated": "2026-12-10",
  "tree": [
   {
    "t": "Home",
@@ -2185,6 +2185,133 @@ window.SITEMAP = {
           {
            "t": "Domain & range — Interval notation and restricted graphs",
            "h": "year11-methods/chapter-3/Domain_and_Range_Slides.html",
+           "k": "methods"
+          }
+         ]
+        }
+       ],
+       "k": "methods"
+      },
+      {
+       "t": "Chapter 4 · Other Common Functions",
+       "h": "year11-methods/chapter-4/index.html",
+       "u": 1,
+       "c": [
+        {
+         "t": "Lessons",
+         "g": 1,
+         "c": [
+          {
+           "t": "4A — Rectangular hyperbolas",
+           "h": "year11-methods/chapter-4/4A_Rectangular_Hyperbolas_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "4B — The truncus",
+           "h": "year11-methods/chapter-4/4B_The_Truncus_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "4D — The graph of y = √x",
+           "h": "year11-methods/chapter-4/4D_The_Graph_of_Square_Root_x_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "4F — Determining rules",
+           "h": "year11-methods/chapter-4/4F_Determining_Rules_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "Gallery of graphs — Meet the three new graphs of Chapter 4",
+           "h": "year11-methods/chapter-4/Gallery_of_Graphs_Slides.html",
+           "k": "methods"
+          }
+         ]
+        }
+       ],
+       "k": "methods"
+      },
+      {
+       "t": "Chapter 5 · Functions and Relations",
+       "h": "year11-methods/chapter-5/index.html",
+       "u": 1,
+       "c": [
+        {
+         "t": "Lessons",
+         "g": 1,
+         "c": [
+          {
+           "t": "5A — Set notation",
+           "h": "year11-methods/chapter-5/5A_Set_Notation_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "5B — Relations, domain and range",
+           "h": "year11-methods/chapter-5/5B_Relations_Domain_and_Range_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "5C — Functions",
+           "h": "year11-methods/chapter-5/5C_Functions_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "5D — One-to-one functions and implied domains",
+           "h": "year11-methods/chapter-5/5D_One_to_One_Functions_and_Implied_Domains_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "5E — Piecewise-defined functions",
+           "h": "year11-methods/chapter-5/5E_Piecewise_Defined_Functions_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "5F — Applying function notation",
+           "h": "year11-methods/chapter-5/5F_Applying_Function_Notation_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "5G — Inverse functions",
+           "h": "year11-methods/chapter-5/5G_Inverse_Functions_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "5H — Functions and modelling",
+           "h": "year11-methods/chapter-5/5H_Functions_and_Modelling_Slides.html",
+           "k": "methods"
+          }
+         ]
+        }
+       ],
+       "k": "methods"
+      },
+      {
+       "t": "Chapter 7 · Transformations of Functions",
+       "h": "year11-methods/chapter-7/index.html",
+       "u": 1,
+       "c": [
+        {
+         "t": "Lessons",
+         "g": 1,
+         "c": [
+          {
+           "t": "7A — Translations of functions",
+           "h": "year11-methods/chapter-7/7A_Translations_of_Functions_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "7B — Dilations and reflections",
+           "h": "year11-methods/chapter-7/7B_Dilations_and_Reflections_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "7C — Combinations of transformations",
+           "h": "year11-methods/chapter-7/7C_Combinations_of_Transformations_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "7D — Determining transformations",
+           "h": "year11-methods/chapter-7/7D_Determining_Transformations_Slides.html",
            "k": "methods"
           }
          ]
