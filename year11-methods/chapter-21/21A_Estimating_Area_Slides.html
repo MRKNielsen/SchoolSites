@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+    svg: { fontCache: 'global' },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] },
+    startup: { pageReady: () => MathJax.startup.defaultPageReady()
+      .then(() => window.dispatchEvent(new Event('resize'))) }
+  };
+</script>
+<script src="../../assets/vendor/mathjax/tex-svg.js" async></script>
+<title>21A — Estimating the Area Under a Graph | Year 11 Mathematical Methods</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=Outfit:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/deck.css">
+<link rel="stylesheet" href="../../assets/css/workbook.css">
+<script src="../../assets/js/workbook.js"></script>
+<link rel="stylesheet" href="../../assets/css/teachtools.css">
+<link rel="stylesheet" href="../../assets/css/sitenav.css">
+<script src="../../assets/js/sitenav.js" defer></script>
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/icons/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<meta name="theme-color" content="#24576f">
+</head>
+<body class="deck-page theme-methods workbook wb-maths">
+<div class="progress"></div>
+<div class="lessontag">21A &middot; Estimating Area</div>
+<a class="homebtn" href="index.html" title="Chapter 21 home">&#8962; Chapter 21</a>
+<main class="deck">
+
+<!-- 1 TITLE -->
+<section class="slide title-slide" data-menu="Title">
+<div class="eyebrow">Year 11 Mathematical Methods · Ch 21 · <b>Integration</b></div>
+<h1>21A · Estimating the area under a graph</h1>
+<div class="subtitle">Slice the region into strips — rectangles first, then trapeziums</div>
+<div class="eqrow">
+<div class="eqbox">L<sub><span class="m">n</span></sub>: left endpoints</div>
+<div class="eqbox">R<sub><span class="m">n</span></sub>: right endpoints</div>
+<div class="eqbox">T<sub><span class="m">n</span></sub>: trapeziums = \(\dfrac{\text{L}_{n}+\text{ R}_{n}}{2}\)</div>
+</div>
+<div class="graph-card half"><svg id="g-title" viewBox="0 0 720 300"></svg></div>
+<div class="head-meta">
+<span class="pill">🪨 width of each strip = \((b-a)/n\)</span>
+<span class="pill">📏 more strips → better estimate</span>
+<span class="pill">⏱ 55 min lesson</span>
+<span class="pill">📚 Ex 21A #4, 5c, 8, 9</span>
+</div>
+<p class="start-hint">Press <span class="key">→</span> or <span class="key">space</span> to begin</p>
+</section>
+<!-- 2 GOALS + TEACHER -->
+<section class="slide" data-menu="Learning intentions">
+<div class="eyebrow">Today · Where we're headed</div>
+<h2>Learning intentions</h2>
+<div class="cols even">
+<div class="box example">
+<span class="lbl">Learning intention</span>
+<ul>
+<li>Estimate the area under a graph with <b>left-endpoint</b>, <b>right-endpoint</b> and <b>trapezoidal</b> sums.</li>
+<li>Know which estimates <b>over-</b> and <b>under-count</b>, and how strip width affects accuracy.</li>
+<li>Apply the estimates to a <b>rule</b> or to <b>tabulated data points</b>.</li>
+</ul>
+</div>
+<div class="box example">
+<span class="lbl">Success criteria — I can…</span>
+<ul>
+<li>compute \(\text{L}_{n}\), \(\text{R}_{n}\) and \(\text{T}_{n}\) for equal strips on \([a,b]\).</li>
+<li>squeeze the true area between the two rectangle estimates.</li>
+<li>use \(\text{T}_{n}=\dfrac{\text{L}_{n}+\text{ R}_{n}}{2}\) as a check.</li>
+</ul>
+</div>
+</div>
+<details class="teacher">
+<summary>Teacher notes — 55-minute pacing</summary>
+<div class="inner-d">
+<ul>
+<li><b>Warm-up (5 min):</b> rectangle &amp; trapezium areas, evaluate f(2.5), over/under intuition.</li>
+<li><b>Why bother? (4 min):</b> area under a rate graph = the total; the four contexts, then the “why not just multiply?” question.</li>
+<li><b>Big idea (5 min):</b> strips of width (b−a)/n; the three formulas; the squeeze for monotone graphs.</li>
+<li><b>Example 1 (7 min):</b> L and R for 9 − 0.1x² on [2, 5] — the rectangles, once, as a reference.</li>
+<li><b>Example 2 (6 min):</b> the trapezoidal estimate on the same region — both ways.</li>
+<li><b>Over or under (3 min):</b> concavity decides; rehearse the one-sentence answer.</li>
+<li><b>Explorer (4 min):</b> crank up n — at n = 6 the trapezium is already ~43× closer than the rectangles.</li>
+<li><b>Example 3 (5 min):</b> a trapezium sum on a parabola, from the weight table.</li>
+<li><b>Example 4 cards (4 min):</b> quick recall of all three estimates.</li>
+<li><b>Example 5 — exam style (11 min):</b> the main event. Four trapeziums by hand, then part b's over/under sentence written out and marked together. This is the VCAA Exam 1 shape — give it the time.</li>
+<li><b>CAS, hinge</b> (5 min), then <b>Exercise 21A #4, 5c, 8, 9</b>.</li>
+</ul>
+</div>
+</details>
+</section>
+<!-- 3 WARM UP -->
+<section class="slide roomy top" data-menu="Retrieval — the pieces today needs">
+<div class="eyebrow">Warm-up · Do now</div>
+<h2>Retrieval — the pieces today needs</h2>
+<div class="qgrid">
+<div class="qcard"><div class="q">W1. Area of a rectangle of width 0.5 and height \(f(2)=8.6\)?</div>
+<button class="reveal-btn" data-ans="">Show answer</button><div class="a">\(0.5\times 8.6=\mathbf{4.3}\) square units.</div></div>
+<div class="qcard"><div class="q">W2. Area of a trapezium with parallel sides <span class="m">a</span>, <span class="m">b</span> and distance <span class="m">h</span> apart?</div>
+<button class="reveal-btn" data-ans="">Show answer</button><div class="a">\(\dfrac{1}{2}(a+b)h\).</div></div>
+<div class="qcard"><div class="q">W3. For \(f(x)=9-0.1x^{2}\), evaluate \(f(2.5)\) and \(f(5)\).</div>
+<button class="reveal-btn" data-ans="">Show answer</button><div class="a">\(9-0.625=\mathbf{8.375}\) and \(9-2.5=\mathbf{6.5}\).</div></div>
+<div class="qcard"><div class="q">W4. A graph is <b>decreasing</b>. Are rectangles drawn from the <b>left</b> endpoints too big or too small?</div>
+<button class="reveal-btn" data-ans="">Show answer</button><div class="a"><b>Too big</b> — each rectangle pokes above the falling curve.</div></div>
+</div>
+</section>
+<!-- 3b CAS CHECK-IN -->
+<section class="slide roomy top" data-menu="CAS skills · Five quick checks from 17E, 18E, 18H &amp; 20C">
+<div class="eyebrow">Warm-up · CAS checks · earlier lessons</div>
+<h2><span class="phase-tag cas">CAS skills</span> Five quick checks from 17E, 18E, 18H &amp; 20C</h2>
+<p class="lede">Predict each answer <b>by hand first</b>, then confirm on the TI-Nspire (Calculus → Derivative / Limit, or solve). Flag any mismatch — that’s where the learning is.</p>
+<div class="qgrid">
+<div class="qcard"><div class="q">1. (17E) Find \(F(x)\) if \(F'(x)=6x^{2}-4x\) and \(F(1)=5\).</div>
+<button class="reveal-btn" data-ans="">Show answer</button><div class="a">\(F=2x^{3}-2x^{2}+\text{ c}\); \(2-2+\text{ c }=5\) → <b>\(F(x)=2x^{3}-2x^{2}+5\)</b>.</div></div>
+<div class="qcard"><div class="q">2. (20C) Find \(\int x^{1/3}\text{ d}x\).</div>
+<button class="reveal-btn" data-ans="">Show answer</button><div class="a">Add 1 to the power, divide by the new power: <b>\(\tfrac34 x^{4/3}+\text{ c}\)</b>.</div></div>
+<div class="qcard"><div class="q">3. (18H) Apply <b>one</b> iteration of Newton’s method to \(f(x)=x^{3}-7\) with \(x_0=2\).</div>
+<button class="reveal-btn" data-ans="">Show answer</button><div class="a">\(x_1=2-(8-7)/12=23/12\approx \mathbf{1.91667}\) (and \(\text{∛}7\approx 1.91293\)).</div></div>
+<div class="qcard"><div class="q">4. (18E) Find the minimum value of \(S=x+16/x\) for \(x&gt;0\).</div>
+<button class="reveal-btn" data-ans="">Show answer</button><div class="a">\(S'=1-16/x^{2}=0\) → \(x=4\) → minimum <b>\(S=8\)</b>.</div></div>
+<div class="qcard"><div class="q">5. (17F) Evaluate \(\text{lim}_{x\to 2}(x^{2}-4)/(x-2)\).</div>
+<button class="reveal-btn" data-ans="">Show answer</button><div class="a">Factorise and cancel: \((x+2)\) → limit = <b>4</b>.</div></div>
+</div>
+</section>
+<!-- 4 BIG IDEA -->
+<!-- WHY AREA -->
+<section class="slide" data-menu="Why would anyone want the area under a graph?">
+<div class="eyebrow">01 · Why bother?</div>
+<h2>Why would anyone want the area under a graph?</h2>
+<p class="lede">Because on a graph of a <b>rate</b>, the area underneath is the <b>total</b>. That one idea is why the next three lessons exist.</p>
+<div class="box defn"><span class="lbl">The idea in one line</span>
+<p>Height × width = the quantity you actually want. If the height is <b>litres per minute</b> and the width is <b>minutes</b>, the area is <b>litres</b>. The units multiply, and the answer is a <b>total</b>, not a rate.</p></div>
+<div class="cols">
+<div>
+<div class="pcard c-blue ansflex"><div class="sym">💧 Water from a flow rate</div><p>A tap runs at a changing rate, in litres per minute. The area under the rate–time graph over 10 minutes is the <b>number of litres</b> that came out.</p></div>
+<div class="pcard c-amber ansflex"><div class="sym">🚗 Distance from a speed graph</div><p>A car’s speed is in metres per second. The area under the speed–time graph is the <b>distance travelled</b> — which is why a fast, short trip and a slow, long one can cover the same ground.</p></div>
+</div>
+<div>
+<div class="pcard c-green ansflex"><div class="sym">🏗 Material from a cross-section</div><p>A curved wall, a mound, a road cutting. The area under the profile is the <b>cross-sectional area</b>, and multiplying by length gives the <b>volume of material</b> to order.</p></div>
+<div class="pcard c-red ansflex"><div class="sym">📈 Probability from a curve</div><p>In Chapter 11 you will meet curves where the area under a section of the graph <i>is</i> the <b>probability</b> of landing in that range. Total area = 1.</p></div>
+</div>
+</div>
+<div class="box flag"><span class="lbl">So why not just multiply?</span><p>If the rate were <b>constant</b> the graph would be a rectangle and you could. But real rates <b>change</b> — taps open wider, cars speed up, rain falls harder. The graph becomes a curve, and there is no single number to multiply by. That is the whole problem this chapter solves: <b>slice it into strips</b>, treat the rate as constant across each thin strip, and add.</p></div>
+</section>
+<section class="slide" data-menu="Slice  into n strips — rectangles bracket it, trapeziums nai">
+<div class="eyebrow">02 · The big idea</div>
+<h2>Slice \([a,b]\) into <span class="m">n</span> strips — rectangles bracket it, trapeziums nail it</h2>
+<div class="cols">
+<div class="graph-card">
+<svg id="g-idea" viewBox="0 0 720 360"></svg>
+<div class="legend"><span><span class="pen accent"></span>\(f(x)=9-0.1x^{2}\)</span><span><span></span> trapeziums</span></div>
+</div>
+<div>
+<div class="box defn"><span class="lbl">Three estimates — one you will actually be examined on</span><p>Slice \([a,b]\) into \(n\) strips of width \(h=\dfrac{b-a}{n}\), with endpoints \(x_{0},x_{1},\ldots ,x_{n}\).</p><ul><li><b>L<sub>n</sub></b> — <b>left</b> endpoints (drop the last):<br/>\(\text{L}_{n}=h[f(x_{0})+f(x_{1})+\ldots +f(x_{n-1})]\)</li><li><b>R<sub>n</sub></b> — <b>right</b> endpoints (drop the first):<br/>\(\text{R}_{n}=h[f(x_{1})+f(x_{2})+\ldots +f(x_{n})]\)</li><li><b>T<sub>n</sub></b> — <b>trapezoidal</b> (ends once, middles twice):<br/>\(\text{T}_{n}=\dfrac{h}{2}[f(x_{0})+2f(x_{1})+\ldots +2f(x_{n-1})+f(x_{n})]\)</li></ul></div>
+<div class="box key"><span class="lbl">Why the trapezium wins</span><p>A rectangle's <b>flat</b> top must poke above or below the curve; a trapezium's <b>sloped</b> top follows the chord, so it hugs the curve. \(\text{L}_{n}\) and \(\text{R}_{n}\) <b>bracket</b> the answer — and \(\text{T}_{n}=\dfrac{\text{L}_{n}+\text{ R}_{n}}{2}\) lands between them.</p></div>
+<div class="box flag"><span class="lbl">Learn this one by heart</span><p><b>Ends once, middles twice, all times \(\dfrac{h}{2}\).</b> Every VCAA trapezium question — by hand, by CAS or in pseudocode — is this one line. (Where this leads is 21B.)</p></div>
+</div>
+</div>
+</section>
+<!-- 5 EXAMPLE 1 -->
+<section class="slide top" data-menu="I Do · Example 1">
+<div class="eyebrow">03 · Worked example · left and right</div>
+<h2><span class="phase-tag ido">I Do</span> Example 1</h2>
+<p>Estimate the area under \(f(x)=9-0.1x^{2}\) between \(x=2\) and \(x=5\) using six strips of width 0.5 — from the left endpoints, then the right.</p>
+<div class="cols">
+<div class="graph-card">
+<svg id="g-ex1" viewBox="0 0 720 340"></svg>
+<div class="legend"><span><span></span> left (revealed)</span><span><span></span> right (revealed)</span></div>
+</div>
+<div>
+<button class="reveal-btn" data-steps="e1-steps">Reveal next step →</button>
+<ul class="steps" id="e1-steps">
+<li><span class="stepno">1</span><b>Find every height.</b> Strip width \(0.5\), so the endpoints are \(x=2,2.5,3,3.5,4,4.5,5\). Substitute each into \(f(x)\):<table class="wtab"><tr><th>x</th><th>f(x) = 9 − 0.1x²</th><th>height</th><th>used in</th></tr><tr><td>2</td><td class="lft">9 − 0.1(2)<sup>2</sup> = 9 − 0.4</td><td>8.6</td><td>L</td></tr><tr><td>2.5</td><td class="lft">9 − 0.1(2.5)<sup>2</sup> = 9 − 0.625</td><td>8.375</td><td>L, R</td></tr><tr><td>3</td><td class="lft">9 − 0.1(3)<sup>2</sup> = 9 − 0.9</td><td>8.1</td><td>L, R</td></tr><tr><td>3.5</td><td class="lft">9 − 0.1(3.5)<sup>2</sup> = 9 − 1.225</td><td>7.775</td><td>L, R</td></tr><tr><td>4</td><td class="lft">9 − 0.1(4)<sup>2</sup> = 9 − 1.6</td><td>7.4</td><td>L, R</td></tr><tr><td>4.5</td><td class="lft">9 − 0.1(4.5)<sup>2</sup> = 9 − 2.025</td><td>6.975</td><td>L, R</td></tr><tr><td>5</td><td class="lft">9 − 0.1(5)<sup>2</sup> = 9 − 2.5</td><td>6.5</td><td>R</td></tr></table><span>The six <b>left</b> heights drop the last; the six <b>right</b> heights drop the first — five are shared.</span></li>
+<li><span class="stepno">2</span><b>Left estimate</b> (six L heights × width): \(\begin{aligned}\text{L } &amp;= 0.5\times (8.6+8.375+8.1+7.775+7.4+6.975) \\ &amp;= 0.5\times 47.225 \\ &amp;= 23.6125\end{aligned}\)</li>
+<li><span class="stepno">3</span><b>Right estimate</b> (six R heights × width): \(\begin{aligned}\text{R } &amp;= 0.5\times (8.375+8.1+7.775+7.4+6.975+6.5) \\ &amp;= 0.5\times 45.125 \\ &amp;= 22.5625\end{aligned}\)</li>
+<li class="ans"><span class="stepno">4</span><b>Squeeze.</b> The graph is decreasing, so \(22.5625\le \text{ area }\le 23.6125\). (True area: 23.1.)</li>
+</ul>
+<div class="box key"><span class="lbl">Same six heights</span><p>L and R share five heights — only the first (8.6) and last (6.5) differ. That's why averaging them works so well.</p></div>
+</div>
+</div>
+</section>
+<!-- 6 EXAMPLE 2 (trapezoidal) -->
+<section class="slide top" data-menu="We Do · Example 2">
+<div class="eyebrow">04 · Worked example · trapeziums</div>
+<h2><span class="phase-tag wedo">We Do</span> Example 2</h2>
+<p>For the same region (\(f(x)=9-0.1x^{2}\), strip width \(0.5\)), find the <b>trapezoidal</b> estimate with the same six strips.</p><div>Table of values — the seven endpoint heights:</div><table class="wtab"><tr><th><span class="m">x</span></th><td>2</td><td>2.5</td><td>3</td><td>3.5</td><td>4</td><td>4.5</td><td>5</td></tr><tr><th><span class="m">y</span> = <span class="m">f</span>(<span class="m">x</span>)</th><td>8.6</td><td>8.375</td><td>8.1</td><td>7.775</td><td>7.4</td><td>6.975</td><td>6.5</td></tr></table>
+<div class="cols">
+<div class="graph-card">
+<svg id="g-ex2" viewBox="0 0 720 340"></svg>
+<div class="legend"><span><span></span> trapeziums (revealed)</span></div>
+</div>
+<div>
+<button class="reveal-btn" data-steps="e2-steps">Reveal next step →</button>
+<ul class="steps" id="e2-steps">
+<li data-part="w1"><span class="stepno">1</span><b>Way 1 — add six separate trapeziums.</b> Each strip is a trapezium on its side: the two heights are the <b>parallel sides</b> and the strip width \(0.5\) is the distance between them, so its area is \(\dfrac{1}{2}(a+b)h\).</li>
+<li data-part="w1"><span class="stepno">2</span><b>Work out each area</b> (T<sub>1</sub> to T<sub>6</sub>, left to right on the graph):<table class="wtab"><tr><th>trapezium</th><th>interval</th><th>parallel sides</th><th>area = ½(a + b)h</th><th>area</th></tr><tr><td>T<sub>1</sub></td><td>\([2,2.5]\)</td><td>\(8.6\text{ and }8.375\)</td><td>\(\dfrac{1}{2}(8.6+8.375)(0.5)\)</td><td><b>4.24375</b></td></tr><tr><td>T<sub>2</sub></td><td>\([2.5,3]\)</td><td>\(8.375\text{ and }8.1\)</td><td>\(\dfrac{1}{2}(8.375+8.1)(0.5)\)</td><td><b>4.11875</b></td></tr><tr><td>T<sub>3</sub></td><td>\([3,3.5]\)</td><td>\(8.1\text{ and }7.775\)</td><td>\(\dfrac{1}{2}(8.1+7.775)(0.5)\)</td><td><b>3.96875</b></td></tr><tr><td>T<sub>4</sub></td><td>\([3.5,4]\)</td><td>\(7.775\text{ and }7.4\)</td><td>\(\dfrac{1}{2}(7.775+7.4)(0.5)\)</td><td><b>3.79375</b></td></tr><tr><td>T<sub>5</sub></td><td>\([4,4.5]\)</td><td>\(7.4\text{ and }6.975\)</td><td>\(\dfrac{1}{2}(7.4+6.975)(0.5)\)</td><td><b>3.59375</b></td></tr><tr><td>T<sub>6</sub></td><td>\([4.5,5]\)</td><td>\(6.975\text{ and }6.5\)</td><td>\(\dfrac{1}{2}(6.975+6.5)(0.5)\)</td><td><b>3.36875</b></td></tr><tr class="tot"><td colspan="4">total</td><td>23.0875</td></tr></table></li>
+<li data-part="w1"><span class="stepno">3</span><b>Add the six areas:</b> \(\begin{aligned}\text{T } &amp;= 4.24375+4.11875+3.96875+3.79375+3.59375+3.36875 \\ &amp;= \mathbf{23.0875}\end{aligned}\)</li>
+<li data-part="w2"><span class="stepno">☰</span><b>The trapezoidal rule.</b> Instead of six separate areas, weight each height once and multiply at the end:<div class="bigeq">\(\int baf(x)\text{ d}x\approx \dfrac{h}{2}[y_{0}+2y_{1}+2y_{2}+\ldots +2y_{n-1}+y_{n}]\)</div><span>where \(n\) is the number of strips, \(h=\dfrac{b-a}{n}\) is the strip width, and \(y_{i}=f(x_{i})\) with \(x_{0}=a\), \(x_{n}=b\).</span> <b>Ends once, middles twice</b> — that is the whole rule.</li>
+<li data-part="w2"><span class="stepno">1</span><b>Way 2 — weight each height instead.</b> Every <b>interior</b> height was used by <b>two</b> trapeziums; the two <b>end</b> heights were used once. Count them that way:<table class="wtab"><tr><th><span class="m">x</span></th><th>height</th><th>weight</th><th>weight × height</th></tr><tr><td>2</td><td>8.6</td><td>1</td><td>8.6</td></tr><tr><td>2.5</td><td>8.375</td><td>2</td><td>16.75</td></tr><tr><td>3</td><td>8.1</td><td>2</td><td>16.2</td></tr><tr><td>3.5</td><td>7.775</td><td>2</td><td>15.55</td></tr><tr><td>4</td><td>7.4</td><td>2</td><td>14.8</td></tr><tr><td>4.5</td><td>6.975</td><td>2</td><td>13.95</td></tr><tr><td>5</td><td>6.5</td><td>1</td><td>6.5</td></tr><tr class="tot"><td></td><td></td><td>sum</td><td>92.35</td></tr></table></li>
+<li class="ans" data-part="w2"><span class="stepno">2</span><b>Multiply the total by half the strip width:</b> \(\begin{aligned}\text{T } &amp;= \dfrac{0.5}{2}\times 92.35 \\ &amp;= 0.25\times 92.35 \\ &amp;= \mathbf{23.0875}\end{aligned}\) — the same answer as Way 1, in one line.</li>
+</ul>
+<div class="box flag"><span class="lbl">Why trapeziums beat rectangles</span><p>The sloped top hugs the curve instead of poking above or below it.</p></div>
+</div>
+</div>
+</section>
+<!-- 7 EXPLORER -->
+<!-- OVER OR UNDER -->
+<section class="slide" data-menu="Over or under? Read the bend of the curve">
+<div class="eyebrow">05 · The examiner's follow-up</div>
+<h2>Over or under? Read the <b>bend</b> of the curve</h2>
+<p class="lede">A trapezium's top is the <b>chord</b> joining the two endpoint heights. Whether the chord sits above or below the curve decides everything.</p>
+<div class="cols">
+<div class="graph-card">
+<svg id="g-bend" viewBox="0 0 720 340"></svg>
+<div class="legend"><span><span class="pen accent"></span>\(y=x^{2}\) — concave <b>up</b></span><span><span></span> trapeziums — chords <b>above</b> the curve</span></div>
+</div>
+<div>
+<div class="box defn"><span class="lbl">The rule</span><ul><li><b>Concave up</b> (curve bends upwards, \(f{''}(x)&gt;0\)): the chord lies <b>above</b> the curve → \(\text{T}_{n}\) is an <b>over</b>-estimate.</li><li><b>Concave down</b> (curve bends downwards, \(f{''}(x)&lt;0\)): the chord lies <b>below</b> the curve → \(\text{T}_{n}\) is an <b>under</b>-estimate.</li><li><b>Straight line</b>: the chord <i>is</i> the curve → \(\text{T}_{n}\) is <b>exact</b>.</li></ul></div>
+<div class="box key"><span class="lbl">How to write the answer (1 mark)</span><p>Name the bend, then say where the chord sits, then conclude — in one sentence:</p><p><i>“On this interval the gradient is <b>increasing</b>, so the graph is concave up and each chord lies above the curve; the trapeziums therefore <b>over</b>-estimate the area.”</i></p></div>
+<div class="box flag"><span class="lbl">Careful</span><p>This is about the <b>bend</b>, not whether the graph is rising or falling. <b>Increasing / decreasing</b> tells you about \(\text{L}_{n}\) and \(\text{R}_{n}\); <b>concave up / down</b> tells you about \(\text{T}_{n}\).</p></div>
+</div>
+</div>
+</section>
+<section class="slide roomy" data-menu="Crank up the strips — watch the estimates converge">
+<div class="eyebrow">06 · Explore</div>
+<h2>🔎 Crank up the strips — watch the estimates converge</h2>
+<p class="lede">Same region, <span class="m">n</span> strips. As <span class="m">n</span> grows, all three estimates close in on the true area <b>23.1</b>.</p>
+<div class="cols">
+<div class="graph-card">
+<svg id="g-explore" viewBox="0 0 720 380"></svg>
+<div class="legend"><span><span class="pen accent"></span>\(f(x)\)</span><span><span></span> trapeziums T<sub><span class="m">n</span></sub></span></div>
+</div>
+<div>
+<div class="ctrl">
+<label>number of strips <span class="m">n</span> <output id="st-n-out">6</output></label>
+<input aria-label="number of strips" id="st-n" max="60" min="3" step="1" type="range" value="6"/>
+<table class="tbl">
+<tr><td>left estimate L<sub><span class="m">n</span></sub></td><td id="st-l">—</td></tr>
+<tr><td>right estimate R<sub><span class="m">n</span></sub></td><td id="st-r">—</td></tr>
+<tr><td>trapezoidal T<sub><span class="m">n</span></sub></td><td id="st-t">—</td></tr>
+<tr><td><b>true area</b></td><td><b>23.1</b></td></tr>
+<tr><td>error in T<sub><span class="m">n</span></sub></td><td id="st-e">—</td></tr>
+</table>
+<p id="st-msg">—</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 9 EXAMPLE 4 (trapezium sum on a parabola) -->
+<section class="slide top" data-menu="We Do · Example 3">
+<div class="eyebrow">07 · Your turn · trapeziums from a rule</div>
+<h2><span class="phase-tag wedo">We Do</span> Example 3</h2>
+<p>Find the sum of the areas of four unit-width trapeziums to approximate the area under \(y=x^{2}+2x\) between \(x=0\) and \(x=4\).</p>
+<div class="cols">
+<div class="graph-card">
+<svg id="g-ex4" viewBox="0 0 720 320"></svg>
+<div class="legend"><span><span class="pen accent"></span>\(y=x^{2}+2x\)</span><span><span></span> trapeziums (revealed)</span></div>
+</div>
+<div>
+<button class="reveal-btn" data-steps="e4-steps">Reveal next step →</button>
+<ul class="steps" id="e4-steps">
+<li><span class="stepno">1</span><b>Build the height table.</b> Substitute each endpoint into \(y=x^{2}+2x\), then weight the ends once and the middles twice:<table class="wtab"><tr><th>x</th><th>y = x² + 2x</th><th>height</th><th>weight</th><th>weight × height</th></tr><tr><td>0</td><td class="lft">0<sup>2</sup> + 2(0)</td><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td class="lft">1<sup>2</sup> + 2(1)</td><td>3</td><td>2</td><td>6</td></tr><tr><td>2</td><td class="lft">2<sup>2</sup> + 2(2)</td><td>8</td><td>2</td><td>16</td></tr><tr><td>3</td><td class="lft">3<sup>2</sup> + 2(3)</td><td>15</td><td>2</td><td>30</td></tr><tr><td>4</td><td class="lft">4<sup>2</sup> + 2(4)</td><td>24</td><td>1</td><td>24</td></tr><tr class="tot"><td></td><td></td><td></td><td>sum</td><td>76</td></tr></table></li>
+<li><span class="stepno">2</span><b>Multiply the total by half the strip width:</b> \(\begin{aligned}\text{T } &amp;= \dfrac{1}{2}\times [0+2(3)+2(8)+2(15)+24] \\ &amp;= \dfrac{76}{2} \\ &amp;= 38\end{aligned}\)</li>
+<li class="ans"><span class="stepno">3</span><b>Answer:</b> the trapezoidal estimate is <b>38 square units</b>. (An overestimate here — the parabola bends <i>below</i> its chords. The Q4 routine.)</li>
+</ul>
+<div class="box flag"><span class="lbl">Read the shape</span><p>Concave-up curve → chords sit <b>above</b> it → trapeziums slightly <b>over</b>-estimate.</p></div>
+</div>
+</div>
+</section>
+<!-- 10 EXAMPLE 5 (You Do cards) -->
+<section class="slide roomy top" data-menu="We Do · Example 4">
+<div class="eyebrow">08 · Your turn</div>
+<h2><span class="phase-tag wedo">We Do</span> Example 4</h2>
+<p>For \(f(x)=x^{2}+2\) on \([1,3]\) with two unit strips:</p>
+<div class="qgrid">
+<div class="qcard"><div class="q">a. Write down the three heights needed.</div>
+<button class="reveal-btn" data-ans="">Show solution</button><div class="a">\(f(1)=3,f(2)=6,f(3)=11\).</div></div>
+<div class="qcard"><div class="q">b. Find the left-endpoint estimate.</div>
+<button class="reveal-btn" data-ans="">Show solution</button><div class="a">\(\text{L }=1\times (3+6)=\mathbf{9}\).</div></div>
+<div class="qcard"><div class="q">c. Find the right-endpoint estimate.</div>
+<button class="reveal-btn" data-ans="">Show solution</button><div class="a">\(\text{R }=1\times (6+11)=\mathbf{17}\) — increasing graph, so \(9\le \text{ area }\le 17\).</div></div>
+<div class="qcard"><div class="q">d. Find the trapezoidal estimate.</div>
+<button class="reveal-btn" data-ans="">Show solution</button><div class="a">\(\text{T }=\dfrac{9+17}{2}=\mathbf{13}\). (True area: 12⅔ — close!)</div></div>
+</div>
+</section>
+<!-- 11 CAS -->
+<!-- EXAMPLE 6 (exam style, tech free) -->
+<section class="slide top" data-menu="We Do · Example 5 — the VCAA Exam 1 shape (3 marks)">
+<div class="eyebrow">09 · Exam style · tech free</div>
+<h2><span class="phase-tag wedo">We Do</span> Example 5<span>— the VCAA Exam 1 shape (3 marks)</span></h2>
+<p>Four trapeziums of equal width are used to approximate the area between \(f(x)=5-x^{2}\) and the <span class="m">x</span>-axis from \(x=-2\) to \(x=2\).<br/><b>a</b> Find the total area of the four trapeziums.  <b>b</b> State, with a reason, whether this is an over- or under-estimate.</p>
+<div class="cols">
+<div class="graph-card">
+<svg id="g-ex6" viewBox="0 0 720 320"></svg>
+<div class="legend"><span><span class="pen accent"></span>\(f(x)=5-x^{2}\)</span><span><span></span> four trapeziums (revealed)</span></div>
+</div>
+<div>
+<button class="reveal-btn" data-steps="e6-steps">Reveal next step →</button>
+<ul class="steps" id="e6-steps">
+<li data-part="a"><span class="stepno">1</span><b>Strip width.</b> \(\begin{aligned}h &amp;= \dfrac{2-(-2)}{4} \\ &amp;= 1\end{aligned}\) so the endpoints are \(x=-2,-1,0,1,2\).</li>
+<li data-part="a"><span class="stepno">2</span><b>Height table — ends once, middles twice.</b><table class="wtab"><tr><th>x</th><th>f(x) = 5 − x²</th><th>height</th><th>weight</th><th>weight × height</th></tr><tr><td>−2</td><td class="lft">5 − (−2)<sup>2</sup></td><td>1</td><td>1</td><td>1</td></tr><tr><td>−1</td><td class="lft">5 − (−1)<sup>2</sup></td><td>4</td><td>2</td><td>8</td></tr><tr><td>0</td><td class="lft">5 − 0<sup>2</sup></td><td>5</td><td>2</td><td>10</td></tr><tr><td>1</td><td class="lft">5 − 1<sup>2</sup></td><td>4</td><td>2</td><td>8</td></tr><tr><td>2</td><td class="lft">5 − 2<sup>2</sup></td><td>1</td><td>1</td><td>1</td></tr><tr class="tot"><td></td><td></td><td></td><td>sum</td><td>28</td></tr></table></li>
+<li class="ans" data-part="a"><span class="stepno">3</span><b>Multiply by \(\dfrac{h}{2}\):</b> \(\begin{aligned}\text{T } &amp;= \dfrac{1}{2}[1+2(4)+2(5)+2(4)+1] \\ &amp;= \dfrac{28}{2} \\ &amp;= 14\end{aligned}\) The estimate is <b>14 square units</b>.</li>
+<li data-part="b"><span class="stepno">b</span><b>Over or under?</b> The graph of \(f(x)=5-x^{2}\) is <b>concave down</b> (\(f{''}(x)=-2&lt;0\)), so every chord lies <b>below</b> the curve.</li>
+<li class="ans" data-part="b"><span class="stepno">✓</span>Each trapezium therefore misses a sliver of area, so <b>14 is an under-estimate</b>. (The exact area is \(\dfrac{44}{3}\approx 14.67\).)</li>
+</ul>
+<div class="box key"><span class="lbl">Why this one is tech free</span><p>Whole-number heights and \(h=1\) — VCAA sets trapezium questions on Exam 1 precisely because the arithmetic stays clean. Show the <b>weighted sum</b>, then the \(\times \dfrac{h}{2}\).</p><p>Modelled on VCAA Mathematical Methods <b>sample Exam 1 (January 2023), Q5c</b> (3 marks) — four trapeziums of equal width under a parabola. See also <b>2025 Exam 2 (6 November 2025), Section A Q6</b>, which asks which function makes the trapezium estimate <i>larger</i> than the exact area.</p></div>
+</div>
+</div>
+</section>
+<section class="slide" data-menu="CAS skills · The trapezium rule in one line">
+<div class="eyebrow">10 · Using the TI-Nspire CX II CAS</div>
+<h2><span class="phase-tag cas">CAS skills</span> The trapezium rule in one line</h2>
+<div class="box cas"><span class="lbl">CAS</span>Let <b>sum(seq(…))</b> do the weighted middle sum — then multiply by \(\dfrac{h}{2}\).</div>
+<div class="cols even">
+<div>
+<div class="calc">
+<div class="calc-bar">1.1  ▸  <b>RAD</b>  ·  CAS</div>
+<div class="calc-in">Define f(x) = 9−0.1x²</div>
+<div class="calc-out">Done</div>
+<div class="calc-in">sum(seq(0.5×f(2+0.5k), k, 0, 5))</div>
+<div class="calc-out">23.6125</div>
+<div class="calc-in">sum(seq(0.5×f(2+0.5k), k, 1, 6))</div>
+<div class="calc-out">22.5625</div>
+<div class="calc-in">0.5/2×(f(2)+f(5)+2×sum(seq(f(2+0.5k), k, 1, 5)))</div>
+<div class="calc-out">23.0875</div>
+</div>
+<p>Lines 2–3 mirror Example 1 (left, then right); line 4 is the <b>trapezium rule</b> of Example 2 — one entry, no table.</p>
+</div>
+<div>
+<div class="box key"><span class="lbl">Step by step</span>
+<ul>
+<li><b>Define</b> the function; write one strip's area as width × \(\text{f}(\)endpoint\()\).</li>
+<li><b>seq(</b>…, k, start, end<b>)</b> lists the strip areas; <b>sum(</b>…<b>)</b> adds them.</li>
+<li>Left estimate: k from 0 to n−1. Right: k from 1 to n.</li>
+<li><b>Trapezium:</b> the two ends once, the <b>n − 1 middles</b> doubled, all × \(\dfrac{h}{2}\).</li>
+</ul>
+<span class="syn">h/2*(f(a) + f(b) + 2*sum(seq(f(a + k*h), k, 1, n − 1)))</span>
+<span class="syn">Σ(<i>f</i>(a + k·h)·h, k, 0, n − 1) ← left sum</span>
+<p><b>Trapezium rule for f(x) = 5 − x² on [−2, 2] with n = 4, h = 1 (Example 5):</b></p>
+<span class="syn">1/2*(f(-2) + f(2) + 2*sum(seq(f(-2 + k), k, 1, 3)))</span>
+<p>returns <b>14</b> — matching the hand working, and the exact area is 44/3 ≈ 14.67.</p>
+</div>
+<div class="box flag"><span class="lbl">Show your working</span><p>In tests, show the <b>heights</b> and the <b>sum</b> — the calculator only saves arithmetic.</p></div>
+</div>
+</div>
+</section>
+<!-- 12 SUMMARY -->
+<section class="slide" data-menu="Estimating area — the trapezium rule is the one to know">
+<div class="eyebrow">11 · Summary 21A</div>
+<h2>Estimating area — the trapezium rule is the one to know</h2>
+<div class="cols even">
+<div class="box example"><span class="lbl">The trapezium rule (strip width \(h=\dfrac{b-a}{n}\))</span>
+<ul>
+<li><b>Ends once, middles twice, all × \(\dfrac{h}{2}\)</b>:<br/>\(\text{T}_{n}=\dfrac{h}{2}[y_{0}+2(y_{1}+\ldots +y_{n-1})+y_{n}]\)</li>
+<li><b>Concave up</b> → chords above → <b>over</b>-estimate. <b>Concave down</b> → chords below → <b>under</b>-estimate.</li>
+<li>Works from a <b>rule</b> or straight from <b>data points</b> — only the heights are needed.</li>
+</ul>
+</div>
+<div class="box key"><span class="lbl">The rectangles — background only</span>
+<ul>
+<li><b>L<sub>n</sub></b> = \(h\) × (heights at \(x_{0},\ldots ,x_{n-1}\)); <b>R<sub>n</sub></b> = \(h\) × (heights at \(x_{1},\ldots ,x_{n}\)).</li>
+<li>Decreasing graph: \(\text{L }\ge \text{ area }\ge \text{ R}\); increasing: flipped. They <b>bracket</b> the answer.</li>
+<li>Their average <i>is</i> the trapezoidal estimate: \(\text{T}_{n}=\dfrac{\text{L}_{n}+\text{R}_{n}}{2}\).</li>
+</ul>
+</div>
+</div>
+<div class="box flag"><span class="lbl">The #1 trap</span><p>Forgetting to <b>double the middle heights</b>, or multiplying by \(h\) instead of \(\dfrac{h}{2}\). (For the rectangles, the trap is the endpoints: L stops at \(x_{n-1}\), R starts at \(x_{1}\) — never both ends in one sum.)</p></div>
+</section>
+<!-- 13 HINGE -->
+<section class="slide roomy top" data-menu="Check · Hinge question — everyone shows an answer">
+<div class="eyebrow">Check · <b>Mini-whiteboards</b></div>
+<h2><span class="phase-tag wedo">Check</span> Hinge question — everyone shows an answer</h2>
+<div class="box try"><span class="lbl">Whiteboards</span>On your whiteboard write <b>A</b>, <b>B</b>, <b>C</b> or <b>D</b>. On the count of three, <b>hold it up</b> — everyone answers at once.</div>
+<div class="qcard">
+<div class="q">For \(y=x^{2}\) on \([0,2]\) with two strips of width 1, the <b>trapezoidal</b> estimate is:</div>
+<div class="opts mc">
+<div class="opt"><b>A</b><span>3</span></div>
+<div class="opt"><b>B</b><span>1</span></div>
+<div class="opt"><b>C</b><span>5</span></div>
+<div class="opt"><b>D</b><span>2.5</span></div>
+</div>
+<button class="reveal-btn" data-ans="">Show answer</button>
+<div class="a"><b>Answer: A — 3.</b> Heights \(f(0)=0,f(1)=1,f(2)=4\), so \(\text{T }=\dfrac{1}{2}[0+2(1)+4]=3\). <b>B</b> is the <i>left</i> estimate; <b>C</b> is the <i>right</i> estimate; <b>D</b> forgot to <b>double the middle</b> height (\(\dfrac{1}{2}[0+1+4]=2.5\)) — the most common slip.</div>
+</div>
+</section>
+<!-- 14 INDEPENDENT -->
+<section class="slide" data-menu="You Do · Exercise 21A">
+<div class="eyebrow">12 · Independent practice</div>
+<h2><span class="phase-tag youdo">You Do</span> Exercise 21A</h2>
+<div class="cols even">
+<div class="box example"><span class="lbl">Set work</span>
+<p><b>Exercise 21A</b> — Q4, 5c, 8, 9</p>
+<p><b>Required (minimum):</b> Q4, 5c — both trapezium. Show the <b>weighted heights</b>, the sum, then the \(\times \dfrac{h}{2}\).</p>
+</div>
+<div class="box example"><span class="lbl">What each builds</span>
+<ul>
+<li><b>Q4</b> trapezium sum for a parabola from its graph (like Example 3).</li>
+<li><b>Q5</b> estimates from plotted data points — only the heights are needed; <b>c</b> is the trapezoidal one.</li>
+<li><b>Q8–9</b> further estimates — same formulas in new settings; do the trapezium part of each first.</li>
+<li><b>Then Example 5 again unseen</b> — four trapeziums by hand, plus the over/under sentence. That is the VCAA Exam 1 shape.</li>
+</ul>
+</div>
+</div>
+<div class="box flag"><span class="lbl">Quick reference</span><div class="head-meta"><span class="pill">\(h=(b-a)/n\)</span> <span class="pill"><b>T: ends once, middles twice, × \(h/2\)</b></span> <span class="pill">concave up → over; concave down → under</span> <span class="pill">L: first <span class="m">n</span> heights</span> <span class="pill">R: last <span class="m">n</span> heights</span> <span class="pill">\(\text{T }=(\text{L}+\text{R})/2\).</span></div></div>
+</section>
+<!-- 15 EXIT -->
+<section class="slide exit-slide" data-menu="Exit ticket">
+<div class="exit-wrap">
+<h2>🎟 Exit ticket (optional)</h2>
+<p class="lede">Last 5 minutes, or next lesson's warm-up.</p>
+<ol>
+<li>With <span class="m">n</span> strips on \([a,b]\), how wide is each strip?</li>
+<li>\(f(0)=2\), \(f(1)=5\), \(f(2)=10\): find the <b>trapezoidal</b> estimate on \([0,2]\) (two unit strips).</li>
+<li>For a <b>concave-down</b> graph, does the trapezium rule over- or under-estimate?</li>
+<li>If \(\text{L }=10\) and \(\text{R }=6\), what is the trapezoidal estimate?</li>
+</ol>
+<p class="note">Key: 1) \((b-a)/n\)   2) \(\dfrac{1}{2}[2+2(5)+10]=11\)   3) <b>under</b>-estimates (chords sit below the curve)   4) \((10+6)/2=8\).   Next: 21B — the definite integral (the exact area at last).</p>
+</div>
+</section>
+
+</main>
+
+<div class="keyhint"><span class="key">&rarr;</span> reveals then advances &middot; <span class="key">&larr;</span> back &middot; <span class="key">M</span> slide menu &middot; <span class="key">F</span> fullscreen &middot; tools on the right edge</div>
+<div class="chrome">
+  <button class="navbtn" data-nav="prev" aria-label="Previous slide">&larr;</button>
+  <span class="counter">1 / 18</span>
+  <button class="navbtn" data-nav="next" aria-label="Next slide">&rarr;</button>
+  <button class="navbtn menubtn" aria-label="Slide menu">&#9776;</button>
+</div>
+<div class="slidemenu" hidden>
+  <button class="menuclose" aria-label="Close menu">&times;</button>
+  <h2>21A · Estimating Area &mdash; slide overview</h2>
+  <div class="menugrid"></div>
+</div>
+
+<script src="../../assets/js/graphlib.js"></script>
+<script>
+/* ===== this lesson's graphs ===== */
+/* models */
+const fA=x=>9-0.1*x*x;                    // the running region [2,5]
+const fEx4=x=>x*x+2*x;                    // Example 3 (y = x^2 + 2x)
+function bar(g,x0,w,h,color){return el('rect',{x:g.X(x0),y:g.Y(h),width:g.X(x0+w)-g.X(x0),height:g.Y(0)-g.Y(h),fill:color,'fill-opacity':0.16,stroke:color,'stroke-width':1.2},g.gCurves);}
+function barO(g,x0,w,h,color){return el('rect',{x:g.X(x0),y:g.Y(h),width:g.X(x0+w)-g.X(x0),height:g.Y(0)-g.Y(h),fill:'none',stroke:color,'stroke-width':1.6,'stroke-dasharray':'5 4'},g.gCurves);}
+function trap(g,x0,y0,x1,y1,color){return el('path',{d:'M'+g.X(x0).toFixed(1)+','+g.Y(0).toFixed(1)+' L'+g.X(x0).toFixed(1)+','+g.Y(y0).toFixed(1)+' L'+g.X(x1).toFixed(1)+','+g.Y(y1).toFixed(1)+' L'+g.X(x1).toFixed(1)+','+g.Y(0).toFixed(1)+' Z',fill:color,'fill-opacity':0.15,stroke:color,'stroke-width':1.2},g.gCurves);}
+
+/* title: left rectangles under the curve (animated) */
+(function(){const g=new Graph('g-title',{xMin:0,xMax:9.5,yMin:0,yMax:10,xStep:1,yStep:2,noXLabels:true,noYLabels:true});
+  for(let k=0;k<6;k++)bar(g,2+0.5*k,0.5,fA(2+0.5*k),BLUE);
+  const p=g.curve(fA,{stroke:BLUE,width:4});p.setAttribute('pathLength','1');p.classList.add('wave');
+})();
+
+/* big idea: the sliced region */
+(function(){const g=new Graph('g-idea',{xMin:0,xMax:9.5,yMin:0,yMax:10,xStep:1,yStep:2});
+  for(let k=0;k<6;k++)trap(g,2+0.5*k,fA(2+0.5*k),2.5+0.5*k,fA(2.5+0.5*k),BLUE);
+  g.curve(fA,{stroke:BLUE,width:3.2});
+})();
+
+/* Example 1: left bars then right outlines, staged */
+(function(){const g=new Graph('g-ex1',{xMin:1.4,xMax:5.6,yMin:0,yMax:10,xStep:1,yStep:2});
+  g.curve(fA,{stroke:BLUE,width:3.2});
+  const L=[],R=[];
+  for(let k=0;k<6;k++){L.push(bar(g,2+0.5*k,0.5,fA(2+0.5*k),BLUE));}
+  for(let k=0;k<6;k++){R.push(barO(g,2+0.5*k,0.5,fA(2.5+0.5*k),RED));}
+  const layers=L.map(e=>[e,2]).concat(R.map(e=>[e,3]));
+  stageSync('e1-steps',layers);
+})();
+
+/* Example 2: trapeziums, staged */
+(function(){const g=new Graph('g-ex2',{xMin:1.4,xMax:5.6,yMin:0,yMax:10,xStep:1,yStep:2});
+  g.curve(fA,{stroke:BLUE,width:3.2});
+  const T=[];
+  for(let k=0;k<6;k++){
+    T.push(trap(g,2+0.5*k,fA(2+0.5*k),2.5+0.5*k,fA(2.5+0.5*k),GREEN));
+    const mid=2.25+0.5*k, lab=g.label(mid,1.05,'T'+(k+1),'var(--pos)');
+    lab.setAttribute('text-anchor','middle'); lab.setAttribute('font-size','13');
+    T.push(lab);
+  }
+  stageSync('e2-steps',T.map(e=>[e,2]));
+})();
+
+/* Explorer: n strips, live L/R/T */
+/* over/under: chords above a concave-up curve */
+(function(){const g=new Graph('g-bend',{xMin:-0.25,xMax:2.35,yMin:0,yMax:4.6,xStep:1,yStep:1});
+  const fB=x=>x*x;
+  trap(g,0,fB(0),1,fB(1),RED); trap(g,1,fB(1),2,fB(2),RED);
+  g.curve(fB,{stroke:BLUE,width:3.2});
+  [[0,0],[1,1],[2,4]].forEach(p=>g.point(p[0],p[1],RED,4.5));
+  g.label(1.02,3.05,'chord above the curve',RED);
+  g.label(0.62,0.28,'gap = over-estimate',GREY);
+})();
+
+(function(){
+  const S=id=>document.getElementById(id);
+  const svg=document.getElementById('g-explore');
+  function build(){
+    svg.innerHTML='';
+    const n=+S('st-n').value, w=3/n;
+    const g=new Graph('g-explore',{xMin:1.4,xMax:5.6,yMin:0,yMax:10,xStep:1,yStep:2});
+    for(let k=1;k<=n;k++)trap(g,2+w*(k-1),fA(2+w*(k-1)),2+w*k,fA(2+w*k),RED);
+    g.curve(fA,{stroke:BLUE,width:3.2});
+    let Lsum=0,Rsum=0;
+    for(let k=0;k<n;k++){Lsum+=w*fA(2+w*k);Rsum+=w*fA(2+w*(k+1));}
+    const T=(Lsum+Rsum)/2;
+    S('st-n-out').textContent=n;
+    S('st-l').textContent=Lsum.toFixed(4); S('st-r').textContent=Rsum.toFixed(4); S('st-t').textContent=T.toFixed(4);
+    const msg=S('st-msg');
+    const errT=Math.abs(T-23.1), errR=Math.abs(Rsum-23.1);
+    S('st-e').textContent=errT.toFixed(5);
+    if(errT<0.001){msg.textContent='T'+n+' is now within 0.001 of the true area \u2014 the right rectangles are still out by '+errR.toFixed(3)+'.';msg.style.color=GREEN;}
+    else{msg.textContent='T is out by '+errT.toFixed(4)+'; the right rectangles are out by '+errR.toFixed(4)+' \u2014 about '+Math.round(errR/errT)+'\u00d7 worse.';msg.style.color=BLUE;}
+  }
+  S('st-n').addEventListener('input',build); build();
+})();
+
+/* Example 5: concave-down parabola + 4 trapeziums (exam style) */
+(function(){const g=new Graph('g-ex6',{xMin:-2.6,xMax:2.6,yMin:0,yMax:6,xStep:1,yStep:1});
+  const f6=x=>5-x*x, T=[];
+  for(let k=0;k<4;k++)T.push(trap(g,-2+k,f6(-2+k),-1+k,f6(-1+k),GREEN));
+  g.curve(f6,{stroke:BLUE,width:3.2});
+  [-2,-1,0,1,2].forEach(x=>g.point(x,f6(x),BLUE,4));
+  stageSync('e6-steps',T.map(e=>[e,2]));
+})();
+
+/* Example 3: parabola + 4 trapeziums */
+(function(){const g=new Graph('g-ex4',{xMin:0,xMax:4.4,yMin:0,yMax:26,xStep:1,yStep:5});
+  const T=[];
+  for(let k=0;k<4;k++)T.push(trap(g,k,fEx4(k),k+1,fEx4(k+1),GREEN));
+  g.curve(fEx4,{stroke:BLUE,width:3.2});
+  stageSync('e4-steps',T.map(e=>[e,2]));
+})();
+</script>
+<script src="../../assets/js/deck.js" defer></script>
+<script src="../../assets/js/teachtools.js" defer></script>
+</body>
+</html>

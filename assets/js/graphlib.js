@@ -122,6 +122,40 @@ function rightAngle(g,a,y0,m,L){
   var Ax=px+tx*L, Ay=py+ty*L, Bx=px+nx*L, By=py+ny*L, Cx=px+(tx+nx)*L, Cy=py+(ty+ny)*L;
   return el('path',{d:'M'+Ax.toFixed(1)+','+Ay.toFixed(1)+' L'+Cx.toFixed(1)+','+Cy.toFixed(1)+' L'+Bx.toFixed(1)+','+By.toFixed(1),fill:'none',stroke:INK,'stroke-width':1.6},g.gMarks);
 }
+/* ---- paged-step helpers for decks written against the older per-deck sync code ----
+   __shownNow(list)  the steps showing in the part on screen (li.shown, not hidden by
+                     deck.js's part paging) - what the old decks counted
+   __watchBtn(btn,fn) run fn whenever the list behind a reveal button changes, whether
+                     the button, the arrow keys or the reset on leaving a slide moved it
+   window.__partGraphs[listId] = [fn, ...]  same, registered by list id              */
+function __shownNow(list){return list?Array.prototype.filter.call(list.querySelectorAll(':scope > li.shown'),function(li){return li.style.display!=='none';}):[];}
+window.__partGraphs=window.__partGraphs||{};
+(function(){
+  const watched=new WeakSet();
+  function watch(list,fn){
+    if(!list)return;
+    fn.__w=(fn.__w||new WeakSet());
+    if(fn.__w.has(list))return; fn.__w.add(list);
+    new MutationObserver(function(){fn();}).observe(list,{attributes:true,attributeFilter:['data-shown']});
+  }
+  window.__watchList=watch;
+  window.__watchBtn=function(btn,fn){if(btn)watch(document.getElementById(btn.dataset.steps),fn);};
+  function arm(){
+    document.querySelectorAll('.steps[id]').forEach(function(list){
+      if(watched.has(list))return; watched.add(list);
+      new MutationObserver(function(){(window.__partGraphs[list.id]||[]).forEach(function(f){f();});}).observe(list,{attributes:true,attributeFilter:['data-shown']});
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arm);else arm();
+})();
+/* stageSync for a list that pages by part: counts only the steps of the part on screen */
+function stageSyncPart(listId,pairs){
+  const list=document.getElementById(listId);
+  pairs.forEach(function(p){p[0].classList.add('glayer');p[0].style.transition='opacity .4s ease';});
+  function sync(){const n=__shownNow(list).length;pairs.forEach(function(p){p[0].style.opacity=(n>=p[1])?'1':'0';});}
+  if(list)window.__watchList(list,sync);
+  sync();
+}
 const resetters=[];
 function resetAll(){resetters.forEach(r=>r());}
 /* fade graph layers in as the steps of a worked example are revealed: pairs = [[svgElement, minStepsShown], ...] */

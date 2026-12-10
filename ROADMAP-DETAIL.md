@@ -2083,6 +2083,12 @@ Recap slide to `.exit-slide`) are written down there.
       `10AB_…_No_WWE_Warmup` variant (17 slides, same deck minus the WWE
       slide) — swap it in by re-running the port on that file if wanted.
       Nine decks became thirteen; no inline-styled content is left.
+      **Chapters 17, 18, 20 and 21 added 2026-12-10** (19 decks; 20A from V3, 18F–G
+      not in the source folder). Part-paged steps: `graphlib.js` gained
+      `stageSyncPart`, `__shownNow`, `__watchBtn` and a `__partGraphs` registry so
+      the decks' per-deck sync code follows deck.js whichever way it advances.
+      **Chapter 14 and a Chapter 19 are not ported** (no Chapter 19 in `HTML Lessons`;
+      Chapter 14 decks each carry their own trig graph/unit-circle helpers).
       **Chapter 13 added 2026-12-10** (8 decks, 13A–13H; the "side by side" variants were not used).
       **Chapter 6 added 2026-12-10** (11 decks, 6A–6K, V2 sources), same converter.
       **Chapters 4, 5 and 7 added 2026-12-10** (17 decks: 4A, 4B, 4D, 4F,

@@ -326,7 +326,7 @@ Optional modules — link only when a deck uses them:
   helpers were copied byte-for-byte into all nine decks before; fix a bug
   once, here.
 - `assets/js/graphlib.js` — the coordinate-plane helpers for the Year 11
-  Methods decks in `year11-methods/chapter-2`, `chapter-3`, `chapter-4`, `chapter-5`, `chapter-6`, `chapter-7` and `chapter-13`: `Graph`
+  Methods decks in `year11-methods/chapter-2`, `chapter-3`, `chapter-4`, `chapter-5`, `chapter-6`, `chapter-7`, `chapter-13`, `chapter-17`, `chapter-18`, `chapter-20` and `chapter-21` (the last four page their steps with `li[data-part]`, so they also use `stageSyncPart`, `__shownNow` and `__watchBtn` from the same file): `Graph`
   (axes, grid, `.curve .seg .arrow .point .label .angle .poly .area`), the
   declarative `G(svgId, listId, axesOpts, layers)` builder, `stageSync()`
   (a layer with `s:N` appears once N steps are showing — it follows

@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+    svg: { fontCache: 'global' },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] },
+    startup: { pageReady: () => MathJax.startup.defaultPageReady()
+      .then(() => window.dispatchEvent(new Event('resize'))) }
+  };
+</script>
+<script src="../../assets/vendor/mathjax/tex-svg.js" async></script>
+<title>18H — Newton's Method | Year 11 Mathematical Methods</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=Outfit:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/deck.css">
+<link rel="stylesheet" href="../../assets/css/workbook.css">
+<script src="../../assets/js/workbook.js"></script>
+<link rel="stylesheet" href="../../assets/css/teachtools.css">
+<link rel="stylesheet" href="../../assets/css/sitenav.css">
+<script src="../../assets/js/sitenav.js" defer></script>
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/icons/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<meta name="theme-color" content="#24576f">
+</head>
+<body class="deck-page theme-methods workbook wb-maths">
+<div class="progress"></div>
+<div class="lessontag">18H &middot; Newton's Method</div>
+<a class="homebtn" href="index.html" title="Chapter 18 home">&#8962; Chapter 18</a>
+<main class="deck">
+
+<!-- 1 TITLE -->
+<section class="slide title-slide" data-menu="Title">
+<div class="eyebrow">Year 11 Mathematical Methods · Ch 18 · <b>Applications of Differentiation</b></div>
+<h1>18H · Newton's method</h1>
+<div class="subtitle">Solving \(f(x)=0\) by <b>sliding down tangents</b> — guess, improve, repeat</div>
+<div class="eqrow">
+<div class="eqbox">\(x_{n+1}=x_{n}-\dfrac{f(x_{n})}{f'(x_{n})}\)</div>
+<div class="eqbox">repeat until the values <b>settle</b></div>
+</div>
+<div class="graph-card half"><svg id="g-title" viewBox="0 0 720 300"></svg></div>
+<div class="head-meta">
+<span class="pill">📈 each tangent lands closer to the root</span>
+<span class="pill">💻 pseudocode + CAS iteration</span>
+<span class="pill">⏱ 55 min lesson</span>
+<span class="pill">📚 Ex 18H #1 (a, c, e), 4 (a, c)</span>
+</div>
+<p class="start-hint">Press <span class="key">→</span> or <span class="key">space</span> to begin</p>
+</section>
+<!-- 2 GOALS + TEACHER -->
+<section class="slide" data-menu="Learning intentions">
+<div class="eyebrow">Today · Where we're headed</div>
+<h2>Learning intentions</h2>
+<div class="cols even">
+<div class="box example">
+<span class="lbl">Learning intention</span>
+<ul>
+<li>Understand Newton's method: the <b>x-intercept of the tangent</b> is a better guess for the root.</li>
+<li>Build and use the iterative formula \(x_{n+1}=x_{n}-\dfrac{f(x_{n})}{f'(x_{n})}\) to a stated <b>accuracy</b>.</li>
+<li>Express the method in <b>pseudocode</b>, and know when the method <b>fails</b>.</li>
+</ul>
+</div>
+<div class="box example">
+<span class="lbl">Success criteria — I can…</span>
+<ul>
+<li>write the iterative formula for a given \(f\) and run passes by hand and on CAS.</li>
+<li>stop correctly: successive values agree to the required decimal places.</li>
+<li>trace a pseudocode while-loop for three passes.</li>
+</ul>
+</div>
+</div>
+<details class="teacher">
+<summary>Teacher notes — 55-minute pacing</summary>
+<div class="inner-d">
+<ul>
+<li><b>Warm-up (5 min):</b> tangent equation (18A), x-intercept of a line, evaluate f and f′, what f(x) = 0 means.</li>
+<li><b>Big idea (6 min):</b> derive x₁ = x₀ − f(x₀)/f′(x₀) from the tangent's x-intercept.</li>
+<li><b>Explorer (5 min):</b> drag x₀, watch the tangent staircase home in.</li>
+<li><b>Example 1 (12 min):</b> the cubic from the text, x₀ = 3.8 — <b>I model pass 1</b>, then students build the table.</li>
+<li><b>When it fails (4 min):</b> oscillation &amp; flat tangents.</li>
+<li><b>Example 2 (12 min):</b> pseudocode — same split: I set it up, students trace the passes.</li>
+<li><b>CAS (3 min):</b> g(ans) repeated. <b>Hinge</b>, then <b>Exercise 18H #1 (a, c, e), 4 (a, c)</b>.</li>
+</ul>
+</div>
+</details>
+</section>
+<!-- 3 WARM UP -->
+<section class="slide top" data-menu="Retrieval — the pieces today needs">
+<div class="eyebrow">Warm-up · Do now</div>
+<h2>Retrieval — the pieces today needs</h2>
+<div class="qgrid">
+<div class="qcard"><div class="q">W1. (18A) Write the equation of the tangent to \(y=f(x)\) at \((x_{0},f(x_{0}))\).</div>
+<button class="reveal-btn" data-ans="">Show answer</button><div class="a">\(y-f(x_{0})=f'(x_{0})(x-x_{0})\).</div></div>
+<div class="qcard"><div class="q">W2. Where does the line \(y=14+8(x-4)\) cut the <span class="m">x</span>-axis?</div>
+<button class="reveal-btn" data-ans="">Show answer</button><div class="a">Set \(y=0\): \(x=4-\dfrac{14}{8}=\dfrac{9}{4}\). (Exactly today's key move.)</div></div>
+<div class="qcard"><div class="q">W3. For \(f(x)=x^{2}-2\), evaluate \(f(4)\) and \(f'(4)\).</div>
+<button class="reveal-btn" data-ans="">Show answer</button><div class="a">\(f(4)=14\); \(f'(x)=2x\) so \(f'(4)=8\).</div></div>
+<div class="qcard"><div class="q">W4. Graphically, what are the solutions of \(f(x)=0\)?</div>
+<button class="reveal-btn" data-ans="">Show answer</button><div class="a">The <b><span class="m">x</span>-intercepts</b> of \(y=f(x)\) — today we chase them with tangents.</div></div>
+</div>
+</section>
+<!-- 3b CAS CHECK-IN -->
+<section class="slide top" data-menu="CAS skills · Five quick checks from 18C–18E &amp; earlier">
+<div class="eyebrow">Warm-up · CAS checks · earlier lessons</div>
+<h2><span class="phase-tag cas">CAS skills</span> Five quick checks from 18C–18E &amp; earlier</h2>
+<p class="lede">Predict each answer <b>by hand first</b>, then confirm on the TI-Nspire (Calculus → Derivative / Limit, or solve). Flag any mismatch — that’s where the learning is.</p>
+<div class="qgrid">
+<div class="qcard"><div class="q">1. (18C) Find the stationary points of \(y=2x^{3}-9x^{2}+12x\).</div>
+<button class="reveal-btn" data-ans="">Show answer</button><div class="a">\(6x^{2}-18x+12=6(x-1)(x-2)=0\) → <b>(1, 5)</b> and <b>(2, 4)</b>.</div></div>
+<div class="qcard"><div class="q">2. (18D) For \(f(x)=x^{3}-6x^{2}+5\), find the stationary points and use \(f{''}\) to state their nature.</div>
+<button class="reveal-btn" data-ans="">Show answer</button><div class="a">\(f'=3x^{2}-12x=0\) → \(x=0,4\). \(f{''}=6x-12\): \(f{''}(0)=-12&lt;0\) → <b>max (0, 5)</b>; \(f{''}(4)=12&gt;0\) → <b>min (4, −27)</b>.</div></div>
+<div class="qcard"><div class="q">3. (18E) A rectangle has perimeter 60 cm. Use calculus to find its maximum area.</div>
+<button class="reveal-btn" data-ans="">Show answer</button><div class="a">\(\text{A }=w(30-w)\), \(\text{A}'=30-2w=0\) → \(w=15\). A 15×15 square, area <b>225 cm<sup>2</sup></b>.</div></div>
+<div class="qcard"><div class="q">4. (20B) Differentiate \(y=(2x+1)^{3/2}\).</div>
+<button class="reveal-btn" data-ans="">Show answer</button><div class="a">Let \(u=2x+1\): \(\dfrac{\text{d}y}{\text{d}x}=\tfrac23 \cdot (2x+1)^{1/2}\cdot 2=\mathbf{3}\sqrt{}(\mathbf{2}x+\mathbf{1})\).</div></div>
+<div class="qcard"><div class="q">5. (18A) Find the equation of the normal to \(y=x^{2}-4x\) at \(x=1\).</div>
+<button class="reveal-btn" data-ans="">Show answer</button><div class="a">Tangent gradient \(2(1)-4=-2\) → normal gradient \(\tfrac12\); point \((1,-3)\) → <b>\(y=\tfrac12 x-7/2\)</b>.</div></div>
+</div>
+</section>
+<!-- 4 BIG IDEA -->
+<section class="slide" data-menu="Slide down the tangent — land closer to the root">
+<div class="eyebrow">01 · The big idea</div>
+<h2>Slide down the tangent — land <b>closer to the root</b></h2>
+<div class="cols">
+<div class="graph-card">
+<svg id="g-idea" viewBox="0 0 720 360"></svg>
+<div class="legend"><span><span class="pen accent"></span>\(y=f(x)\)</span><span><span class="pen neg"></span>tangents</span><span><span class="dot neg"></span>\(x_{0}\to x_{1}\to x_{2}\)</span></div>
+</div>
+<div>
+<div class="box defn"><span class="lbl">Where the formula comes from</span><p>Start from the <b>straight-line formula</b>:</p><div class="bigeq">\(y-y_{1}=m(x-x_{1})\)</div><ul><li><b>Use the tangent at</b> \((x_{0},f(x_{0}))\) — substitute the point and the gradient:<div class="bigeq">\(y_{1}=f(x_{0}),x_{1}=x_{0},m=f'(x_{0})\)</div><div class="bigeq">\(y-f(x_{0})=f'(x_{0})(x-x_{0})\)</div></li><li><b>It cuts the <span class="m">x</span>-axis</b> where \(y=0\):<div class="bigeq">\(0-f(x_{0})=f'(x_{0})(x-x_{0})\)</div></li><li><b>Solve for</b> \(x\) — that intercept is the next guess \(x_{1}\):</li></ul></div><div class="bigeq">\(x_{1}=x_{0}-\dfrac{f(x_{0})}{f'(x_{0})}\)</div></div>
+<div class="box key"><span class="lbl">Then repeat</span><p>Treat \(x_{1}\) as the new guess: \(x_{n+1}=x_{n}-\dfrac{f(x_{n})}{f'(x_{n})}\). Each pass usually lands much closer to the root.</p></div>
+<div class="box flag"><span class="lbl">Why we need it</span><p>Most equations (like \(x^{3}-x-1=0\)) have <b>no nice exact solution</b> — a fast approximation method is the practical tool.</p></div>
+</div>
+</section>
+<!-- 6 EXPLORER -->
+<section class="slide" data-menu="The tangent staircase — pick your starting guess">
+<div class="eyebrow">02 · Explore</div>
+<h2>🔎 The tangent staircase — pick your starting guess</h2>
+<p class="lede">For \(f(x)=x^{2}-2\): drag \(x_{0}\) and watch three passes chase \(\backslash \text{sqrt}\{2\}\approx 1.41421\).</p>
+<div class="cols">
+<div class="graph-card">
+<svg id="g-explore" viewBox="0 0 720 380"></svg>
+<div class="legend"><span><span class="pen accent"></span>\(y=x^{2}-2\)</span><span><span class="pen neg"></span>tangent steps</span><span><span class="dot"></span>\(\backslash \text{sqrt}\{2\}\)</span></div>
+</div>
+<div>
+<div class="ctrl">
+<label>starting guess \(x_{0}\) <output id="nw-x-out">3.5</output></label>
+<input aria-label="starting guess" id="nw-x" max="4" min="0.6" step="0.05" type="range" value="3.5"/>
+<table class="tbl">
+<tr><td>\(x_{1}\)</td><td id="nw-1">—</td></tr>
+<tr><td>\(x_{2}\)</td><td id="nw-2">—</td></tr>
+<tr><td>\(x_{3}\)</td><td id="nw-3">—</td></tr>
+</table>
+<p id="nw-msg">—</p>
+<p>Wherever you start (with \(x_{0}&gt;0\)), three passes already hug \(\backslash \text{sqrt}\{2\}\).</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 7 EXAMPLE 2 (Cambridge cubic) -->
+<!-- BUILD THE ITERATION -->
+<section class="slide top" data-menu="Build it — one tangent at a time">
+<div class="eyebrow">03 · Why it works</div>
+<h2>Build it — one tangent at a time</h2>
+<p class="lede">Watch the same instruction repeat. Each tangent is a <b>straight-line stand-in</b> for the curve, and straight lines we can solve.</p>
+<div class="cols">
+<div class="graph-card">
+<svg id="g-build" viewBox="0 0 720 380"></svg>
+<div class="legend"><span><span class="pen accent"></span>\(f(x)=x^{2}-2\)</span><span><span class="pen neg"></span>tangent at each estimate</span><span><span class="dot ink"></span>\(\backslash \text{sqrt}\{2\}\)</span></div>
+</div>
+<div>
+<button class="reveal-btn" data-steps="nb-steps">Reveal next step →</button>
+<ul class="steps" id="nb-steps">
+<li data-part="a"><span class="stepno">1</span><b>The problem.</b> We want \(x^{2}=2\), i.e. the \(x\)-intercept of \(f(x)=x^{2}-2\). There is no formula for it — so we <b>guess, then improve</b>. Start at \(x_{0}=2\). \(f(2)=2\text{not }0\text{—}\text{ so }2\text{ is not the root}\)</li>
+<li data-part="b"><span class="stepno">2</span><b>Replace the curve with its tangent.</b> Near \(x_{0}\) the tangent is a good stand-in for the curve, and a <b>line</b> is something we can solve. \(f'(x)=2xf'(2)=4y-2=4(x-2)\)</li>
+<li class="ans" data-part="c"><span class="stepno">3</span><b>Slide down it to the axis.</b> Put \(y=0\) and solve for \(x\) — that landing point is the new estimate. \(0-2=4(x-2)x=2-\dfrac{2}{4}x_{1}=\dfrac{3}{2}=1.5\)</li>
+<li class="ans" data-part="d"><span class="stepno">4</span><b>Now do exactly the same thing again</b>, starting from \(x_{1}\). \(f(1.5)=\dfrac{1}{4},f'(1.5)=3x_{2}=\dfrac{3}{2}-\dfrac{\dfrac{1}{4}}{3}=\dfrac{17}{12}\approx 1.41667\)</li>
+<li class="ans" data-part="e"><span class="stepno">5</span><b>And again.</b> Each tangent starts closer, so each landing point is closer still. \(f(\dfrac{17}{12})=\dfrac{1}{144}x_{3}=\dfrac{577}{408}\approx 1.4142157\)</li>
+<li class="ans" data-part="f"><span class="stepno">✓</span><b>Compare.</b> \(\backslash \text{sqrt}\{2\}=1.4142136\ldots\) — three tangents and we already agree to <b>5 decimal places</b>. Every pass repeats one instruction, which is why it is written once, as a formula: \(x_{n+1}=x_{n}-\dfrac{f(x_{n})}{f'(x_{n})}\)</li>
+</ul>
+</div>
+</div>
+</section>
+<section class="slide top" data-menu="I Do · We Do Example 1">
+<div class="eyebrow">04 · Worked example · a cubic with no nice root</div>
+<h2><span class="phase-tag ido">I Do</span><span>→</span><span class="phase-tag wedo">We Do</span> Example 1</h2>
+<p>Use Newton's method to solve \(-x^{3}+5x^{2}-3x+4=0\) for \(x\in [0,\infty )\), starting at \(x_{0}=3.8\).</p>
+<div class="cols">
+<div class="graph-card">
+<svg id="g-ex2" viewBox="0 0 720 340"></svg>
+<div class="legend"><span><span class="pen accent"></span>\(f(x)\)</span><span><span class="pen neg"></span>first two tangents (revealed)</span><span><span class="dot"></span>root ≈ 4.5328</span></div>
+</div>
+<div>
+<button class="reveal-btn" data-steps="e2-steps">Reveal next step →</button>
+<ul class="steps" id="e2-steps">
+<li><span class="stepno">1</span><b>Set up.</b> Write the function and its derivative:\(\begin{aligned}f(x) &amp;= -x^{3}+5x^{2}-3x+4\end{aligned}\)\(\begin{aligned}f'(x) &amp;= -3x^{2}+10x-3\end{aligned}\)</li>
+<li><span class="stepno">2</span><b>Newton’s formula.</b><div class="bigeq">\(x_{\text{n}+1}=x_{\text{n}}-\dfrac{f(x_{\text{n}})}{f'(x_{\text{n}})}\)</div></li>
+<li><span class="stepno">3</span><b>First pass.</b> Start at \(x_{0}=3.8\), so<div class="bigeq">\(x_{1}=3.8-\dfrac{f(3.8)}{f'(3.8)}\)</div></li>
+<li><span class="stepno">4</span><b>Evaluate and substitute.</b> \(f(3.8)=9.928\) and \(f'(3.8)=-8.32\):\(\begin{aligned}x_{1} &amp;= 3.8-\dfrac{9.928}{-8.32} \\ &amp;= 3.8+1.19327 \\ &amp;= \mathbf{4.99327}\end{aligned}\)</li>
+<li><span class="stepno">5</span><b>Your turn — complete the table.</b> (The tangent at \(x_{1}\) now sits <i>below</i> the axis and brings us back.)<table class="wtab"><tr><th>n</th><th><span class="m">x</span><sub>n</sub></th><th><span class="m">f</span>(<span class="m">x</span><sub>n</sub>)</th><th><span class="m">f</span>′(<span class="m">x</span><sub>n</sub>)</th><th><span class="m">x</span><sub>n+1</sub> = <span class="m">x</span><sub>n</sub> − \(\dfrac{f(x_{\text{n}})}{f'(x_{\text{n}})}\)</th></tr><tr><td>1</td><td>4.99327</td><td>−10.81199</td><td>−27.86552</td><td>4.60526</td></tr><tr><td>2</td><td>4.60526</td><td>−1.44403</td><td>−20.57272</td><td>4.53507</td></tr><tr><td>3</td><td>4.53507</td><td>−0.04309</td><td>−19.34991</td><td>4.53284</td></tr></table></li>
+<li class="ans"><span class="stepno">6</span><b>Read the answer.</b> The column settles, so \(x\approx 4.53284247\ldots\)</li>
+</ul>
+<div class="box flag"><span class="lbl">Choosing \(x_{0}\)</span><p>Start <b>near the root you want</b>. From the wrong side of a turning point it can still converge — but very slowly (over 100 passes from \(x_{0}=2.7\)).</p></div>
+</div>
+</div>
+</section>
+<!-- 7b CAS WALKTHROUGH (Example 1) -->
+<section class="slide top" data-menu="CAS skills · The same example, one line at a time">
+<div class="eyebrow">05 · Example 1 on the CAS · step by step</div>
+<h2><span class="phase-tag cas">CAS skills</span> The same example, one line at a time</h2>
+<p>Checking Example 1 — \(f(x)=-x^{3}+5x^{2}-3x+4\), starting at \(x_{0}=3.8\).</p>
+<div class="cols">
+<div><div class="calc"><div class="calc-bar">1.1  ▸  <b>RAD</b>  ·  CAS</div><div class="cline" data-line="1"><div class="calc-in"><span>1</span>Define f(x) = −x^3 + 5x^2 − 3x + 4</div><div class="calc-out">Done</div></div><div class="cline" data-line="2"><div class="calc-in"><span>2</span>Define df(x) = \(\dfrac{\text{d}}{\text{d}x}\)( f(x) )</div><div class="calc-out">Done</div></div><div class="cline" data-line="3"><div class="calc-in"><span>3</span>Define g(x) = x − f(x)/df(x)</div><div class="calc-out">Done</div></div><div class="cline" data-line="4"><div class="calc-in"><span>4</span>g(3.8)</div><div class="calc-out">4.99327</div></div><div class="cline" data-line="5"><div class="calc-in"><span>5</span>g(ans)</div><div class="calc-out">4.60526</div></div><div class="cline" data-line="6"><div class="calc-in"><span>6</span>g(ans)</div><div class="calc-out">4.53507</div></div><div class="cline" data-line="7"><div class="calc-in"><span>7</span>g(ans)</div><div class="calc-out">4.53284</div></div></div></div>
+<div>
+<button class="reveal-btn" data-steps="cas-steps">Reveal next line →</button>
+<ul class="steps" id="cas-steps">
+<li><span class="stepno">1</span><b>Store the function.</b> Type it exactly as written — the CAS will reuse it in every later line.</li>
+<li><span class="stepno">2</span><b>Store the derivative.</b> Use the \(\dfrac{\text{d}}{\text{d}x}\) <b>template</b> (<span class="key">menu</span> ▸ Calculus ▸ Derivative), not the letter \(\text{d}\) typed from the keyboard.</li>
+<li><span class="stepno">3</span><b>Store one Newton step.</b> This line <i>is</i> the formula \(x_{\text{n}+1}=x_{\text{n}}-f(x_{\text{n}})/f'(x_{\text{n}})\).</li>
+<li><span class="stepno">4</span><b>Pass 1.</b> Feed in the start value \(x_{0}=3.8\). Type the <b>decimal</b> — an integer start makes the CAS answer in exact fractions.</li>
+<li><span class="stepno">5</span><b>Pass 2.</b> \(\text{ans}\) is the previous answer, so this repeats the step automatically.</li>
+<li><span class="stepno">6</span><b>Pass 3.</b> Just press <span class="key">enter</span> again — the line re-runs.</li>
+<li><span class="stepno">7</span><b>Pass 4.</b> The digits have stopped changing, so stop: \(x\approx 4.53284\).</li>
+</ul>
+</div>
+</div>
+</section>
+<!-- 8 WHEN IT FAILS -->
+<section class="slide" data-menu="Newton's method doesn't always work">
+<div class="eyebrow">06 · A warning</div>
+<h2>Newton's method doesn't <b>always</b> work</h2>
+<div class="cols">
+<div class="graph-card">
+<svg id="g-fail" viewBox="0 0 720 340"></svg>
+<div class="legend"><span><span class="pen accent"></span>\(f(x)=x^{3}-5x\)</span><span><span class="pen neg"></span>the bouncing tangents</span><span><span class="dot grey"></span>stationary points</span></div>
+</div>
+<div>
+<div class="box flag"><span class="lbl">1. Oscillation</span><p>For \(f(x)=x^{3}-5x\), starting at \(x_{0}=1\): the tangent lands at \(-1\), whose tangent lands back at \(1\) — the sequence \(1,-1,1,-1,\ldots\) bounces forever.</p></div>
+<div class="box flag"><span class="lbl">2. A flat tangent</span><p>Start at a <b>stationary point</b> and \(f'(x_{0})=0\): the tangent is parallel to the <span class="m">x</span>-axis and <b>never lands</b> — the formula divides by zero.</p></div>
+<div class="box key"><span class="lbl">Rule of thumb</span><p>Start <b>close to the root</b> and <b>away from stationary points</b> — then convergence is fast.</p></div>
+</div>
+</div>
+</section>
+<!-- 10 EXAMPLE 4 (pseudocode) -->
+<section class="slide top" data-menu="I Do · We Do Example 2">
+<div class="eyebrow">07 · Worked example · pseudocode</div>
+<h2><span class="phase-tag ido">I Do</span><span>→</span><span class="phase-tag wedo">We Do</span> Example 2</h2>
+<p>For the equation \(x^{3}-x-5=0\) with \(x_{0}=1.8\):</p>
+<ol type="a">
+<li>Write a pseudocode algorithm that uses Newton's method</li>
+<li>Find \(x_{1}\), \(x_{2}\) and \(x_{3}\) by completing three passes of the loop</li>
+</ol>
+<div class="cols">
+<div>
+<div class="calc">
+<div class="calc-bar">pseudocode · Newton's method</div>
+<div class="calc-in">define f(x):</div>
+<div class="calc-in">  return x³ − x − 5</div>
+<div class="calc-in">define Df(x):</div>
+<div class="calc-in">  return 3x² − 1</div>
+<div class="calc-in">x ← 1.8</div>
+<div class="calc-in">while f(x) &gt; 10<sup>−6</sup> or f(x) &lt; −10<sup>−6</sup></div>
+<div class="calc-in">  x ← x − f(x)/Df(x)</div>
+<div class="calc-in">  print x, f(x)</div>
+<div class="calc-in">end while</div>
+</div>
+<p>The loop repeats until \(\mid f(x)\mid\) is tiny — i.e. until <span class="m">x</span> is (almost exactly) a root.</p>
+</div>
+<div>
+<button class="reveal-btn" data-steps="e4-steps">Reveal next step →</button>
+<ul class="steps" id="e4-steps">
+<li data-part="a"><span class="stepno">a</span><b>The algorithm</b> (left): define \(f\) and its derivative, set the start, and loop \(x\leftarrow x-f(x)/\text{D}f(x)\) until \(f(x)\approx 0\).</li>
+<li data-part="b"><span class="stepno">b</span><b>Pass 1 — by hand.</b> \(f(1.8)=-0.968\), \(\text{D}f(1.8)=8.72\):\(\begin{aligned}x_{1} &amp;= 1.8-\dfrac{-0.968}{8.72} \\ &amp;= 1.8+0.11101 \\ &amp;= \mathbf{1.91101}\end{aligned}\)</li>
+<li data-part="b"><span class="stepno">b</span><b>Your turn — complete the table.</b><table class="wtab"><tr><th>n</th><th><span class="m">x</span><sub>n</sub></th><th><span class="m">f</span>(<span class="m">x</span><sub>n</sub>)</th><th><span class="m">f</span>′(<span class="m">x</span><sub>n</sub>)</th><th><span class="m">x</span><sub>n+1</sub> = <span class="m">x</span><sub>n</sub> − \(\dfrac{f(x_{\text{n}})}{f'(x_{\text{n}})}\)</th></tr><tr><td>1</td><td>1.91101</td><td>0.06791</td><td>9.95587</td><td>1.90419</td></tr><tr><td>2</td><td>1.90419</td><td>0.00027</td><td>9.87779</td><td>1.90416</td></tr><tr><td>3</td><td>1.90416</td><td>0.00000</td><td>9.87749</td><td>1.90416</td></tr></table></li>
+<li class="ans" data-part="b"><span class="stepno">b</span><b>Stop.</b> \(x_{2}\) and \(x_{3}\) agree to 4 d.p., so \(x\approx 1.9042\). (The Q4 format: algorithm, then trace the passes in a table.)</li>
+</ul>
+</div>
+</div>
+</section>
+<!-- 12 SUMMARY -->
+<!-- EXAM STYLE (VCAA shape) -->
+<section class="slide top" data-menu="We Do · Example 3 — the VCAA Exam 1 shape (3 marks)">
+<div class="eyebrow">08 · Exam style · tech free</div>
+<h2><span class="phase-tag wedo">We Do</span> Example 3<span>— the VCAA Exam 1 shape (3 marks)</span></h2>
+<p>Consider \(f(x)=x^{3}+2x-4\).<br/><b>a</b> Verify that \(f(1)&lt;0\) and \(f(2)&gt;0\).  <b>b</b> Using an initial estimate of \(x_{0}=1\), find the value of \(x_{1}\). Give your answer as an <b>exact fraction</b>.</p>
+<div class="cols">
+<div>
+<button class="reveal-btn" data-steps="evc-steps">Reveal next step →</button>
+<ul class="steps" id="evc-steps">
+<li data-part="a"><span class="stepno">a</span><b>Show the sign change.</b> \(f(1)=1+2-4=-1&lt;0f(2)=8+4-4=8&gt;0\) <span class="m">f</span> is continuous and changes sign, so a solution of \(f(x)=0\) lies between \(x=1\) and \(x=2\).</li>
+<li data-part="b"><span class="stepno">b</span><b>Set up.</b> \(f'(x)=3x^{2}+2f'(1)=3+2=5\)</li>
+<li data-part="b"><span class="stepno">3</span><b>Apply the formula.</b> \(x_{1}=x_{0}-\dfrac{f(x_{0})}{f'(x_{0})}x_{1}=1-\dfrac{-1}{5}\)</li>
+<li class="ans" data-part="b"><span class="stepno">✓</span><b>Answer.</b> \(x_{1}=1+\dfrac{1}{5}=\dfrac{6}{5}\) Leave it as \(\dfrac{6}{5}\) — Exam 1 asks for an <b>exact</b> value, so 1.2 does not earn the mark.</li>
+</ul>
+</div>
+<div>
+<div class="box key"><span class="lbl">Where the marks fall</span><ul><li><b>a (1 mark):</b> both evaluations <i>and</i> a sentence naming the sign change.</li><li><b>b (1 mark):</b> a correct \(f'(x)\) and substitution into the formula.</li><li><b>b (1 mark):</b> the exact value.</li></ul></div>
+<div class="box flag"><span class="lbl">Why this shape</span><p>VCAA sets Newton’s method tech-free exactly like this — confirm a root is trapped, then turn the handle <b>once</b> from a friendly starting value. The formula is printed on the exam formula sheet, so you are expected to <b>use</b> it, not recall it.</p><p>Modelled on VCAA Mathematical Methods <b>sample Exam 1 (January 2023), Q6</b> (3 marks).</p></div>
+</div>
+</div>
+</section>
+<section class="slide" data-menu="Newton's method — what to remember">
+<div class="eyebrow">09 · Summary 18H</div>
+<h2>Newton's method — what to remember</h2>
+<div class="cols even">
+<div class="box example"><span class="lbl">The method</span>
+<div class="bigeq">\(x_{n+1}=x_{n}-\dfrac{f(x_{n})}{f'(x_{n})}\)</div>
+<ul>
+<li>Each pass = slide to the <b>tangent's x-intercept</b>.</li>
+<li>Stop when successive values <b>agree</b> at the required accuracy.</li>
+</ul>
+</div>
+<div class="box key"><span class="lbl">Care &amp; failure modes</span>
+<ul>
+<li>Start <b>near the root</b>, away from stationary points.</li>
+<li>\(f'(x_{n})=0\) → flat tangent, division by zero — <b>fails</b>.</li>
+<li>Some starts <b>oscillate</b> (e.g. \(x^{3}-5x\) from \(x_{0}=1\)).</li>
+</ul>
+</div>
+</div>
+<div class="box flag"><span class="lbl">The #1 trap</span><p>The sign: the formula <b>subtracts</b> \(\dfrac{f(x_{n})}{f'(x_{n})}\) — with <span class="m">f</span> and <span class="m">f</span>′ evaluated at the <b>same</b> \(x_{n}\). Keep every digit while iterating; round only at the end.</p></div>
+</section>
+<!-- 13 HINGE -->
+<section class="slide top" data-menu="Check · Hinge question — everyone shows an answer">
+<div class="eyebrow">Check · <b>Mini-whiteboards</b></div>
+<h2><span class="phase-tag wedo">Check</span> Hinge question — everyone shows an answer</h2>
+<div class="box try"><span class="lbl">Whiteboards</span>On your whiteboard write <b>A</b>, <b>B</b>, <b>C</b> or <b>D</b>. On the count of three, <b>hold it up</b> — everyone answers at once.</div>
+<div class="qcard">
+<div class="q">Newton's method for \(f(x)=x^{2}-5\) starts at \(x_{0}=3\). What is \(x_{1}\)?</div>
+<div class="opts mc">
+<div class="opt"><b>A</b><span>\(3+\dfrac{4}{6}=\dfrac{11}{3}\)</span></div>
+<div class="opt"><b>B</b><span>\(3-\dfrac{5}{6}=\dfrac{13}{6}\)</span></div>
+<div class="opt"><b>C</b><span>\(\backslash \text{sqrt}\{5\}\)</span></div>
+<div class="opt"><b>D</b><span>\(3-\dfrac{4}{6}=\dfrac{7}{3}\)</span></div>
+</div>
+<button class="reveal-btn" data-ans="">Show answer</button>
+<div class="a"><b>Answer: D — \(\dfrac{7}{3}\).</b> \(f(3)=4\), \(f'(3)=6\), and the formula <b>subtracts</b>: \(3-\dfrac{4}{6}\). <b>A</b> added instead of subtracting; <b>B</b> used the equation's constant 5 instead of \(f(3)\); <b>C</b> is the <i>exact</i> solution — Newton's method only ever gives approximations.</div>
+</div>
+</section>
+<!-- 14 INDEPENDENT -->
+<section class="slide" data-menu="You Do · Exercise 18H">
+<div class="eyebrow">10 · Independent practice</div>
+<h2><span class="phase-tag youdo">You Do</span> Exercise 18H</h2>
+<div class="cols even">
+<div class="box example"><span class="lbl">Set work</span>
+<p><b>Exercise 18H</b> — Q1 (a, c, e), Q4 (a, c — parts i &amp; ii)</p>
+<p><b>Required (minimum):</b> Q1 (a, c, e). Show the iterative formula, the passes, and the stopping justification.</p>
+</div>
+<div class="box example"><span class="lbl">What each builds</span>
+<ul>
+<li><b>Q1 (a, c, e)</b> apply the method to a stated accuracy (like Example 1): iterate until two values agree, then round.</li>
+<li><b>Q4 (a, c)</b> write the pseudocode, then trace <b>three passes</b> of the while loop (like Example 4).</li>
+<li><b>Q2–3</b> (extension, CAS): derive the simplified iterative formula, then iterate with \(\text{g}(\text{ans})\).</li>
+</ul>
+</div>
+</div>
+<div class="box flag"><span class="lbl">Quick reference</span><div class="head-meta"><span class="pill">\(x_{n+1}=x_{n}-f(x_{n})/f'(x_{n})\)</span> <span class="pill">start near the root</span> <span class="pill">stop when successive values agree</span> <span class="pill">never start where \(f'=0\).</span></div></div>
+</section>
+<!-- 15 EXIT -->
+<section class="slide exit-slide" data-menu="Exit ticket">
+<div class="exit-wrap">
+<h2>🎟 Exit ticket (optional)</h2>
+<p class="lede">Last 5 minutes, or next lesson's warm-up.</p>
+<ol>
+<li>State the iterative formula for Newton's method.</li>
+<li>For \(f(x)=x^{2}-3\) with \(x_{0}=2\), find \(x_{1}\).</li>
+<li>Why does the method fail if \(x_{0}\) is a stationary point of <span class="m">f</span>?</li>
+<li>When are you allowed to stop iterating?</li>
+</ol>
+<p class="note">Key: 1) \(x_{n+1}=x_{n}-f(x_{n})/f'(x_{n})\)   2) \(2-\dfrac{1}{4}=1.75\)   3) \(f'(x_{0})=0\) — the tangent is flat, never meets the axis (division by zero)   4) when two successive approximations agree to the required accuracy.   That completes Chapter 18 — next: 17E, antidifferentiation.</p>
+</div>
+</section>
+
+</main>
+
+<div class="keyhint"><span class="key">&rarr;</span> reveals then advances &middot; <span class="key">&larr;</span> back &middot; <span class="key">M</span> slide menu &middot; <span class="key">F</span> fullscreen &middot; tools on the right edge</div>
+<div class="chrome">
+  <button class="navbtn" data-nav="prev" aria-label="Previous slide">&larr;</button>
+  <span class="counter">1 / 16</span>
+  <button class="navbtn" data-nav="next" aria-label="Next slide">&rarr;</button>
+  <button class="navbtn menubtn" aria-label="Slide menu">&#9776;</button>
+</div>
+<div class="slidemenu" hidden>
+  <button class="menuclose" aria-label="Close menu">&times;</button>
+  <h2>18H · Newton&#x27;s Method &mdash; slide overview</h2>
+  <div class="menugrid"></div>
+</div>
+
+<script src="../../assets/js/graphlib.js"></script>
+<script>
+/* ===== this lesson's graphs ===== */
+/* models */
+const f1=x=>x*x-2, f1p=x=>2*x;                                 // Example 1 / explorer
+const f2=x=>-x*x*x+5*x*x-3*x+4, f2p=x=>-3*x*x+10*x-3;          // Example 2 (Cambridge Ex 21)
+const ff=x=>x*x*x-5*x;                                          // failure demo
+const f3=x=>x*x*x-x-3, f3p=x=>3*x*x-1;                          // Example 3
+
+/* draw one Newton step: tangent from (x0, f) to its x-intercept, plus riser to the curve */
+function newtonStep(g,f,fp,x0,attrs){
+  const y0=f(x0), m=fp(x0), x1=x0-y0/m;
+  const grp=[];
+  grp.push(g.line(x=>m*(x-x0)+y0, attrs||{stroke:RED,width:2.2}));
+  grp.push(g.seg(x1,0,x1,f(x1),{stroke:GREY,width:1.4,dash:'4 4'}));
+  return {x1:x1, els:grp};
+}
+
+/* title: parabola with two tangent steps (animated) */
+(function(){const g=new Graph('g-title',{xMin:0,xMax:4.5,yMin:-3.5,yMax:15,xStep:1,yStep:5,noXLabels:true,noYLabels:true});
+  newtonStep(g,f1,f1p,4); newtonStep(g,f1,f1p,2.25);
+  const p=g.curve(f1,{stroke:BLUE,width:4});p.setAttribute('pathLength','1');p.classList.add('wave');
+  g.point(4,14,RED); g.point(Math.SQRT2,0,INK);
+})();
+
+/* big idea: the staircase, labelled */
+(function(){const g=new Graph('g-idea',{xMin:0,xMax:4.5,yMin:-3.5,yMax:15,xStep:1,yStep:5});
+  const s1=newtonStep(g,f1,f1p,4);
+  const s2=newtonStep(g,f1,f1p,s1.x1);
+  g.curve(f1,{stroke:BLUE,width:3.2});
+  g.point(4,f1(4),RED); g.point(s1.x1,f1(s1.x1),RED); g.point(s2.x1,f1(s2.x1),RED);
+  g.point(4,0,INK,4); g.point(s1.x1,0,INK,4); g.point(s2.x1,0,INK,4);
+  g.label(3.93,-1.6,'x₀',INK); g.label(2.16,-1.6,'x₁',INK); g.label(1.42,-1.6,'x₂',INK);
+})();
+
+/* build the iteration: one tangent at a time, synced to the working */
+(function(){const g=new Graph('g-build',{xMin:0.7,xMax:2.35,yMin:-2.4,yMax:4.6,xStep:0.5,yStep:1});
+  g.curve(f1,{stroke:BLUE,width:3.2});
+  const p0=g.point(2,f1(2),RED,5), l0=g.label(2.02,2.45,'x\u2080 = 2',RED);
+  const s1=newtonStep(g,f1,f1p,2);
+  const p1=g.point(1.5,0,RED,4.5), l1=g.label(1.47,-0.62,'x\u2081 = 1.5',RED);
+  const s2=newtonStep(g,f1,f1p,1.5);
+  const p2=g.point(17/12,0,RED,4), l2=g.label(0.80,-1.30,'x\u2082 \u2248 1.4167',RED);
+  const s3=newtonStep(g,f1,f1p,17/12);
+  const root=g.point(Math.SQRT2,0,INK,4.5), lr=g.label(1.44,-1.95,'\u221A2 = 1.41421\u2026',INK);
+  stageSync('nb-steps',[[p0,1],[l0,1],
+                        [s1.els[0],2],
+                        [s1.els[1],3],[p1,3],[l1,3],
+                        [s2.els[0],4],[s2.els[1],4],[p2,4],[l2,4],
+                        [s3.els[0],5],[s3.els[1],5],
+                        [root,6],[lr,6]]);
+})();
+
+/* Explorer: three passes from a chosen start */
+(function(){
+  const S=id=>document.getElementById(id);
+  const svg=document.getElementById('g-explore');
+  function build(){
+    svg.innerHTML='';
+    const x0=+S('nw-x').value;
+    const g=new Graph('g-explore',{xMin:0,xMax:4.5,yMin:-3.5,yMax:16,xStep:1,yStep:5});
+    g.curve(f1,{stroke:BLUE,width:3.2});
+    let xs=[x0];
+    for(let i=0;i<3;i++){
+      const st=newtonStep(g,f1,f1p,xs[i]);
+      g.point(xs[i],f1(xs[i]),RED,4.5);
+      xs.push(st.x1);
+    }
+    g.point(Math.SQRT2,0,INK);
+    S('nw-x-out').textContent=x0.toFixed(2);
+    S('nw-1').textContent=fmt(xs[1]); S('nw-2').textContent=fmt(xs[2]); S('nw-3').textContent=fmt(xs[3]);
+    const msg=S('nw-msg');
+    const err=Math.abs(xs[3]-Math.SQRT2);
+    if(err<5e-4){msg.textContent='three passes in — matching √2 to 3+ decimal places';msg.style.color=GREEN;}
+    else{msg.textContent='closing in — error after 3 passes: '+fmt(err);msg.style.color=BLUE;}
+  }
+  S('nw-x').addEventListener('input',build); build();
+})();
+
+/* Example 2: the cubic, first two tangents */
+(function(){const g=new Graph('g-ex2',{xMin:-0.5,xMax:5.6,yMin:-14,yMax:26,xStep:1,yStep:10});
+  g.curve(f2,{stroke:BLUE,width:3.2});
+  const s1=newtonStep(g,f2,f2p,3.8);
+  const s2=newtonStep(g,f2,f2p,s1.x1);
+  const p0=g.point(3.8,f2(3.8),RED), p1=g.point(s1.x1,f2(s1.x1),RED);
+  const root=g.point(4.53284247,0,INK), rl=g.label(4.1,2.6,'4.5328',INK);
+  stageSync('e2-steps',[[s1.els[0],4],[s1.els[1],4],[p0,4],[s2.els[0],5],[s2.els[1],5],[p1,5],[root,6],[rl,6]]);
+})();
+
+/* failure demo: x^3 - 5x bouncing between 1 and -1 */
+(function(){const g=new Graph('g-fail',{xMin:-2.7,xMax:2.7,yMin:-8.5,yMax:8.5,xStep:1,yStep:4});
+  g.curve(ff,{stroke:BLUE,width:3.2});
+  g.line(x=>-2-2*x,{stroke:RED,width:2.2});
+  g.line(x=>2-2*x,{stroke:RED,width:2.2,dash:'6 4'});
+  g.point(1,-4,RED); g.point(-1,4,RED);
+  const s=Math.sqrt(5/3);
+  g.point(s,ff(s),GREY,4.5); g.point(-s,ff(-s),GREY,4.5);
+  g.label(1.12,-5.6,'(1, −4)',INK); g.label(-2.55,5,'(−1, 4)',INK);
+})();
+
+
+/* CAS walkthrough: light up each calculator line as its step is revealed */
+(function(){const box=document.getElementById('cas-steps');
+  if(!box) return;
+  const lines=[...document.querySelectorAll('.cline')];
+  function sync(){const n=box?(+box.dataset.shown||0):0;
+    lines.forEach(l=>{l.style.opacity=(+l.dataset.line<=n)?'1':'0.18';});}
+  (window.__partGraphs=window.__partGraphs||{});
+  (window.__partGraphs['cas-steps']=window.__partGraphs['cas-steps']||[]).push(sync);
+  sync();
+})();
+</script>
+<script src="../../assets/js/deck.js" defer></script>
+<script src="../../assets/js/teachtools.js" defer></script>
+</body>
+</html>

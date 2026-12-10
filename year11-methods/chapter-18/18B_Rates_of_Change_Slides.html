@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+    svg: { fontCache: 'global' },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] },
+    startup: { pageReady: () => MathJax.startup.defaultPageReady()
+      .then(() => window.dispatchEvent(new Event('resize'))) }
+  };
+</script>
+<script src="../../assets/vendor/mathjax/tex-svg.js" async></script>
+<title>18B — Rates of Change | Year 11 Mathematical Methods</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=Outfit:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/deck.css">
+<link rel="stylesheet" href="../../assets/css/workbook.css">
+<script src="../../assets/js/workbook.js"></script>
+<link rel="stylesheet" href="../../assets/css/teachtools.css">
+<link rel="stylesheet" href="../../assets/css/sitenav.css">
+<script src="../../assets/js/sitenav.js" defer></script>
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/icons/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<meta name="theme-color" content="#24576f">
+</head>
+<body class="deck-page theme-methods workbook wb-maths">
+<div class="progress"></div>
+<div class="lessontag">18B &middot; Rates of Change</div>
+<a class="homebtn" href="index.html" title="Chapter 18 home">&#8962; Chapter 18</a>
+<main class="deck">
+
+<!-- 1 TITLE -->
+<section class="slide title-slide" data-menu="Title">
+<div class="eyebrow">Year 11 Mathematical Methods · Ch 18 · <b>Applications of Differentiation</b></div>
+<h1>18B · Rates of change</h1>
+<div class="subtitle">The derivative measures <b>how fast things change</b> — volumes, populations, profits</div>
+<div class="eqrow">
+<div class="eqbox">\(\text{instantaneous rate }=\dfrac{\text{d}y}{\text{d}x}\)</div>
+<div class="eqbox">\(\text{average rate }=\dfrac{f(b)-f(a)}{b-a}\)</div>
+</div>
+<div class="graph-card half"><svg id="g-title" viewBox="0 0 720 300"></svg></div>
+<div class="head-meta">
+<span class="pill">📉 the sign gives the direction</span>
+<span class="pill">📏 units: <span class="m">y</span>-units per <span class="m">x</span>-unit</span>
+<span class="pill">⏱ 55 min lesson</span>
+<span class="pill">📚 Ex 18B #2–6</span>
+</div>
+<p class="start-hint">Press <span class="key">→</span> or <span class="key">space</span> to begin</p>
+</section>
+<!-- 2 GOALS + TEACHER -->
+<section class="slide" data-menu="Learning intentions">
+<div class="eyebrow">Today · Where we're headed</div>
+<h2>Learning intentions</h2>
+<div class="cols even">
+<div class="box example">
+<span class="lbl">Learning intention</span>
+<ul>
+<li>Distinguish the <b>average</b> rate of change (over an interval) from the <b>instantaneous</b> rate (at a point).</li>
+<li>Use the derivative to find and <b>interpret</b> rates in real contexts — with correct <b>units</b> and <b>direction</b>.</li>
+<li>Find when a rate is <b>zero</b>, and sketch the graph of a rate function.</li>
+</ul>
+</div>
+<div class="box example">
+<span class="lbl">Success criteria — I can…</span>
+<ul>
+<li>compute \(\dfrac{f(b)-f(a)}{b-a}\) and \(f'(a)\), and say which is which.</li>
+<li>differentiate a model, substitute a time, and answer in a sentence with units.</li>
+<li>solve \(\dfrac{\text{d}y}{\text{d}x}=0\) and sketch a rate graph (like \(V'(t)\)).</li>
+</ul>
+</div>
+</div>
+<details class="teacher">
+<summary>Teacher notes — 55-minute pacing</summary>
+<div class="inner-d">
+<ul>
+<li><b>Warm-up (5 min):</b> differentiate in <span class="m">t</span>, average rate from two values, evaluate \(f'(a)\), sign → direction.</li>
+<li><b>Big idea (6 min):</b> secant = average, tangent = instantaneous; sign and units.</li>
+<li><b>Example 1 (8 min):</b> average on [2, 3], then [2, 2+h], then \(f'(2)\) — the limit link.</li>
+<li><b>Words → maths (4 min):</b> the rate dictionary; every answer needs units + direction.</li>
+<li><b>Example 2 — balloon (8 min):</b> differentiate, substitute, interpret; validity of the model.</li>
+<li><b>Explorer (5 min):</b> flask filling — fastest flow mid-fill.</li>
+<li><b>Examples 3–4 (10 min):</b> population growth/decline; sketch the rate graph \(V'(t)\).</li>
+<li><b>CAS (3 min):</b> avgRC( ) and the derivative with the | bar. <b>Hinge</b>, then <b>Exercise 18B #2–6</b>.</li>
+</ul>
+</div>
+</details>
+</section>
+<!-- 3 WARM UP -->
+<section class="slide top" data-menu="Retrieval — the pieces a rate question needs">
+<div class="eyebrow">Warm-up · Do now</div>
+<h2>Retrieval — the pieces a rate question needs</h2>
+<div class="qgrid">
+<div class="qcard"><div class="q">W1. Differentiate \(P=5t^{2}-3t\) with respect to <span class="m">t</span>.</div>
+<button class="reveal-btn" data-ans="">Show answer</button><div class="a">\(\dfrac{\text{d}P}{\text{d}t}=10t-3\) — same power rule, different letters.</div></div>
+<div class="qcard"><div class="q">W2. \(f(1)=3\) and \(f(4)=15\). Find the <b>average</b> rate of change on \([1,4]\).</div>
+<button class="reveal-btn" data-ans="">Show answer</button><div class="a">\(\dfrac{15-3}{4-1}=\mathbf{4}\) — rise over run between the two points.</div></div>
+<div class="qcard"><div class="q">W3. For \(f(x)=x^{2}+2x\), find \(f'(x)\) and \(f'(2)\).</div>
+<button class="reveal-btn" data-ans="">Show answer</button><div class="a">\(f'(x)=2x+2\); \(f'(2)=\mathbf{6}\).</div></div>
+<div class="qcard"><div class="q">W4. At some instant \(\dfrac{\text{d}y}{\text{d}x}=-5\). Is <span class="m">y</span> increasing or decreasing there?</div>
+<button class="reveal-btn" data-ans="">Show answer</button><div class="a"><b>Decreasing</b> — a negative rate means <span class="m">y</span> falls as <span class="m">x</span> increases.</div></div>
+</div>
+</section>
+<!-- 3b CAS CHECK-IN -->
+<section class="slide top" data-menu="CAS skills · Five quick checks from 20A, 20B &amp; 18A">
+<div class="eyebrow">Warm-up · CAS checks · earlier lessons</div>
+<h2><span class="phase-tag cas">CAS skills</span> Five quick checks from 20A, 20B &amp; 18A</h2>
+<p class="lede">Predict each answer <b>by hand first</b>, then confirm on the TI-Nspire. Flag any mismatch — that’s where the learning is.</p>
+<div class="qgrid">
+<div class="qcard"><div class="q">1. (18A) Find the equation of the tangent to \(y=x^{2}\) at \(x=3\)</div>
+<button class="reveal-btn" data-ans="">Show answer</button><div class="a">Point \((3,9)\), gradient \(6\) → <b>\(y=6x-9\)</b></div></div>
+<div class="qcard"><div class="q">2. (18A) Find the gradient of the <b>normal</b> to \(y=x^{3}\) at \(x=1\)</div>
+<button class="reveal-btn" data-ans="">Show answer</button><div class="a">Tangent gradient \(3\) → normal gradient \(-\dfrac{\mathbf{1}}{\mathbf{3}}\)</div></div>
+<div class="qcard"><div class="q">3. (20A) Differentiate \(y=(3-x)^{6}\)</div>
+<button class="reveal-btn" data-ans="">Show answer</button><div class="a">\(\dfrac{\text{d}y}{\text{d}x}=6(3-x)^{5}\cdot (-1)=-\mathbf{6}(\mathbf{3}-x)^{\mathbf{5}}\)</div></div>
+<div class="qcard"><div class="q">4. (20B) Find the gradient of \(y=2\sqrt{}x+x\) at \(x=4\)</div>
+<button class="reveal-btn" data-ans="">Show answer</button><div class="a">\(\dfrac{\text{d}y}{\text{d}x}=\dfrac{1}{\sqrt{}x}+1\); at \(x=4\): \(\dfrac{1}{2}+1=\dfrac{\mathbf{3}}{\mathbf{2}}\)</div></div>
+<div class="qcard"><div class="q">5. (18A) Where is the tangent to \(y=x^{2}-2x\) horizontal?</div>
+<button class="reveal-btn" data-ans="">Show answer</button><div class="a">\(2x-2=0\to x=1\) → <b>\((1,-1)\)</b></div></div>
+</div>
+</section>
+<!-- 4 BIG IDEA -->
+<section class="slide" data-menu="Two rates: average and instantaneous">
+<div class="eyebrow">01 · The big idea</div>
+<h2>Two rates: <b>average</b> and <b>instantaneous</b></h2>
+<div class="cols">
+<div class="graph-card">
+<svg id="g-avg" viewBox="0 0 720 360"></svg>
+<div class="legend"><span><span class="pen accent"></span>\(y=f(x)\)</span><span><span class="pen grey"></span>secant — <b>average</b> rate on \([2,3]\)</span><span><span class="pen neg"></span>tangent — <b>instantaneous</b> rate at \(x=2\)</span></div>
+</div>
+<div>
+<div class="box defn"><span class="lbl">For a function with rule f(x)</span><p><b>Average</b> rate of change on \([a,b]\):  \(\dfrac{f(b)-f(a)}{b-a}\)  (the secant's gradient).<br/><b>Instantaneous</b> rate at \(x=a\):  \(f'(a)\)  (the tangent's gradient).</p></div>
+<div class="box flag"><span class="lbl">The sign gives the direction</span>
+<p>\(\dfrac{\text{d}y}{\text{d}x}&gt;0\) → <span class="m">y</span> is <b>increasing</b>;  \(\dfrac{\text{d}y}{\text{d}x}&lt;0\) → <span class="m">y</span> is <b>decreasing</b> (as <span class="m">x</span> increases).</p>
+</div>
+<div class="box key"><span class="lbl">Rates carry units</span><p>A rate is <b><span class="m">y</span>-units per <span class="m">x</span>-unit</b>: cm³ per second, people per year, dollars per item.</p></div>
+</div>
+</div>
+</section>
+<!-- 5 EXAMPLE 1 -->
+<section class="slide top" data-menu="I Do · Example 1">
+<div class="eyebrow">02 · Worked example · average vs instantaneous</div>
+<h2><span class="phase-tag ido">I Do</span> Example 1</h2>
+<p>For \(f(x)=x^{2}+2x\), find:</p>
+<ol type="a">
+<li>the average rate of change on \([2,3]\)</li>
+<li>the average rate of change on \([2,2+h]\)</li>
+<li>the instantaneous rate of change at \(x=2\)</li>
+</ol>
+<div class="cols">
+<div class="graph-card">
+<svg id="g-ex1" viewBox="0 0 720 360"></svg>
+<div class="legend"><span><span class="pen accent"></span>\(f(x)=x^{2}+2x\)</span><span><span class="pen grey"></span>secant (a)</span><span><span class="pen neg"></span>tangent (c, revealed)</span></div>
+</div>
+<div>
+<button class="reveal-btn" data-steps="e1-steps">Reveal next step →</button>
+<ul class="steps" id="e1-steps">
+<li data-part="a"><span class="stepno">a</span><b>Average on [2, 3]:</b> \(\begin{aligned}\text{average rate } &amp;= \dfrac{f(3)-f(2)}{3-2} \\ &amp;= \dfrac{15-8}{1} \\ &amp;= 7\end{aligned}\)</li>
+<li data-part="b"><span class="stepno">b</span><b>Average on [2, 2+h]:</b> \(\begin{aligned}\text{average rate } &amp;= \dfrac{(2+h)^{2}+2(2+h)-8}{h} \\ &amp;= \dfrac{6h+h^{2}}{h} \\ &amp;= 6+h\end{aligned}\)</li>
+<li data-part="b"><span class="stepno">→</span><b>Shrink the interval.</b> As \(h\to 0\), the secant becomes the tangent and \(6+h\to 6\).</li>
+<li class="ans" data-part="c"><span class="stepno">c</span><b>Instantaneous at \(x=2\):</b> \(f'(x)=2x+2\), so \(f'(2)=\mathbf{6}\) — matching part b's limit. ✓</li>
+</ul>
+</div>
+</div>
+</section>
+<!-- 6 DICTIONARY -->
+<section class="slide" data-menu="The rate dictionary">
+<div class="eyebrow">03 · Words → maths</div>
+<h2>The rate dictionary</h2>
+<p class="lede">Rate questions are word questions. Match each <b>phrase</b> to its maths before you differentiate.</p>
+<div class="param-grid">
+<div class="pcard c-blue"><div class="sym">"rate of change of V with respect to t"</div><p>The derivative <b>\(\dfrac{\text{d}V}{\text{d}t}\)</b>.</p></div>
+<div class="pcard c-red"><div class="sym">"rate of growth / rate of flow at t = 3"</div><p><b>Differentiate, then substitute</b> \(t=3\).</p></div>
+<div class="pcard c-amber"><div class="sym">"decreasing at 10 cm³/s"</div><p>Means \(\dfrac{\text{d}V}{\text{d}t}=-10\) — report the size <b>and</b> say "decreasing".</p></div>
+<div class="pcard c-green"><div class="sym">"when is the rate zero?"</div><p><b>Solve</b> \(\dfrac{\text{d}y}{\text{d}x}=0\) — the quantity is momentarily steady.</p></div>
+</div>
+<div class="box flag"><span class="lbl">Answer in a sentence</span><p>A full answer has a <b>number</b>, its <b>units</b>, and a <b>direction</b>: "the volume is decreasing at 10.2 cm³ per second".</p></div>
+</section>
+<!-- 7 EXAMPLE 2 balloon -->
+<section class="slide top" data-menu="I Do · Example 2">
+<div class="eyebrow">04 · Worked example · a real model</div>
+<h2><span class="phase-tag ido">I Do</span> Example 2</h2>
+<p>A leaking balloon has volume \(V=600-10t-\dfrac{1}{100}t^{2}\) cm³ after <span class="m">t</span> seconds (\(t&gt;0\)).</p>
+<ol type="a">
+<li>Find the rate of change of volume at \(t=10\) and \(t=20\)</li>
+<li>For how long could the model be valid?</li>
+</ol>
+<div class="cols">
+<div class="graph-card">
+<svg id="g-ex2" viewBox="0 0 720 340"></svg>
+<div class="legend"><span><span class="pen accent"></span>\(V(t)\)</span><span><span class="dot neg"></span>\(t=10,20\)</span><span><span class="dot"></span>\(V=0\) at \(t\approx 56.78\)</span></div>
+</div>
+<div>
+<button class="reveal-btn" data-steps="e2-steps">Reveal next step →</button>
+<ul class="steps" id="e2-steps">
+<li><span class="stepno">1</span><b>Differentiate:</b> \(\dfrac{\text{d}V}{\text{d}t}=-10-\dfrac{t}{50}\)  (cm³ per second).</li>
+<li><span class="stepno">2</span><b>At \(t=10\):</b> \(-10-\dfrac{1}{5}=-10.2\) → the volume is <b>decreasing at 10.2 cm³/s</b>.</li>
+<li><span class="stepno">3</span><b>At \(t=20\):</b> \(-10-\dfrac{2}{5}=-10.4\) → <b>decreasing at 10.4 cm³/s</b> (the leak speeds up).</li>
+<li class="ans"><span class="stepno">4</span><b>b. Valid while \(V\ge 0\).</b> Solving \(V=0\) (quadratic formula, positive root) gives \(t\approx 56.78\) — the model suits \(\mathbf{0}&lt;t&lt;\mathbf{56.78}\) s.</li>
+</ul>
+<div class="box flag"><span class="lbl">Sense-check the model</span><p>A volume can't be negative — real models come with a <b>domain</b>. Always ask where the rule stops making sense.</p></div>
+</div>
+</div>
+</section>
+<!-- 8 EXPLORER -->
+<section class="slide" data-menu="Filling a flask — watch the rate change">
+<div class="eyebrow">05 · Explore</div>
+<h2>🔎 Filling a flask — watch the rate change</h2>
+<p class="lede">Water pours into a flask: \(V(t)=10t^{2}-\dfrac{t^{3}}{3}\) mL, \(0\le t\le 20\) s. Drag <span class="m">t</span> — the tangent's slope <i>is</i> the flow rate.</p>
+<div class="cols">
+<div class="graph-card">
+<svg id="g-explore" viewBox="0 0 720 380"></svg>
+<div class="legend"><span><span class="pen accent"></span>\(V(t)\)</span><span><span class="pen neg"></span>tangent at <span class="m">t</span></span></div>
+</div>
+<div>
+<div class="ctrl">
+<label>time <span class="m">t</span> (s) <output id="fx-t-out">4.0</output></label>
+<input aria-label="time t" id="fx-t" max="20" min="0" step="0.5" type="range" value="4"/>
+<table class="tbl">
+<tr><td>volume \(V(t)\)</td><td id="fx-v">—</td></tr>
+<tr><td>flow rate \(V'(t)=20t-t^{2}\)</td><td id="fx-r">—</td></tr>
+</table>
+<p id="fx-msg">—</p>
+<p>The flow is <b>fastest at \(t=10\)</b> (100 mL/s) and returns to 0 at \(t=20\).</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 9 EXAMPLE 3 population -->
+<section class="slide top" data-menu="We Do · Example 3">
+<div class="eyebrow">06 · Your turn · growth and decline</div>
+<h2><span class="phase-tag wedo">We Do</span> Example 3</h2>
+<p>A new estate's population is \(P=100(4+2t-\dfrac{1}{2}t^{2})\) people, <span class="m">t</span> years after opening. Find the rate of change of <span class="m">P</span> after 1, 2 and 3 years, and interpret each.</p>
+<div class="cols">
+<div class="graph-card">
+<svg id="g-ex3" viewBox="0 0 720 340"></svg>
+<div class="legend"><span><span class="pen accent"></span>\(P(t)\)</span><span><span class="pen neg"></span>tangents at \(t=1,2,3\) (revealed)</span></div>
+</div>
+<div>
+<button class="reveal-btn" data-steps="e3-steps">Reveal next step →</button>
+<ul class="steps" id="e3-steps">
+<li><span class="stepno">1</span><b>Expand &amp; differentiate:</b> \(P=400+200t-50t^{2}\), so \(\dfrac{\text{d}P}{\text{d}t}=200-100t\).</li>
+<li><span class="stepno">2</span><b>\(t=1\):</b> \(200-100=100\) → growing at <b>100 people per year</b>.</li>
+<li><span class="stepno">3</span><b>\(t=2\):</b> \(0\) → momentarily <b>steady</b> — the population peaks (600 people).</li>
+<li class="ans"><span class="stepno">4</span><b>\(t=3\):</b> \(-100\) → <b>shrinking at 100 people per year</b>. Same size of rate, opposite direction.</li>
+</ul>
+<div class="box key"><span class="lbl">Exactly the Q4 routine</span><p>Differentiate → substitute each time → interpret with units and direction.</p></div>
+</div>
+</div>
+</section>
+<!-- 10 EXAMPLE 4 rate graph -->
+<section class="slide top" data-menu="We Do · Example 4">
+<div class="eyebrow">07 · Your turn · sketch the rate</div>
+<h2><span class="phase-tag wedo">We Do</span> Example 4</h2>
+<p>For the flask \(V(t)=10t^{2}-\dfrac{t^{3}}{3}\), \(0\le t\le 20\): find the rate of flow \(V'(t)\) and <b>sketch its graph</b>.</p>
+<div class="cols">
+<div class="graph-card">
+<svg id="g-ex4" viewBox="0 0 720 340"></svg>
+<div class="legend"><span><span class="pen neg"></span>\(V'(t)=20t-t^{2}\) (revealed)</span><span><span class="dot"></span>zeros &amp; maximum</span></div>
+</div>
+<div>
+<button class="reveal-btn" data-steps="e4-steps">Reveal next step →</button>
+<ul class="steps" id="e4-steps">
+<li><span class="stepno">1</span><b>Differentiate:</b> \(\begin{aligned}V'(t) &amp;= 20t-t^{2} \\ &amp;= t(20-t)(\text{mL}/\text{s})\end{aligned}\)</li>
+<li><span class="stepno">2</span><b>Zeros:</b> \(t=0\) and \(t=20\) — the flow starts and finishes at 0 mL/s.</li>
+<li><span class="stepno">3</span><b>Peak:</b> the vertex sits midway, \(t=10\): \(\begin{aligned}V'(10) &amp;= 200-100 \\ &amp;= 100\text{ mL}/\text{s}\end{aligned}\) — the fastest flow.</li>
+<li class="ans"><span class="stepno">4</span><b>Sketch:</b> an inverted parabola through \((0,0)\), \((10,100)\), \((20,0)\) — now revealed. (This is Q5c's skill.)</li>
+</ul>
+<div class="box flag"><span class="lbl">Two different graphs</span><p>\(V\) rises the whole time — but its <b>rate</b> \(V'\) rises then falls. Height of \(V'\) = slope of \(V\) (17D).</p></div>
+</div>
+</div>
+</section>
+<!-- 11 CAS -->
+<!-- EXAM STYLE (VCAA shape) -->
+<section class="slide top" data-menu="We Do · Example 5 — the VCAA exam shape (4 marks)">
+<div class="eyebrow">08 · Exam style · tech free</div>
+<h2><span class="phase-tag wedo">We Do</span> Example 5<span>— the VCAA exam shape (4 marks)</span></h2>
+<p>Water is pumped into a tank. The volume, in litres, after \(t\) minutes is given by \(V(t)=2t^{2}+5t\), \(0\le t\le 10\).<br/><b>a</b> Find the rate at which the volume is increasing when \(t=3\).  <b>b</b> Find the <b>average</b> rate of increase over the first 3 minutes.<br/><b>c</b> Find the time at which the volume is increasing at 25 litres per minute.</p>
+<div class="cols">
+<div>
+<button class="reveal-btn" data-steps="evc-steps">Reveal next step →</button>
+<ul class="steps" id="evc-steps">
+<li data-part="a"><span class="stepno">a</span><b>“Rate at an instant” means differentiate.</b> \(V'(t)=4t+5V'(3)=12+5=17\)</li>
+<li class="ans" data-part="a"><span class="stepno">✓</span>The volume is increasing at <b>17 litres per minute</b>. Always give the <b>units</b> — a bare 17 does not earn the mark.</li>
+<li data-part="b"><span class="stepno">b</span><b>“Average rate” means rise over run, not a derivative.</b> \(V(3)=18+15=33V(0)=0\text{average }=\dfrac{33-0}{3-0}=11\)</li>
+<li class="ans" data-part="b"><span class="stepno">✓</span><b>11 litres per minute</b> — less than the instantaneous rate at \(t=3\), because the tank is filling faster and faster.</li>
+<li class="ans" data-part="c"><span class="stepno">c</span><b>Set the derivative equal to the given rate.</b> \(4t+5=254t=20t=5\) At \(t=5\) minutes, which is inside the domain \(0\le t\le 10\) — always check.</li>
+</ul>
+</div>
+<div>
+<div class="box key"><span class="lbl">Where the marks fall</span><ul><li><b>a (2 marks):</b> 1 for the derivative, 1 for the value <b>with units</b>.</li><li><b>b (1 mark):</b> the value with units.</li><li><b>c (1 mark):</b> the time, checked against the domain.</li></ul></div>
+<div class="box flag"><span class="lbl">Two different words</span><p><b>Average</b> rate over an interval = \(\dfrac{\text{change in }V}{\text{change in }t}\). <b>Instantaneous</b> rate at a moment = \(V'(t)\). Reading the wrong one is the most common error in this topic — underline the word before you start.</p><p>Modelled on VCAA 2026 NHT Exam 2 (27 May 2026), Section B Q1e (2 marks), where a quantity is given by its rate of change in context and must be recovered and interpreted.</p></div>
+</div>
+</div>
+</section>
+<section class="slide" data-menu="CAS skills · avgRC( ) and the derivative with |">
+<div class="eyebrow">09 · Using the TI-Nspire CX II CAS</div>
+<h2><span class="phase-tag cas">CAS skills</span> avgRC( ) and the derivative with |</h2>
+<div class="box cas"><span class="lbl">CAS</span>The CAS has a built-in <b>average rate</b> command, and the derivative template plus the <b>|</b> bar evaluates a rate at any time.</div>
+<div class="cols even">
+<div>
+<div class="calc">
+<div class="calc-bar">1.1  ▸  <b>RAD</b>  ·  CAS</div>
+<div class="calc-in">avgRC(x²+2x, x=2, 1)</div>
+<div class="calc-out">7</div>
+<div class="calc-in">avgRC(x²+2x, x=2, h)</div>
+<div class="calc-out">h+6</div>
+<div class="calc-in">d/dt(v(t)) | t=10</div>
+<div class="calc-out">−10.2</div>
+</div>
+<p>Screens match Examples 1 and 2.</p>
+</div>
+<div>
+<div class="box key"><span class="lbl">Step by step</span>
+<ul>
+<li><b>Average rate:</b> catalog (<span class="key">k</span> 1 A) ▸ <b>avgRC(</b>expression, \(x=\) start, step<b>)</b>.</li>
+<li><b>Instantaneous:</b> define \(\text{v}(t)\), then <span class="key">menu</span> ▸ Calculus ▸ <b>Derivative</b> and evaluate with the <b>|</b> bar (<span class="key">ctrl</span> <span class="key">=</span>), e.g. \(\mid t=10\).</li>
+<li><b>Model validity:</b> \(\text{solve}(\text{v}(t)&gt;0,t)\mid t&gt;0\).</li>
+</ul>
+<span class="syn">avgRC(<i>expression</i>, x = <i>start</i>, <i>step</i>)</span>
+<span class="syn">d/dx(<i>function</i>) | x = <i>value</i></span>
+<p><b>Example 1 on CAS:</b></p>
+<span class="syn">avgRC(x^2 + 2x, x = 2, 1)</span>
+<span class="syn">d/dx(x^2 + 2x) | x = 2</span>
+<p>give the <b>average</b> rate 7 on [2, 3] and the <b>instantaneous</b> rate 6 at x = 2.</p>
+</div>
+<div class="box flag"><span class="lbl">Show your working</span><p>In tests, show the <b>derivative</b>, the <b>substitution</b>, and a <b>sentence with units</b>. CAS confirms the number only.</p></div>
+</div>
+</div>
+</section>
+<!-- 12 SUMMARY -->
+<section class="slide" data-menu="Rates of change — what to remember">
+<div class="eyebrow">10 · Summary 18B</div>
+<h2>Rates of change — what to remember</h2>
+<div class="cols even">
+<div class="box example"><span class="lbl">The two rates</span>
+<ul>
+<li><b>Average</b> on \([a,b]\): \(\dfrac{f(b)-f(a)}{b-a}\) — secant gradient.</li>
+<li><b>Instantaneous</b> at \(x=a\): \(f'(a)\) — tangent gradient.</li>
+</ul>
+</div>
+<div class="box key"><span class="lbl">The routine</span>
+<ul>
+<li><b>Differentiate</b> the model (any letters).</li>
+<li><b>Substitute</b> the time / value asked for.</li>
+<li><b>Interpret</b>: number + units + direction, in a sentence.</li>
+<li>"Rate is zero" → solve \(\dfrac{\text{d}y}{\text{d}x}=0\); sketching a rate? It's the graph of the <b>derivative</b>.</li>
+</ul>
+</div>
+</div>
+<div class="box flag"><span class="lbl">The #1 trap</span><p>Mixing up the two rates — the <b>average</b> needs two points (an interval); the <b>instantaneous</b> is the derivative at one point. And a bare number isn't an answer: give <b>units</b> and a <b>direction</b>.</p></div>
+</section>
+<!-- 13 HINGE -->
+<section class="slide top" data-menu="Check · Hinge question — everyone shows an answer">
+<div class="eyebrow">Check · <b>Mini-whiteboards</b></div>
+<h2><span class="phase-tag wedo">Check</span> Hinge question — everyone shows an answer</h2>
+<div class="box try"><span class="lbl">Whiteboards</span>On your whiteboard write <b>A</b>, <b>B</b>, <b>C</b> or <b>D</b>. On the count of three, <b>hold it up</b> — everyone answers at once.</div>
+<div class="qcard">
+<div class="q">A tank holds \(V=2t^{2}\) litres after <span class="m">t</span> minutes. The <b>rate of change</b> of volume at \(t=3\) is:</div>
+<div class="opts mc">
+<div class="opt"><b>A</b><span>18 L/min</span></div>
+<div class="opt"><b>B</b><span>6 L/min</span></div>
+<div class="opt"><b>C</b><span>12 L/min</span></div>
+<div class="opt"><b>D</b><span>4 L/min</span></div>
+</div>
+<button class="reveal-btn" data-ans="">Show answer</button>
+<div class="a"><b>Answer: C — 12 L/min.</b> \(\dfrac{\text{d}V}{\text{d}t}=4t\), so at \(t=3\) the rate is \(12\). <b>A</b> computed the <i>amount</i> \(V(3)=18\), not the rate; <b>B</b> gave the <i>average</i> rate over \([0,3]\) (18 ÷ 3); <b>D</b> found \(4t\) but forgot to substitute \(t=3\).</div>
+</div>
+</section>
+<!-- 14 INDEPENDENT -->
+<section class="slide" data-menu="You Do · Exercise 18B">
+<div class="eyebrow">11 · Independent practice</div>
+<h2><span class="phase-tag youdo">You Do</span> Exercise 18B</h2>
+<div class="cols even">
+<div class="box example"><span class="lbl">Set work</span>
+<p><b>Exercise 18B</b> — Q2–6</p>
+<p><b>Required (minimum):</b> Q2, 4, 5. Every answer: differentiate → substitute → a sentence with <b>units</b> and a <b>direction</b>.</p>
+</div>
+<div class="box example"><span class="lbl">What each builds</span>
+<ul>
+<li><b>Q2</b> company assets — rate of growth, evaluate, and <b>when the rate is zero</b> (like Examples 2–3).</li>
+<li><b>Q3</b> revenue \(R(P)\) — the meaning of \(\dfrac{\text{d}R}{\text{d}P}\), and when revenue is <b>rising</b> (sign).</li>
+<li><b>Q4</b> housing-estate population — exactly Example 3's routine.</li>
+<li><b>Q5</b> the flask — volume, rate of flow, and <b>sketch \(V'(t)\)</b> (Example 4).</li>
+<li><b>Q6</b> oil slick — area and rate after 1 hour.</li>
+</ul>
+</div>
+</div>
+<div class="box flag"><span class="lbl">Quick reference</span><div class="head-meta"><span class="pill">average \(=\dfrac{f(b)-f(a)}{b-a}\)</span> <span class="pill">instantaneous \(=f'(a)\)</span> <span class="pill">sign → direction</span> <span class="pill">units = <span class="m">y</span>-units per <span class="m">x</span>-unit</span> <span class="pill">rate zero → solve \(f'=0\).</span></div></div>
+</section>
+<!-- 15 EXIT -->
+<section class="slide exit-slide" data-menu="Exit ticket">
+<div class="exit-wrap">
+<h2>🎟 Exit ticket (optional)</h2>
+<p class="lede">Last 5 minutes, or next lesson's warm-up.</p>
+<ol>
+<li>Find the <b>average</b> rate of change of \(f(x)=x^{2}\) on \([1,3]\).</li>
+<li>Find the <b>instantaneous</b> rate of change of \(y=t^{3}\) at \(t=2\).</li>
+<li>A town's population satisfies \(P'(5)=-40\). Say what this means in words.</li>
+<li>When is the rate of change of \(y=6t-t^{2}\) equal to zero?</li>
+</ol>
+<p class="note">Key: 1) \((9-1)/(3-1)=4\)   2) \(3t^{2}\to 12\)   3) five years in, the population is <b>decreasing at 40 people per year</b>   4) \(6-2t=0\Rightarrow t=3\).   Next: 18C — stationary points.</p>
+</div>
+</section>
+
+</main>
+
+<div class="keyhint"><span class="key">&rarr;</span> reveals then advances &middot; <span class="key">&larr;</span> back &middot; <span class="key">M</span> slide menu &middot; <span class="key">F</span> fullscreen &middot; tools on the right edge</div>
+<div class="chrome">
+  <button class="navbtn" data-nav="prev" aria-label="Previous slide">&larr;</button>
+  <span class="counter">1 / 17</span>
+  <button class="navbtn" data-nav="next" aria-label="Next slide">&rarr;</button>
+  <button class="navbtn menubtn" aria-label="Slide menu">&#9776;</button>
+</div>
+<div class="slidemenu" hidden>
+  <button class="menuclose" aria-label="Close menu">&times;</button>
+  <h2>18B · Rates of Change &mdash; slide overview</h2>
+  <div class="menugrid"></div>
+</div>
+
+<script src="../../assets/js/graphlib.js"></script>
+<script>
+/* ===== this lesson's graphs ===== */
+/* models */
+const balloon=t=>600-10*t-t*t/100;          // Example 2
+const fEx1=x=>x*x+2*x;                       // Example 1
+const flask=t=>10*t*t-t*t*t/3;               // Explorer / Example 4
+const flaskR=t=>20*t-t*t;
+const popn=t=>400+200*t-50*t*t;              // Example 3
+const popnR=t=>200-100*t;
+
+/* title: balloon volume, animated, with a falling tangent at t=20 */
+(function(){const g=new Graph('g-title',{xMin:0,xMax:60,yMin:0,yMax:660,xStep:10,yStep:200,noXLabels:true,noYLabels:true});
+  const a=20, m=-10-a/50;
+  g.line(t=>m*(t-a)+balloon(a),{stroke:GREY,width:2,dash:'6 5'});
+  const p=g.curve(balloon,{stroke:BLUE,width:4});p.setAttribute('pathLength','1');p.classList.add('wave');
+  g.point(a,balloon(a),RED);
+})();
+
+/* big idea: secant on [2,3] + tangent at 2 for f(x)=x^2+2x */
+(function(){const g=new Graph('g-avg',{xMin:-0.5,xMax:4,yMin:-3,yMax:26,xStep:1,yStep:5});
+  g.line(x=>7*(x-2)+8,{stroke:GREY,width:2.2,dash:'6 5'});
+  g.line(x=>6*(x-2)+8,{stroke:RED,width:2.4});
+  g.curve(fEx1,{stroke:BLUE,width:3.4});
+  g.point(2,8,INK); g.point(3,15,GREY);
+  g.label(2.1,8-1.8,'(2, 8)',INK); g.label(3.1,15-1.6,'(3, 15)',INK);
+})();
+
+/* Example 1: staged — secant appears at step a, tangent at the final step */
+(function(){const g=new Graph('g-ex1',{xMin:-0.5,xMax:4,yMin:-3,yMax:26,xStep:1,yStep:5});
+  g.curve(fEx1,{stroke:BLUE,width:3.4});
+  const sec=g.line(x=>7*(x-2)+8,{stroke:GREY,width:2.2,dash:'6 5'});
+  const p1=g.point(2,8,INK), p2=g.point(3,15,GREY);
+  const tan=g.line(x=>6*(x-2)+8,{stroke:RED,width:2.4});
+  stageSync('e1-steps',[[sec,1],[p1,1],[p2,1],[tan,4]]);
+})();
+
+/* Example 2: balloon with staged dots + the V=0 root */
+(function(){const g=new Graph('g-ex2',{xMin:0,xMax:62,yMin:-40,yMax:660,xStep:10,yStep:200});
+  g.curve(balloon,{stroke:BLUE,width:3.4});
+  const d1=g.point(10,balloon(10),RED), d2=g.point(20,balloon(20),RED);
+  const tz=56.78;
+  const d3=g.point(tz,0,INK);
+  const lz=g.label(tz-9,40,'t ≈ 56.78',INK);
+  stageSync('e2-steps',[[d1,2],[d2,3],[d3,4],[lz,4]]);
+})();
+
+/* Explorer: flask fill with live tangent */
+(function(){
+  const S=id=>document.getElementById(id);
+  const svg=document.getElementById('g-explore');
+  function build(){
+    svg.innerHTML='';
+    const t0=+S('fx-t').value;
+    const g=new Graph('g-explore',{xMin:0,xMax:21,yMin:0,yMax:1450,xStep:5,yStep:500});
+    g.curve(flask,{stroke:BLUE,width:3.2});
+    const m=flaskR(t0);
+    g.line(t=>m*(t-t0)+flask(t0),{stroke:RED,width:2.4});
+    g.point(t0,flask(t0),RED);
+    S('fx-t-out').textContent=t0.toFixed(1);
+    S('fx-v').textContent=fmt(flask(t0))+' mL';
+    S('fx-r').textContent=fmt(m)+' mL/s';
+    const msg=S('fx-msg');
+    if(t0<9.5){msg.textContent='flow still speeding up';msg.style.color=BLUE;}
+    else if(t0<=10.5){msg.textContent='fastest flow — 100 mL/s';msg.style.color='var(--pos)';}
+    else{msg.textContent='flow slowing down';msg.style.color=RED;}
+  }
+  S('fx-t').addEventListener('input',build); build();
+})();
+
+/* Example 3: population with staged tangent segments at t = 1, 2, 3 */
+(function(){const g=new Graph('g-ex3',{xMin:0,xMax:5.4,yMin:0,yMax:680,xStep:1,yStep:200});
+  g.curve(popn,{stroke:BLUE,width:3.4});
+  function tanSeg(t0,half){const m=popnR(t0);return g.seg(t0-half,popn(t0)-m*half,t0+half,popn(t0)+m*half,{stroke:RED,width:2.4});}
+  const s1=tanSeg(1,0.55), s2=tanSeg(2,0.55), s3=tanSeg(3,0.55);
+  const q1=g.point(1,popn(1),RED), q2=g.point(2,popn(2),RED), q3=g.point(3,popn(3),RED);
+  stageSync('e3-steps',[[s1,2],[q1,2],[s2,3],[q2,3],[s3,4],[q3,4]]);
+})();
+
+/* Example 4: rate graph revealed in stages */
+(function(){const g=new Graph('g-ex4',{xMin:-0.5,xMax:21.5,yMin:-12,yMax:118,xStep:5,yStep:25});
+  const z1=g.point(0,0,INK), z2=g.point(20,0,INK);
+  const vx=g.point(10,100,RED);
+  const lv=g.label(10.4,104,'(10, 100)',INK);
+  const cur=g.curve(flaskR,{stroke:RED,width:3.2});  /* clip rect trims outside [0,20] */
+  stageSync('e4-steps',[[z1,2],[z2,2],[vx,3],[lv,3],[cur,4]]);
+})();
+</script>
+<script src="../../assets/js/deck.js" defer></script>
+<script src="../../assets/js/teachtools.js" defer></script>
+</body>
+</html>

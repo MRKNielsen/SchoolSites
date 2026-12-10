@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+    svg: { fontCache: 'global' },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] },
+    startup: { pageReady: () => MathJax.startup.defaultPageReady()
+      .then(() => window.dispatchEvent(new Event('resize'))) }
+  };
+</script>
+<script src="../../assets/vendor/mathjax/tex-svg.js" async></script>
+<title>20A — The Chain Rule | Year 11 Mathematical Methods</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=Outfit:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/deck.css">
+<link rel="stylesheet" href="../../assets/css/workbook.css">
+<script src="../../assets/js/workbook.js"></script>
+<link rel="stylesheet" href="../../assets/css/teachtools.css">
+<link rel="stylesheet" href="../../assets/css/sitenav.css">
+<script src="../../assets/js/sitenav.js" defer></script>
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/icons/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<meta name="theme-color" content="#24576f">
+</head>
+<body class="deck-page theme-methods workbook wb-maths">
+<div class="progress"></div>
+<div class="lessontag">20A &middot; The Chain Rule</div>
+<a class="homebtn" href="index.html" title="Chapter 20 home">&#8962; Chapter 20</a>
+<main class="deck">
+
+<!-- 1 TITLE -->
+<section class="slide title-slide" data-menu="Title">
+<div class="eyebrow">Year 11 Mathematical Methods · Ch 20 · <b>Further Calculus</b></div>
+<h1>20A · The chain rule</h1>
+<div class="subtitle">Differentiate a <b>function of a function</b> — like \((x^{3}+1)^{30}\) — without expanding</div>
+<div class="title-eq">\(\dfrac{\text{d}y}{\text{d}x}=\dfrac{\text{d}y}{\text{d}u}\cdot \dfrac{\text{d}u}{\text{d}x}\)</div>
+<div>Throughout these slides, a dot \(\cdot\) means <b>multiply</b> — for example \(\dfrac{\text{d}y}{\text{d}u}\cdot \dfrac{\text{d}u}{\text{d}x}\).</div>
+<div class="graph-card half"><svg id="g-title" viewBox="0 0 720 250"></svg></div>
+<div class="head-meta">
+<span class="pill">🔗 chain: \(x\to u\to y\)</span>
+<span class="pill">✏️ outside times inside</span>
+<span class="pill">📈 gradients multiply</span>
+<span class="pill">📚 Ex 20A</span>
+</div>
+<p class="start-hint">Press <span class="key">→</span> or <span class="key">space</span> to begin</p>
+</section>
+<!-- 2 GOALS + TEACHER -->
+<section class="slide" data-menu="Learning intentions">
+<div class="eyebrow">Today · Where we're headed</div>
+<h2>Learning intentions</h2>
+<div class="cols even">
+<div class="box example">
+<span class="lbl">Learning intention</span>
+<ul>
+<li>Recognise a <b>composite</b> function and split it into an inner \(u\) and an outer \(y\).</li>
+<li>Use the <b>chain rule</b> \(\dfrac{\text{d}y}{\text{d}x}=\dfrac{\text{d}y}{\text{d}u}\cdot \dfrac{\text{d}u}{\text{d}x}\) to differentiate it.</li>
+<li>Apply it to powers of a polynomial and to finding <b>gradients at a point</b>.</li>
+</ul>
+</div>
+<div class="box example">
+<span class="lbl">Success criteria — I can…</span>
+<ul>
+<li>choose \(u\), find \(\dfrac{\text{d}u}{\text{d}x}\) and \(\dfrac{\text{d}y}{\text{d}u}\), and multiply.</li>
+<li>differentiate a <b>fractional power</b> such as \((5x-2)^{3/2}\) or \(\sqrt{}(4x^{2}+9)\) using the same routine.</li>
+<li>differentiate \((\ldots )^{n}\) as \(n(\ldots )^{n-1}\cdot (\text{derivative of inside})\).</li>
+<li>evaluate the derivative to get a gradient at a given point.</li>
+</ul>
+</div>
+</div>
+<details class="teacher">
+<summary>Teacher notes — 55-minute pacing</summary>
+<div class="inner-d">
+<ul>
+<li><b>Warm-up (5 min):</b> power rule, identify the “inside” function, why expanding \((x^{3}+1)^{30}\) is hopeless.</li>
+<li><b>Big idea (6 min):</b> the chain \(x\to u\to y\); gradients multiply.</li>
+<li><b>Method — Example 1 (7 min):</b> \((3x+4)^{20}\); set \(u\), differentiate, multiply.</li>
+<li><b>Explorer (5 min):</b> watch \(\dfrac{\text{d}y}{\text{d}u}\cdot \dfrac{\text{d}u}{\text{d}x}\) equal the tangent gradient.</li>
+<li><b>Examples 2–4 (15 min):</b> negative power, then a fractional power (I Do, then We Do), and a <b>gradient at a point</b> (Example 5).</li>
+<li><b>Function notation (5 min):</b> \((f\circ g)'=f'(g(x))g'(x)\). <b>Hinge</b>, then <b>Exercise 20A</b>.</li>
+</ul>
+</div>
+</details>
+</section>
+<!-- 3 WARM UP -->
+<section class="slide top" data-menu="Retrieval — power rule &amp; spotting the inside">
+<div class="eyebrow">Warm-up · Do now</div>
+<h2>Retrieval — power rule &amp; spotting the inside</h2>
+<p class="lede">The chain rule builds on the power rule. First, warm up differentiating and spotting the inner function.</p>
+<div class="qgrid">
+<div class="qcard"><div class="q">W1. Differentiate \(u^{20}\) with respect to \(u\).</div>
+<button class="reveal-btn" data-ans="">Show answer</button><div class="a">\(20u^{19}\).</div></div>
+<div class="qcard"><div class="q">W2. In \((x^{3}+1)^{2}\), what is the “inside” function?</div>
+<button class="reveal-btn" data-ans="">Show answer</button><div class="a">\(u=x^{3}+1\) — the bit inside the bracket.</div></div>
+<div class="qcard"><div class="q">W3. Differentiate \(x^{3}+1\).</div>
+<button class="reveal-btn" data-ans="">Show answer</button><div class="a">\(3x^{2}\).</div></div>
+<div class="qcard"><div class="q">W4. Would you want to expand \((x^{3}+1)^{30}\) to differentiate it?</div>
+<button class="reveal-btn" data-ans="">Show answer</button><div class="a"><b>No!</b> — that's 31 terms. The chain rule avoids all of it.</div></div>
+</div>
+</section>
+<!-- 3b CAS CHECK-IN -->
+<section class="slide top" data-menu="CAS skills · Five quick checks from 17D, 17F &amp; 17G">
+<div class="eyebrow">Warm-up · CAS checks · earlier lessons</div>
+<h2><span class="phase-tag cas">CAS skills</span> Five quick checks from 17D, 17F &amp; 17G</h2>
+<p class="lede">Predict each answer <b>by hand first</b>, then confirm on the TI-Nspire. Flag any mismatch — that’s where the learning is.</p>
+<div class="qgrid">
+<div class="qcard"><div class="q">1. (17D) For \(f(x)=x^{3}-12x\), state where \(f\) is <b>increasing</b>.</div>
+<button class="reveal-btn" data-ans="">Show answer</button><div class="a">\(f'(x)=3x^{2}-12&gt;0\) → \(x&lt;-\mathbf{2}\) or \(x&gt;\mathbf{2}\)</div></div>
+<div class="qcard"><div class="q">2. (17F) Evaluate \(\text{lim}_{x\to 3}\dfrac{x^{2}-x-6}{x-3}\)</div>
+<button class="reveal-btn" data-ans="">Show answer</button><div class="a">Factorise and cancel: \((x+2)\to \mathbf{5}\)</div></div>
+<div class="qcard"><div class="q">3. (17G) Is \(f(x)=\mid x\mid\) differentiable at \(x=0\)?</div>
+<button class="reveal-btn" data-ans="">Show answer</button><div class="a"><b>No</b> — a corner. The gradient jumps from \(-1\) to \(1\), so the first-principles limit doesn’t exist.</div></div>
+<div class="qcard"><div class="q">4. (17D) Find the stationary points of \(y=x^{3}-3x^{2}\)</div>
+<button class="reveal-btn" data-ans="">Show answer</button><div class="a">\(3x^{2}-6x=3x(x-2)=0\) → <b>\((0,0)\)</b> and <b>\((2,-4)\)</b></div></div>
+<div class="qcard"><div class="q">5. (17F) Is \(f(x)=\dfrac{x^{2}-4}{x+2}\) defined at \(x=-2\)? What is the limit?</div>
+<button class="reveal-btn" data-ans="">Show answer</button><div class="a"><b>Not defined</b> (a hole), but \(\text{lim}_{x\to -2}f(x)=-\mathbf{4}\)</div></div>
+</div>
+</section>
+<!-- 4 BIG IDEA -->
+<section class="slide" data-menu="Chain two functions:">
+<div class="eyebrow">01 · The big idea</div>
+<h2>Chain two functions: \(x\to u\to y\)</h2>
+<div class="box defn">
+<span class="lbl">Split the composite</span>
+<p>For \(y=(x^{3}+1)^{2}\), let the inside be \(u=x^{3}+1\), so \(y=u^{2}\). Now each piece is easy to differentiate.</p><p>This is exactly how we differentiate a <b>composite function</b> \(f(g(x))\) — an outer function applied to an inner one.</p>
+</div>
+<div class="ansflex">
+<div><div>x</div><div>start</div></div>
+<div class="ansflex"><div>u = x³+1</div><div>→</div><div>rate \(\dfrac{\text{d}u}{\text{d}x}\)</div></div>
+<div><div>u</div><div>the inside</div></div>
+<div class="ansflex"><div>y = u²</div><div>→</div><div>rate \(\dfrac{\text{d}y}{\text{d}u}\)</div></div>
+<div><div>y</div><div>the outside</div></div>
+</div>
+<div class="box flag"><span class="lbl">Gradients multiply</span><p>The rate of \(y\) against \(x\) is the two rates <b>multiplied</b>: \(\dfrac{\text{d}y}{\text{d}x}=\dfrac{\text{d}y}{\text{d}u}\cdot \dfrac{\text{d}u}{\text{d}x}\). (Think: "<span class="m">u</span> changes 12 times as fast as <span class="m">x</span>, and <span class="m">y</span> changes 18 times as fast as <span class="m">u</span>, so <span class="m">y</span> changes 216 times as fast as <span class="m">x</span>.")</p></div>
+</section>
+<!-- 5 THE METHOD (Example 1) -->
+<section class="slide top" data-menu="I Do · Example 1">
+<div class="eyebrow">02 · Worked example 1</div>
+<h2><span class="phase-tag ido">I Do</span> Example 1</h2>
+<p>Differentiate \(y=(3x+4)^{20}\)</p>
+<div class="cols">
+<div>
+<div class="box key"><span class="lbl">The routine</span>
+<ul>
+<li><b>Let</b> \(u=\) the inside; write \(y\) in terms of \(u\).</li>
+<li><b>Differentiate</b> both: \(\dfrac{\text{d}u}{\text{d}x}\) and \(\dfrac{\text{d}y}{\text{d}u}\).</li>
+<li><b>Multiply</b>, then write back in terms of \(x\).</li>
+</ul>
+</div>
+<div class="box cas"><span class="lbl">CAS</span>Shortcut once you're fluent: <b>differentiate the outside, keep the inside, · derivative of the inside</b>.</div>
+</div>
+<div>
+<button class="reveal-btn" data-steps="e1-steps">Reveal next step →</button>
+<ul class="steps" id="e1-steps">
+<li><span class="stepno">1</span><b>Let</b> \(u=3x+4\), so \(y=u^{20}\).</li>
+<li><span class="stepno">2</span><b>Differentiate each:</b> \(\dfrac{\text{d}u}{\text{d}x}=3\),  \(\dfrac{\text{d}y}{\text{d}u}=20u^{19}\).</li>
+<li><span class="stepno">3</span><b>Multiply:</b> \(\dfrac{\text{d}y}{\text{d}x}=20u^{19}\cdot 3\).</li>
+<li class="ans"><span class="stepno">4</span><b>Back to <span class="m">x</span>:</b> \(\dfrac{\text{d}y}{\text{d}x}=\mathbf{60}(\mathbf{3}x+\mathbf{4})^{\mathbf{19}}\).</li>
+</ul>
+</div>
+</div>
+</section>
+<!-- 6 EXPLORE -->
+<section class="slide" data-menu="The chain machine — the two rates multiply">
+<div class="eyebrow">03 · Explore</div>
+<h2>🔎 The chain machine — the two rates <b>multiply</b></h2>
+<p class="lede">For \(y=(x^{2}-1)^{2}\) with \(u=x^{2}-1\): drag <span class="m">x</span> and check that \(\dfrac{\text{d}y}{\text{d}u}\cdot \dfrac{\text{d}u}{\text{d}x}\) equals the red tangent's gradient.</p>
+<div class="cols">
+<div class="graph-card">
+<svg id="g-explore" viewBox="0 0 720 380"></svg>
+<div class="legend"><span><span class="pen accent"></span>\(y=(x^{2}-1)^{2}\)</span><span><span class="pen neg"></span>tangent at <span class="m">x</span></span></div>
+</div>
+<div>
+<div class="ctrl">
+<label><span class="m">x</span> <output id="cr-a-out">1.30</output></label>
+<input aria-label="x value" id="cr-a" max="2" min="-2" step="0.1" type="range" value="1.3"/>
+<table class="tbl">
+<tr><td>\(\dfrac{\text{d}u}{\text{d}x}=2x\)</td><td id="cr-du">—</td></tr>
+<tr><td>\(\dfrac{\text{d}y}{\text{d}u}=2u\)</td><td id="cr-dydu">—</td></tr>
+<tr><td>\(\dfrac{\text{d}y}{\text{d}x}=\text{ product}\)</td><td id="cr-prod">—</td></tr>
+</table>
+<p>The product of the two column rates is exactly the tangent gradient \(\dfrac{\text{d}y}{\text{d}x}\).</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 7 Example 3 negative power -->
+<section class="slide top" data-menu="I Do · Example 2">
+<div class="eyebrow">04 · Worked example · a negative power</div>
+<h2><span class="phase-tag ido">I Do</span> Example 2</h2>
+<p>Differentiate \(y=(4x^{3}-5x)^{-2}\)</p>
+<div class="cols">
+<div>
+<div class="box key"><span class="lbl">Same routine — power can be negative</span><p>The outside is a \((\ldots )^{-2}\) power; differentiate it with the power rule, then \(\cdot\) the derivative of the inside.</p></div>
+</div>
+<div>
+<button class="reveal-btn" data-steps="e3-steps">Reveal next step →</button>
+<ul class="steps" id="e3-steps">
+<li><span class="stepno">1</span><b>Let</b> \(u=4x^{3}-5x\), so \(y=u^{-2}\).</li>
+<li><span class="stepno">2</span>\(\dfrac{\text{d}u}{\text{d}x}=12x^{2}-5\),  \(\dfrac{\text{d}y}{\text{d}u}=-2u^{-3}\).</li>
+<li><span class="stepno">3</span><b>Multiply:</b> \(\dfrac{\text{d}y}{\text{d}x}=-2u^{-3}\cdot (12x^{2}-5)\).</li>
+<li class="ans"><span class="stepno">4</span><b>Back to <span class="m">x</span>:</b> \(\dfrac{\text{d}y}{\text{d}x}=\dfrac{-\mathbf{2}(\mathbf{12}x^{\mathbf{2}}-\mathbf{5})}{(\mathbf{4}x^{\mathbf{3}}-\mathbf{5}x)^{\mathbf{3}}}\).</li>
+</ul>
+</div>
+</div>
+</section>
+<!-- 8 Example 2 gradient at a point -->
+<section class="slide top" data-menu="I Do · Example 3">
+<div class="eyebrow">05 · Worked example · a fractional power</div>
+<h2><span class="phase-tag ido">I Do</span> Example 3</h2>
+<p>Differentiate \(y=(5x-2)^{3/2}\)</p>
+<div class="cols">
+<div>
+<div class="box key"><span class="lbl">Same routine — the power can be a fraction</span><p>Bring the fraction down in front, then <b>subtract 1 from the power</b>: \(\dfrac{3}{2}-1=\dfrac{1}{2}\). Then \(\cdot\) the derivative of the inside.</p></div>
+<div class="box cas"><span class="lbl">CAS</span>A square root is a power of \(\dfrac{1}{2}\): \(\sqrt{}(\ldots )=(\ldots )^{1/2}\). Rewrite it first.</div>
+</div>
+<div>
+<button class="reveal-btn" data-steps="e10-steps">Reveal next step →</button>
+<ul class="steps" id="e10-steps">
+<li><span class="stepno">1</span><b>Let</b> \(u=5x-2\), so \(y=u^{3/2}\).</li>
+<li><span class="stepno">2</span>\(\dfrac{\text{d}u}{\text{d}x}=5\),  \(\dfrac{\text{d}y}{\text{d}u}=\dfrac{3}{2}u^{1/2}\).</li>
+<li><span class="stepno">3</span><b>Multiply:</b> \(\dfrac{\text{d}y}{\text{d}x}=\dfrac{3}{2}u^{1/2}\cdot 5\).</li>
+<li class="ans"><span class="stepno">4</span><b>Back to <span class="m">x</span>:</b> \(\dfrac{\text{d}y}{\text{d}x}=\dfrac{\mathbf{15}}{\mathbf{2}}(\mathbf{5}x-\mathbf{2})^{\mathbf{1}/\mathbf{2}}\).</li>
+</ul>
+</div>
+</div>
+</section>
+<!-- NEW: We Do fractional powers -->
+<section class="slide top" data-menu="We Do · Example 4">
+<div class="eyebrow">06 · Your turn · fractional powers</div>
+<h2><span class="phase-tag wedo">We Do</span> Example 4</h2>
+<div class="qgrid">
+<div class="qcard"><div class="q">a. Differentiate \(y=(x^{2}+6)^{1/3}\).</div>
+<button class="reveal-btn" data-ans="">Show solution</button><div class="a"><b>Let</b> \(u=x^{2}+6\), so \(y=u^{1/3}\).  \(\dfrac{\text{d}y}{\text{d}x}=\dfrac{1}{3}(x^{2}+6)^{-2/3}\cdot 2x=\dfrac{2x}{3(x^{2}+6)^{2/3}}\).</div></div>
+<div class="qcard"><div class="q">b. Differentiate \(y=\sqrt{}(4x^{2}+9)\).</div>
+<button class="reveal-btn" data-ans="">Show solution</button><div class="a"><b>Rewrite:</b> \(y=(4x^{2}+9)^{1/2}\).  \(\dfrac{\text{d}y}{\text{d}x}=\dfrac{1}{2}(4x^{2}+9)^{-1/2}\cdot 8x=\dfrac{4x}{\sqrt{}(4x^{2}+9)}\).</div></div>
+<div class="qcard"><div class="q">c. Find the gradient of \(y=(2x-1)^{3/2}\) at \(x=5\).</div>
+<button class="reveal-btn" data-ans="">Show solution</button><div class="a"><b>Let</b> \(u=2x-1\), so \(y=u^{3/2}\).  \(\dfrac{\text{d}y}{\text{d}x}=\dfrac{3}{2}(2x-1)^{1/2}\cdot 2=3(2x-1)^{1/2}\); at \(x=5\): \(3\cdot \backslash \text{sqrt}\{9\}=9\).</div></div>
+</div>
+</section>
+<section class="slide top" data-menu="We Do · Example 5">
+<div class="eyebrow">07 · Your turn · a gradient at a point</div>
+<h2><span class="phase-tag wedo">We Do</span> Example 5</h2>
+<p>Gradient of \(y=\dfrac{16}{3x^{2}+1}\) at \((1,4)\)</p>
+<div class="cols">
+<div class="graph-card">
+<svg id="g-ex2" viewBox="0 0 720 360"></svg>
+<div class="legend"><span><span class="pen accent"></span>\(y=16/(3x^{2}+1)\)</span><span><span class="pen neg"></span>tangent at \((1,4)\)</span><span><span class="dot neg"></span>gradient \(-6\)</span></div>
+</div>
+<div>
+<div class="box defn"><span class="lbl">First rewrite</span><p>Write the fraction as a power: \(y=16(3x^{2}+1)^{-1}\).</p></div>
+<button class="reveal-btn" data-steps="e2-steps">Reveal next step →</button>
+<ul class="steps" id="e2-steps">
+<li><span class="stepno">1</span><b>Let</b> \(u=3x^{2}+1\), so \(y=16u^{-1}\).</li>
+<li><span class="stepno">2</span><b>Differentiate each:</b> \(\dfrac{\text{d}u}{\text{d}x}=6x\),  \(\dfrac{\text{d}y}{\text{d}u}=-16u^{-2}\).</li>
+<li><span class="stepno">3</span><b>Multiply:</b> \(\begin{aligned}\dfrac{\text{d}y}{\text{d}x} &amp;= -16u^{-2}\cdot 6x \\ &amp;= \dfrac{-96x}{(3x^{2}+1)^{2}}\end{aligned}\)</li>
+<li class="ans"><span class="stepno">4</span><b>Evaluate at \(x=1\):</b> \(\dfrac{-96}{16}=-\mathbf{6}\). The gradient at \((1,4)\) is \(-6\).</li>
+</ul>
+<div class="box key"><span class="lbl">Two follow-ups</span><ul><li><b>Tangent line</b> at \((1,4)\): use \(y-4=-6(x-1)\).</li><li><b>Find where the gradient equals a value</b> (e.g. \(-\dfrac{2}{9}\)): set \(\dfrac{\text{d}y}{\text{d}x}=\text{ value}\) and <b>solve for <span class="m">x</span></b>.</li></ul></div>
+</div>
+</div>
+</section>
+<!-- 9 FUNCTION NOTATION (Example 5) -->
+<section class="slide" data-menu="The same rule, written with  and">
+<div class="eyebrow">08 · Function notation</div>
+<h2>The same rule, written with \(g\) and \(h\)</h2>
+<div class="cols even">
+<div class="box defn"><span class="lbl">Chain rule (function notation)</span>
+<div class="bigeq">\(\text{If }f=g\circ h,f'(x)=g'(h(x))\cdot h'(x)\)</div>
+<p>Differentiate the <b>outer</b> at the inner, times the derivative of the <b>inner</b>.</p>
+</div>
+<div class="box key"><span class="lbl">Example — \(f(x)=(x^{2}+1)^{3}\)</span>
+<p>Write \(f=g\circ h\) where \(g(x)=x^{3}\) and \(h(x)=x^{2}+1\),</p>
+<p>giving \(g'(x)=3x^{2}\) and \(h'(x)=2x\).</p>
+<p><b>By the chain rule:</b></p>
+\(\begin{aligned}f'(x) &amp;= g'(h(x))h'(x) \\ &amp;= 3(h(x))^{2}\times 2x \\ &amp;= \mathbf{6}x(x^{\mathbf{2}}+\mathbf{1})^{\mathbf{2}}\end{aligned}\)
+</div>
+</div>
+</section>
+<!-- 10 YOU DO -->
+<section class="slide top" data-menu="We Do · Example 6">
+<div class="eyebrow">09 · Your turn</div>
+<h2><span class="phase-tag wedo">We Do</span> Example 6</h2>
+<div class="qgrid">
+<div class="qcard"><div class="q">a. Differentiate \(y=(2x+1)^{5}\).</div>
+<button class="reveal-btn" data-ans="">Show solution</button><div class="a"><b>Let</b> \(u=2x+1\), so \(y=u^{5}\).  \(\dfrac{\text{d}y}{\text{d}x}=5(2x+1)^{4}\cdot 2=10(2x+1)^{4}\).</div></div>
+<div class="qcard"><div class="q">b. Differentiate \(y=(x^{2}+3)^{4}\).</div>
+<button class="reveal-btn" data-ans="">Show solution</button><div class="a"><b>Let</b> \(u=x^{2}+3\), so \(y=u^{4}\).  \(4(x^{2}+3)^{3}\cdot 2x=8x(x^{2}+3)^{3}\).</div></div>
+<div class="qcard"><div class="q">c. Differentiate \(y=(x^{3}-x)^{-1}\).</div>
+<button class="reveal-btn" data-ans="">Show solution</button><div class="a"><b>Let</b> \(u=x^{3}-x\), so \(y=u^{-1}\).  \(-(x^{3}-x)^{-2}\cdot (3x^{2}-1)=\dfrac{-(3x^{2}-1)}{(x^{3}-x)^{2}}\).</div></div>
+<div class="qcard"><div class="q">d. Find the gradient of \(y=(x^{2}-3)^{3}\) at \(x=2\).</div>
+<button class="reveal-btn" data-ans="">Show solution</button><div class="a"><b>Let</b> \(u=x^{2}-3\), so \(y=u^{3}\).  \(\dfrac{\text{d}y}{\text{d}x}=3(x^{2}-3)^{2}\cdot 2x=6x(x^{2}-3)^{2}\); at \(x=2\): \(12\cdot 1=12\).</div></div>
+</div>
+</section>
+<!-- 11 CAS -->
+<!-- EXAM STYLE (VCAA shape) -->
+<section class="slide top" data-menu="We Do · Example 7 — the VCAA exam shape (3 marks)">
+<div class="eyebrow">10 · Exam style · tech free</div>
+<h2><span class="phase-tag wedo">We Do</span> Example 7<span>— the VCAA exam shape (3 marks)</span></h2>
+<p>Let \(y=(3x^{2}-4)^{5}\).<br/><b>a</b> Use the <b>chain rule</b> to find \(\dfrac{\text{d}y}{\text{d}x}\).  <b>b</b> Find the gradient of the curve at the point where \(x=1\).</p>
+<div class="cols">
+<div>
+<button class="reveal-btn" data-steps="evc-steps">Reveal next step →</button>
+<ul class="steps" id="evc-steps">
+<li data-part="a"><span class="stepno">a</span><b>Name the inside, then the outside.</b> \(\text{Let }u=3x^{2}-4,\text{ so }y=u^{5}\)</li>
+<li data-part="a"><span class="stepno">2</span><b>Differentiate each part.</b> \(\dfrac{\text{d}y}{\text{d}u}=5u^{4}\dfrac{\text{d}u}{\text{d}x}=6x\)</li>
+<li class="ans" data-part="a"><span class="stepno">✓</span><b>Multiply, then put the inside back.</b> \(\dfrac{\text{d}y}{\text{d}x}=\dfrac{\text{d}y}{\text{d}u}\times \dfrac{\text{d}u}{\text{d}x}=5u^{4}\times 6x=30x(3x^{2}-4)^{4}\)</li>
+<li data-part="b"><span class="stepno">b</span><b>Substitute — do the bracket before the power.</b> \(\text{at }x=1:3(1)^{2}-4=-1\dfrac{\text{d}y}{\text{d}x}=30(1)(-1)^{4}=30\)</li>
+<li class="ans" data-part="b"><span class="stepno">✓</span>The gradient is <b>30</b>. The fourth power kills the minus sign — an <b>even</b> index always returns a positive value.</li>
+</ul>
+</div>
+<div>
+<div class="box key"><span class="lbl">Where the marks fall</span><ul><li><b>a (2 marks):</b> 1 for stating \(\text{u}\) and \(\text{y}\) and both derivatives, 1 for multiplying and substituting back in terms of \(\text{x}\).</li><li><b>b (1 mark):</b> the value.</li></ul></div>
+<div class="box flag"><span class="lbl">Always write the two lines</span><p>Start every chain rule question with <b>“Let \(u=\) …, so \(y=\) …”</b>. It earns the method mark even if the arithmetic later slips, and it stops the classic error of forgetting to multiply by \(\dfrac{\text{d}u}{\text{d}x}\).</p><p>The chain rule is printed on the exam formula sheet. Modelled on VCAA 2026 NHT Exam 2 (27 May 2026), Section B Q4f(iii) (4 marks), which asks for the stationary points of a composite function f(g(x)).</p></div>
+</div>
+</div>
+</section>
+<section class="slide" data-menu="CAS skills · Check a chain-rule derivative">
+<div class="eyebrow">11 · Using the TI-Nspire CX II CAS</div>
+<h2><span class="phase-tag cas">CAS skills</span> Check a chain-rule derivative</h2>
+<div class="box cas"><span class="lbl">CAS</span>The chain rule is a <b>by-hand</b> skill — use CAS to confirm your answer and to evaluate a gradient at a point.</div>
+<div class="cols even">
+<div class="box key"><span class="lbl">Steps</span>
+<ul>
+<li>Use the <b>derivative template</b> (<span class="key">menu</span> ▸ Calculus ▸ Derivative).</li>
+<li>Enter e.g. \(\dfrac{\text{d}}{\text{d}x}((3x+4)^{20})\) → compare with \(60(3x+4)^{19}\).</li>
+<li>For a gradient, evaluate the derivative at the <span class="m">x</span>-value (<span class="key">|</span> then \(x=1\)).</li>
+</ul>
+<span class="syn">d/dx(<i>your function</i>)</span>
+<span class="syn">factor(<i>ans</i>) ← to match your factored answer</span>
+<p><b>Example 1 on CAS:</b></p>
+<span class="syn">d/dx((3x + 4)^20)</span>
+<span class="syn">factor(ans)</span>
+<p>returns <b>60(3x + 4)<sup>19</sup></b> once factored.</p>
+</div>
+<div class="box flag"><span class="lbl">Show your working</span><p>In tests you must show <b>u</b>, \(\dfrac{\text{d}u}{\text{d}x}\), \(\dfrac{\text{d}y}{\text{d}u}\) and the product. CAS is for confirming only.</p></div>
+</div>
+</section>
+<!-- 12 SUMMARY -->
+<section class="slide" data-menu="The chain rule — what to remember">
+<div class="eyebrow">12 · Summary 20A</div>
+<h2>The chain rule — what to remember</h2>
+<div class="cols even">
+<div class="box example"><span class="lbl">The rule</span>
+<div class="bigeq">\(\dfrac{\text{d}y}{\text{d}x}=\dfrac{\text{d}y}{\text{d}u}\cdot \dfrac{\text{d}u}{\text{d}x}\)</div>
+<ul>
+<li>Set \(u=\) the inside; write \(y\) in terms of \(u\).</li>
+<li>Differentiate each, <b>multiply</b>, return to \(x\).</li>
+</ul>
+</div>
+<div class="box key"><span class="lbl">The shortcut</span>
+<ul>
+<li><b>Differentiate the outside</b> (power rule), <b>keep the inside</b>,</li>
+<li><b>· the derivative of the inside</b>.</li>
+<li>\((f\circ g)'(x)=f'(g(x))g'(x)\).</li>
+</ul>
+</div>
+</div>
+<div class="box flag"><span class="lbl">The #1 trap</span><p>Don't forget the last step — <b>times the derivative of the inside</b>. \(\dfrac{\text{d}}{\text{d}x}(x^{2}+3)^{4}=4(x^{2}+3)^{3}\cdot 2x\), not just \(4(x^{2}+3)^{3}\).</p></div>
+</section>
+<!-- 13 HINGE -->
+<section class="slide top" data-menu="Check · Hinge question — everyone shows an answer">
+<div class="eyebrow">Check · <b>Mini-whiteboards</b></div>
+<h2><span class="phase-tag wedo">Check</span> Hinge question — everyone shows an answer</h2>
+<div class="box try"><span class="lbl">Whiteboards</span>On your whiteboard write <b>A</b>, <b>B</b>, <b>C</b> or <b>D</b>. On the count of three, <b>hold it up</b> — everyone answers at once.</div>
+<div class="qcard">
+<div class="q">Differentiate \(y=(x^{2}+3)^{4}\). \(\dfrac{\text{d}y}{\text{d}x}\) =</div>
+<div class="opts mc">
+<div class="opt"><b>A</b><span>\(4(x^{2}+3)^{3}\)</span></div>
+<div class="opt"><b>B</b><span>\(8x(x^{2}+3)^{3}\)</span></div>
+<div class="opt"><b>C</b><span>\(8x(x^{2}+3)^{4}\)</span></div>
+<div class="opt"><b>D</b><span>\(4(2x)^{3}\)</span></div>
+</div>
+<button class="reveal-btn" data-ans="">Show answer</button>
+<div class="a"><b>Answer: B — \(8x(x^{2}+3)^{3}\).</b> \(4(x^{2}+3)^{3}\cdot 2x\). <b>A</b> forgot to \(\cdot\) the derivative of the inside (the #1 error); <b>C</b> didn't reduce the power from 4 to 3; <b>D</b> differentiated the inside but mangled the outer power.</div>
+</div>
+</section>
+<!-- 14 INDEPENDENT -->
+<section class="slide" data-menu="You Do · Exercise 20A">
+<div class="eyebrow">13 · Independent practice</div>
+<h2><span class="phase-tag youdo">You Do</span> Exercise 20A</h2>
+<div class="cols even">
+<div class="box example"><span class="lbl">Set work</span>
+<p><b>Exercise 20A</b> — Q1–5</p>
+<p><b>Required (minimum):</b> Q1–4. Always name your \(u\) and show \(\dfrac{\text{d}u}{\text{d}x}\) and \(\dfrac{\text{d}y}{\text{d}u}\) before multiplying.</p>
+</div>
+<div class="box example"><span class="lbl">What each builds</span>
+<ul>
+<li><b>Q1</b> differentiate powers of a polynomial (like Examples 1–4).</li>
+<li><b>Q2</b> the function-notation form \(f'(g(x))g'(x)\).</li>
+<li><b>Q3</b> gradients at a point — rewrite the fraction first (like Example 5).</li>
+<li><b>Q4–5</b> read composite curves and their gradient graphs.</li>
+</ul>
+</div>
+</div>
+<div class="box flag"><span class="lbl">Quick reference</span><p>let \(u\) = inside · \(\dfrac{\text{d}y}{\text{d}x}=\dfrac{\text{d}y}{\text{d}u}\cdot \dfrac{\text{d}u}{\text{d}x}\) · outside times inside · never forget the derivative of the inside.</p></div>
+</section>
+<!-- 15 EXIT -->
+<section class="slide exit-slide" data-menu="Exit ticket">
+<div class="exit-wrap">
+<h2>🎟 Exit ticket (optional)</h2>
+<p class="lede">Last 5 minutes, or next lesson's warm-up.</p>
+<ol>
+<li>Differentiate \(y=(5x-2)^{3}\).</li>
+<li>Differentiate \(y=(x^{2}+1)^{6}\).</li>
+<li>Find the gradient of \(y=(x^{2}-1)^{4}\) at \(x=2\).</li>
+<li>In one sentence: what is the last step of the chain rule that students most often forget?</li>
+</ol>
+<p class="note">Key: 1) \(3(5x-2)^{2}\cdot 5=15(5x-2)^{2}\)   2) \(6(x^{2}+1)^{5}\cdot 2x=12x(x^{2}+1)^{5}\)   3) \(4(x^{2}-1)^{3}\cdot 2x\); at \(x=2\): \(4(27)(4)=432\)   4) multiplying by the derivative of the inside function.   Next: 20B — differentiating rational powers.</p>
+</div>
+</section>
+
+</main>
+
+<div class="keyhint"><span class="key">&rarr;</span> reveals then advances &middot; <span class="key">&larr;</span> back &middot; <span class="key">M</span> slide menu &middot; <span class="key">F</span> fullscreen &middot; tools on the right edge</div>
+<div class="chrome">
+  <button class="navbtn" data-nav="prev" aria-label="Previous slide">&larr;</button>
+  <span class="counter">1 / 19</span>
+  <button class="navbtn" data-nav="next" aria-label="Next slide">&rarr;</button>
+  <button class="navbtn menubtn" aria-label="Slide menu">&#9776;</button>
+</div>
+<div class="slidemenu" hidden>
+  <button class="menuclose" aria-label="Close menu">&times;</button>
+  <h2>20A · The Chain Rule &mdash; slide overview</h2>
+  <div class="menugrid"></div>
+</div>
+
+<script src="../../assets/js/graphlib.js"></script>
+<script>
+/* ===== this lesson's graphs ===== */
+function piece(g,fn,x0,x1,stroke,width){let d='';const N=220;for(let i=0;i<=N;i++){const x=x0+(x1-x0)*i/N;d+=(i?'L':'M')+g.X(x).toFixed(1)+','+g.Y(fn(x)).toFixed(1);}return el('path',{d:d,fill:'none',stroke:stroke,'stroke-width':width||3.4,'stroke-linecap':'round','stroke-linejoin':'round'},g.gCurves);}
+
+/* title: composite y=(x^2-1)^2 (animated) */
+(function(){const g=new Graph('g-title',{xMin:-2.2,xMax:2.2,yMin:-0.8,yMax:6,xStep:1,yStep:2,noXLabels:true,noYLabels:true});
+  const p=g.curve(x=>Math.pow(x*x-1,2),{stroke:BLUE,width:4});p.setAttribute('pathLength','1');p.classList.add('wave');
+})();
+
+/* explorer: chain machine on y=(x^2-1)^2 */
+(function(){
+  const S=id=>document.getElementById(id);
+  const svg=document.getElementById('g-explore');
+  const u=x=>x*x-1, du=x=>2*x, dydu=x=>2*u(x);
+  const f=x=>u(x)*u(x), fp=x=>dydu(x)*du(x);
+  function build(){
+    svg.innerHTML='';
+    const a=+S('cr-a').value;
+    const g=new Graph('g-explore',{xMin:-2.2,xMax:2.2,yMin:-1,yMax:9,xStep:1,yStep:2});
+    g.curve(f,{stroke:BLUE,width:3.2});
+    const m=fp(a);
+    g.line(x=>m*(x-a)+f(a),{stroke:RED,width:2.4});
+    g.point(a,f(a),RED);
+    S('cr-a-out').textContent=(+a).toFixed(2);
+    S('cr-du').textContent=fmt(du(a));
+    S('cr-dydu').textContent=fmt(dydu(a));
+    S('cr-prod').textContent=fmt(m);
+  }
+  S('cr-a').addEventListener('input',build); build();
+})();
+
+/* Example 2: y = 16/(3x^2+1) with tangent at (1,4), gradient -6 */
+(function(){const g=new Graph('g-ex2',{xMin:-3,xMax:3,yMin:-1,yMax:18,xStep:1,yStep:4});
+  const f=x=>16/(3*x*x+1), m=-6;
+  g.curve(f,{stroke:BLUE,width:3.4});
+  g.line(x=>m*(x-1)+4,{stroke:RED,width:2.4});
+  g.point(1,4,RED); g.label(1.15,4+0.9,'(1, 4)',INK);
+})();
+</script>
+<script src="../../assets/js/deck.js" defer></script>
+<script src="../../assets/js/teachtools.js" defer></script>
+</body>
+</html>

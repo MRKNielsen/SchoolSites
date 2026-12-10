@@ -2828,6 +2828,157 @@ window.SITEMAP = {
         }
        ],
        "k": "methods"
+      },
+      {
+       "t": "Chapter 17 · Differentiation",
+       "h": "year11-methods/chapter-17/index.html",
+       "u": 1,
+       "c": [
+        {
+         "t": "Lessons",
+         "g": 1,
+         "c": [
+          {
+           "t": "17A — The Derivative",
+           "h": "year11-methods/chapter-17/17A_The_Derivative_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "17B — Rules for Differentiation",
+           "h": "year11-methods/chapter-17/17B_Rules_for_Differentiation_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "17C — Differentiating x^n for negative integer n",
+           "h": "year11-methods/chapter-17/17C_Differentiating_Negative_Powers_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "17D — Graphs of the Derivative Function",
+           "h": "year11-methods/chapter-17/17D_Graphs_of_the_Derivative_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "17E — Antidifferentiation of Polynomials",
+           "h": "year11-methods/chapter-17/17E_Antidifferentiation_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "17F — Limits and Continuity",
+           "h": "year11-methods/chapter-17/17F_Limits_and_Continuity_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "17G — When is a Function Differentiable?",
+           "h": "year11-methods/chapter-17/17G_When_is_a_Function_Differentiable_Slides.html",
+           "k": "methods"
+          }
+         ]
+        }
+       ],
+       "k": "methods"
+      },
+      {
+       "t": "Chapter 18 · Applications of Differentiation",
+       "h": "year11-methods/chapter-18/index.html",
+       "u": 1,
+       "c": [
+        {
+         "t": "Lessons",
+         "g": 1,
+         "c": [
+          {
+           "t": "18A — Tangents and Normals",
+           "h": "year11-methods/chapter-18/18A_Tangents_and_Normals_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "18B — Rates of Change",
+           "h": "year11-methods/chapter-18/18B_Rates_of_Change_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "18C — Stationary Points",
+           "h": "year11-methods/chapter-18/18C_Stationary_Points_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "18D — Types of Stationary Points",
+           "h": "year11-methods/chapter-18/18D_Types_of_Stationary_Points_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "18E — Maximum and Minimum Problems",
+           "h": "year11-methods/chapter-18/18E_Max_Min_Problems_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "18H — Newton's Method",
+           "h": "year11-methods/chapter-18/18H_Newtons_Method_Slides.html",
+           "k": "methods"
+          }
+         ]
+        }
+       ],
+       "k": "methods"
+      },
+      {
+       "t": "Chapter 20 · The Chain Rule and Rational Powers",
+       "h": "year11-methods/chapter-20/index.html",
+       "u": 1,
+       "c": [
+        {
+         "t": "Lessons",
+         "g": 1,
+         "c": [
+          {
+           "t": "20A — The Chain Rule",
+           "h": "year11-methods/chapter-20/20A_The_Chain_Rule_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "20B — Differentiating Rational Powers",
+           "h": "year11-methods/chapter-20/20B_Differentiating_Rational_Powers_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "20C — Antidifferentiating Rational Powers",
+           "h": "year11-methods/chapter-20/20C_Antidifferentiating_Rational_Powers_Slides.html",
+           "k": "methods"
+          }
+         ]
+        }
+       ],
+       "k": "methods"
+      },
+      {
+       "t": "Chapter 21 · Integration",
+       "h": "year11-methods/chapter-21/index.html",
+       "u": 1,
+       "c": [
+        {
+         "t": "Lessons",
+         "g": 1,
+         "c": [
+          {
+           "t": "21A — Estimating the Area Under a Graph",
+           "h": "year11-methods/chapter-21/21A_Estimating_Area_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "21B — The Definite Integral",
+           "h": "year11-methods/chapter-21/21B_Definite_Integral_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "21C — Signed Area",
+           "h": "year11-methods/chapter-21/21C_Signed_Area_Slides.html",
+           "k": "methods"
+          }
+         ]
+        }
+       ],
+       "k": "methods"
       }
      ],
      "h": "year11-methods/index.html",
