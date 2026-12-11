@@ -643,3 +643,52 @@ body.worksheet-page {
      stranding one item down instead of fixing it. */
   .worksheet-page .tick { break-inside: avoid; }
 }
+
+/* ---------- Dotted-thirds writing space ------------------------------------
+   The Years 7–10 handwriting ruling (Kodie's standard, Oct 2026): rows 3 mm
+   apart running dotted, dotted, solid (the baseline), repeating, finishing on
+   one dotted line — so each 9 mm writing row reads dotted / dotted / baseline.
+   Opt-in modifier on .lines, so the 8 mm rule of older worksheets is unchanged;
+   data-lines counts 9 mm rows. Calculation space stays plain (.drawbox). The
+   revision worksheets (tools/revision_worksheets.py) use it.
+   print-color-adjust keeps the rules when "background graphics" is off. */
+.worksheet-page .lines.thirds {
+  --dot: color-mix(in srgb, var(--ink) 38%, #fff);
+  --base: color-mix(in srgb, var(--ink) 55%, #fff);
+  height: calc(var(--n) * 9mm + 3mm);
+  background-image:
+    linear-gradient(to bottom, transparent calc(9mm - 0.3mm), var(--base) calc(9mm - 0.3mm), var(--base) 9mm),
+    radial-gradient(circle, var(--dot) 0.2mm, transparent 0.28mm);
+  background-size: 100% 9mm, 1.5mm 3mm;
+  background-position: 0 0, 0 1.5mm;
+  background-repeat: repeat-y, repeat;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.worksheet-page .lines[data-lines="9"] { --n: 9; }
+.worksheet-page .lines[data-lines="11"] { --n: 11; }
+.worksheet-page .lines[data-lines="12"] { --n: 12; }
+.worksheet-page .lines[data-lines="13"] { --n: 13; }
+.worksheet-page .lines[data-lines="14"] { --n: 14; }
+.worksheet-page .lines[data-lines="15"] { --n: 15; }
+.worksheet-page .lines[data-lines="16"] { --n: 16; }
+/* answers sit on the solid baseline of each 9 mm row */
+.worksheet-page .lines.thirds.filled { line-height: 9mm; padding-top: 2.4mm; }
+/* A 15 mm write-in cell: Kodie's minimum row height for a table students fill in. */
+.worksheet-page table.wtbl td.fill-md { height: 15mm; }
+.worksheet-page table.wtbl tr.scaffold td.fill-md { height: auto; }
+@media print {
+  /* A question with (a), (b)… parts may break between its parts, so one long
+     question doesn't push to the next page and leave a hole. Each part stays whole. */
+  .worksheet-page .q:has(> .qbody > .sub-q) { break-inside: auto; }
+  .worksheet-page .sub-q { break-inside: avoid; }
+}
+/* Working space sized in 10 mm steps (w3 = 30 mm … w10 = 100 mm), so the
+   revision-worksheet generator can grow calculation boxes to fill a sheet. */
+.worksheet-page .drawbox[data-h="w3"]  { height: 30mm; }
+.worksheet-page .drawbox[data-h="w4"]  { height: 40mm; }
+.worksheet-page .drawbox[data-h="w5"]  { height: 50mm; }
+.worksheet-page .drawbox[data-h="w6"]  { height: 60mm; }
+.worksheet-page .drawbox[data-h="w7"]  { height: 70mm; }
+.worksheet-page .drawbox[data-h="w8"]  { height: 80mm; }
+.worksheet-page .drawbox[data-h="w9"]  { height: 90mm; }
+.worksheet-page .drawbox[data-h="w10"] { height: 100mm; }

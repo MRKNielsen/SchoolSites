@@ -73,7 +73,11 @@ function walk(dir, acc = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
     const abs = path.join(dir, e.name);
     if (e.isDirectory()) {
-      if (SKIP_DIRS.has(e.name)) continue;
+      // cat1/, cat2/ ...: a CAT kept out of the public repo (gitignored) until
+      // the day. It exists only on the teacher's machine, so never list it,
+      // inject into it, or check its links (they're written for where the
+      // page will be published, not where it waits).
+      if (SKIP_DIRS.has(e.name) || /^cat\d+$/.test(e.name)) continue;
       walk(abs, acc);
     } else if (e.isFile() && e.name.toLowerCase().endsWith(".html")) {
       acc.push(rel(abs));

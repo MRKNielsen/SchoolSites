@@ -58,29 +58,72 @@ wb_results = {}
 # A loop that never ends would freeze this page for good: in the browser,
 # marimo can't interrupt running code on a site like this one. So count the
 # lines each cell runs, and stop it with a message well before that.
+#
+# This uses sys.monitoring (Python 3.12+), not sys.settrace: a trace function
+# that raises is switched off by Python for good, so a settrace guard stops
+# the first runaway loop and then silently stops guarding. Monitoring
+# callbacks can raise every time.
 import sys as _sys
 _STEP_LIMIT = __STEP_LIMIT__
 _steps = [0]
+_MESSAGE = (f"Stopped after {_STEP_LIMIT:,} steps. A loop that never ends is the "
+            "usual cause: check that something inside the loop changes, so "
+            "its condition becomes False.")
 
-def _wb_line(_frame, _event, _arg):
-    if _event == "line":
+# Cells' code: "__marimo__cell_..." in the editor and the browser; the
+# notebook's own file when marimo runs it as a script (as the build test does).
+_HERE = _sys._getframe().f_code.co_filename
+
+def _wb_is_cell(_fn):
+    return "__marimo__cell_" in _fn or _fn == "cell" or _fn == _HERE
+
+_mon = getattr(_sys, "monitoring", None)
+if _mon is not None:
+    _E = _mon.events
+    _TOOL = None
+    for _t in (4, 3, 2, 1):
+        _who = _mon.get_tool(_t)
+        if _who == "workbook-guard":
+            _mon.free_tool_id(_t)       # this cell ran before: start afresh
+        if _mon.get_tool(_t) is None:
+            _mon.use_tool_id(_t, "workbook-guard")
+            _TOOL = _t
+            break
+
+    def _wb_start(_code, _offset):
+        if not _wb_is_cell(_code.co_filename):
+            return _mon.DISABLE         # library code: never look again
+        if _code.co_name == "<module>" or (_code.co_filename == _HERE and _code.co_name == "_"):
+            _steps[0] = 0               # a cell starting to run (as a script, cells are functions named _)
+        _mon.set_local_events(_TOOL, _code, _E.LINE)
+
+    def _wb_line(_code, _line):
         _steps[0] += 1
         if _steps[0] > _STEP_LIMIT:
             _steps[0] = 0
-            raise RuntimeError(
-                f"Stopped after {_STEP_LIMIT:,} steps. A loop that never ends is the "
-                "usual cause: check that something inside the loop changes, so "
-                "its condition becomes False.")
-    return _wb_line
+            raise RuntimeError(_MESSAGE)
 
-def _wb_call(_frame, _event, _arg):
-    if "__marimo__cell_" in _frame.f_code.co_filename or _frame.f_code.co_filename == "cell":
-        if _frame.f_code.co_name == "<module>":
-            _steps[0] = 0
+    if _TOOL is not None:
+        _mon.register_callback(_TOOL, _E.PY_START, _wb_start)
+        _mon.register_callback(_TOOL, _E.LINE, _wb_line)
+        _mon.set_events(_TOOL, _E.PY_START)
+else:
+    def _wb_line(_frame, _event, _arg):
+        if _event == "line":
+            _steps[0] += 1
+            if _steps[0] > _STEP_LIMIT:
+                _steps[0] = 0
+                raise RuntimeError(_MESSAGE)
         return _wb_line
-    return None
 
-_sys.settrace(_wb_call)
+    def _wb_call(_frame, _event, _arg):
+        if _wb_is_cell(_frame.f_code.co_filename):
+            if _frame.f_code.co_name == "<module>":
+                _steps[0] = 0
+            return _wb_line
+        return None
+
+    _sys.settrace(_wb_call)
 
 def is_gap(value):
     """True while a scaffold gap still holds the ... placeholder."""
@@ -107,6 +150,11 @@ def check_task(label, test):
     except Exception as _e:
         _hints = [f"When I tested your code it stopped with "
                   f"`{type(_e).__name__}: {_e}`. Read that message: it says what went wrong."]
+    # An unfilled ... gap shows up as the value Ellipsis, or as an error about
+    # an 'ellipsis' object. Either way the student hasn't started: say so,
+    # rather than quoting a confusing message about Ellipsis at them.
+    if isinstance(_hints, list) and _hints and "llipsis" in _hints[0]:
+        _hints = "todo"
     if _hints is None or _hints == []:
         wb_results[label] = "correct"
         return mo.callout(mo.md(f"**{label} \\u2014 correct.** Well done."), kind="success")
@@ -182,13 +230,17 @@ def md_cell(text):
     return "mo.md(\n    r\"\"\"\n" + textwrap.indent(text, "    ") + "\n    \"\"\"\n)"
 
 
-def notebook_cells(nb, answers=None):
+def notebook_cells(nb, answers=None, checks=True):
     """(code, hide_code) pairs for one notebook. `answers` maps a task label
-    to the code to put in its cell instead of the scaffold."""
+    to the code to put in its cell instead of the scaffold. checks=False
+    leaves out every check cell: the student copy of a CAT."""
     out = [(HELPER.replace("__STEP_LIMIT__", f"{getattr(nb, 'STEP_LIMIT', 500_000):_}"), True)]
-    head = (f"# Workbook {nb.UNIT}.{nb.NUMBER} — {nb.TITLE}\n\n"
-            f"Goes with **Lesson {nb.UNIT}.{nb.NUMBER}** · booklet page {nb.BOOKLET_PAGE}.\n\n"
-            + textwrap.dedent(nb.INTRO).strip())
+    if getattr(nb, "CAT", False):
+        head = f"# {nb.TITLE}\n\n" + textwrap.dedent(nb.INTRO).strip()
+    else:
+        head = (f"# Workbook {nb.UNIT}.{nb.NUMBER} — {nb.TITLE}\n\n"
+                f"Goes with **Lesson {nb.UNIT}.{nb.NUMBER}** · booklet page {nb.BOOKLET_PAGE}.\n\n"
+                + textwrap.dedent(nb.INTRO).strip())
     out.append((md_cell(head), True))
     for c in nb.CELLS:
         if c.kind == "md":
@@ -200,19 +252,25 @@ def notebook_cells(nb, answers=None):
             out.append((md_cell(f"### {c.label}{star}\n\n{c.prompt}"), True))
             src = c.scaffold if answers is None or c.label not in answers else answers[c.label]
             out.append((src, False))
-            out.append((check_cell(c), True))
+            if checks:
+                out.append((check_cell(c), True))
     return out
 
 
-def render(nb, answers=None):
-    cells = notebook_cells(nb, answers)
+def title_of(nb):
+    if getattr(nb, "CAT", False):
+        return nb.TITLE
+    return f"Workbook {nb.UNIT}.{nb.NUMBER} \u00b7 {nb.TITLE}"
+
+
+def render(nb, answers=None, checks=True):
+    cells = notebook_cells(nb, answers, checks)
     codes = [c for c, _ in cells]
     configs = [CellConfig(hide_code=h) for _, h in cells]
     header = (f"# GENERATED by tools/build-y10-workbooks.py from spec/{nb.__name__}.py"
               " — do not edit; change the spec and rebuild.")
     return generate_filecontents(codes, ["_"] * len(codes), configs,
-                                 config=_AppConfig(width="medium",
-                                                   app_title=f"Workbook {nb.UNIT}.{nb.NUMBER} \u00b7 {nb.TITLE}"),
+                                 config=_AppConfig(width="medium", app_title=title_of(nb)),
                                  header_comments=header)
 
 
@@ -304,8 +362,11 @@ def test(nb, sols):
     missing = [l for l in labels if l not in sols]
     fails += [f"{l}: no model answer in solutions.py" for l in missing]
     model = {l: sols[l][0] for l in labels if l in sols}
-    for name in multiply_defined(render(nb, model)):
+    clashes = multiply_defined(render(nb, model))
+    for name in clashes:
         fails.append(f"`{name}` is made in more than one cell in the model answers")
+    if clashes:
+        return fails, len(labels), 0   # marimo won't run it at all
     with fed_input(getattr(nb, "TEST_INPUTS", [])):
         got = run_marimo(render(nb, model))
     for lab in model:
@@ -341,18 +402,26 @@ def main():
             sys.exit(f"--test needs {sp.relative_to(ROOT)} (staff-only, gitignored).")
         sols = load(sp).SOLUTIONS
     stale, bad = [], 0
-    pages = booklet_pages(unit)
+    pages = booklet_pages(unit) if (unit / "index.html").is_file() else {}
     for sp in specs:
         nb = load(sp, vocab=True)
-        nb.BOOKLET_PAGE = pages[nb.NUMBER]
+        cat = getattr(nb, "CAT", False)
+        if not cat:
+            nb.BOOKLET_PAGE = pages[nb.NUMBER]
         out = unit / "workbooks" / f"W{nb.NUMBER:02d}-{nb.SLUG}.py"
-        text = render(nb)
-        if a.check:
-            if not out.is_file() or out.read_text(encoding="utf-8") != text:
-                stale.append(out.name)
-        elif not a.test:
-            out.write_text(text, encoding="utf-8")
-            print(f"  wrote {out.relative_to(ROOT)}")
+        # A CAT gets two notebooks: the student's, with no checks (it would
+        # mark itself), and the teacher's, with them, to run over a
+        # student's work when marking. Both live in a gitignored folder.
+        builds = [(out, render(nb, checks=not cat))]
+        if cat:
+            builds.append((out.with_name(out.stem + "-teacher.py"), render(nb)))
+        for path, text in builds:
+            if a.check:
+                if not path.is_file() or path.read_text(encoding="utf-8") != text:
+                    stale.append(path.name)
+            elif not a.test:
+                path.write_text(text, encoding="utf-8")
+                print(f"  wrote {path.relative_to(ROOT)}")
         if a.test:
             fails, n, w = test(nb, sols)
             bad += len(fails)

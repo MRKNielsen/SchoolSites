@@ -1332,6 +1332,53 @@ sheet has a `.drawbox`, the answer copy replaces it with the deck's
 model figure in a `figure.ws-fig` — on a marking copy it is no longer
 space to draw in, it *is* a figure.
 
+### Year 7 Science revision worksheets (one sheet per lesson, generated)
+
+Every Year 7 Science lesson has a **revision worksheet that prints on one A4
+sheet, front and back** (Dec 2026, Kodie's call — they replaced the 3–4 page
+Ecosystems and Space worksheets). Per unit:
+
+```
+<unit>/worksheet-src/sheets.py            the questions AND answers (gitignored — edit this)
+<unit>/worksheetN.html                    student sheet            (generated)
+<unit>/worksheets-all.html                all sheets, duplex-ready (generated)
+<unit>/worksheets-all-solutions.html      lock shell               (generated; keeps its BLOB)
+<unit>/worksheets-all-solutions-payload.html  red answer copies    (gitignored)
+```
+
+```bash
+python3 tools/revision_worksheets.py year7-science/forces           # build
+python3 tools/revision_worksheets.py year7-science/forces --check   # verify only, write nothing
+```
+
+Then encrypt the payload through `tools/staff-crypt.html` and paste the
+`var BLOB` line into the shell. The shell records the payload's sha256 and
+**keeps its BLOB only while the payload is unchanged** — edit a question and
+the next build resets it to the placeholder, so a stale key can never ship.
+
+- **Never hand-edit the generated pages.** The student sheet and its answer
+  copy come from the same helpers (`short`, `word`, `calc`, `fill`, `mc`,
+  `table` with `A()` answer cells and `S()` scaffold cells, `parts`, `sort`,
+  `vocab`), switched by one `ANSWERS` flag; `verify()` strips the red overlay
+  off each answer copy and requires the student markup back exactly, and
+  fails on an empty answer slot or a task that points outside the sheet
+  ("booklet", "page 4", "the slide"…).
+- **The build fits every sheet to exactly two pages** by printing it in
+  Chromium: writing boxes start at 5 rows of dotted thirds (~5 cm) and grow
+  to fill the sheet (up to 10 rows; working boxes in 10 mm steps), then the
+  **answer copy is printed too** and boxes shrink until it also fits. A sheet
+  that won't fit at the smallest boxes is an error — cut a question. Needs
+  playwright + Chromium and the **Caveat** font installed locally (the red
+  handwriting; without it the answer-copy check measures the wrong font).
+- Kodie's worksheet rules are built in: no marks; (a), (b)… on their own
+  lines with their own boxes; ≥ 5 cm for a written answer, ~1 cm for one
+  word; write-in table rows ≥ 15 mm with full grid lines and the first row
+  scaffolded in red; questions carry their own data.
+- worksheet.css gained `.lines.thirds` (the dotted-thirds ruling, 9 mm rows),
+  `data-lines` 9 and 11–16, `td.fill-md` (15 mm), `.drawbox[data-h="w3".."w10"]`
+  and a print rule letting a multi-part `.q` break between its parts. Older
+  worksheets are unaffected — all of it is opt-in.
+
 On the unit landing page each worksheet is linked directly under its
 lesson: wrap the `.deck-card` and a `.dc-wslink` in a `.deck-item`
 (course.css). The wrapper is required because `.deck-card` is itself an
@@ -1757,9 +1804,15 @@ site and replacing `assets/marimo/` in one go.
   call the student's functions with test values of their own.
 - **Loop guard.** On GitHub Pages marimo can't interrupt running code (no
   cross-origin isolation), so a never-ending loop would freeze the tab. The
-  helper sets a trace that stops any cell after `STEP_LIMIT` lines (default
-  500,000) with a plain message. Never ship a scaffold whose infinite loop
-  *prints*: the guard stops it, but only after flooding the page.
+  helper counts the lines a cell runs and stops it after `STEP_LIMIT`
+  (default 500,000) with a plain message. It uses `sys.monitoring` (Python
+  3.12+), switched on only for cell code, so library code runs at full
+  speed; `sys.settrace` is only the fallback. Don't go back to settrace:
+  Python switches a trace function off for good once it raises, so the
+  guard worked once per session and the second runaway loop froze the tab.
+  An `Ellipsis` left in a gap reads *not started*, not as a confusing hint.
+  Never ship a scaffold whose infinite loop *prints*: the guard stops it,
+  but only after flooding the page.
 - **Things that bite in marimo, for beginners.** Each name can be made in
   only one cell, loop variables included, so every scaffold uses distinct
   names (and Workbooks 3.2 and 3.8 say so). The helper's names (`mo`,
@@ -1770,6 +1823,14 @@ site and replacing `assets/marimo/` in one go.
   is fine: the editor shows the error in that cell and its check reads
   *not started*.
 - **`input()` works** in the browser build: marimo shows a box under the cell.
+- **CAT workbooks live in a gitignored `<unit>/cat2/` folder** (any
+  `catN/`) until the day: the spec, model answers, a student notebook with
+  **no checks** (it would mark itself) and a `-teacher` notebook with them,
+  for marking. A spec sets `CAT = True` for this. `ready-to-publish/wNN.html`
+  is already exported for the unit's public `workbooks-web/` folder, so on
+  CAT day it is copied there and pushed: no build tools needed. All four
+  site tools (`build-sitemap`, `check-links`, `add-sitenav`, `add-favicon`)
+  skip `catN/` folders, which exist only on the teacher's machine.
 - **Links.** Each coding deck's You do slide carries a `Workbook U.N` box
   (`wbbox()` in the unit's deck build); the unit page has a `.dc-wslink`
   (keyboard icon, "Python") under the lesson page; the planner's

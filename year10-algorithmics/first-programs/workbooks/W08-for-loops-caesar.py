@@ -22,29 +22,72 @@ def _():
     # A loop that never ends would freeze this page for good: in the browser,
     # marimo can't interrupt running code on a site like this one. So count the
     # lines each cell runs, and stop it with a message well before that.
+    #
+    # This uses sys.monitoring (Python 3.12+), not sys.settrace: a trace function
+    # that raises is switched off by Python for good, so a settrace guard stops
+    # the first runaway loop and then silently stops guarding. Monitoring
+    # callbacks can raise every time.
     import sys as _sys
     _STEP_LIMIT = 500_000
     _steps = [0]
+    _MESSAGE = (f"Stopped after {_STEP_LIMIT:,} steps. A loop that never ends is the "
+                "usual cause: check that something inside the loop changes, so "
+                "its condition becomes False.")
 
-    def _wb_line(_frame, _event, _arg):
-        if _event == "line":
+    # Cells' code: "__marimo__cell_..." in the editor and the browser; the
+    # notebook's own file when marimo runs it as a script (as the build test does).
+    _HERE = _sys._getframe().f_code.co_filename
+
+    def _wb_is_cell(_fn):
+        return "__marimo__cell_" in _fn or _fn == "cell" or _fn == _HERE
+
+    _mon = getattr(_sys, "monitoring", None)
+    if _mon is not None:
+        _E = _mon.events
+        _TOOL = None
+        for _t in (4, 3, 2, 1):
+            _who = _mon.get_tool(_t)
+            if _who == "workbook-guard":
+                _mon.free_tool_id(_t)       # this cell ran before: start afresh
+            if _mon.get_tool(_t) is None:
+                _mon.use_tool_id(_t, "workbook-guard")
+                _TOOL = _t
+                break
+
+        def _wb_start(_code, _offset):
+            if not _wb_is_cell(_code.co_filename):
+                return _mon.DISABLE         # library code: never look again
+            if _code.co_name == "<module>" or (_code.co_filename == _HERE and _code.co_name == "_"):
+                _steps[0] = 0               # a cell starting to run (as a script, cells are functions named _)
+            _mon.set_local_events(_TOOL, _code, _E.LINE)
+
+        def _wb_line(_code, _line):
             _steps[0] += 1
             if _steps[0] > _STEP_LIMIT:
                 _steps[0] = 0
-                raise RuntimeError(
-                    f"Stopped after {_STEP_LIMIT:,} steps. A loop that never ends is the "
-                    "usual cause: check that something inside the loop changes, so "
-                    "its condition becomes False.")
-        return _wb_line
+                raise RuntimeError(_MESSAGE)
 
-    def _wb_call(_frame, _event, _arg):
-        if "__marimo__cell_" in _frame.f_code.co_filename or _frame.f_code.co_filename == "cell":
-            if _frame.f_code.co_name == "<module>":
-                _steps[0] = 0
+        if _TOOL is not None:
+            _mon.register_callback(_TOOL, _E.PY_START, _wb_start)
+            _mon.register_callback(_TOOL, _E.LINE, _wb_line)
+            _mon.set_events(_TOOL, _E.PY_START)
+    else:
+        def _wb_line(_frame, _event, _arg):
+            if _event == "line":
+                _steps[0] += 1
+                if _steps[0] > _STEP_LIMIT:
+                    _steps[0] = 0
+                    raise RuntimeError(_MESSAGE)
             return _wb_line
-        return None
 
-    _sys.settrace(_wb_call)
+        def _wb_call(_frame, _event, _arg):
+            if _wb_is_cell(_frame.f_code.co_filename):
+                if _frame.f_code.co_name == "<module>":
+                    _steps[0] = 0
+                return _wb_line
+            return None
+
+        _sys.settrace(_wb_call)
 
     def is_gap(value):
         """True while a scaffold gap still holds the ... placeholder."""
@@ -71,6 +114,11 @@ def _():
         except Exception as _e:
             _hints = [f"When I tested your code it stopped with "
                       f"`{type(_e).__name__}: {_e}`. Read that message: it says what went wrong."]
+        # An unfilled ... gap shows up as the value Ellipsis, or as an error about
+        # an 'ellipsis' object. Either way the student hasn't started: say so,
+        # rather than quoting a confusing message about Ellipsis at them.
+        if isinstance(_hints, list) and _hints and "llipsis" in _hints[0]:
+            _hints = "todo"
         if _hints is None or _hints == []:
             wb_results[label] = "correct"
             return mo.callout(mo.md(f"**{label} \u2014 correct.** Well done."), kind="success")

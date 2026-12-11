@@ -42,9 +42,9 @@ ROWS += [
     (r'& 15 & & & & \\', [r'own', r'own', r'own', r'mean of the three']),
     # Experiment 2: risk assessment
     (r'& A marble on the floor is slipped on & & \\',
-     [r'Pick up any marble that falls straight away; keep the marble in a tray when it is not in use', r'Tell the teacher; sweep up the flour']),
+     [r'Pick up fallen marbles at once; keep the marble in the tray', r'Tell the teacher; sweep up the flour']),
     (r'& Someone has a wheat or cocoa allergy & & \\',
-     [r'Ask about allergies before the lesson; that person uses gloves and a mask, or only measures', r'Move away and wash hands; tell the teacher']),
+     [r'Ask about allergies first; that person wears gloves and a mask', r'Move away and wash hands; tell the teacher']),
     # Experiment 2: Table 2.1
     (r'& 25 & & & & \\', [r'own', r'own', r'own', r'mean of the three']),
     (r'& 50 & & & & \\', [r'own', r'own', r'own', r'mean of the three']),

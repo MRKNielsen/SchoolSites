@@ -69,6 +69,7 @@ const FILE_LABEL_RULES = [
      decks and planners do: first-programs/workbooks-web/w02.html is
      "Workbook 3.2". Listed before the generic rule below, which would say
      "Workbook 2". */
+  { test: /^\/year10-algorithmics\/data-structures\/workbooks-web\/w11\.html$/i, label: () => "CAT 2 workbook" },
   { test: /^\/year10-algorithmics\/(first-programs|data-structures|searching-sorting|networks-graphs)\/workbooks-web\/w(\d+)\.html$/i,
     label: m => "Workbook " + { "first-programs": 3, "data-structures": 4,
       "searching-sorting": 5, "networks-graphs": 6 }[m[1]] + "." + Number(m[2]) },
@@ -218,7 +219,11 @@ function walk(dir, acc = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true }).sort((x, y) => natcmp(x.name, y.name))) {
     const full = path.join(dir, e.name);
     if (e.isDirectory()) {
-      if (SKIP_DIRS.has(e.name)) continue;
+      // cat1/, cat2/ ...: a CAT kept out of the public repo (gitignored) until
+      // the day. It exists only on the teacher's machine, so never list it,
+      // inject into it, or check its links (they're written for where the
+      // page will be published, not where it waits).
+      if (SKIP_DIRS.has(e.name) || /^cat\d+$/.test(e.name)) continue;
       walk(full, acc);
     } else if (e.isFile() && e.name.toLowerCase().endsWith(".html")) {
       if (SKIP_FILE.test(e.name)) continue;

@@ -101,6 +101,51 @@ with the unit's 2027 decks where those decks are still to be written.
 - [ ] A Year 7 page listing every interactive once there are three or
       more (not before — no placeholder pages).
 
+### Landed — one-sheet revision worksheets for every Year 7 Science lesson (11 Dec 2026)
+
+75 revision worksheets, one per lesson across all seven units, each **one A4
+sheet front and back**: key vocabulary (first row scaffolded in red), check
+your understanding, then apply it. 54 are new (Particle Model 9, Science
+Skills 6, Water 6, Forces 15, Separation 18); the 21 Ecosystems and Space
+worksheets were rebuilt to one sheet (they ran 3–4 pages, with marks). Each
+unit also has `worksheets-all.html` (prints duplex, 2 pages a sheet) and a
+gated `worksheets-all-solutions.html` of red answer copies. Built by
+`tools/revision_worksheets.py` from gitignored `<unit>/worksheet-src/sheets.py`
+— see "Year 7 Science revision worksheets" in CLAUDE.md.
+
+- [ ] **Encrypt the seven answer booklets** (`worksheets-all-solutions-payload.html`
+      in each unit, through `tools/staff-crypt.html`). Until then each answer
+      page locks but cannot unlock; `check-gated.js` reports them.
+- [ ] **The old worksheet answers in Ecosystems’ and Space’s gated
+      `solutions.html`** belong to the replaced 2026 worksheets. Delete those
+      sections the next time either payload is decrypted (no payload was on
+      this machine, so they couldn’t be removed now).
+- [ ] Worksheet questions were written from the 2027 decks’ vocabulary,
+      worked examples and recaps; read a unit’s set before it goes to a class.
+
+### Landed — PowerPoint copies of the Year 7 Science decks (11 Dec 2026)
+
+All 76 Year 7 Science decks (every unit, plus the Forces catch-up deck)
+have a generated, editable `.pptx` at `year7-science/<unit>/pptx/`,
+linked as **PowerPoint** under each lesson on the unit page (the catch-up
+deck from the Forces resource tabs). ~26 MB in all. Built by
+`tools/deck-to-pptx/` — see its README.
+
+Kodie's call (same day, after a first version that copied the web layout):
+**content and examples only, laid out for a projector.** Quizzes,
+simulations, timers and reveal buttons are dropped, and so is any slide
+built around a simulation; each slide is laid out afresh with body text
+as large as fits (28 pt down to 15 pt). Answers and working appear on
+click in the deck's order; the booklet page and section sit in each
+slide's footer and notes.
+
+- [ ] **They go stale silently.** Rebuild a deck's `.pptx` whenever the
+      deck or its booklet page numbers change. A `--check` that compares
+      deck and `.pptx` mtimes would be the cheap guard.
+- [ ] Not yet checked in desktop PowerPoint itself (built and verified in
+      LibreOffice). Open one, step through a worked example, confirm the
+      click reveals.
+
 ### Landed — Year 7 Science workbook covers (4 Nov 2026)
 
 `year7-science/index.html` now shows each unit as an illustrated workbook
@@ -1457,6 +1502,13 @@ a real network. Build it, then open it and look before calling it done.
 
 ### Landed — The Unit 1 workbooks run in a browser (29 Nov 2026)
 
+**Rebuilt 10 Dec 2026 to run on open.** As first exported, nothing ran until
+a student pressed Run all: the export embeds the builder's marimo settings,
+where `auto_instantiate` is off. `build-workbooks-web.py` now forces it on;
+the eight pages were re-exported with it and are otherwise byte-identical.
+(The Year 12 Algorithmics workbooks are `--mode run` and already run on
+open: checked live.)
+
 All eight at `year11-applied-computing/unit-1/workbooks-web/w01.html` …
 `w08.html`, built with `tools/build-workbooks-web.py`, sharing one
 `assets/marimo/` runtime. Students open them from the workbooks page with
@@ -2371,10 +2423,29 @@ re-earn it.
         the gitignored `spec/solutions.py`: keep a copy somewhere safe.
         **Open one at school** to confirm Pyodide loads there (not testable
         from the build container).
-  - [ ] Marimo workbooks for Units 4–6: 4.1–4.3, 4.5–4.9, the practice CAT
-        workbook and the CAT 2 workbook (self-checks off); 5.1, 5.2, 5.4,
-        5.5, 5.6, 5.8 and the Lesson 9 stretch workbook; 6.3, 6.4, 6.5,
-        6.8, 6.9.
+  - [x] Unit 4 marimo workbooks *(done 2026-12-10)*: 4.1–4.3, 4.5–4.9 and
+        4.10 (practice for CAT 2, checks on) at `data-structures/workbooks-web/`.
+        35 tasks, tested against model answers and 76 wrong answers. Linked
+        from the decks, unit page and planner.
+  - [x] CAT 2 workbook *(done 2026-12-10, not published)*: "Supply audit",
+        seven questions (lists, debugging, dictionaries, a queue class, a
+        test table, a stretch) in the gitignored `data-structures/cat2/`.
+        **On CAT day:** copy `cat2/ready-to-publish/w11.html` to
+        `data-structures/workbooks-web/w11.html`, run `node
+        tools/build-sitemap.js`, push, and replace the planner's
+        `{{PH:CAT 2 workbook}}` with `workbooks-web/w11.html`. Mark with
+        `cat2/teacher/` (checks on). Still needed: its rubric, and a decision
+        on how students hand in (the workbook tells them to download it).
+  - [x] Unit 5 and 6 marimo workbooks *(done 2026-12-10)*: 5.1, 5.2,
+        5.4–5.6, 5.8 and 5.9 (the Lesson 9 stretch: merge, merge sort, a
+        first recursive function) at `searching-sorting/workbooks-web/`;
+        6.3–6.5, 6.8 and 6.9 at `networks-graphs/workbooks-web/`. 23 and 17
+        tasks, tested against model answers and 45 and 31 wrong answers.
+        Linked from the decks, unit pages and planners. Units 3–4 and CAT 2
+        were re-exported at the same time for the new loop guard.
+        **Still to check live after the push:** that the guard stops a
+        runaway loop twice in a row in Pyodide (it now uses
+        `sys.monitoring`; try 5.8's `sort_c` on `[2, 2, 1]`, twice).
   - [ ] Units 2–6, CAT papers and rubrics (add Digital Technologies to
         `tools/build-curriculum.py` first, so the rubric builder has the codes).
   - [x] Unhide the root-page card once Unit 1 lessons land *(done 2026-12-09)*.

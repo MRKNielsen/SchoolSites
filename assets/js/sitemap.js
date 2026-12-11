@@ -10,7 +10,7 @@
      p = PDF
    ============================================================ */
 window.SITEMAP = {
- "generated": "2026-12-10",
+ "generated": "2026-12-11",
  "tree": [
   {
    "t": "Home",
@@ -703,57 +703,57 @@ window.SITEMAP = {
          "g": 1,
          "c": [
           {
-           "t": "Worksheet 1 · Living or Non-living?",
+           "t": "Worksheet 1 · Living or Non-living? | Biodiversity and Ecosystems",
            "h": "year7-science/bio-ecosystems/worksheet1.html",
            "k": "science"
           },
           {
-           "t": "Worksheet 2 · Classification — Linnaean Levels",
+           "t": "Worksheet 2 · Classification: Linnaean Levels | Biodiversity and Ecosystems",
            "h": "year7-science/bio-ecosystems/worksheet2.html",
            "k": "science"
           },
           {
-           "t": "Worksheet 3 · Scientific Names & The Six Kingdoms",
+           "t": "Worksheet 3 · Scientific Names and the Six Kingdoms | Biodiversity and Ecosystems",
            "h": "year7-science/bio-ecosystems/worksheet3.html",
            "k": "science"
           },
           {
-           "t": "Worksheet 4 · Dichotomous Keys",
+           "t": "Worksheet 4 · Dichotomous Keys | Biodiversity and Ecosystems",
            "h": "year7-science/bio-ecosystems/worksheet4.html",
            "k": "science"
           },
           {
-           "t": "Worksheet 5 · Australian Ecosystems & Biodiversity",
+           "t": "Worksheet 5 · Australian Ecosystems and Biodiversity | Biodiversity and Ecosystems",
            "h": "year7-science/bio-ecosystems/worksheet5.html",
            "k": "science"
           },
           {
-           "t": "Worksheet 6 · Food Webs & Energy Flow",
+           "t": "Worksheet 6 · Food Webs and Energy Flow | Biodiversity and Ecosystems",
            "h": "year7-science/bio-ecosystems/worksheet6.html",
            "k": "science"
           },
           {
-           "t": "Worksheet 7 · Ecosystem Services",
+           "t": "Worksheet 7 · Ecosystem Services | Biodiversity and Ecosystems",
            "h": "year7-science/bio-ecosystems/worksheet7.html",
            "k": "science"
           },
           {
-           "t": "Worksheet 8 · Adaptations",
+           "t": "Worksheet 8 · Adaptations | Biodiversity and Ecosystems",
            "h": "year7-science/bio-ecosystems/worksheet8.html",
            "k": "science"
           },
           {
-           "t": "Worksheet 9 · Introduced Species",
+           "t": "Worksheet 9 · Introduced Species | Biodiversity and Ecosystems",
            "h": "year7-science/bio-ecosystems/worksheet9.html",
            "k": "science"
           },
           {
-           "t": "Worksheet 10 · Human Impacts on Ecosystems",
+           "t": "Worksheet 10 · Human Impacts on Ecosystems | Biodiversity and Ecosystems",
            "h": "year7-science/bio-ecosystems/worksheet10.html",
            "k": "science"
           },
           {
-           "t": "Worksheet 11 · Conservation & Action",
+           "t": "Worksheet 11 · Conservation and Action | Biodiversity and Ecosystems",
            "h": "year7-science/bio-ecosystems/worksheet11.html",
            "k": "science"
           }
@@ -833,12 +833,12 @@ window.SITEMAP = {
            "k": "science"
           },
           {
-           "t": "Worksheet Booklet — Answers",
+           "t": "Revision Worksheets — Answers | Biodiversity and Ecosystems",
            "h": "year7-science/bio-ecosystems/worksheets-all-solutions.html",
            "k": "science"
           },
           {
-           "t": "Worksheet Booklet · All 11 Worksheets",
+           "t": "Revision Worksheets · all 11 | Biodiversity and Ecosystems",
            "h": "year7-science/bio-ecosystems/worksheets-all.html",
            "k": "science"
           }
@@ -934,6 +934,87 @@ window.SITEMAP = {
          ]
         },
         {
+         "t": "Worksheets",
+         "g": 1,
+         "c": [
+          {
+           "t": "Worksheet 1 · What is a Force? | Forces and Motion",
+           "h": "year7-science/forces/worksheet1.html",
+           "k": "science"
+          },
+          {
+           "t": "Worksheet 2 · Force Diagrams and Net Force | Forces and Motion",
+           "h": "year7-science/forces/worksheet2.html",
+           "k": "science"
+          },
+          {
+           "t": "Worksheet 3 · Everyday Forces | Forces and Motion",
+           "h": "year7-science/forces/worksheet3.html",
+           "k": "science"
+          },
+          {
+           "t": "Worksheet 4 · Newton’s First and Third Laws | Forces and Motion",
+           "h": "year7-science/forces/worksheet4.html",
+           "k": "science"
+          },
+          {
+           "t": "Worksheet 5 · Newton’s Second Law | Forces and Motion",
+           "h": "year7-science/forces/worksheet5.html",
+           "k": "science"
+          },
+          {
+           "t": "Worksheet 6 · Friction and Mass | Forces and Motion",
+           "h": "year7-science/forces/worksheet6.html",
+           "k": "science"
+          },
+          {
+           "t": "Worksheet 7 · Energy and Transformation | Forces and Motion",
+           "h": "year7-science/forces/worksheet7.html",
+           "k": "science"
+          },
+          {
+           "t": "Worksheet 8 · Bounce Efficiency | Forces and Motion",
+           "h": "year7-science/forces/worksheet8.html",
+           "k": "science"
+          },
+          {
+           "t": "Worksheet 9 · Simple Machines and Levers | Forces and Motion",
+           "h": "year7-science/forces/worksheet9.html",
+           "k": "science"
+          },
+          {
+           "t": "Worksheet 10 · Mechanical Advantage | Forces and Motion",
+           "h": "year7-science/forces/worksheet10.html",
+           "k": "science"
+          },
+          {
+           "t": "Worksheet 11 · Levers Extension | Forces and Motion",
+           "h": "year7-science/forces/worksheet11.html",
+           "k": "science"
+          },
+          {
+           "t": "Worksheet 12 · Projectile Motion | Forces and Motion",
+           "h": "year7-science/forces/worksheet12.html",
+           "k": "science"
+          },
+          {
+           "t": "Worksheet 13 · Measuring g | Forces and Motion",
+           "h": "year7-science/forces/worksheet13.html",
+           "k": "science"
+          },
+          {
+           "t": "Worksheet 14 · Optimising Range | Forces and Motion",
+           "h": "year7-science/forces/worksheet14.html",
+           "k": "science"
+          },
+          {
+           "t": "Worksheet 15 · Planning the Trebuchet Investigation | Forces and Motion",
+           "h": "year7-science/forces/worksheet15.html",
+           "k": "science"
+          }
+         ]
+        },
+        {
          "t": "Resources",
          "g": 1,
          "c": [
@@ -970,6 +1051,16 @@ window.SITEMAP = {
           {
            "t": "Trebuchet Investigation",
            "h": "year7-science/forces/trebuchet-investigation.html",
+           "k": "science"
+          },
+          {
+           "t": "Revision Worksheets — Answers | Forces and Motion",
+           "h": "year7-science/forces/worksheets-all-solutions.html",
+           "k": "science"
+          },
+          {
+           "t": "Revision Worksheets · all 15 | Forces and Motion",
+           "h": "year7-science/forces/worksheets-all.html",
            "k": "science"
           }
          ]
@@ -1034,6 +1125,57 @@ window.SITEMAP = {
          ]
         },
         {
+         "t": "Worksheets",
+         "g": 1,
+         "c": [
+          {
+           "t": "Worksheet 1 · States of Matter",
+           "h": "year7-science/particle-model/worksheet1.html",
+           "k": "science"
+          },
+          {
+           "t": "Worksheet 2 · What is a Scientific Model?",
+           "h": "year7-science/particle-model/worksheet2.html",
+           "k": "science"
+          },
+          {
+           "t": "Worksheet 3 · Matter Has Mass and Takes Up Space",
+           "h": "year7-science/particle-model/worksheet3.html",
+           "k": "science"
+          },
+          {
+           "t": "Worksheet 4",
+           "h": "year7-science/particle-model/worksheet4.html",
+           "k": "science"
+          },
+          {
+           "t": "Worksheet 5 · Changes of State",
+           "h": "year7-science/particle-model/worksheet5.html",
+           "k": "science"
+          },
+          {
+           "t": "Worksheet 6 · A Cooling Curve",
+           "h": "year7-science/particle-model/worksheet6.html",
+           "k": "science"
+          },
+          {
+           "t": "Worksheet 7 · Expansion, Contraction and Diffusion",
+           "h": "year7-science/particle-model/worksheet7.html",
+           "k": "science"
+          },
+          {
+           "t": "Worksheet 8 · Density",
+           "h": "year7-science/particle-model/worksheet8.html",
+           "k": "science"
+          },
+          {
+           "t": "Worksheet 9 · Density by Displacement",
+           "h": "year7-science/particle-model/worksheet9.html",
+           "k": "science"
+          }
+         ]
+        },
+        {
          "t": "Resources",
          "g": 1,
          "c": [
@@ -1045,6 +1187,16 @@ window.SITEMAP = {
           {
            "t": "Unit Plan",
            "h": "year7-science/particle-model/planner.html",
+           "k": "science"
+          },
+          {
+           "t": "Revision Worksheets — Answers",
+           "h": "year7-science/particle-model/worksheets-all-solutions.html",
+           "k": "science"
+          },
+          {
+           "t": "Revision Worksheets · all 9",
+           "h": "year7-science/particle-model/worksheets-all.html",
            "k": "science"
           }
          ]
@@ -1094,12 +1246,58 @@ window.SITEMAP = {
          ]
         },
         {
+         "t": "Worksheets",
+         "g": 1,
+         "c": [
+          {
+           "t": "Worksheet 1 · What is Science?",
+           "h": "year7-science/science-skills/worksheet1.html",
+           "k": "science"
+          },
+          {
+           "t": "Worksheet 2 · Exploring the Lab",
+           "h": "year7-science/science-skills/worksheet2.html",
+           "k": "science"
+          },
+          {
+           "t": "Worksheet 3 · Measuring Mass and Volume",
+           "h": "year7-science/science-skills/worksheet3.html",
+           "k": "science"
+          },
+          {
+           "t": "Worksheet 4 · The Scientific Method",
+           "h": "year7-science/science-skills/worksheet4.html",
+           "k": "science"
+          },
+          {
+           "t": "Worksheet 5 · Safety",
+           "h": "year7-science/science-skills/worksheet5.html",
+           "k": "science"
+          },
+          {
+           "t": "Worksheet 6 · Measuring Temperature and Time",
+           "h": "year7-science/science-skills/worksheet6.html",
+           "k": "science"
+          }
+         ]
+        },
+        {
          "t": "Resources",
          "g": 1,
          "c": [
           {
            "t": "Unit Plan",
            "h": "year7-science/science-skills/planner.html",
+           "k": "science"
+          },
+          {
+           "t": "Revision Worksheets — Answers",
+           "h": "year7-science/science-skills/worksheets-all-solutions.html",
+           "k": "science"
+          },
+          {
+           "t": "Revision Worksheets · all 6",
+           "h": "year7-science/science-skills/worksheets-all.html",
            "k": "science"
           }
          ]
@@ -1209,6 +1407,102 @@ window.SITEMAP = {
          ]
         },
         {
+         "t": "Worksheets",
+         "g": 1,
+         "c": [
+          {
+           "t": "Worksheet 1 · Pure Substances",
+           "h": "year7-science/separation/worksheet1.html",
+           "k": "science"
+          },
+          {
+           "t": "Worksheet 2 · Mixtures",
+           "h": "year7-science/separation/worksheet2.html",
+           "k": "science"
+          },
+          {
+           "t": "Worksheet 3 · Solubility",
+           "h": "year7-science/separation/worksheet3.html",
+           "k": "science"
+          },
+          {
+           "t": "Worksheet 4 · Classifying With Particle Diagrams",
+           "h": "year7-science/separation/worksheet4.html",
+           "k": "science"
+          },
+          {
+           "t": "Worksheet 5 · Solute, Solvent and Solution",
+           "h": "year7-science/separation/worksheet5.html",
+           "k": "science"
+          },
+          {
+           "t": "Worksheet 6 · Surface Area and Dissolving",
+           "h": "year7-science/separation/worksheet6.html",
+           "k": "science"
+          },
+          {
+           "t": "Worksheet 7 · Decanting, Filtration and Magnetic Separation",
+           "h": "year7-science/separation/worksheet7.html",
+           "k": "science"
+          },
+          {
+           "t": "Worksheet 8 · Evaporation and Crystallisation",
+           "h": "year7-science/separation/worksheet8.html",
+           "k": "science"
+          },
+          {
+           "t": "Worksheet 9 · Fast and Slow Evaporation",
+           "h": "year7-science/separation/worksheet9.html",
+           "k": "science"
+          },
+          {
+           "t": "Worksheet 10 · Solubility and Saturation",
+           "h": "year7-science/separation/worksheet10.html",
+           "k": "science"
+          },
+          {
+           "t": "Worksheet 11 · Rates of Evaporation",
+           "h": "year7-science/separation/worksheet11.html",
+           "k": "science"
+          },
+          {
+           "t": "Worksheet 12 · Solubility Curves",
+           "h": "year7-science/separation/worksheet12.html",
+           "k": "science"
+          },
+          {
+           "t": "Worksheet 13 · Solubility and Temperature",
+           "h": "year7-science/separation/worksheet13.html",
+           "k": "science"
+          },
+          {
+           "t": "Worksheet 14 · Growing Copper Sulfate Crystals",
+           "h": "year7-science/separation/worksheet14.html",
+           "k": "science"
+          },
+          {
+           "t": "Worksheet 15 · Filtration",
+           "h": "year7-science/separation/worksheet15.html",
+           "k": "science"
+          },
+          {
+           "t": "Worksheet 16 · Distillation and Chromatography",
+           "h": "year7-science/separation/worksheet16.html",
+           "k": "science"
+          },
+          {
+           "t": "Worksheet 17 · Distillation",
+           "h": "year7-science/separation/worksheet17.html",
+           "k": "science"
+          },
+          {
+           "t": "Worksheet 18 · The Great Green Mix Up",
+           "h": "year7-science/separation/worksheet18.html",
+           "k": "science"
+          }
+         ]
+        },
+        {
          "t": "Resources",
          "g": 1,
          "c": [
@@ -1225,6 +1519,16 @@ window.SITEMAP = {
           {
            "t": "Solubility Lab",
            "h": "year7-science/separation/solubility-lab.html",
+           "k": "science"
+          },
+          {
+           "t": "Revision Worksheets — Answers",
+           "h": "year7-science/separation/worksheets-all-solutions.html",
+           "k": "science"
+          },
+          {
+           "t": "Revision Worksheets · all 18",
+           "h": "year7-science/separation/worksheets-all.html",
            "k": "science"
           }
          ]
@@ -1298,17 +1602,17 @@ window.SITEMAP = {
          "g": 1,
          "c": [
           {
-           "t": "Worksheet 1 · Earth, Moon & Sun",
+           "t": "Worksheet 1 · Earth, Moon and Sun",
            "h": "year7-science/space/worksheet1.html",
            "k": "space"
           },
           {
-           "t": "Worksheet 2 · Day, Night & Seasons",
+           "t": "Worksheet 2 · Day, Night and Seasons",
            "h": "year7-science/space/worksheet2.html",
            "k": "space"
           },
           {
-           "t": "Worksheet 3 · The Moon — Phases & Tides",
+           "t": "Worksheet 3 · The Moon: Phases and Tides",
            "h": "year7-science/space/worksheet3.html",
            "k": "space"
           },
@@ -1323,12 +1627,12 @@ window.SITEMAP = {
            "k": "space"
           },
           {
-           "t": "Worksheet 6 · Space Technology & Sustainability",
+           "t": "Worksheet 6 · Space Technology and Sustainability",
            "h": "year7-science/space/worksheet6.html",
            "k": "space"
           },
           {
-           "t": "Worksheet 7 · Aboriginal & Torres Strait Islander Astronomy",
+           "t": "Worksheet 7 · Aboriginal and Torres Strait Islander Astronomy",
            "h": "year7-science/space/worksheet7.html",
            "k": "space"
           },
@@ -1338,12 +1642,12 @@ window.SITEMAP = {
            "k": "space"
           },
           {
-           "t": "Worksheet 9 · Gravity & Orbits",
+           "t": "Worksheet 9 · Gravity and Orbits",
            "h": "year7-science/space/worksheet9.html",
            "k": "space"
           },
           {
-           "t": "Worksheet 10 · Stars, Galaxies & Starlight",
+           "t": "Worksheet 10 · Stars and Galaxies",
            "h": "year7-science/space/worksheet10.html",
            "k": "space"
           }
@@ -1409,7 +1713,12 @@ window.SITEMAP = {
            "k": "space"
           },
           {
-           "t": "Worksheet Booklet · All 10 Worksheets",
+           "t": "Revision Worksheets — Answers",
+           "h": "year7-science/space/worksheets-all-solutions.html",
+           "k": "space"
+          },
+          {
+           "t": "Revision Worksheets · all 10",
            "h": "year7-science/space/worksheets-all.html",
            "k": "space"
           }
@@ -1460,6 +1769,42 @@ window.SITEMAP = {
          ]
         },
         {
+         "t": "Worksheets",
+         "g": 1,
+         "c": [
+          {
+           "t": "Worksheet 1 · What is the Water Cycle?",
+           "h": "year7-science/water-resources/worksheet1.html",
+           "k": "science"
+          },
+          {
+           "t": "Worksheet 2 · Water Cycle in a Bag",
+           "h": "year7-science/water-resources/worksheet2.html",
+           "k": "science"
+          },
+          {
+           "t": "Worksheet 3 · Resources",
+           "h": "year7-science/water-resources/worksheet3.html",
+           "k": "science"
+          },
+          {
+           "t": "Worksheet 4 · Renewability and Sustainability",
+           "h": "year7-science/water-resources/worksheet4.html",
+           "k": "science"
+          },
+          {
+           "t": "Worksheet 5 · Energy and Renewable Energy",
+           "h": "year7-science/water-resources/worksheet5.html",
+           "k": "science"
+          },
+          {
+           "t": "Worksheet 6 · Household Energy Audit",
+           "h": "year7-science/water-resources/worksheet6.html",
+           "k": "science"
+          }
+         ]
+        },
+        {
          "t": "Resources",
          "g": 1,
          "c": [
@@ -1471,6 +1816,16 @@ window.SITEMAP = {
           {
            "t": "The Water Cycle in a Bag",
            "h": "year7-science/water-resources/water-bag.html",
+           "k": "science"
+          },
+          {
+           "t": "Revision Worksheets — Answers",
+           "h": "year7-science/water-resources/worksheets-all-solutions.html",
+           "k": "science"
+          },
+          {
+           "t": "Revision Worksheets · all 6",
+           "h": "year7-science/water-resources/worksheets-all.html",
            "k": "science"
           }
          ]
@@ -1584,6 +1939,51 @@ window.SITEMAP = {
            "t": "Unit Plan",
            "h": "year10-algorithmics/data-structures/planner.html",
            "k": "algorithmics"
+          },
+          {
+           "t": "Workbook 4.1",
+           "h": "year10-algorithmics/data-structures/workbooks-web/w01.html",
+           "x": 1
+          },
+          {
+           "t": "Workbook 4.2",
+           "h": "year10-algorithmics/data-structures/workbooks-web/w02.html",
+           "x": 1
+          },
+          {
+           "t": "Workbook 4.3",
+           "h": "year10-algorithmics/data-structures/workbooks-web/w03.html",
+           "x": 1
+          },
+          {
+           "t": "Workbook 4.5",
+           "h": "year10-algorithmics/data-structures/workbooks-web/w05.html",
+           "x": 1
+          },
+          {
+           "t": "Workbook 4.6",
+           "h": "year10-algorithmics/data-structures/workbooks-web/w06.html",
+           "x": 1
+          },
+          {
+           "t": "Workbook 4.7",
+           "h": "year10-algorithmics/data-structures/workbooks-web/w07.html",
+           "x": 1
+          },
+          {
+           "t": "Workbook 4.8",
+           "h": "year10-algorithmics/data-structures/workbooks-web/w08.html",
+           "x": 1
+          },
+          {
+           "t": "Workbook 4.9",
+           "h": "year10-algorithmics/data-structures/workbooks-web/w09.html",
+           "x": 1
+          },
+          {
+           "t": "Workbook 4.10",
+           "h": "year10-algorithmics/data-structures/workbooks-web/w10.html",
+           "x": 1
           }
          ]
         }
@@ -1829,6 +2229,31 @@ window.SITEMAP = {
            "t": "Unit Plan",
            "h": "year10-algorithmics/networks-graphs/planner.html",
            "k": "algorithmics"
+          },
+          {
+           "t": "Workbook 6.3",
+           "h": "year10-algorithmics/networks-graphs/workbooks-web/w03.html",
+           "x": 1
+          },
+          {
+           "t": "Workbook 6.4",
+           "h": "year10-algorithmics/networks-graphs/workbooks-web/w04.html",
+           "x": 1
+          },
+          {
+           "t": "Workbook 6.5",
+           "h": "year10-algorithmics/networks-graphs/workbooks-web/w05.html",
+           "x": 1
+          },
+          {
+           "t": "Workbook 6.8",
+           "h": "year10-algorithmics/networks-graphs/workbooks-web/w08.html",
+           "x": 1
+          },
+          {
+           "t": "Workbook 6.9",
+           "h": "year10-algorithmics/networks-graphs/workbooks-web/w09.html",
+           "x": 1
           }
          ]
         }
@@ -1909,6 +2334,41 @@ window.SITEMAP = {
            "t": "Unit Plan",
            "h": "year10-algorithmics/searching-sorting/planner.html",
            "k": "algorithmics"
+          },
+          {
+           "t": "Workbook 5.1",
+           "h": "year10-algorithmics/searching-sorting/workbooks-web/w01.html",
+           "x": 1
+          },
+          {
+           "t": "Workbook 5.2",
+           "h": "year10-algorithmics/searching-sorting/workbooks-web/w02.html",
+           "x": 1
+          },
+          {
+           "t": "Workbook 5.4",
+           "h": "year10-algorithmics/searching-sorting/workbooks-web/w04.html",
+           "x": 1
+          },
+          {
+           "t": "Workbook 5.5",
+           "h": "year10-algorithmics/searching-sorting/workbooks-web/w05.html",
+           "x": 1
+          },
+          {
+           "t": "Workbook 5.6",
+           "h": "year10-algorithmics/searching-sorting/workbooks-web/w06.html",
+           "x": 1
+          },
+          {
+           "t": "Workbook 5.8",
+           "h": "year10-algorithmics/searching-sorting/workbooks-web/w08.html",
+           "x": 1
+          },
+          {
+           "t": "Workbook 5.9",
+           "h": "year10-algorithmics/searching-sorting/workbooks-web/w09.html",
+           "x": 1
           }
          ]
         }
