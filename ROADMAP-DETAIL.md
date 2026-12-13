@@ -2240,8 +2240,13 @@ Recap slide to `.exit-slide`) are written down there.
         number lines and counters as numfig `intline` / `counters`.
         Workbook 42 pages, `questions_directed_numbers.py`, page
         `directed-numbers/workbook.html`; teacher copy gitignored.
-  - [ ] Next units from the same OneDrive folder: Geometry, Measurement,
-        Probability. **M each**
+  - [x] **Geometry (Ch 7) + Measurement (Ch 10), with the CAT 6 paper and rubric** (14 Dec 2026)
+        → `year7-mathematics/geometry` (7A–7J) and `measurement` (10A–10J,
+        alternates 10D2 and 10IJ, AL1–AL5). JS figures baked to static SVG
+        by `gm_bake.py`; CAT 6 paper + `cat6/rubric.html` (4 strands, 59
+        marks, from George's rubric workbook); Volume of Prisms worksheet
+        PDF on the measurement page. No workbook yet.
+  - [ ] Next unit from the same OneDrive folder: Probability. **M**
   - [ ] Add a `.numfig` / `.colcalc` slide to `styleguide/deck-demo.html`. **S**
 
 ### Tier 3 — LaTeX → HTML conversions (several sessions each)

@@ -109,6 +109,15 @@ def convert_body(b, code):
     b = b.replace('<td style="text-align:right;letter-spacing:4px">', '<td class="leaf back">')
     b = b.replace('<td style="font-weight:700">', '<td class="stem mid">')
 
+    def natural_w(h):
+        # an svg with no width of its own fills its plate, which on a two-column slide is far
+        # wider than George drew it for (his .diagram was max 300px): 1.4x its viewBox width, at most 280
+        def one(m):
+            t = m.group(0)
+            if re.search(r'\swidth="', t): return t
+            vb = re.search(r'viewbox="[\d.\-]+ [\d.\-]+ ([\d.]+) [\d.]+"', t, re.I)
+            return t.replace('<svg', '<svg width="%d"' % min(280, round(float(vb.group(1)) * 1.4)), 1) if vb else t
+        return re.sub(r'<svg\b[^>]*>', one, h)
     # ---- figures / diagrams (before notes: some diagrams wrap a note) ----
     def diagram(m, inner):
         attrs = m.group(0)
@@ -148,7 +157,33 @@ def convert_body(b, code):
             if sync:
                 tb = tb.replace('<table class="dtab">', '<table class="dtab" data-steps-for="#%s">' % sync.group(1), 1)
             return '<div class="graph-card">%s%s</div>' % (tb, capp)
+        # a static SVG (George's own, or one his JS drew, baked by gm_bake.py): its own plate at
+        # the V1 width; .gstage parts staged on a step list (data-sync, or the baked data-steps-for)
+        mb = re.match(r'\s*(?:<div class="[^"]*\bfig[^"]*"([^>]*)>)?\s*(<svg\b.*</svg>)\s*(?:</div>)?\s*(?:<div>((?:(?!<div).)*?)</div>)?\s*$', inner, re.S)
+        if mb:
+            if mb.group(3) and not capp:   # a caption set as a bare <div> under the figure (Geometry 7B)
+                capp = '<p class="figcap">%s</p>' % mb.group(3).strip()
+            mw = re.search(r'max-width:(\d+)px', attrs)
+            sv = mb.group(2)
+            if mw:
+                sv = re.sub(r'^<svg\b', '<svg width="%d"' % (int(mw.group(1)) - 20), sv, count=1)
+            else:
+                sv = natural_w(sv)
+            sf = re.search(r'data-steps-for="(#[\w-]+)"', (mb.group(1) or '') + attrs)
+            syn = ' data-steps-for="%s"' % sf.group(1) if sf else (' data-steps-for="#%s"' % sync.group(1) if sync else '')
+            return '<div class="graph-card fit figbake"%s>%s%s</div>' % (syn, sv, capp)
+        if '<svg' in inner:   # anything else drawn: several figures, a grid of them, captions under each
+            def figcls(mm):
+                ks = mm.group(1).split()
+                if any(k.startswith('fig') and k not in ('figcap', 'figrow') for k in ks):
+                    ks = ['figcell'] + [k for k in ks if k in ('sm',)]
+                return 'class="%s"' % ' '.join(ks)
+            body = natural_w(re.sub(r'class="([^"]*)"', figcls, inner))
+            body = re.sub(r'<div class="figcap">(.*?)</div>', r'<p class="figcap">\1</p>', body, flags=re.S)
+            syn = ' data-steps-for="#%s"' % sync.group(1) if sync else ''
+            return '<div class="graph-card figbake"%s>%s%s</div>' % (syn, body, capp)
         raise ValueError('unknown diagram in %s: %s' % (code, inner[:200]))
+    b = b.replace('<div class="diagram fig">', '<div class="diagram">')   # Geometry: .fig only set a width
     b = sub_divs(b, r'<div class="diagram"[^>]*>', diagram)
     # a written sum set straight into a column (Decimals 5C): its own plate
     b = re.sub(r'<div class="calc">(.*?)</div>', r'<div class="graph-card calc-card"><div class="colcalc">\1</div></div>', b)

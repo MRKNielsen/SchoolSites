@@ -10,7 +10,7 @@
      p = PDF
    ============================================================ */
 window.SITEMAP = {
- "generated": "2026-12-11",
+ "generated": "2026-12-13",
  "tree": [
   {
    "t": "Home",
@@ -613,6 +613,169 @@ window.SITEMAP = {
           {
            "t": "9H — Using Equations to Solve Problems",
            "h": "year7-mathematics/equations/9H_Using_Equations_to_Solve_Problems_Slides.html",
+           "k": "maths"
+          }
+         ]
+        }
+       ],
+       "k": "maths"
+      },
+      {
+       "t": "Geometry",
+       "h": "year7-mathematics/geometry/index.html",
+       "u": 1,
+       "c": [
+        {
+         "t": "Lessons",
+         "g": 1,
+         "c": [
+          {
+           "t": "7A — Points, Lines, Intervals and Angles",
+           "h": "year7-mathematics/geometry/7A_Points_Lines_Intervals_and_Angles_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "7B — Adjacent and Vertically Opposite Angles",
+           "h": "year7-mathematics/geometry/7B_Adjacent_and_Vertically_Opposite_Angles_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "7C — Transversal and Parallel Lines",
+           "h": "year7-mathematics/geometry/7C_Transversal_and_Parallel_Lines_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "7D — Compound Problems with Parallel Lines",
+           "h": "year7-mathematics/geometry/7D_Compound_Problems_with_Parallel_Lines_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "7E — Classifying and Constructing Triangles",
+           "h": "year7-mathematics/geometry/7E_Classifying_and_Constructing_Triangles_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "7F — Classifying Quadrilaterals and Polygons",
+           "h": "year7-mathematics/geometry/7F_Classifying_Quadrilaterals_and_Polygons_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "7G — Angle Sum of a Triangle",
+           "h": "year7-mathematics/geometry/7G_Angle_Sum_of_a_Triangle_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "7H — Symmetry",
+           "h": "year7-mathematics/geometry/7H_Symmetry_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "7I — Reflection and Rotation",
+           "h": "year7-mathematics/geometry/7I_Reflection_and_Rotation_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "7J — Translation",
+           "h": "year7-mathematics/geometry/7J_Translation_Slides.html",
+           "k": "maths"
+          }
+         ]
+        }
+       ],
+       "k": "maths"
+      },
+      {
+       "t": "Measurement",
+       "h": "year7-mathematics/measurement/index.html",
+       "u": 1,
+       "c": [
+        {
+         "t": "Lessons",
+         "g": 1,
+         "c": [
+          {
+           "t": "10A — Metric Units of Length",
+           "h": "year7-mathematics/measurement/10A_Metric_Units_of_Length_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "10B — Perimeter",
+           "h": "year7-mathematics/measurement/10B_Perimeter_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "10C — Circles, π and Circumference",
+           "h": "year7-mathematics/measurement/10C_Circles_Pi_and_Circumference_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "10D — Arc Length & Perimeter of Sectors",
+           "h": "year7-mathematics/measurement/10D_Arc_Length_and_Perimeter_of_Sectors_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "10D2 — Arc Length (Pizza Party Edition)",
+           "h": "year7-mathematics/measurement/10D2_Arc_Length_Pizza_Party_Edition_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "10E — Units of Area & Area of Rectangles",
+           "h": "year7-mathematics/measurement/10E_Units_of_Area_and_Area_of_Rectangles_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "10F — Area of Parallelograms",
+           "h": "year7-mathematics/measurement/10F_Area_of_Parallelograms_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "10G — Area of Triangles",
+           "h": "year7-mathematics/measurement/10G_Area_of_Triangles_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "10H — Area of Composite Shapes",
+           "h": "year7-mathematics/measurement/10H_Area_of_Composite_Shapes_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "10I — Volume of Rectangular Prisms",
+           "h": "year7-mathematics/measurement/10I_Volume_of_Rectangular_Prisms_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "10IJ — Volume of Prisms (Combined)",
+           "h": "year7-mathematics/measurement/10IJ_Volume_of_Prisms_Combined_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "10J — Volume of Triangular Prisms",
+           "h": "year7-mathematics/measurement/10J_Volume_of_Triangular_Prisms_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "AL1 — Area of a Circle",
+           "h": "year7-mathematics/measurement/AL1_Area_of_a_Circle_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "AL2 — Pythagoras' Theorem",
+           "h": "year7-mathematics/measurement/AL2_Pythagoras_Theorem_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "AL3 — Rates",
+           "h": "year7-mathematics/measurement/AL3_Rates_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "AL4 — Time, Duration & Time Zones",
+           "h": "year7-mathematics/measurement/AL4_Time_Duration_and_Time_Zones_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "AL5 — Modelling: Rates & Distance–Time",
+           "h": "year7-mathematics/measurement/AL5_Modelling_Rates_and_Distance_Time_Slides.html",
            "k": "maths"
           }
          ]

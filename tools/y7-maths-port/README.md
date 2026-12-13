@@ -77,3 +77,28 @@ numfig kinds `intline` and `counters` (staged with their step lists); his
 `.chips`, `.cmp`, `.rule` → `.intchips`, `.cmpgrid`, `.rulebox` (the site
 already has `.chip`, `table.cmp`, `svg .rule`); sign colours → `.sgn-pos` /
 `.sgn-neg`. Then `fix_directed_numbers.py .` (6EF's h1, the AL eyebrows).
+
+## Geometry (Ch 7) and Measurement (Ch 10)
+
+7A–7J → `year7-mathematics/geometry/`; 10A–10J, 10D2, 10IJ and AL1–AL5 →
+`year7-mathematics/measurement/`. George draws his figures with JS at load
+time, so bake them first: `python3 gm_bake.py SRC OUT` (Playwright) captures
+each `[data-fig]`, `.fig[data-kind]` and `.pr` as static SVG with unique ids,
+turns `data-sync` into `data-steps-for`, strips section `<script>`/`<style>`,
+and turns 10F's cut-and-slide parallelogram into a staged figure. Then
+`old2v1.py` (now knows his slate/teal hexes and rgba fills, drops his
+"Lessons 1–2" pills, reads exercise names from the textbook table and writes
+a two-exercise lede for 10IJ) → `port_unit.py` with `geometry.json` /
+`measurement.json` (static SVGs become `graph-card fit figbake`) →
+`fix_geometry_measurement.py .` (10IJ pill "Lessons 9 & 10 of 10").
+Start pages: 7A 410 · 7B 417 · 7C 426 · 7D 432 · 7E 440 · 7F 447 · 7G 456 ·
+7H 462 · 7I 469 · 7J 479; 10A 655 · 10B 661 · 10C 668 · 10D 676 · 10E 683 ·
+10F 689 · 10G 695 · 10H 703 · 10I 710 · 10J 718. Before old2v1, replace the
+`__TITLE__` glitch in George's 10C/10D/10E/Pizza titles with `&`, and give the
+Pizza and combined decks codes 10D2 and 10IJ. Known: 10I slide 7 (five We Do
+cards) runs past 1080 px and scrolls.
+
+CAT 6 (shared by both units): `year7-mathematics/cat6/` holds the public
+paper and the rubric marker (`rubric-data.js`, built from the xlsm's Mark
+Sheet and Rubric sheet: four strands — length & circles, area, volume,
+angles — with Towards = band 1, the Level 7 skills bands 2–3, Level 8 band 4).

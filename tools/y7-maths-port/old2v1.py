@@ -32,6 +32,14 @@ HEX = {
     '#eef2fb': 'tint', '#e7f0fb': 'tint', '#cfe0f6': 'tint2', '#f4f0fa': 'alt-tint', '#efe6fb': 'alt-tint',
     '#c9b7ea': 'alt-tint2', '#fdf1da': 'warm-tint', '#fce6c4': 'warm-tint2', '#fbd6d6': 'neg-tint',
     '#c9ead9': 'pos-tint', '#ffffff': 'card', '#fff': 'card',
+    # Geometry & Measurement figures
+    '#2b4260': 'ink', '#3d5a80': 'accent', '#0f766e': 'accent', '#eef2f7': 'tint', '#eaf0f7': 'tint',
+    '#eef3f8': 'tint', '#e3eaf2': 'tint', '#e4ebf4': 'tint', '#dde6f1': 'tint2', '#8aa0b5': 'muted',
+    '#9fb3c8': 'rule', '#f6dd9e': 'warm-tint', '#f0c558': 'warm-tint2',
+    '#dde8f1': 'rule', '#c3d4e4': 'rule', '#a8610f': 'warm', '#b06a1a': 'warm', '#6b8a86': 'muted',
+    '#eef5f4': 'tint', '#f4f9f8': 'tint', '#0b5c55': 'accent',
+    'rgba(37,86,166,0.10)': 'tint', 'rgba(37,86,166,0.2)': 'tint2', 'rgba(15,118,110,0.12)': 'tint',
+    'rgba(15,118,110,0.10)': 'tint', 'rgba(61,90,128,0.32)': 'tint2', 'rgba(154,100,16,0.30)': 'warm-tint2',
 }
 EMOJI = re.compile('[\U0001F300-\U0001FAFF☀-➿️]')
 
@@ -98,6 +106,7 @@ def convert(path, n):
         if el.name == 'span' and 'side' in el.get('class', []):
             add.append('top' if st.startswith('top') else 'left')
         if 'grid-template-columns:1fr 1fr 1fr' in st: add.append('three')
+        if st.startswith('display:flex;flex-wrap:wrap') and el.find('div', class_='qcard', recursive=False): add.append('cardrow')   # Measurement challenge cards
         if add: el['class'] = el.get('class', []) + add
     # styles: drop all but the V1 markers
     for el in deck.find_all(style=True):
@@ -118,10 +127,16 @@ def convert(path, n):
         for el in [svg] + svg.find_all(True):
             cl = []
             for a, p in (('fill', 'f'), ('stroke', 's')):
-                if el.has_attr(a) and el[a].startswith('#'):
+                if el.has_attr(a) and (el[a].startswith('#') or el[a].startswith('rgba(')):
                     cl.append('%s-%s' % (p, tok(el[a]))); del el[a]
             if el.has_attr('style'):
-                raise ValueError('svg style in %s' % path)
+                st = el['style'].replace(' ', '').rstrip(';')
+                if st in ('width:100%;height:auto', 'display:none'):   # CSS sizes the svg; staged parts start hidden anyway
+                    del el['style']
+                else:
+                    raise ValueError('svg style %r in %s' % (st, path))
+            if el.has_attr('fill-opacity') and el['fill-opacity'] in ('1', '0.92'):
+                del el['fill-opacity']
             if cl: el['class'] = el.get('class', []) + cl
             if el.has_attr('font-family'):
                 el['class'] = el.get('class', []) + ['math' if 'STIX' in el['font-family'] else 'sans']
@@ -168,6 +183,8 @@ def convert(path, n):
     for p in t0.select('.pill'):
         txt = EMOJI.sub('', p.get_text()).replace(' ', ' ').strip()
         p.string = txt
+        if re.match(r'Lessons?\s*\d', txt):   # George's own period count (Geometry "Lessons 1–2"): the site's pill replaces it
+            p.decompose()
     hm = t0.select_one('.head-meta')
     pill = soup.new_tag('span', attrs={'class': 'pill'})
     pill.string = 'Above level' if code.startswith('AL') else 'Lesson %d of %d' % (n, OF)
@@ -233,24 +250,44 @@ def convert(path, n):
     return code, name
 
 def textbook(sec, soup, code):
-    tb = sec.select_one('table')
-    rows = tb.find_all('tr')
-    body = ''.join('<tr>%s</tr>' % ''.join('<td>%s</td>' % ''.join(str(c) for c in td.contents) for td in r.find_all('td')) for r in rows[1:])
-    note = tb.find_parent('div', class_='note')
-    mini = note.find_all('div')[-1] if note.find_all('div') else None
-    new = BeautifulSoup(
-        '<div class="note" style="border-left:5px solid var(--amber)"><h3>&#128218; Cambridge textbook &mdash; Exercise %s</h3>'
-        '<table class="tbx"><tr><th>Exercise %s</th><th style="color:var(--youdo)">Mild</th><th style="color:var(--amber)">Medium</th>'
-        '<th style="color:var(--red)">Spicy &#127798;</th></tr>%s</table>'
-        '<div style="font-size:14.5px;color:var(--muted);margin-top:6px">%s</div></div>'
-        % (code, code, body, ''.join(str(c) for c in mini.contents) if mini else ''), 'html.parser')
-    note.replace_with(new)
+    """the textbook slide -> V1: one level table per exercise. The exercise is the
+    table's own (a deck may not be named for it: 10D2, 10IJ); a slide with two
+    exercises gets both start pages in its lede, from George's "Textbook pages" line."""
+    tables = sec.select('table')
+    exs = []
+    for tb in tables:
+        rows = tb.find_all('tr')
+        ex = re.sub(r'^Exercises?\s*', '', rows[0].find(['th', 'td']).get_text(strip=True)) or code
+        exs.append(ex)
+        body = ''.join('<tr>%s</tr>' % ''.join('<td>%s</td>' % ''.join(str(c) for c in td.contents) for td in r.find_all('td')) for r in rows[1:])
+        note = tb.find_parent('div', class_='note')
+        mini = note.find_all('div')[-1] if note.find_all('div') else None
+        new = BeautifulSoup(
+            '<div class="note" style="border-left:5px solid var(--amber)"><h3>&#128218; Cambridge textbook &mdash; Exercise %s</h3>'
+            '<table class="tbx"><tr><th>Exercise %s</th><th style="color:var(--youdo)">Mild</th><th style="color:var(--amber)">Medium</th>'
+            '<th style="color:var(--red)">Spicy &#127798;</th></tr>%s</table>'
+            '<div style="font-size:14.5px;color:var(--muted);margin-top:6px">%s</div></div>'
+            % (ex, ex, body, ''.join(str(c) for c in mini.contents) if mini else ''), 'html.parser')
+        note.replace_with(new)
     lede = sec.select_one('p.lede')
-    lede.clear(); lede.append(BeautifulSoup('Work through Exercise&nbsp;%s at your level &mdash; start on Mild, then push up.' % code, 'html.parser'))
+    lede.clear()
+    if len(exs) == 1:
+        lede.append(BeautifulSoup('Work through Exercise&nbsp;%s at your level &mdash; start on Mild, then push up.' % exs[0], 'html.parser'))
+        return
+    tp = sec.select_one('p.tbpages')
+    pg = re.findall(r'Exercise (\w+), pp\. (\d+)\D(\d+)', tp.get_text()) if tp else []
+    parts = ['Exercise&nbsp;%s starts on <b>page&nbsp;%s</b> (pp.&nbsp;%s&ndash;%s)' % (k, a, a, b) for k, a, b in pg]
+    lede.append(BeautifulSoup('%s. Work through both at your level &mdash; start on Mild, then push up.' % ' and '.join(parts), 'html.parser'))
+    if tp: tp.decompose()
+    for d in sec.find_all('div', recursive=False):
+        if d.get_text(strip=True).startswith('Start at your level') and not d.find('table'):
+            d.decompose()
 
 def exit_slide(sec, soup):
     w = sec.select_one('.exit-wrap')
     key = w.select_one('.note-key')
+    if key is None:   # already the V1 exit (Directed Numbers AL, Geometry, Measurement)
+        return
     kt = ''.join(str(c) for c in key.contents)
     kt = re.sub(r'^\s*Key:\s*', '', kt)
     nxt = ''
