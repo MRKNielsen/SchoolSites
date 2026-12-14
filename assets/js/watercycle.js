@@ -6,14 +6,14 @@
 
    Optional attributes:
      data-bags="both"        both (a bag on a sunny window AND one in a
-                             dark cupboard, as in Experiment 1) | sunny
+                             dark cupboard) | sunny
      data-controls="full"    full | simple (Start, Reset, speed, sunshine)
      data-sun="80"           starting sunshine, 0 (thick cloud) to 100
      data-stop="on"          off: don't pause at 9 am each day
      data-labels="off"       on: start with the water-cycle labels shown
 
-   Water Cycle and Resources, Experiment 1: 100 mL of coloured water in a
-   sealed bag taped to a window, and a second bag in a cupboard. The clock
+   Water Cycle and Resources: 100 mL of coloured water in a sealed bag
+   taped to a window, and a second bag in a cupboard. The clock
    starts at 9 am on Day 0 and runs through days and nights; by default it
    stops at 9 am each day, the start of the Science lesson, so the class
    can observe and record, then resume.

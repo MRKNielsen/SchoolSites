@@ -1,5 +1,5 @@
 # Answers for the Water Cycle and Resources Experiment Booklet (Solutions copy):
-# Experiment 1 (Water Cycle in a Bag) and Experiment 2 (Household Energy Audit).
+# Experiment 1 (Model of the Water Cycle) and Experiment 2 (Household Energy Audit).
 # Build: python3 tools/make_solutions.py year7-science/water-resources/booklet/solutions-exp.py
 # Model answers follow the slide decks (deck2 Experiment 1, deck6 Experiment 2)
 # wherever they give one. Tables of a class's or a home's own measurements say
@@ -31,16 +31,16 @@ VOCAB = {
 ROWS = [(r'\label{voc:%s}' % k, [v]) for k, v in VOCAB.items()]
 ROWS += [
     # Task 1.1: matching the model
-    (r'& Sunlight through the window & & \\', [r'The Sun', r'The energy that drives evaporation']),
-    (r'& Water vapour in the air of the bag & & \\', [r'Water vapour in the air', r'Evaporation']),
-    (r'& Droplets on the top of the bag & & \\', [r'Clouds', r'Condensation']),
-    (r'& Drops running down the sides & & \\', [r'Rain', r'Precipitation']),
-    # Results: observations of the two bags (the class's own; the pattern is the expected one)
-    (r'& Day 0 & & & \\', [r'own record', r'no droplets yet', r'no droplets']),
-    (r'& Day 1 & & & \\', [r'own record', r'e.g.\ a few droplets at the top', r'e.g.\ almost no droplets']),
-    (r'& Day 2 & & & \\', [r'own record', r'e.g.\ more droplets at the top', r'e.g.\ almost no droplets']),
-    (r'& Day 3 & & & \\', [r'own record', r'e.g.\ droplets, some running down', r'e.g.\ almost no droplets']),
-    (r'& Day 4 & & & \\', [r'own record', r'e.g.\ many droplets, drops run down', r'e.g.\ a few tiny droplets']),
+    (r'& Warmth of the water & & \\', [r'Energy from the Sun', r'Gives the energy for evaporation']),
+    (r'& Water vapour in the air of the beaker & & \\', [r'Water vapour in the air', r'Evaporation']),
+    (r'& Ice on the watch glass & & \\', [r'Cold air high in the sky', r'Cools the vapour, so it condenses']),
+    (r'& Droplets under the watch glass & & \\', [r'Clouds', r'Condensation']),
+    (r'& Drops falling back into the water & & \\', [r'Rain', r'Precipitation']),
+    # Results: the underside of each watch glass (the class's own; the pattern is the expected one)
+    (r'& First minute & & \\', [r'e.g.\ a mist of tiny droplets under the ice', r'e.g.\ a faint mist, or still clear']),
+    (r'& 5 minutes & & \\', [r'e.g.\ bigger droplets over most of the glass', r'e.g.\ a light mist of tiny droplets']),
+    (r'& 10 minutes & & \\', [r'e.g.\ big drops at the lowest point; some fall', r'e.g.\ small droplets; none fall']),
+    (r'& 20 minutes & & \\', [r'e.g.\ drops keep falling; the ice is melting', r'e.g.\ a few droplets; few or no drops fall']),
     # Task 2.1: energy per day
     (r'& LED light globe & 10 & 5 & & \\', [r'$0.01 \times 5 = 0.05$', r'$0.05 \times 30 = 1.5$']),
     (r'& Electric heater & 2000 & 3 & & \\', [r'$2 \times 3 = 6$', r'$6 \times 30 = 180$']),
@@ -73,30 +73,29 @@ SUBS = [
 ALLOW_BLANK = [r'& & & & & & \\']
 
 BOXES = [
-    # ── Experiment 1: Water Cycle in a Bag ────────────────────────────────────
+    # ── Experiment 1: Model of the Water Cycle ─────────────────────────────────
     (r'Rewrite this observation so that it is precise',
-     r'A layer of blue water about 3\,cm deep lay along the bottom of the bag, from one side to the other.'),
+     r'Small clear droplets, about 1\,mm across, covered the underside of the watch glass in a circle about 5\,cm wide, under the bag of ice.'),
     (r"A map of Melbourne's train lines is a model.",
      r'Strength: it shows which stations each line stops at and where the lines meet, so you can plan a trip.\newline Limitation: distances and directions are not to scale, and it does not show streets or how long a trip takes.'),
-    (r'\task Predict what you will see inside a bag taped to a sunny window',
-     r'e.g.\ The sunny bag will have droplets of water on the inside, near the top, because the Sun\textquotesingle s energy makes the water evaporate and then condense. The cupboard bag will stay almost dry, because it gets very little energy.'),
-    (r'\task Describe where in the sunny bag you saw evidence of evaporation',
-     r'Evaporation: the droplets at the top must have come from water that evaporated from the bottom. Condensation: small droplets formed near the top of the bag. Precipitation: larger drops ran down the sides. (Quote the observations from the table for each.)'),
-    (r'\task Compare the sunny bag with the bag in the cupboard.',
-     r'The sunny bag had many more droplets. Sunlight gives the water energy to evaporate. The cupboard bag got very little energy, so little water evaporated and few droplets formed.'),
-    (r'\pt{a}Were they blue, or clear?', r'Clear.'),
-    (r'\pt{b}Explain why. Use this to explain why rain is fresh water',
-     r'Only the water evaporates; the colouring stays behind in the liquid. In the same way, water evaporates from the sea and the salt stays behind, so rain is fresh water.'),
-    (r'\task The amount of water at the bottom of the bag hardly changed all week.',
-     r'The bag is sealed, so no water can escape. Water that evaporates condenses at the top and runs back down: it goes round in a cycle, so the amount at the bottom stays almost the same.'),
+    (r'\task Predict what you will see on the underside of each watch glass',
+     r'e.g.\ Watch glass A will be covered in droplets, and some drops will fall back into the water, because the ice makes the glass cold, so water vapour from the warm water condenses on it. Watch glass B will have only a few tiny droplets, because nothing cools it.'),
+    (r'\task The warm water in the beaker stands for oceans',
+     r'Some of the warm water was evaporating: its particles gained enough energy to escape from the surface as water vapour, a gas, which rose into the air in the beaker. This represents evaporation, which the Sun\textquotesingle s energy drives in the real cycle.'),
+    (r'\task Explain what was happening to the air in the beaker',
+     r'The air carried water vapour up to the watch glass. The ice made the glass cold, so the water vapour touching it lost energy and turned back into tiny drops of liquid water on the underside. This represents condensation: clouds forming in cold air high in the sky.'),
+    (r'\task How was precipitation shown in this model?',
+     r'The droplets joined into bigger drops at the lowest point of the watch glass until they were too heavy to hang on, then fell back into the water (e.g.\ drops were falling by 10 minutes). They cannot be melted ice: the ice is sealed in the bag on top of the glass, and the drops formed underneath it.'),
+    (r'\task Compare the watch glass on Beaker A with',
+     r'e.g.\ A had many more droplets, and big drops that fell; B had only a light mist of small droplets. The ice took energy from glass A, so the water vapour touching it lost energy quickly and much more of it condensed. Glass B was only a little cooler than the vapour, so less condensed.'),
     (r'\pt{a}Give one strength of the model.',
-     r'It shows evaporation, condensation and precipitation happening in a closed system, driven by the Sun.'),
+     r'It shows evaporation, condensation and precipitation in the right order, in a few minutes, with the same water going round in a cycle.'),
     (r'\pt{b}Give two limitations of the model.',
-     r'Any two: it has no land, plants or groundwater; the \textquotedblleft sky\textquotedblright\ is a plastic wall a few centimetres away, not cold air high above; it is far smaller and faster than the real cycle; there is no wind to carry the vapour.'),
+     r'Any two: the energy comes from warm tap water, not the Sun; the cold \textquotedblleft sky\textquotedblright\ is a watch glass a few centimetres above the water, cooled by ice, not cold air kilometres up; there is no land, plants or groundwater; it is far smaller and faster than the real cycle; it is not sealed, so some vapour escapes round the edge.'),
     (r'\exttask Plants release water vapour from their leaves',
-     r'Seal a small potted plant (or a leafy sprig in a little water) in a large clear bag, beside a bag with no plant. Predict droplets inside the plant\textquotesingle s bag even though no water was poured in, because water vapour comes out of the leaves.'),
-    (r"\exttask Earth's water cycle has been recycling",
-     r'Like the sealed bag, Earth keeps its water: it evaporates, condenses and falls again, but almost none is lost to space or used up. So the same water goes round and round.'),
+     r'e.g.\ Replace the warm water with a small plant in damp soil, with plastic over the soil so no water can evaporate from it, and keep the ice on the watch glass. Predict droplets under the glass: water vapour coming out of the leaves would condense there.'),
+    (r'\exttask Sea water is salty.',
+     r'No. Only the water evaporates; the salt stays behind in the beaker, so the droplets are fresh water. In the same way, water evaporates from the sea and leaves its salt behind, so the clouds and rain it forms are fresh water.'),
     (r'\task Which skill will you focus on in Experiment 2?',
      r'Answers will vary. e.g.\ PA2: I will draw my axes with a ruler and choose an even scale that uses most of the grid before I plot any points.'),
 
@@ -135,25 +134,53 @@ BOXES = [
 RED = r'line width=0.7pt, draw=AnsRed'
 
 
-def bag(day):
-    s = [r'\begin{scope}[shift={(-0.2,1.3)}]',
-         r'\draw[%s, rounded corners=2pt] (1.3,0.45) rectangle (4.9,4.8);' % RED,
-         r'\draw[%s] (1.3,4.35) -- (4.9,4.35);' % RED,
-         r'\draw[%s, dashed] (1.3,1.45) -- (4.9,1.45);' % RED,
-         r'\draw[%s] (2.0,4.0) circle (0.2) (3.4,3.9) .. controls (3.4,4.15) and (3.9,4.15) .. (3.9,3.9) -- cycle;' % RED,
-         r'\node[anchor=west, text=AnsRed, font=\scriptsize, align=left, text width=2.8cm] at (5.05,0.95) {water at the bottom: clear blue, about 3\,cm deep};']
-    if day == 0:
-        s.append(r'\node[anchor=west, text=AnsRed, font=\scriptsize, align=left, text width=2.8cm] at (5.05,3.0) {no droplets yet};')
+def diagram2d():
+    """Task 1.3: Beaker A as a 2D scientific diagram (the booklet's own equipment shapes)."""
+    return '\n'.join([
+        r'\solred',
+        r'\begin{scope}[shift={({\AW/2-4.6},{\AH/2-3.4})}, scale=1.9]',
+        r'\eqBeaker',
+        r'\draw[eq] (0,0.55) -- (1.8,0.55);',
+        r'\begin{scope}[shift={(-0.2,2.45)}]\eqWatchGlass\end{scope}',
+        r'\draw[eq] (0.28,2.62) .. controls (0.1,3.3) and (0.6,3.55) .. (0.82,3.45) -- (0.74,3.78) -- (1.06,3.78) -- (0.98,3.45) .. controls (1.2,3.55) and (1.7,3.3) .. (1.52,2.62) .. controls (1.2,2.52) and (0.6,2.52) .. cycle;',
+        r'\foreach \x/\y/\a in {0.62/2.85/15,0.98/2.8/-10,1.3/2.88/30,0.82/3.15/40,1.15/3.15/5}{\draw[AnsRed, line width=0.5pt, rotate around={\a:(\x,\y)}] (\x-0.11,\y-0.11) rectangle (\x+0.11,\y+0.11);}',
+        r'\eqlab{(1.45,3.2)}{(2.5,3.5)}{plastic bag of crushed ice}',
+        r'\eqlab{(1.95,2.75)}{(2.5,2.75)}{watch glass}',
+        r'\eqlab{(1.8,1.6)}{(2.5,1.6)}{250\,mL beaker}',
+        r'\eqlab{(1.5,0.3)}{(2.5,0.3)}{50\,mL warm water (about 40\,\textdegree C)}',
+        r'\node[text=AnsRed, font=\small\bfseries] at (0.9,-0.45) {Beaker A: a model of the water cycle};',
+        r'\end{scope}',
+        r'\node[anchor=north west, text=AnsRed, font=\small, align=left, text width={(\AW-0.8)*1cm}] at (0.4,{\AH-0.4}) {Side-on, outline only, ruler lines, each piece labelled with a label line. Beaker B is the same with no bag of ice.};',
+    ])
+
+
+def glass(t):
+    """Task 1.4: the underside of watch glass A at 1, 5 and 10 minutes."""
+    s = [r'\begin{scope}[shift={({\AW/2-2.08},{\AH-3.9})}, scale=1.3]',
+         r'\draw[AnsRed, line width=0.8pt] (0,0.45) .. controls (0.8,-0.1) and (2.4,-0.1) .. (3.2,0.45);',
+         r'\draw[AnsRed, line width=0.6pt] (0.9,0.38) .. controls (0.75,1.1) and (1.4,1.25) .. (1.6,1.18) .. controls (1.8,1.25) and (2.45,1.1) .. (2.3,0.38);',
+         r'\node[text=AnsRed, font=\scriptsize] at (1.6,0.75) {ice};']
+    if t == 1:
+        for x in (1.0, 1.25, 1.5, 1.75, 2.0, 2.25, 1.15, 1.4, 1.65, 1.9, 2.15):
+            y = -0.02 if x in (1.0, 1.25, 1.5, 1.75, 2.0, 2.25) else -0.1
+            s.append(r'\fill[AnsRed] (%.2f,%.2f) circle (0.025);' % (x, y + 0.06 * abs(x - 1.6)))
+        note = r'A mist of tiny droplets on the underside, under the ice.'
+    elif t == 5:
+        for x in (0.5, 0.85, 1.2, 1.6, 2.0, 2.35, 2.7):
+            y = 0.18 * ((x - 1.6) / 1.6) ** 2 * 4 - 0.02
+            s.append(r'\draw[AnsRed, line width=0.5pt] (%.2f,%.2f) circle (0.08);' % (x, y - 0.06))
+        note = r'Bigger droplets over most of the glass. Some have joined up.'
     else:
-        for x, y in [(1.7, 3.55), (2.3, 3.45), (2.9, 3.6), (3.5, 3.4), (4.1, 3.55), (4.5, 3.3), (2.6, 3.1)]:
-            s.append(r'\draw[%s, fill=white] (%.2f,%.2f) circle (0.07);' % (RED, x, y))
-        for y in (2.9, 2.35):
-            s.append(r'\draw[%s, fill=white] (4.75,%.2f) ellipse (0.07 and 0.13);' % (RED, y))
-        s.append(r'\draw[AnsRed, ->, line width=0.6pt] (2.4,1.6) -- (2.4,2.8);')
-        s.append(r'\node[anchor=west, text=AnsRed, font=\scriptsize] at (2.5,2.2) {evaporation};')
-        s.append(r'\node[anchor=west, text=AnsRed, font=\scriptsize, align=left, text width=2.8cm] at (5.05,3.65) {droplets at the top (condensation)};')
-        s.append(r'\node[anchor=west, text=AnsRed, font=\scriptsize, align=left, text width=2.8cm] at (5.05,2.55) {drops running down the side (precipitation)};')
+        for x in (0.7, 1.1, 2.1, 2.5):
+            y = 0.18 * ((x - 1.6) / 1.6) ** 2 * 4 - 0.02
+            s.append(r'\draw[AnsRed, line width=0.5pt] (%.2f,%.2f) circle (0.09);' % (x, y - 0.08))
+        s.append(r'\draw[AnsRed, line width=0.6pt] (1.6,-0.05) .. controls (1.42,-0.3) and (1.45,-0.45) .. (1.6,-0.45) .. controls (1.75,-0.45) and (1.78,-0.3) .. (1.6,-0.05);')
+        s.append(r'\draw[AnsRed, line width=0.6pt] (1.6,-0.9) .. controls (1.47,-1.08) and (1.5,-1.2) .. (1.6,-1.2) .. controls (1.7,-1.2) and (1.73,-1.08) .. (1.6,-0.9);')
+        s.append(r'\draw[AnsRed, ->, line width=0.6pt] (1.95,-0.75) -- (1.95,-1.35);')
+        note = r'Big drops gather at the lowest point. Some fall back into the water (precipitation).'
     s.append(r'\end{scope}')
+    s.append(r'\node[anchor=north west, text=AnsRed, font=\small, align=left, text width={(\AW-0.8)*1cm}] at (0.4,{\AH-6.2}) {%s};' % note)
+    s.append(r'\node[anchor=north west, text=AnsRed, font=\scriptsize] at (0.4,{\AH-0.35}) {watch glass A, side-on};')
     return '\n'.join(s)
 
 
@@ -168,7 +195,9 @@ GRAPH = r'''\draw[AnsRed, line width=0.8pt, ->] (2,1.2) -- ({\AW-0.5},1.2);
 \node[anchor=north west, text=AnsRed, fill=white, inner sep=2pt, font=\small, align=left, text width=9cm] at (6.2,{\AH-1.5}) {Own data from Table 2.2: one column for each of the six biggest users, tallest first. e.g.\ the example heater, 8\,kWh a day, is the column shown. Even widths, even scale, both axes labelled, and a title.};'''
 
 DRAWS = [
-    (r'\task Sketch the sunny bag on the first day and on the last day.', bag(0)),
-    (r'\nameline{Day 0}', bag(4)),
+    (r'\task Figure~E1.1 shows the equipment in 3D.', diagram2d()),
+    (r'\task Sketch the underside of Beaker A', glass(1)),
+    (r'\nameline{First minute}', glass(5)),
+    (r'\nameline{5 minutes}', glass(10)),
     (r'\task Draw a column graph of the winter energy use per day', GRAPH),
 ]

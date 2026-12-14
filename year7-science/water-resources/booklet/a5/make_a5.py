@@ -19,7 +19,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 MASTER = os.path.join(HERE, '..', '..', '..', 'particle-model', 'booklet', 'Particle_Model_Lesson_Booklet_Yr7.tex')
 OUT = os.path.join(HERE, 'Water_Resources_Lesson_Booklet_Yr7_A5.tex')
 TITLES = {1: 'What is the Water Cycle?', 3: 'Resources', 4: 'Renewability and Sustainability', 5: 'Energy and Renewable Energy'}
-MOVED = {2: 'Experiment 1 --- Water Cycle in a Bag', 6: 'Experiment 2 --- Household Energy Audit'}
+MOVED = {2: 'Experiment 1 --- Model of the Water Cycle', 6: 'Experiment 2 --- Household Energy Audit'}
 TEXT_W, COL_PAD = 11.8, 0.42
 
 pre = open(MASTER, encoding='utf-8').read().split('\n\\begin{document}', 1)[0]

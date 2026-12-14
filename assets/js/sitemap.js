@@ -2021,7 +2021,7 @@ window.SITEMAP = {
            "k": "science"
           },
           {
-           "t": "Lesson 2 — Experiment 1: Water Cycle in a Bag",
+           "t": "Lesson 2 — Experiment 1: Model of the Water Cycle",
            "h": "year7-science/water-resources/deck2.html",
            "k": "science"
           },
@@ -2057,7 +2057,7 @@ window.SITEMAP = {
            "k": "science"
           },
           {
-           "t": "Worksheet 2 · Water Cycle in a Bag",
+           "t": "Worksheet 2 · Model of the Water Cycle",
            "h": "year7-science/water-resources/worksheet2.html",
            "k": "science"
           },

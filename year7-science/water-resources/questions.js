@@ -39,17 +39,17 @@ window.RETRIEVAL_QUESTIONS = [
   { deck: 1, q: "In condensation, the change of state is…", opts: ["liquid to gas", "gas to liquid", "solid to liquid", "liquid to solid"], ans: 1 },
   { deck: 1, q: "Rain running off the land into rivers and the sea is…", opts: ["collection", "transpiration", "condensation", "evaporation"], ans: 0 },
 
-  /* ── LESSON 2: Experiment 1 — Water Cycle in a Bag ───────────────── */
+  /* ── LESSON 2: Experiment 1 — Model of the Water Cycle ───────────── */
   { deck: 2, q: "A model is…", opts: ["an exact copy of something real", "a simpler version of something real, used to explain it", "always made of plastic", "a type of experiment that gives numbers"], ans: 1 },
   { deck: 2, q: "Something a model leaves out or shows wrongly is a…", opts: ["strength", "limitation", "variable", "conclusion"], ans: 1 },
-  { deck: 2, q: "Droplets forming on the top of the sunny bag show…", opts: ["evaporation and condensation", "infiltration", "transpiration", "freezing"], ans: 0 },
-  { deck: 2, q: "Drops running down the sides of the bag stand for…", opts: ["clouds", "rain (precipitation)", "the Sun", "groundwater"], ans: 1 },
-  { deck: 2, q: "The bag in the dark cupboard had far fewer droplets because…", opts: ["it had less water", "it got very little energy to evaporate the water", "its bag leaked", "cupboards are dry"], ans: 1 },
-  { deck: 2, q: "The droplets at the top of a bag of blue water are clear because…", opts: ["the colouring evaporates first", "only the water evaporates; the colouring stays behind", "the plastic removes the colour", "light bleaches them"], ans: 1 },
-  { deck: 2, q: "The water at the bottom of the sealed bag hardly changed all week because…", opts: ["nothing evaporated", "the water went round and round in a cycle", "the bag was too small", "the colouring stopped it"], ans: 1 },
-  { deck: 2, q: "Which is the most precise observation?", opts: ["The bag looked wet.", "There was some water.", "Small clear droplets covered the top third of the bag.", "It was nice."], ans: 2 },
-  { deck: 2, q: "To make observations over several days comparable, you should…", opts: ["observe at a different time each day", "observe at about the same time, from the same position", "only observe when it is sunny", "observe once"], ans: 1 },
-  { deck: 2, q: "One limitation of the bag model is that it…", opts: ["shows evaporation", "has no land, plants or groundwater", "uses real water", "is driven by the Sun"], ans: 1 },
+  { deck: 2, q: "Droplets forming under the cold watch glass show…", opts: ["condensation", "infiltration", "transpiration", "freezing"], ans: 0 },
+  { deck: 2, q: "Drops falling from the watch glass back into the beaker stand for…", opts: ["clouds", "rain (precipitation)", "the Sun", "groundwater"], ans: 1 },
+  { deck: 2, q: "The control beaker, with no ice, had far fewer droplets because…", opts: ["it had less water", "its watch glass was not cooled, so less water vapour condensed", "the ice made more water evaporate", "its watch glass leaked"], ans: 1 },
+  { deck: 2, q: "In the model, the warm water in the beaker stands for…", opts: ["clouds", "oceans, lakes and rivers", "the Sun", "rain"], ans: 1 },
+  { deck: 2, q: "The drops that fell into the beaker were not melted ice because…", opts: ["ice cannot melt in 20 minutes", "the ice was sealed in a bag on top of the glass", "the drops were blue", "melted ice evaporates"], ans: 1 },
+  { deck: 2, q: "Which is the most precise observation?", opts: ["The glass got wet.", "There was some water.", "Small clear droplets covered the middle of the watch glass.", "It was nice."], ans: 2 },
+  { deck: 2, q: "To make observations at set times comparable, you should…", opts: ["observe whenever you remember", "start a stopwatch and look from the same position each time", "only observe at the end", "observe once"], ans: 1 },
+  { deck: 2, q: "One limitation of the beaker model is that it…", opts: ["shows evaporation", "has no land, plants or groundwater", "uses real water", "shows condensation"], ans: 1 },
 
   /* ── LESSON 3: Resources ─────────────────────────────────────────── */
   { deck: 3, q: "A resource is…", opts: ["anything made in a factory", "something from the natural world that people use", "only something that is mined", "a type of fuel"], ans: 1 },

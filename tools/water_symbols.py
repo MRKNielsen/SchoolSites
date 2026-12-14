@@ -84,22 +84,31 @@ def lesson1(p):
 
 # ---------------------------------------------------------------- 2
 def lesson2(p):
-    """Experiment 1, Water Cycle in a Bag: a sealed bag of blue water on a
-    window, with droplets near the top."""
-    p.raw(f'<rect x="40" y="26" width="220" height="250" fill="{p.P["pale"]}" stroke="{ink(p)}" stroke-width="7"/>')
-    p.line(150, 26, 150, 276, 6, "ink")
-    p.line(40, 150, 260, 150, 6, "ink")
-    bag = "M86,64 H214 Q224,64 224,74 Q230,160 222,236 Q220,250 206,250 H94 Q80,250 78,236 Q70,160 76,74 Q76,64 86,64 Z"
-    p.path(bag, "cream", f' fill-opacity="0.55" stroke="{ink(p)}" stroke-width="5"')
-    p.path("M75,182 Q150,170 225,182 Q228,214 222,236 Q220,250 206,250 H94 Q80,250 78,236 Q72,214 75,182 Z", "cool")
-    p.line(84, 76, 216, 76, 8, "ink")
-    for x, y, r in [(104, 98, 6), (132, 92, 5), (160, 102, 7), (190, 94, 5), (118, 120, 5), (176, 124, 6), (204, 116, 4), (146, 130, 4)]:
-        p.circle(x, y, r, "pale", f' stroke="{ink(p)}" stroke-width="2"')
-    p.line(208, 128, 210, 168, 4, "dark")
-    p.circle(210, 172, 6, "pale", f' stroke="{ink(p)}" stroke-width="2"')
-    # tape
-    p.raw(f'<rect x="62" y="48" width="42" height="18" fill="{p.P["mustard"]}" transform="rotate(-28 83 57)"/>')
-    p.raw(f'<rect x="196" y="48" width="42" height="18" fill="{p.P["mustard"]}" transform="rotate(28 217 57)"/>')
+    """Experiment 1, Model of the Water Cycle: warm water in a beaker under
+    a watch glass with a bag of ice on it; water rises as vapour, droplets
+    form under the cold glass and a drop falls back."""
+    # the beaker: glass tint, water, then the outline with its lip
+    p.path("M78,104 H222 V262 Q222,272 212,272 H88 Q78,272 78,262 Z", "pale", ' fill-opacity="0.55"')
+    p.path("M78,206 H222 V262 Q222,272 212,272 H88 Q78,272 78,262 Z", "cool")
+    outline(p, "M62,92 L78,104 L78,262 Q78,272 88,272 L212,272 Q222,272 222,262 L222,98", 7)
+    # evaporation: two wavy arrows rising from the warm water
+    for x in (106, 194):
+        p.raw(f'<path d="M{x},198 C{x - 9},186 {x + 9},176 {x},162" fill="none" stroke="{p.P["warm"]}" '
+              f'stroke-width="7" stroke-linecap="round"/>')
+        arrowhead(p, x, 150, 270, 16, "warm")
+    # the watch glass, resting on the rim
+    outline(p, "M46,94 Q150,142 254,94", 7)
+    # the bag of ice sitting in the glass
+    p.path("M98,110 C84,62 132,44 144,52 L138,28 L162,28 L156,52 C168,44 216,62 202,110 C178,122 122,122 98,110 Z",
+           "pale", f' stroke="{ink(p)}" stroke-width="5" stroke-linejoin="round"')
+    for x, y, a in ((122, 94, 15), (150, 99, -10), (178, 94, 30), (136, 72, 40), (164, 73, 5)):
+        p.raw(f'<rect x="{x - 10}" y="{y - 10}" width="20" height="20" rx="3" fill="#ffffff" stroke="{ink(p)}" '
+              f'stroke-width="3" transform="rotate({a} {x} {y})"/>')
+    # droplets under the cold glass, a drop hanging at the lowest point and one falling
+    for x, y, r in ((100, 123, 5), (124, 127, 6), (176, 127, 6), (200, 123, 5)):
+        p.circle(x, y, r, "pale", f' stroke="{ink(p)}" stroke-width="2.5"')
+    p.path("M150,121 C139,135 141,146 150,146 C159,146 161,135 150,121 Z", "cool", f' stroke="{ink(p)}" stroke-width="2.5"')
+    p.path("M150,160 C141,172 143,181 150,181 C157,181 159,172 150,160 Z", "cool", f' stroke="{ink(p)}" stroke-width="2.5"')
 
 
 # ---------------------------------------------------------------- 3

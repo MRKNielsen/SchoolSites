@@ -188,7 +188,7 @@ Optional modules — link only when a deck uses them:
   cycle in a bag (2027 Year 7 interactive, Water Cycle and Resources).
   Markup is one line, `<div class="wcbag"></div>`; the JS builds two
   sealed bags of blue water (one taped to a sunny window, one in a dark
-  cupboard, as in Experiment 1), a clock and the controls (Start–Pause,
+  cupboard), a clock and the controls (Start–Pause,
   Reset, Slow/Fast, a Sunshine slider, *Stop at 9 am each day*, *Show
   water vapour*, *Label the water cycle*). Attributes: `data-bags="sunny"`
   (one bag), `data-controls="simple"` (one row — use it in decks),
@@ -202,9 +202,9 @@ Optional modules — link only when a deck uses them:
   very slowly. Condensed water becomes droplets near the top (fast
   condensation starts new ones, slow condensation grows the few there);
   touching droplets merge; one bigger than 6.5 px runs down, sweeping
-  others, back into the water. **Keep these true to the experiment**: the
-  droplets are clear (the colouring stays behind — Task 1.6) and the
-  water at the bottom hardly changes all week (Task 1.7). Same loop rules
+  others, back into the water. **Keep these true to a real sealed bag**: the
+  droplets are clear (the colouring stays behind) and the water at the
+  bottom hardly changes all week. Same loop rules
   as the particle box (on-screen only, no keyboard shortcuts). Student
   copy: `year7-science/water-resources/water-bag.html` (simpage.css).
   Live in `styleguide/deck-demo.html`; used in Water Cycle and Resources
