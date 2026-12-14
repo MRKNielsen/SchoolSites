@@ -98,6 +98,22 @@ window.SITEMAP = {
            "k": "maths"
           }
          ]
+        },
+        {
+         "t": "Resources",
+         "g": 1,
+         "c": [
+          {
+           "t": "Unit Plan · Whole Numbers & Number Patterns — ACE (above level)",
+           "h": "year7-mathematics/whole-numbers/planner-ace.html",
+           "k": "maths"
+          },
+          {
+           "t": "Unit Plan · Whole Numbers & Number Patterns",
+           "h": "year7-mathematics/whole-numbers/planner.html",
+           "k": "maths"
+          }
+         ]
         }
        ],
        "k": "maths"

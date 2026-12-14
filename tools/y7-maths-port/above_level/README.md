@@ -28,7 +28,9 @@ python3 ../../tools/y7-maths-port/workbook/wb_pagemap.py Whole_Numbers_Number_Pa
 slide ("Booklet practice") prints the PRACTICE questions with working space,
 there are no unit or CAT reviews, and page labels carry the unit
 (`whole-numbers-AL3`) because both units have an AL3. The older AL1–AL2 decks
-(Level 7 extension) are not in this book.
+(Level 7 extension, ported) are in the book too: their questions are each module's
+EXTRA_PRACTICE, and `make_al.py` turns their old textbook slide into the same
+“Booklet practice” slide. Spec order: AL1, AL2, AL3 … (101 pages).
 
 Lessons — Whole Numbers: AL3 significant figures, estimation & accuracy
 (VC2M8N04, VC2M9M04); AL4 scientific notation for large numbers (VC2M9M02,
