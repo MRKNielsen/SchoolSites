@@ -98,7 +98,7 @@ Start pages: 7A 410 · 7B 417 · 7C 426 · 7D 432 · 7E 440 · 7F 447 · 7G 456 
 Pizza and combined decks codes 10D2 and 10IJ. Known: 10I slide 7 (five We Do
 cards) runs past 1080 px and scrolls.
 
-CAT 6 (shared by both units): `year7-mathematics/cat6/` holds the public
-paper and the rubric marker (`rubric-data.js`, built from the xlsm's Mark
+CAT 6 (shared by both units): `year7-mathematics/cat6/` holds the rubric
+marker only (George keeps the paper off the site) (`rubric-data.js`, built from the xlsm's Mark
 Sheet and Rubric sheet: four strands — length & circles, area, volume,
 angles — with Towards = band 1, the Level 7 skills bands 2–3, Level 8 band 4).
