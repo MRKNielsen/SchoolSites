@@ -54,6 +54,8 @@ if PRACMODS:
         _mod = __import__(_m)                        # importing it runs the answer checks
         for _L in _mod.LESSONS:
             PRACTICE[(_mod.UNIT['slug'], _L['code'])] = _L['practice']
+        for _c, _P in getattr(_mod, 'EXTRA_PRACTICE', {}).items():   # the older AL1-AL2 decks
+            PRACTICE[(_mod.UNIT['slug'], _c)] = _P
     EXIT = HINGE = CATQ = {}
 elif QNAME:
     _q = __import__('questions_' + QNAME)            # importing it runs the answer checks

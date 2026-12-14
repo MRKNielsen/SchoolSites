@@ -58,6 +58,7 @@ const SITE = 'https://mrknielsen.github.io/SchoolSites/year7-science/';
 const COURSES = {
   'year7-science': { dir: Y7, label: 'Year 7 Science', level: 'Levels 7&#8211;8', levelTxt: 'Levels 7–8', suffix: 'Yr7', site: SITE },
   'year10-algorithmics': { dir: path.join(ROOT, 'year10-algorithmics'), label: 'Intro to Algorithms &amp; Computer Science', labelTxt: 'Intro to Algorithms & Computer Science', level: 'Levels 9&#8211;10', levelTxt: 'Levels 9–10', suffix: 'Yr10', site: 'https://mrknielsen.github.io/SchoolSites/year10-algorithmics/' },
+  'year7-mathematics': { dir: path.join(ROOT, 'year7-mathematics'), label: 'Year 7 Mathematics', level: 'Level 7', levelTxt: 'Level 7', suffix: 'Yr7', site: 'https://mrknielsen.github.io/SchoolSites/year7-mathematics/' },
 };
 const C = u => COURSES[u.course || 'year7-science'];
 const CL = u => C(u).labelTxt || C(u).label;
@@ -119,6 +120,14 @@ const printItem = p => p.href ? `[${p.text}](${p.href})` : p.text;
 const isAbove = (u, code) => (u.descriptors.find(d => d.code === code) || {}).above || /^VC2S10/.test(code);
 const chips = (u, codes) => `<p class="vc-row">${codes.map(c => `<span class="vc${isAbove(u, c) ? ' above' : ''}">${esc(c)}</span>`).join(' ')}</p>`;
 
+/* u.curricDots (Year 7 Mathematics): each lesson lists its curriculum dot points in
+   full (code chip + the unit's descriptor text) instead of the bare code chips. */
+const descText = (u, c) => (u.descriptors.find(d => d.code === c) || {}).text || '';
+const curricHtml = (u, codes) => codes.length ? `<p class="pl-curric-h">Curriculum</p>
+      <ul class="pl-list pl-curric">
+${codes.map(c => `        <li><span class="vc${isAbove(u, c) ? ' above' : ''}">${esc(c)}</span> ${inlineHtml(descText(u, c))}</li>`).join('\n')}
+      </ul>` : '';
+
 function lessonTag(l) {
   if (l.cat) return '<span class="ln-tag cat">CAT</span>';
   if (l.optional) return '<span class="ln-tag opt">Optional</span>';
@@ -134,7 +143,7 @@ function rowHtml(u, l) {
     li.push(`<p class="prac-li"><span class="k">Understanding</span> ${inlineHtml(l.prac.su)}</p>`);
   }
   li.push(...(l.sc || []).map(s => `<p class="sc">${inlineHtml(s)}</p>`));
-  li.push(chips(u, l.codes || []));
+  li.push(u.curricDots ? curricHtml(u, l.codes || []) : chips(u, l.codes || []));
 
   const guided = [];
   if (l.prac) {
@@ -355,7 +364,10 @@ async function writeDocx(u, outDir) {
     const c1 = [P(`**${l.title}**`), ...(l.li || []).map(t => B(t))];
     if (l.prac) { c1.push(B(`**Inquiry:** ${l.prac.si}`)); c1.push(B(`**Understanding:** ${l.prac.su}`)); }
     c1.push(...(l.sc || []).map(s => P(`*${s}*`, { color: '555555' })));
-    if (l.codes && l.codes.length) c1.push(P(l.codes.join(' · '), { size: 14, color: ACC }));
+    if (l.codes && l.codes.length && u.curricDots) {
+      c1.push(P('**Curriculum**', { size: 16, color: ACC }));
+      c1.push(...l.codes.map(c => B(`**${c}**${isAbove(u, c) ? ' *(above level)*' : ''} ${descText(u, c)}`, { size: 16 })));
+    } else if (l.codes && l.codes.length) c1.push(P(l.codes.join(' · '), { size: 14, color: ACC }));
 
     const c2 = (l.explicit || []).map(t => P(t));
     const c3 = [];
@@ -438,5 +450,15 @@ async function writeDocx(u, outDir) {
       console.log(`wrote ${course}/${slug}/planner.html`);
     }
     if (docxDir) console.log(`wrote ${await writeDocx(u, docxDir)}`);
+    /* A second plan for the same unit (Year 7 Maths: the ACE / above-level class)
+       lives beside it as planner-<name>-data.json and becomes planner-<name>.html. */
+    if (html) for (const f of fs.readdirSync(path.join(dir, slug)).filter(f => /^planner-[a-z0-9-]+-data\.json$/.test(f))) {
+      const v = JSON.parse(fs.readFileSync(path.join(dir, slug, f), 'utf8'));
+      v.course = course;
+      const out = f.replace(/-data\.json$/, '.html');
+      fs.writeFileSync(path.join(dir, slug, out), pageHtml(v));
+      console.log(`wrote ${course}/${slug}/${out}`);
+      if (docxDir) console.log(`wrote ${await writeDocx(v, docxDir)}`);
+    }
   }
 })().catch(e => { console.error(e); process.exit(1); });

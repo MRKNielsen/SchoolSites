@@ -355,3 +355,42 @@ def checks():
           ds(ds(37) * ds(37)) != ds(1469), ds(ds(214) * ds(13)) == ds(2782)]
     assert all(C), [i for i, c in enumerate(C) if not c]
 checks()
+
+# The older above-level decks (Level 7 extension, ported Nov 2026) have no textbook
+# exercise of their own: their You Do slide now points to these booklet questions.
+EXTRA_PRACTICE = {
+ 'AL1': dict(label='laws of arithmetic',
+  fluency=[('Calculate 23 + 46 + 77 by pairing friendly numbers.', '(23 + 77) + 46 = <b>146</b>.'), ('Calculate 5 × 13 × 2.', '(5 × 2) × 13 = <b>130</b>.'),
+           ('Calculate 9 × 104 using the distributive law.', '900 + 36 = <b>936</b>.'), ('Calculate 7 × 98 using the distributive law.', '700 − 14 = <b>686</b>.'),
+           ('Calculate 25 × 24.', '25 × 4 × 6 = <b>600</b>.'), ('Calculate 4 × 19 × 25.', '100 × 19 = <b>1 900</b>.'),
+           ('Calculate 125 + 68 + 75.', '(125 + 75) + 68 = <b>268</b>.'), ('Calculate 11 × 46.', '460 + 46 = <b>506</b>.')],
+  ps=[('Eight people buy tickets at $49 each. Find the total mentally, and name the law you used.', '8 × 50 − 8 = <b>$392</b> (distributive law).'),
+      ('Show three different ways to work out 18 × 15.', 'e.g. 18 × 10 + 18 × 5; 9 × 30; 20 × 15 − 2 × 15: all <b>270</b>.'),
+      ('A shop sells 25 packs of 36 pens. How many pens is that? Use a factor of 100.', '25 × 4 × 9 = <b>900</b>.'),
+      ('Find the missing number: 7 × (40 + ☐) = 7 × 40 + 7 × 6.', '<b>6</b>.')],
+  reasoning=[('Is subtraction commutative? Give an example to explain.', '<b>No</b>: 10 − 4 = 6 but 4 − 10 is not 6.'),
+             ('Is division associative? Compare (48 ÷ 4) ÷ 2 with 48 ÷ (4 ÷ 2).', '6 and 24: <b>no</b>, the grouping changes the answer.'),
+             ('Use the distributive law to explain why 6 × 99 = 600 − 6.', '6 × 99 = 6 × (100 − 1) = 6 × 100 − 6 × 1 = <b>600 − 6</b> = 594.')]),
+ 'AL2': dict(label='problem solving & modelling',
+  fluency=[('9 boxes each hold 36 pencils. How many pencils?', '<b>324</b>.'), ('456 stickers are shared equally among 8 students. How many each?', '<b>57</b>.'),
+           ('From $100 you spend $38 and $27. How much change?', '<b>$35</b>.'), ('6 packs of 24 glasses arrive and 17 are broken. How many are whole?', '144 − 17 = <b>127</b>.'),
+           ('Estimate 389 × 21.', '400 × 20 = <b>8 000</b>.'), ('Estimate 7 950 ÷ 39.', '8 000 ÷ 40 = <b>200</b>.'),
+           ('230 people travel in minibuses that seat 12. How many minibuses are needed?', '230 ÷ 12 = 19 r 2, so <b>20</b>.'),
+           ('100 eggs are packed in cartons of 12. How many full cartons, and how many eggs left?', '<b>8 cartons, 4 left</b>.')],
+  ps=[('A hall has 28 rows of 35 seats. 712 tickets are sold. How many seats are empty?', '980 − 712 = <b>268</b>.'),
+      ('A tin of paint covers 12 m². A 70 m² wall needs two coats. How many tins?', '140 ÷ 12 = 11 r 8, so <b>12 tins</b>.'),
+      ('A phone plan is $35 a month for 2 years, plus $240 for the handset. What is the total cost?', '35 × 24 + 240 = <b>$1 080</b>.'),
+      ('A fete buys 450 sausages at $1 each and sells 412 of them at $3 each. What is the profit?', '1 236 − 450 = <b>$786</b>.')],
+  reasoning=[('250 rolls are packed into bags of 8. Explain why “how many bags are needed?” and “how many full bags?” have different answers.', '250 ÷ 8 = 31 r 2: <b>32 bags</b> are needed (round up), but only <b>31 are full</b> (round down).'),
+             ('Jay writes 31 × 48 = 14 880. Show how an estimate catches his error.', '30 × 50 = 1 500, so 14 880 is ten times too big (exact <b>1 488</b>).'),
+             ('Write your own two-step word problem whose answer is 64, then solve it.', 'e.g. “8 packs of 9 apples; 8 are eaten” → 72 − 8 = <b>64</b>.')]),
+}
+
+def _extra_checks():
+    C = [23 + 46 + 77 == 146, 5 * 13 * 2 == 130, 9 * 104 == 936, 7 * 98 == 686, 25 * 24 == 600, 4 * 19 * 25 == 1900, 125 + 68 + 75 == 268,
+         11 * 46 == 506, 8 * 49 == 392, 18 * 15 == 270, 25 * 36 == 900, 48 / 4 / 2 == 6 and 48 / (4 / 2) == 24, 6 * 99 == 594,
+         9 * 36 == 324, 456 / 8 == 57, 100 - 38 - 27 == 35, 6 * 24 - 17 == 127, divmod(230, 12) == (19, 2), divmod(100, 12) == (8, 4),
+         28 * 35 - 712 == 268, divmod(140, 12) == (11, 8), 35 * 24 + 240 == 1080, 412 * 3 - 450 == 786, divmod(250, 8) == (31, 2),
+         31 * 48 == 1488, 8 * 9 - 8 == 64]
+    assert all(C), [i for i, c in enumerate(C) if not c]
+_extra_checks()

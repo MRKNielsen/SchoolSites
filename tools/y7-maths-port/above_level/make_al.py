@@ -184,24 +184,7 @@ def deck(L, unit, n, of):
     </div></div>
 </section>''' % (len(L['ex']) + 1, ''.join('<li>%s</li>' % q for q, _ in L['ps']), aid, aid,
                  '<br>'.join('<b>%d.</b> %s' % (i, a) for i, (_, a) in enumerate(L['ps'], 1))))
-    P = L['practice']
-    nf, np_, nr = len(P['fluency']), len(P['ps']), len(P['reasoning'])
-    f1, f2 = 1, nf; p1, p2 = nf + 1, nf + np_; r1, r2 = nf + np_ + 1, nf + np_ + nr
-    add('''<section data-menu="Booklet practice" class="slide">
-  <p class="eyebrow">Independent practice &middot; <b>Above-level booklet</b></p>
-  <h2><span class="phase-tag youdo">You Do</span> Booklet practice</h2>
-  <p class="lede">Turn to %s practice in your above-level booklet. Start at your level, then push up.</p>
-  <div class="box example"><span class="lbl">Above-level booklet &mdash; %s %s</span>
-    <table class="tbl">
-      <tr><th>%s practice</th><th class="c-green">Mild</th><th class="c-amber">Medium</th><th class="c-red">Spicy &#127798;</th></tr>
-      <tr><td><b>Fluency</b> %d&ndash;%d</td><td>%d&ndash;%d</td><td>%d&ndash;%d</td><td>%d&ndash;%d</td></tr>
-      <tr><td><b>Problem solving</b> %d&ndash;%d</td><td>%d, %d</td><td>%d&ndash;%d</td><td>%d&ndash;%d</td></tr>
-      <tr><td><b>Reasoning</b> %d&ndash;%d</td><td>%d</td><td>%d, %d</td><td>%d&ndash;%d</td></tr>
-    </table>
-    <p class="mini">No textbook for this lesson: every question is in the booklet, with working space.</p>
-  </div>
-</section>''' % (code, code, L['practice_label'], code, f1, f2, f1, f2 - 2, f1 + 1, f2, f2 - 4, f2,
-                 p1, p2, p1, p1 + 1, p1, p2 - 1, p1 + 1, p2, r1, r2, r1, r1, r1 + 1, r1, r2))
+    add(booklet_slide(code, L['practice_label'], L['practice']))
     b1, b2 = L['summary']
     add('''<section data-menu="The whole idea on one page" class="slide">
   <p class="eyebrow">%02d &middot; Summary %s</p>
@@ -232,12 +215,43 @@ def deck(L, unit, n, of):
     meta = dict(code=code, title=title, unit=unit['name'], n=len(S))
     return HEAD % meta + '\n\n'.join(S) + '\n\n' + TAIL % meta
 
+def booklet_slide(code, label, P):
+    """the You Do slide: the booklet's practice set (there is no textbook exercise)"""
+    nf, np_, nr = len(P['fluency']), len(P['ps']), len(P['reasoning'])
+    f1, f2 = 1, nf; p1, p2 = nf + 1, nf + np_; r1, r2 = nf + np_ + 1, nf + np_ + nr
+    return ('''<section data-menu="Booklet practice" class="slide">
+  <p class="eyebrow">Independent practice &middot; <b>Above-level booklet</b></p>
+  <h2><span class="phase-tag youdo">You Do</span> Booklet practice</h2>
+  <p class="lede">Turn to %s practice in your above-level booklet. Start at your level, then push up.</p>
+  <div class="box example"><span class="lbl">Above-level booklet &mdash; %s %s</span>
+    <table class="tbl">
+      <tr><th>%s practice</th><th class="c-green">Mild</th><th class="c-amber">Medium</th><th class="c-red">Spicy &#127798;</th></tr>
+      <tr><td><b>Fluency</b> %d&ndash;%d</td><td>%d&ndash;%d</td><td>%d&ndash;%d</td><td>%d&ndash;%d</td></tr>
+      <tr><td><b>Problem solving</b> %d&ndash;%d</td><td>%d, %d</td><td>%d&ndash;%d</td><td>%d&ndash;%d</td></tr>
+      <tr><td><b>Reasoning</b> %d&ndash;%d</td><td>%d</td><td>%d, %d</td><td>%d&ndash;%d</td></tr>
+    </table>
+    <p class="mini">No textbook for this lesson: every question is in the booklet, with working space.</p>
+  </div>
+</section>''' % (code, code, label, code, f1, f2, f1, f2 - 2, f1 + 1, f2, f2 - 4, f2,
+                 p1, p2, p1, p1 + 1, p1, p2 - 1, p1 + 1, p2, r1, r2, r1, r1, r1 + 1, r1, r2))
+
 def fname(L):
     return '%s_%s_Slides.html' % (L['code'], re.sub(r'[^A-Za-z0-9]+', '_', L['title'].replace('&', 'and')).strip('_'))
+
+def patch_existing(mod):
+    """the older AL decks: their textbook slide becomes the booklet practice slide"""
+    import glob
+    for code, P in getattr(mod, 'EXTRA_PRACTICE', {}).items():
+        f = glob.glob(os.path.join(ROOT, 'year7-mathematics', mod.UNIT['slug'], code + '_*_Slides.html'))[0]
+        s = open(f, encoding='utf-8').read()
+        s2 = re.sub(r'<section data-menu="Required textbook questions".*?</section>', lambda m: booklet_slide(code, P['label'], P), s, count=1, flags=re.S)
+        if s2 != s:
+            open(f, 'w', encoding='utf-8', newline='\n').write(s2); print('patched', f)
 
 if __name__ == '__main__':
     for m in MODS:
         mod = importlib.import_module(m)
+        patch_existing(mod)
         for i, L in enumerate(mod.LESSONS, 1):
             out = os.path.join(ROOT, 'year7-mathematics', mod.UNIT['slug'], fname(L))
             open(out, 'w', encoding='utf-8', newline='\n').write(deck(L, mod.UNIT, i, len(mod.LESSONS)))

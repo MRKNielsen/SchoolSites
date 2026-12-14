@@ -357,3 +357,42 @@ def checks():
          20 + 5 * 5 == 35 + 2 * 5 == 45, 4 * 5 + 3 == 23 and 4 * 9 + 3 == 39]
     assert all(C), [i for i, c in enumerate(C) if not c]
 checks()
+
+# The older above-level decks (ported Nov 2026): booklet questions for their You Do slide.
+EXTRA_PRACTICE = {
+ 'AL1': dict(label='index laws',
+  fluency=[('Simplify 2<sup>4</sup> × 2<sup>3</sup>.', '<b>2<sup>7</sup></b>.'), ('Simplify 6<sup>5</sup> × 6.', '<b>6<sup>6</sup></b>.'),
+           ('Simplify 3<sup>9</sup> ÷ 3<sup>4</sup>.', '<b>3<sup>5</sup></b>.'), ('Simplify 10<sup>7</sup> ÷ 10<sup>2</sup>.', '<b>10<sup>5</sup></b>.'),
+           ('Evaluate 8<sup>0</sup>.', '<b>1</b>.'), ('Simplify 5<sup>3</sup> × 5<sup>4</sup> ÷ 5<sup>5</sup> and evaluate.', '5<sup>2</sup> = <b>25</b>.'),
+           ('Evaluate 4<sup>6</sup> ÷ 4<sup>6</sup>.', '4<sup>0</sup> = <b>1</b>.'), ('Simplify 2<sup>2</sup> × 2<sup>3</sup> × 2<sup>4</sup>.', '<b>2<sup>9</sup></b>.')],
+  ps=[('Find n if 7<sup>n</sup> × 7<sup>3</sup> = 7<sup>10</sup>.', '<b>n = 7</b>.'),
+      ('Simplify 10<sup>4</sup> × 10<sup>5</sup> ÷ 10<sup>6</sup> and write it as an ordinary number.', '10<sup>3</sup> = <b>1 000</b>.'),
+      ('Which is larger, 2<sup>10</sup> or 10<sup>3</sup>?', '2<sup>10</sup> = 1 024 &gt; 1 000: <b>2<sup>10</sup></b>.'),
+      ('A number starts at 3 and is doubled 8 times. Write the result using a power, then evaluate it.', '3 × 2<sup>8</sup> = 3 × 256 = <b>768</b>.')],
+  reasoning=[('Explain why 2<sup>3</sup> × 3<sup>2</sup> cannot be written as a single power.', 'The <b>bases are different</b>; the laws only add indices for the same base.'),
+             ('Lee says 5<sup>6</sup> ÷ 5<sup>2</sup> = 5<sup>3</sup>. Explain the error.', 'He divided the indices. Subtract them: <b>5<sup>4</sup></b>.'),
+             ('Use expanded form to show 3<sup>2</sup> × 3<sup>3</sup> = 3<sup>5</sup>.', '(3 × 3) × (3 × 3 × 3) is <b>five 3s</b> multiplied: 3<sup>5</sup>.')]),
+ 'AL2': dict(label='special number patterns',
+  fluency=[('Find the 7th triangular number.', '<b>28</b>.'), ('Find the 10th square number.', '<b>100</b>.'),
+           ('Write the next Fibonacci number after 21, 34.', '<b>55</b>.'), ('Name the pattern 1, 3, 6, 10, 15.', '<b>Triangular numbers</b>.'),
+           ('Find the 15th triangular number.', '<b>120</b>.'), ('Is 50 a square number? Explain.', '<b>No</b>: 7² = 49 and 8² = 64.'),
+           ('Find the 12th Fibonacci number (1, 1, 2, 3, …).', '<b>144</b>.'), ('List the square numbers between 50 and 100.', '<b>64, 81</b>.')],
+  ps=[('Ten people each shake hands once with everyone else. How many handshakes?', '9 + 8 + … + 1 = <b>45</b> (the 9th triangular number).'),
+      ('Add the first ten odd numbers: 1 + 3 + 5 + … + 19.', '<b>100</b> = 10².'),
+      ('Which numbers under 50 are both triangular and square?', '<b>1 and 36</b>.'),
+      ('A staircase of blocks has 1, 2, 3, … blocks in each step. How many blocks for 12 steps?', '<b>78</b>.')],
+  reasoning=[('Explain, with a dot picture, why two consecutive triangular numbers add to a square number.', 'The two triangles fit together along a diagonal to make a <b>square</b> (e.g. 6 + 10 = 16 = 4²).'),
+             ('Divide each Fibonacci number by the one before: 13 ÷ 8, 21 ÷ 13, 34 ÷ 21. What do you notice?', '1.625, 1.615…, 1.619…: they <b>settle near 1.618</b>.'),
+             ('Explain why every square number is a sum of consecutive odd numbers starting at 1.', 'Each bigger square adds an L-shaped border of <b>2n − 1</b> dots: 1, +3, +5, +7 …')]),
+}
+
+def _extra_checks():
+    tri = lambda n: n * (n + 1) // 2
+    fib = [1, 1]
+    while len(fib) < 15: fib.append(fib[-1] + fib[-2])
+    C = [5 * 5 * 5 ** 0 == 25, 10 ** 3 == 1000, 2 ** 10 > 10 ** 3, 3 * 2 ** 8 == 768, tri(7) == 28, tri(15) == 120, fib[11] == 144,
+         [n * n for n in range(1, 11) if 50 < n * n < 100] == [64, 81], tri(9) == 45, sum(range(1, 20, 2)) == 100,
+         [n for n in range(1, 50) if any(tri(k) == n for k in range(1, 12)) and int(n ** 0.5) ** 2 == n] == [1, 36], tri(12) == 78,
+         round(21 / 13, 3) == 1.615, round(34 / 21, 3) == 1.619]
+    assert all(C), [i for i, c in enumerate(C) if not c]
+_extra_checks()
