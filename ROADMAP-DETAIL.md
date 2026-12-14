@@ -122,6 +122,11 @@ existing rubrics too. Tests: builder 153 (27 new: every library strand's
 rules, the panel end to end, edit/restore, round trip), marker 80, Space 65;
 panel and cards checked rendered in Chromium; links clean.
 
+Same day: questions can have a third level (i, ii, iii …) — an optional
+`subpart` on a criterion, its own column in the builder, read from booklet
+pastes like "2b(ii) (1 mark)", labelled "Q2 (b)(ii)" in the marker. Existing
+rubrics are untouched (no `subpart`, export identical). Builder tests 164.
+
 Not yet: Year 7 Science library (lift the Space, Forces and Ecosystems
 strands), other Mathematics levels, and the Analysis tab comparing a
 student's band on the same library strand across tasks (the ids make it

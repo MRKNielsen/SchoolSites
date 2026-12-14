@@ -115,7 +115,7 @@ function tidy(d){
 /* the rubric as a file: arrays trimmed to each strand's maxBand, evidence
    labels filled where left blank, weights kept equal to the marks, ids
    given to anything new, and builder-only scratch removed */
-const qTag = c => c.q + (c.sub ? (/^([a-z]|[ivx]+|[a-z][ivx]+|\d+)$/i.test(c.sub) ? c.sub : " " + c.sub) : "");
+const qTag = c => c.q + (c.sub ? (/^([a-z]|[ivx]+|[a-z][ivx]+|\d+)$/i.test(c.sub) ? c.sub : " " + c.sub) : "") + (c.subpart ? "(" + c.subpart + ")" : "");
 function autoEvidence(d, sid, b){
   return d.criteria.filter(c => c.strand === sid && +c.band === b).map(qTag).join(", ");
 }
@@ -131,11 +131,12 @@ function exportRubric(src){
   d.criteria.forEach(c => {
     if(c._new || !c.id){
       /* "Q1.1" -> "Q1_1", never "Q11", which is question eleven */
-      const base = (String(c.q || "") + String(c.sub || "")).replace(/\./g, "_").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 34) || "c";
+      const base = (String(c.q || "") + String(c.sub || "") + String(c.subpart || "")).replace(/\./g, "_").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 34) || "c";
       let id = base, n = 2; while(used.has(id)) id = base + "-" + n++;
       c.id = id; used.add(id);
     }
     delete c._new;
+    if(c.subpart != null){ c.subpart = String(c.subpart).trim().replace(/^\(|\)$/g, ""); if(!c.subpart) delete c.subpart; }
     if(c.strand === "" || c.strand == null) c.strand = null;
     if(c.strand === null) delete c.band;
     c.max = Number(c.max);
@@ -855,7 +856,7 @@ function renderQuestions(){
     <span class="iobar flush"><button class="btn ghost small" data-act="paste">Paste from a booklet…</button><button class="btn ghost small" data-act="q-sort">Sort by number</button><button class="btn small" data-act="q-add">Add a question</button></span></div>
   <div class="card-body">`;
   if(paste){
-    h += `<div class="bpaste"><p class="hint">Paste the question list from a booklet, e.g. the output of <code>pdftotext -layout booklet.pdf - | grep -o 'Q[0-9]*\\.[0-9]* ([0-9]* marks\\?)'</code>. Anything like <code>Q3.2 (2 marks)</code>, <code>Question 4b [3 marks]</code> or <code>5(a) (1 mark)</code> is read.</p>
+    h += `<div class="bpaste"><p class="hint">Paste the question list from a booklet, e.g. the output of <code>pdftotext -layout booklet.pdf - | grep -o 'Q[0-9]*\\.[0-9]* ([0-9]* marks\\?)'</code>. Anything like <code>Q3.2 (2 marks)</code>, <code>Question 4b [3 marks]</code>, <code>5(a) (1 mark)</code> or <code>2b(ii) (1 mark)</code> is read; a numeral (i, ii …) goes in the Sub-part column.</p>
       <textarea id="bPasteText" rows="6">${esc(paste.text)}</textarea>
       <div class="iobar"><label class="field bare inline"><span>Into part</span><select id="bPastePart">${partOpts.map(o => `<option value="${esc(o[0])}">${esc(o[1])}</option>`).join("")}</select></label>
       <button class="btn small" data-act="paste-add">Add <span id="bPasteN">${paste.rows.length}</span> question${paste.rows.length === 1 ? "" : "s"}</button><button class="btn ghost small" data-act="paste-close">Close</button></div>
@@ -863,13 +864,14 @@ function renderQuestions(){
   }
   if(!d.criteria.length) h += '<div class="empty"><strong>No questions yet</strong>Add them one at a time, or paste the list from a booklet.</div>';
   else {
-    h += `<div class="an-tablewrap"><table class="bq"><thead><tr><th>${esc(cap(d.noun.item))}</th><th>Part (a, b…)</th><th>What it asks for</th><th>Section</th><th class="n">Marks</th><th>Strand</th><th>Band</th><th></th></tr></thead><tbody>`;
+    h += `<div class="an-tablewrap"><table class="bq"><thead><tr><th>${esc(cap(d.noun.item))}</th><th>Part (a, b…)</th><th>Sub-part (i, ii…)</th><th>What it asks for</th><th>Section</th><th class="n">Marks</th><th>Strand</th><th>Band</th><th></th></tr></thead><tbody>`;
     d.criteria.forEach((c, i) => {
       const s = d.strands.find(x => x.id === c.strand);
       const mb = s ? (+s.maxBand || 4) : 0;
       h += `<tr${s ? "" : ' class="off"'}>
         <td><input data-f="criteria.${i}.q" value="${esc(c.q)}" class="w-q" aria-label="Question number"></td>
-        <td><input data-f="criteria.${i}.sub" value="${esc(c.sub || "")}" class="w-sub" aria-label="Sub-part"></td>
+        <td><input data-f="criteria.${i}.sub" value="${esc(c.sub || "")}" class="w-sub" aria-label="Part"></td>
+        <td><input data-f="criteria.${i}.subpart" value="${esc(c.subpart || "")}" class="w-sub" aria-label="Sub-part (i, ii …)"></td>
         <td><input data-f="criteria.${i}.label" value="${esc(c.label || "")}" class="w-lab" placeholder="e.g. Labels the layers of the Sun" aria-label="What it asks for"></td>
         <td><select data-f="criteria.${i}.part" aria-label="Section">${partOpts.map(o => `<option value="${esc(o[0])}"${o[0] === c.part ? " selected" : ""}>${esc(o[0])}</option>`).join("")}</select></td>
         <td><input data-f="criteria.${i}.max" data-num="1" value="${esc(c.max)}" class="w-max" inputmode="decimal" aria-label="Marks"></td>
@@ -1009,22 +1011,23 @@ function insertSnippet(t, si, band){
   onInput({target: el, type: "input"});
 }
 
-/* booklet paste: "Q3.2 (2 marks)", "Question 4b [3 marks]", "5(a) (1 mark)" */
+/* booklet paste: "Q3.2 (2 marks)", "Question 4b [3 marks]", "5(a) (1 mark)",
+   and a third level: "2b(ii) (1 mark)", "Q2 (b)(ii) [2 marks]", "Q5 (iii) (1 mark)" */
 function parseBooklet(text){
   const out = [], seen = new Set();
-  const re = /(?:^|[^\w.])(?:Q(?:uestion)?\s*)?(\d+(?:\.\d+)?)\s*(?:\(?\s*([a-h]|[ivx]{1,4}|[a-h][ivx]{1,4})\s*\)?)?\s*[(\[]\s*(\d+(?:\.5)?)\s*(?:marks?|m)\s*[)\]]/gi;
+  const re = /(?:^|[^\w.])(?:Q(?:uestion)?\s*)?(\d+(?:\.\d+)?)\s*(?:\(?\s*([a-h])\s*\)?)?\s*(?:\(?\s*([ivx]{1,4})\s*\)?)?\s*[(\[]\s*(\d+(?:\.5)?)\s*(?:marks?|m)\s*[)\]]/gi;
   let m;
   while((m = re.exec(String(text)))){
-    const q = "Q" + m[1], sub = (m[2] || "").toLowerCase(), max = +m[3];
-    const key = q + "|" + sub;
+    const q = "Q" + m[1], sub = (m[2] || "").toLowerCase(), subpart = (m[3] || "").toLowerCase(), max = +m[4];
+    const key = q + "|" + sub + "|" + subpart;
     if(seen.has(key) || !(max > 0)) continue;
-    seen.add(key); out.push({q, sub, max});
+    seen.add(key); out.push(subpart ? {q, sub, subpart, max} : {q, sub, max});
   }
   return out;
 }
 function pastePreview(){
   if(!paste.rows.length) return '<p class="hint">Nothing recognised yet.</p>';
-  return '<p class="hint">' + esc(paste.rows.map(r => r.q + (r.sub ? "(" + r.sub + ")" : "") + " · " + r.max + "m").join("   ")) + '</p>';
+  return '<p class="hint">' + esc(paste.rows.map(r => r.q + (r.sub ? "(" + r.sub + ")" : "") + (r.subpart ? "(" + r.subpart + ")" : "") + " · " + r.max + "m").join("   ")) + '</p>';
 }
 function addCriterion(c, at){
   const row = Object.assign({id: "", q: "", sub: "", label: "", part: doc.parts[doc.parts.length - 1].id, strand: null, band: 1, max: 1, _new: true}, c);
@@ -1035,7 +1038,9 @@ function nextQ(){
   const ns = doc.criteria.map(c => parseFloat(String(c.q).replace(/^\D+/, ""))).filter(n => !isNaN(n));
   return "Q" + (ns.length ? Math.floor(Math.max(...ns)) + 1 : 1);
 }
-const qSortKey = c => [parseFloat(String(c.q).replace(/^\D+/, "")) || 0, String(c.sub || "")];
+const ROMAN = ["", "i","ii","iii","iv","v","vi","vii","viii","ix","x","xi","xii"];
+const romanVal = r => { const k = ROMAN.indexOf(String(r || "").toLowerCase()); return k < 0 ? 99 : k; };
+const qSortKey = c => [parseFloat(String(c.q).replace(/^\D+/, "")) || 0, String(c.sub || ""), romanVal(c.subpart)];
 
 /* ============================ STATEMENT BANK ============================
    A teacher's own saved statements, for any rubric: kept in this browser
@@ -1130,8 +1135,13 @@ const ACT = {
   "q-add"(){ const prev = doc.criteria[doc.criteria.length - 1];
     addCriterion({q: nextQ(), part: prev ? prev.part : doc.parts[0].id, strand: prev ? prev.strand : null}); render(); focusLast('[data-f$=".label"]'); },
   "q-dup"(i){ const c = clone(doc.criteria[i]); delete c.id; c._new = true;
-    c.sub = c.sub ? (/^[a-h]$/.test(c.sub) ? String.fromCharCode(c.sub.charCodeAt(0) + 1) : c.sub + "2") : "b";
-    if(!doc.criteria[i].sub) doc.criteria[i].sub = "a";
+    /* a row with a sub-part duplicates to the next sub-part: (b)(ii) → (b)(iii) */
+    if(c.subpart && romanVal(c.subpart) < ROMAN.length - 1) c.subpart = ROMAN[romanVal(c.subpart) + 1];
+    else {
+      c.sub = c.sub ? (/^[a-h]$/.test(c.sub) ? String.fromCharCode(c.sub.charCodeAt(0) + 1) : c.sub + "2") : "b";
+      if(!doc.criteria[i].sub) doc.criteria[i].sub = "a";
+      delete c.subpart;
+    }
     doc.criteria.splice(i + 1, 0, c); render(); },
   "q-del"(i){
     const c = doc.criteria[i], cls = c.id && !c._new ? classInUse() : null;
@@ -1141,15 +1151,15 @@ const ACT = {
   },
   "goto-check"(){ tab = "check"; render(); window.scrollTo(0, 0); },
   "q-up"(i){ if(i > 0){ [doc.criteria[i-1], doc.criteria[i]] = [doc.criteria[i], doc.criteria[i-1]]; render(); } },
-  "q-sort"(){ doc.criteria.sort((a, b) => { const x = qSortKey(a), y = qSortKey(b); return x[0] - y[0] || (x[1] < y[1] ? -1 : x[1] > y[1] ? 1 : 0); }); render(); toast("Sorted by question number"); },
+  "q-sort"(){ doc.criteria.sort((a, b) => { const x = qSortKey(a), y = qSortKey(b); return x[0] - y[0] || (x[1] < y[1] ? -1 : x[1] > y[1] ? 1 : 0) || x[2] - y[2]; }); render(); toast("Sorted by question number"); },
   "paste"(){ paste = paste || {text: "", rows: []}; render(); const t = $("#bPasteText"); if(t) t.focus(); },
   "paste-close"(){ paste = null; render(); },
   "paste-add"(){
     if(!paste || !paste.rows.length){ toast("Nothing recognised to add"); return; }
     const part = ($("#bPastePart") || {}).value || doc.parts[0].id;
-    const have = new Set(doc.criteria.map(c => c.q + "|" + (c.sub || "")));
+    const have = new Set(doc.criteria.map(c => c.q + "|" + (c.sub || "") + "|" + (c.subpart || "")));
     let n = 0;
-    paste.rows.forEach(r => { if(have.has(r.q + "|" + r.sub)) return; addCriterion({q: r.q, sub: r.sub, max: r.max, part}); n++; });
+    paste.rows.forEach(r => { if(have.has(r.q + "|" + r.sub + "|" + (r.subpart || ""))) return; addCriterion(Object.assign({q: r.q, sub: r.sub, max: r.max, part}, r.subpart ? {subpart: r.subpart} : {})); n++; });
     paste = null; render(); toast(n + " question" + (n === 1 ? "" : "s") + " added — now tag each to a strand and band");
   },
   "pick"(i){ pickFor = i === "new" ? "new" : +i; openPicker(); },

@@ -1676,7 +1676,13 @@ right that are easy to lose:
 four `bands` labels, `parts`, `strands` (each with a `bands[]` descriptor,
 `can`, `next` and `start` comment phrases, `maxBand` 1–4, optional `weight`
 and curriculum `code`) and `criteria` (each a question or part-question:
-`q`, `sub`, `part`, `max` marks, `strand`, `band`). Optional: `task`,
+`q`, `sub`, `part`, `max` marks, `strand`, `band`, and optionally `subpart`
+for a third level — `{q: "Q2", sub: "b", subpart: "ii"}` reads "Q2 (b)(ii)"
+everywhere the marker labels a question; added 14 Dec 2026). `sub` stays
+free text ("dii", "iv" = independent variable in Forces), so it is never
+re-read as a numeral; the builder's Questions tab has its own Sub-part
+column, its booklet paste puts a numeral there ("2b(ii) (1 mark)"), and
+duplicating a row with sub-part (i) gives (ii). Optional: `task`,
 `context`, `eyebrow`, `subtitle`, `back`, `theme`, `noun` (what the comment
 calls the task and its items: Space says "test"/"question"), `columnOrder`
 (`listed`, the default, or `question`), `pass` (default 0.5), `total`,

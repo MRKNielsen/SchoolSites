@@ -211,11 +211,13 @@ const click = (w, el) => el.dispatchEvent(new w.MouseEvent('click', { bubbles: t
   console.log('\n=== booklet paste formats ===');
   {
     const { B } = await open({ noCurriculum: true });
-    const p = t => B.parseBooklet(t).map(r => r.q + (r.sub ? '(' + r.sub + ')' : '') + '/' + r.max).join(' ');
+    const p = t => B.parseBooklet(t).map(r => r.q + (r.sub ? '(' + r.sub + ')' : '') + (r.subpart ? '[' + r.subpart + ']' : '') + '/' + r.max).join(' ');
     ok(p('Q3.2 (2 marks)  Q3.3 (1 mark)') === 'Q3.2/2 Q3.3/1', 'pdftotext form: Q3.2 (2 marks)');
     ok(p('Question 4b [3 marks]') === 'Q4(b)/3', 'Question 4b [3 marks]');
     ok(p('5(a) (1 mark)\n5(b) (2 marks)') === 'Q5(a)/1 Q5(b)/2', '5(a) (1 mark)');
-    ok(p('Q7 (ii) (1.5 marks)') === 'Q7(ii)/1.5', 'roman sub-parts and half marks');
+    ok(p('Q7 (ii) (1.5 marks)') === 'Q7[ii]/1.5', 'a numeral on its own goes in the sub-part, with half marks');
+    ok(p('2b(ii) (1 mark)  Q2 (b)(iii) [2 marks]  Q2bi (1 mark)') === 'Q2(b)[ii]/1 Q2(b)[iii]/2 Q2(b)[i]/1', 'third level: 2b(ii), Q2 (b)(iii), Q2bi');
+    ok(p('Q2b(ii) (1 mark) Q2b(ii) (1 mark) Q2b(iii) (1 mark)') === 'Q2(b)[ii]/1 Q2(b)[iii]/1', 'a repeated sub-part is dropped, the next is kept');
     ok(p('Total (50 marks) page 3') === '', 'a total line is not a question');
     ok(p('see Q2 for details') === '', 'a mention without marks is not a question');
   }
@@ -532,6 +534,30 @@ const click = (w, el) => el.dispatchEvent(new w.MouseEvent('click', { bubbles: t
     type(w, $('[data-f="id"]'), 'space-cat5-2027');
     const idx = B.impact().items.find(x => x.kind === 'id');
     ok(idx && idx.level === 'warn' && /7C’s marks stay saved under the old id/.test(idx.text), 'changing the id warns that 7C’s marks stay with the old id');
+  }
+
+  console.log('\n=== sub-parts (i, ii, iii …) ===');
+  {
+    const { w, B, $, $$ } = await open({ noCurriculum: true });
+    B.adopt(STARTER);
+    B.showTab('questions');
+    ok($$('th').some(th => /Sub-part \(i, ii/.test(th.textContent)) && $('[data-f="criteria.0.subpart"]'), 'the Questions table has a Sub-part (i, ii …) column');
+    type(w, $('[data-f="criteria.0.subpart"]'), 'i');
+    click(w, $('[data-act="q-dup"][data-i="0"]'));
+    const c0 = B.doc.criteria[0], c1 = B.doc.criteria[1], s1 = c1.sub || '';
+    ok(c0.subpart === 'i' && c1.subpart === 'ii' && c1.sub === c0.sub && c1.q === c0.q, 'duplicating a row with sub-part (i) gives the same part, sub-part (ii)');
+    const out = B.exportRubric();
+    const e0 = out.criteria[0], e1 = out.criteria[1];
+    ok(e0.id === STARTER.criteria[0].id && e1.id === (c1.q + s1 + 'ii').replace(/\./g, '_'), 'a new sub-part row gets an id with its numeral (' + e1.id + '); existing ids are kept');
+    ok(w.critLabel(e1) === c1.q + (s1 ? ' (' + s1 + ')' : ' ') + '(ii)' && w.critLabel({q: 'Q2', sub: 'b', subpart: 'ii'}) === 'Q2 (b)(ii)' && w.critLabel({q: 'Q5', subpart: 'iii'}) === 'Q5 (iii)' && w.critLabel({q: 'Q4', sub: 'b'}) === 'Q4 (b)',
+       'labels read Q2 (b)(ii), Q5 (iii), and Q4 (b) as before');
+    ok(B.autoEvidence(c1.strand, +c1.band).includes(c1.q + s1 + '(ii)'), 'evidence labels show the sub-part: ' + B.autoEvidence(c1.strand, +c1.band));
+    ok(!out.criteria.slice(2).some(c => 'subpart' in c), 'rows without a sub-part export without the field');
+    const r = w.validateRubric(Object.assign({}, out, {total: out.criteria.reduce((s, c) => s + c.max, 0)}));   /* the extra row added a mark */
+    ok(r.errors.length === 0, 'the marker accepts the rubric' + (r.errors.length ? ': ' + r.errors.join(' | ') : ''));
+    ok(w.validateRubric(Object.assign({}, out, {criteria: out.criteria.map((c, j) => j ? c : Object.assign({}, c, {subpart: 2}))})).errors.some(x => /subpart must be text/.test(x)), 'a sub-part that is not text is refused');
+    B.adopt(STARTER);
+    ok(same(B.exportRubric(), STARTER), 'a rubric with no sub-parts still exports identical');
   }
 
   console.log('\n=== strand libraries (Year 8 Mathematics) ===');

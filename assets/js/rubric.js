@@ -37,6 +37,13 @@ const ID_RE = /^[A-Za-z0-9_-]{1,40}$/;
    empty band, a weight that disagrees with the paper), so the page shows the
    list instead of the marker. Every rule here was learnt the hard way on the
    Space and bio rubrics — see CLAUDE.md "A unit's rubric is generated". */
+/* A criterion's label the way the task numbers it: "Q4", "Q4 (b)",
+   "Q4 (b)(ii)", "Q4 (ii)". `sub` is the part (free text: "a", "dii", "iv" for
+   independent variable …) and `subpart` the optional third level (i, ii, iii
+   …), kept apart so an existing `sub` is never re-read as a numeral. */
+function critLabel(c){
+  return String(c.q || "") + (c.sub ? " (" + c.sub + ")" : "") + (c.subpart ? (c.sub ? "" : " ") + "(" + c.subpart + ")" : "");
+}
 function validateRubric(R){
   const errors = [], warnings = [];
   const E = m => errors.push(m), W = m => warnings.push(m);
@@ -93,6 +100,7 @@ function validateRubric(R){
   R.criteria.forEach(c => {
     const where = "Criterion " + c.id;
     if(!str(c.q)) E(where + ": q (the question number shown on the grid) is empty.");
+    if(c.subpart != null && typeof c.subpart !== "string") E(where + ": subpart must be text, such as \"ii\".");
     if(!partIds.has(c.part)) E(where + ": part \"" + c.part + "\" is not one of the parts.");
     if(!(typeof c.max === "number" && c.max > 0 && Math.abs(c.max * 2 - Math.round(c.max * 2)) < 1e-9))
       E(where + ": max must be a positive whole or half mark.");
@@ -175,7 +183,7 @@ function normaliseRubric(src){
     s.can = Array.from({length: s.maxBand}, (_, j) => s.can[j] || "");
     s.next = Array.from({length: s.maxBand}, (_, j) => s.next[j] || "");
   });
-  R.criteria.forEach(c => { c.sub = c.sub || ""; c.label = c.label || ""; if(c.strand === undefined) c.strand = null; });
+  R.criteria.forEach(c => { c.sub = c.sub || ""; c.subpart = c.subpart || ""; c.label = c.label || ""; if(c.strand === undefined) c.strand = null; });
   return R;
 }
 
@@ -188,7 +196,7 @@ function rubricDiff(a, b){
   const out = [];
   if(!a || !b) return out;
   if(a.id !== b.id) out.push({kind:"id", from:a.id, to:b.id});
-  const lab = c => String(c.q || "") + (c.sub ? " (" + c.sub + ")" : "");
+  const lab = critLabel;
   const ca = new Map((a.criteria || []).map(c => [c.id, c])), cb = new Map((b.criteria || []).map(c => [c.id, c]));
   ca.forEach((c, id) => {
     const n = cb.get(id);
@@ -246,8 +254,8 @@ const PART_CLS = {};
 PARTS.forEach((p, i) => PART_CLS[p.id] = "p" + "ABCDE"[i % 5]);
 const partCls = id => PART_CLS[id] || "pA";
 
-/* label a criterion the way the task numbers it: "Q4 (b)", "Q7 (ci)" */
-const qLabel = c => c.q + (c.sub ? " (" + c.sub + ")" : "");
+/* label a criterion the way the task numbers it: "Q4 (b)", "Q7 (c)(i)" */
+const qLabel = critLabel;
 
 /* Column order for the marking grid only — CRITERIA itself stays in strand
    order, because the bands, printed rubric and reference read it that way.
@@ -677,7 +685,7 @@ function headRowHTML(){
     const c = CRITERIA[ci];
     const first = k===0 || CRITERIA[MARK_COLS[k-1]].part !== c.part;
     h += "<th class='qsub "+partCls(c.part)+(first?" pstart":"")+"' title='"+esc(qLabel(c)+" — "+c.label)+"'>"
-       + (c.sub ? esc(c.sub) : "<span class='dot'>&middot;</span>")
+       + (c.sub || c.subpart ? esc(c.sub + (c.subpart ? "(" + c.subpart + ")" : "")) : "<span class='dot'>&middot;</span>")
        + "<span class='qmax'>/"+fmtMark(c.max)+"</span></th>";
   });
   h += "</tr>";
@@ -1541,7 +1549,7 @@ function importJSON(text){
   const changes = fileRubric && JSON.stringify(fileRubric) !== JSON.stringify(RUBRIC)
     ? rubricDiff(fileRubric, RUBRIC).filter(x => MARK_CHANGES.includes(x.kind)) : [];
   const oldLabel = {};
-  if(fileRubric && Array.isArray(fileRubric.criteria)) fileRubric.criteria.forEach(c => oldLabel[c.id] = String(c.q || c.id) + (c.sub ? " (" + c.sub + ")" : ""));
+  if(fileRubric && Array.isArray(fileRubric.criteria)) fileRubric.criteria.forEach(c => oldLabel[c.id] = critLabel(Object.assign({}, c, {q: c.q || c.id})));
   state.changeNote = changes.length ? {changes, from: fileRubric.version, to: RUBRIC.version} : null;
   state.meta = Object.assign({cls:"",teacher:"",task:R.task,date:""}, d.meta||{});
   if(typeof d.band0 === "string" && d.band0) state.band0 = d.band0;
