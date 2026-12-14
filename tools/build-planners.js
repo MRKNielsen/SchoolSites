@@ -177,6 +177,15 @@ function rowHtml(u, l) {
     </tr>`;
 }
 
+/* u.descColumns (the Year 7 Maths ACE plans): the achievement standard spans the
+   header, and the descriptors sit under it in two columns, at level | above level. */
+const descCol = (h, ds) => `<div class="pl-as-col">
+        <h2>${h}</h2>
+        <dl class="pl-codes pl-codes--stacked">
+${ds.map(d => `          <div><dt><span class="vc${d.above ? ' above' : ''}">${esc(d.code)}</span></dt><dd>${inlineHtml(d.text)}</dd></div>`).join('\n')}
+        </dl>
+      </div>`;
+
 function pageHtml(u) {
   const mathjax = JSON.stringify(u).includes('\\\\(');
   const cell = (h, items) => `      <div class="pl-grid2-cell">
@@ -210,7 +219,7 @@ ${mathjax ? `<script>
 <link rel="manifest" href="../../site.webmanifest">
 <meta name="theme-color" content="#${u.accent}">
 </head>
-<body class="planner-page ${u.theme}">
+<body class="planner-page ${u.theme}${u.descColumns ? ' desc-columns' : ''}">
 
 <div class="pl-bar">
   <a href="${esc(u.back || './')}">&#8592; ${esc(u.backLabel || 'Back to unit')}</a>
@@ -234,13 +243,12 @@ ${mathjax ? `<script>
 ${u.achievement.map(a => `          <li><strong>${esc(a.strand)}.</strong> ${inlineHtml(a.text)}</li>`).join('\n')}
         </ul>
       </div>
-      <div class="pl-as-col">
-        <h2>Content descriptors</h2>
-        <dl class="pl-codes pl-codes--stacked">
-${u.descriptors.map(d => `          <div><dt><span class="vc${d.above ? ' above' : ''}">${esc(d.code)}</span></dt><dd>${inlineHtml(d.text)}</dd></div>`).join('\n')}
-        </dl>
-      </div>
-    </section>
+      ${u.descColumns ? '' : descCol('Content descriptors', u.descriptors)}
+    </section>${u.descColumns ? `
+    <section class="pl-as pl-as--desc">
+      ${descCol('Content descriptors &#183; at level', u.descriptors.filter(d => !d.above))}
+      ${descCol('Content descriptors &#183; above level', u.descriptors.filter(d => d.above))}
+    </section>` : ''}
 
     <div class="pl-grid2">
 ${cell('Prepare for learning', u.prepare)}

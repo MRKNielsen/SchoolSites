@@ -1,0 +1,294 @@
+/* circular.css — Year 11 Methods Chapter 14A–14E (circular functions, the
+   unit-circle explorers). An optional layer on deck.css: link it after
+   deck.css / workbook.css, and put `circ` on <body>.
+
+   What it holds: the I do / We do / You do blocks (.phase), the interactive
+   unit-circle widgets that those five decks draw (radian builder, converter,
+   coordinate tracer, tangent builder, ASTC explorer, angle explorer) and the
+   exact-values table. All colour is a token or a token mix; the three
+   circular-function hues are named once below. */
+
+body.circ {
+  --red: var(--neg); --blue: var(--accent); --amber: var(--accent-warm); --green: var(--pos);
+  --sin: var(--neg);
+  --cos: var(--accent);
+  --tan: var(--cas);
+  --ref: var(--accent-warm);
+  --ido-bg:   color-mix(in srgb, var(--ido) 8%, var(--card));
+  --wedo-bg:  color-mix(in srgb, var(--wedo) 9%, var(--card));
+  --youdo-bg: color-mix(in srgb, var(--youdo) 9%, var(--card));
+  --panel-bg: color-mix(in srgb, var(--ink) 4%, var(--card));
+}
+
+/* ---------- I do / We do / You do blocks ---------- */
+.circ .phase { border: 1.5px solid; border-radius: 12px; margin: 8px 0 14px; overflow: hidden; background: var(--card); }
+.circ .phase-head { display: flex; align-items: center; gap: 10px; padding: 9px 16px; font-weight: 700; color: #fff; flex-wrap: wrap; }
+.circ .phase-head .tag { font-size: .72em; letter-spacing: .14em; text-transform: uppercase; background: rgba(255,255,255,.22); padding: 2px 10px; border-radius: 999px; }
+.circ .phase-body { padding: 14px 18px; }
+.circ .phase.ido { border-color: var(--ido); }   .circ .phase.ido .phase-head { background: var(--ido); }   .circ .phase.ido .phase-body { background: var(--ido-bg); }
+.circ .phase.wedo { border-color: var(--wedo); } .circ .phase.wedo .phase-head { background: var(--wedo); } .circ .phase.wedo .phase-body { background: var(--wedo-bg); }
+.circ .phase.youdo { border-color: var(--youdo); } .circ .phase.youdo .phase-head { background: var(--youdo); } .circ .phase.youdo .phase-body { background: var(--youdo-bg); }
+.circ .phase-body > .steps:first-child { margin-top: 0; }
+.circ .phase .steps > li { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--ido); border-radius: 8px; padding: 10px 15px; margin-bottom: 9px; }
+.circ .phase.wedo .steps > li { border-left-color: var(--wedo); }
+.circ .phase.youdo .steps > li { border-left-color: var(--youdo); }
+.circ .steps li.locate.shown { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.circ .steps li.locate .loc-text { flex: 1; min-width: 240px; }
+.circ .steps li.locate .mini { flex: 0 0 auto; }
+.circ .steps .why { display: block; font-size: .86em; color: var(--muted); margin-top: 4px; }
+.circ .stepflex { display: flex; gap: 14px; align-items: center; }
+.circ .stepflex > div:first-child { flex: 1; min-width: 0; }
+.circ .ansflex { display: flex; flex-direction: column; gap: 6px; }
+.circ .ansflex > div:first-child { min-width: 0; }
+
+/* ---------- goals, chunk labels ---------- */
+.circ .goals { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+@media (max-width: 760px) { .circ .goals { grid-template-columns: 1fr; } }
+.circ .goal-card ul { padding-left: 20px; }
+
+/* ---------- small figures ---------- */
+.circ .fig-row { display: flex; gap: 26px; flex-wrap: wrap; justify-content: center; align-items: flex-start; margin: 10px 0; }
+.circ figure { text-align: center; margin: 0; }
+.circ figcaption { font-size: .88em; color: var(--muted); margin-top: 6px; max-width: 340px; }
+.circ .ucfig { flex: 0 0 auto; }
+.circ .ucfig svg { display: block; margin: 0 auto; }
+.circ .ucfig figcaption { font-size: .8em; margin-top: 1px; white-space: nowrap; }
+.circ svg text { font-family: Georgia, serif; }
+.circ .mini svg { display: block; }
+.circ .mini .qfill { fill: var(--ref); fill-opacity: .18; }
+.circ .mini .axis { stroke: var(--c-slate-300); stroke-width: 1.2; }
+.circ .mini .circ { fill: none; stroke: var(--ink); stroke-width: 1.6; }
+.circ .mini .rad { stroke: var(--ido); stroke-width: 2.2; stroke-linecap: round; }
+.circ .mini .pt { fill: var(--ref); stroke: var(--ref); }
+.circ .mini .anglearc { fill: none; stroke: var(--ido); stroke-width: 1.8; }
+.circ .mini .qlab { font-size: 14px; fill: var(--muted); font-weight: 700; }
+.circ .boxeq { display: inline-block; border: 2px solid var(--ido); background: var(--ido-bg); border-radius: 10px; padding: 8px 18px; font-size: 1.2em; margin: 4px 6px; }
+
+/* ---------- panels, readouts, sliders ---------- */
+.circ .explorer { display: grid; grid-template-columns: minmax(360px, 1fr) 300px; gap: 28px; align-items: start; margin-top: 4px; }
+@media (max-width: 820px) { .circ .explorer { grid-template-columns: 1fr; } }
+.circ .panel, .circ .bpanel { background: var(--panel-bg); border: 1.5px solid var(--line); border-radius: 12px; padding: 16px 18px; font-size: .96em; }
+.circ .panel h4, .circ .bpanel h4 { margin-bottom: 10px; font-size: 1.08em; }
+.circ .panel .row, .circ .bpanel .row { display: flex; justify-content: space-between; gap: 10px; padding: 7px 2px; border-bottom: 1px solid var(--line); align-items: center; }
+.circ .panel .row:last-child, .circ .bpanel .row:last-child { border-bottom: none; }
+.circ .panel .lbl, .circ .bpanel .lbl { color: var(--muted); font-size: .86em; }
+.circ .panel .val, .circ .bpanel .val { font-size: 1.1em; }
+.circ .slider-wrap { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
+.circ input[type=range] { flex: 1; min-width: 200px; accent-color: var(--ido); }
+.circ .readout { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; min-width: 220px; }
+.circ .snaps { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+.circ .snaps button, .circ .conv-dir button, .circ button.go {
+  font: inherit; cursor: pointer; font-size: .82em; font-weight: 600; padding: 5px 11px;
+  border: 1.5px solid var(--ido); color: var(--ido); background: var(--card); border-radius: 6px; }
+.circ .snaps button:hover, .circ .conv-dir button:hover { background: var(--ido); color: #fff; }
+.circ .blank { color: transparent; border-bottom: 2px solid var(--line-strong); min-width: 2.2em; display: inline-block; }
+.circ .blank.shown { color: inherit; border-bottom-color: transparent; }
+.circ td button.rowbtn, .circ th button.rowbtn { font: inherit; font-size: .68em; padding: 2px 8px; margin-left: 4px; cursor: pointer;
+  border: 1.5px solid var(--line-strong); border-radius: 6px; background: var(--card); }
+
+/* ---------- unit-circle widgets (SVG) ---------- */
+.circ .dot { cursor: pointer; }
+.circ .dot circle { fill: var(--card); stroke: var(--ink); stroke-width: 1.6; }
+.circ .dot:hover circle { fill: color-mix(in srgb, var(--ref) 22%, var(--card)); }
+.circ .dot.active circle { fill: var(--ref); stroke: var(--ref); }
+.circ .dot text { font-size: 14px; pointer-events: none; }
+.circ .dot .radlabel { font-size: 14px; fill: var(--muted); font-style: italic; }
+.circ .quadlabel { font-size: 14px; fill: var(--c-slate-300); font-weight: 700; }
+.circ .castlabel { font-size: 20px; font-weight: 700; }
+.circ #circleSVG { max-height: calc(100vh - 165px); width: 100%; height: auto; }
+
+.circ #builderSVG, .circ #traceSVG, .circ #tgSVG, .circ #asSVG { display: block; margin: 0 auto; height: auto; }
+.circ #builderSVG { max-height: min(356px, calc(100vh - 320px)); width: auto; max-width: 100%; }
+.circ #traceSVG { max-height: min(430px, calc(100vh - 330px)); width: 100%; }
+.circ #tgSVG { height: min(486px, calc(100vh - 262px)); width: auto; max-width: 100%; }
+.circ #asSVG { max-height: min(440px, calc(100vh - 320px)); width: 100%; }
+.circ .builder { display: grid; grid-template-columns: minmax(320px, 1fr) 300px; gap: 28px; align-items: center; }
+@media (max-width: 820px) { .circ .builder { grid-template-columns: 1fr; } }
+
+.circ svg .axis { stroke: var(--c-slate-300); stroke-width: 1.4; }
+.circ svg .uc { fill: none; stroke: var(--ink); stroke-width: 2.2; }
+.circ #tgSVG .uc, .circ #asSVG .uc { stroke: var(--sin); }
+.circ svg .arc { fill: none; stroke: var(--ref); stroke-width: 6; stroke-linecap: round; }
+.circ svg .anglearc { fill: none; stroke: var(--ido); stroke-width: 2.2; }
+.circ svg .rad0 { stroke: var(--cos); stroke-width: 3; stroke-linecap: round; }
+.circ svg .radM { stroke: var(--ido); stroke-width: 3; stroke-linecap: round; }
+.circ #traceSVG .rad, .circ #asSVG .rad { stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; }
+.circ #tgSVG .rad { stroke: var(--ink); stroke-width: 2.1; stroke-linecap: round; }
+.circ svg .pt { fill: var(--ref); stroke: var(--card); stroke-width: 1.5; }
+.circ svg .cpt { fill: var(--tan); stroke: var(--card); stroke-width: 1.2; }
+.circ svg .cosSeg { stroke: var(--cos); stroke-width: 5; stroke-linecap: round; }
+.circ svg .sinSeg { stroke: var(--sin); stroke-width: 5; stroke-linecap: round; }
+.circ svg .tanSeg { stroke: var(--tan); stroke-width: 3.6; stroke-linecap: round; }
+.circ svg .tanline { stroke: var(--cos); stroke-width: 1.3; stroke-dasharray: 5 4; }
+.circ svg .ext { stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 4 3; }
+.circ svg .drop { stroke: var(--c-slate-300); stroke-width: 1.4; stroke-dasharray: 4 4; }
+.circ svg .wedge { fill: var(--ref); fill-opacity: .14; stroke: none; }
+.circ #asSVG .aslet { font-size: 34px; font-weight: 700; text-anchor: middle; opacity: .45; transition: opacity .15s; }
+.circ #asSVG .aslet.on { opacity: 1; font-size: 42px; }
+
+/* ---------- converter (14A) ---------- */
+.circ .conv { display: flex; flex-direction: column; gap: 14px; max-width: 760px; margin: 4px auto 0; }
+.circ .conv-dir { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.circ .conv-dir button { border-color: var(--wedo); color: var(--wedo); font-size: .9em; padding: 6px 14px; }
+.circ .conv-dir button.on, .circ .conv-dir button:hover { background: var(--wedo); color: #fff; }
+.circ .conv-card { background: var(--card); border: 1.5px solid var(--line); border-radius: 14px; padding: 20px 22px; }
+.circ .conv-flow { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; font-size: 1.5em; }
+.circ .conv-flow .box { border: 2px solid var(--ido); border-radius: 10px; padding: 8px 16px; min-width: 90px; text-align: center; background: var(--ido-bg); }
+.circ .conv-flow .arrow { color: var(--wedo); font-size: 1.2rem; font-style: normal; }
+.circ .conv-flow .factor { font-size: 1rem; color: var(--muted); text-align: center; line-height: 1.2; }
+.circ .conv-input { display: flex; gap: 12px; align-items: center; justify-content: center; flex-wrap: wrap; margin-bottom: 6px; }
+.circ .conv-input input { font: inherit; font-size: 1.1em; width: 90px; padding: 6px 10px; border: 1.5px solid var(--line-strong); border-radius: 8px; text-align: center; }
+.circ .conv-input label { font-weight: 600; }
+.circ .convention { display: flex; gap: 22px; flex-wrap: wrap; justify-content: center; align-items: center; margin-top: 10px; }
+
+/* ---------- exact-values table (14E) ---------- */
+.circ table.exact { border-collapse: collapse; width: 100%; max-width: 680px; margin: 10px auto; background: var(--card); }
+.circ table.exact th, .circ table.exact td { border: 1.5px solid var(--line); text-align: center; padding: 10px 8px; font-size: 1.05em; }
+.circ table.exact thead th { background: var(--ido-bg); font-style: italic; }
+.circ table.exact tbody th { background: var(--panel-bg); }
+.circ table.exact .rs, .circ table.exact tr.rs { color: var(--sin); }
+.circ table.exact .rc, .circ table.exact tr.rc { color: var(--cos); }
+.circ table.exact .rt, .circ table.exact tr.rt { color: var(--tan); }
+
+/* ---------- larger variant for the ASTC slides (14D) ---------- */
+.circ .slide.big.active { display: flex; flex-direction: column; justify-content: center; align-items: center; }
+.circ .slide.big .explorer { align-items: center; }
+.circ .slide.big .explorer svg { width: min(48vh, 100%); height: auto; display: block; margin: 0 auto; }
+.circ .slide.big .panel { font-size: clamp(1rem, 1.2vw, 1.18rem); }
+
+@media print { .circ .blank { color: inherit; border-bottom-color: transparent; } .circ .snaps, .circ .conv-dir, .circ .slider-wrap { display: none; } }
+
+/* ---------- small helpers the ported decks use ---------- */
+.circ .ctr { text-align: center; }
+.circ p.note, .circ div.note { font-size: .9em; color: var(--muted); }
+.circ .fgap { display: inline-block; margin: 0 18px; }
+.circ sup { font-style: italic; }
+.circ .builder.top { grid-template-columns: 1fr 360px; align-items: start; }
+@media (max-width: 820px) { .circ .builder.top { grid-template-columns: 1fr; } }
+.circ .factor-col { display: flex; flex-direction: column; align-items: center; }
+.circ #convTo { background: var(--wedo-bg); border-color: var(--wedo); }
+.circ .keycap { font-family: "Source Code Pro", Consolas, monospace; font-size: .92em; white-space: nowrap;
+  background: var(--panel-bg); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; }
+
+/* the TI-Nspire screen mock-up (14A) */
+.circ .calcscreen { border: 2px solid var(--muted); border-radius: 10px; overflow: hidden; background: var(--card); padding-bottom: 6px; }
+.circ .cs-bar { background: var(--panel-bg); border-bottom: 1.5px solid var(--line); padding: 5px 10px; display: flex;
+  justify-content: space-between; align-items: center; font-size: .74em; color: var(--ink-soft); }
+.circ .cs-mode { background: var(--pos); color: #fff; padding: 1px 7px; border-radius: 3px; }
+.circ .cs-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 14px; border-bottom: 1px dashed var(--line); }
+.circ .cs-row:last-child { border-bottom: none; }
+.circ .calcscreen > div:not(.cs-bar):not(.cs-row) { padding: 4px 0; }
+
+/* ---------- colour words, layout variants ---------- */
+.circ .c-cos { color: var(--cos); } .circ .c-sin { color: var(--sin); } .circ .c-tan { color: var(--tan); }
+.circ .c-ref { color: var(--ref); } .circ .c-ido { color: var(--ido); } .circ .c-wedo { color: var(--wedo); } .circ .c-youdo { color: var(--youdo); }
+.circ :is(b, span, td, th, tr, tbody).c-cos, .circ :is(b, span).c-sin, .circ :is(b, span).c-tan { font-weight: 700; }
+.circ :is(td, th, tr, tbody).c-cos, .circ :is(td, th, tr, tbody).c-sin, .circ :is(td, th, tr, tbody).c-tan { font-weight: 400; }
+.circ .boxeq[class*="c-"] { border-color: currentColor; background: color-mix(in srgb, currentColor 9%, var(--card)); }
+.circ .pill[class*="c-"] { border-color: currentColor; background: color-mix(in srgb, currentColor 9%, var(--card)); }
+.circ tr.hl > * { background: var(--ido-bg); }
+.circ .explorer.even { grid-template-columns: 1fr 1fr; }
+.circ .explorer.center { align-items: center; }
+.circ .explorer.top { grid-template-columns: 1fr 360px; align-items: start; }
+.circ .explorer.narrow { grid-template-columns: minmax(250px, 275px) 1fr; gap: 24px; align-items: start; }
+@media (max-width: 820px) { .circ .explorer.even, .circ .explorer.top, .circ .explorer.narrow { grid-template-columns: 1fr; } }
+.circ .slider-wrap.col { flex-direction: column; align-items: stretch; gap: 8px; }
+
+/* ======================================================================
+   14F–14N and the 14A–G recap: graph decks with their own controls
+   ====================================================================== */
+.circ .glayer { opacity: 0; transition: opacity .35s; }
+.circ .glayer.on { opacity: 1; }
+@media print { .circ .glayer { opacity: 1 !important; } }
+.circ .sr { font-family: var(--font-math, 'STIX Two Text', Georgia, serif); }
+.circ .sr .vinc { text-decoration: overline; padding: 0 .05em; }
+.circ .title-eq { font-size: clamp(20px, 3vw, 32px); margin: 8px 0 20px; }
+
+/* legend pens and dots */
+.circ .pen { width: 22px; height: 0; border-top: 3px solid; border-radius: 2px; display: inline-block; }
+.circ .pen.blue { border-color: var(--blue); } .circ .pen.red { border-color: var(--red); } .circ .pen.tan { border-color: var(--tan); }
+.circ .pen.amber { border-color: var(--amber); border-top-style: dashed; }
+.circ .pen.grey { border-color: var(--c-slate-300); border-top-style: dashed; }
+.circ .pen.asym { border-color: var(--muted); border-top-style: dashed; }
+.circ .dot.red { background: var(--red); } .circ .dot.blue { background: var(--blue); } .circ .dot.muted { background: var(--c-slate-300); }
+.circ span.dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; border: 1.5px solid var(--card); background: var(--ink); }
+
+/* TI-Nspire output panel */
+.circ .calc { background: #13212e; border-radius: 10px; padding: 14px 16px; color: #eaf2f8;
+  font-family: Consolas, "Source Code Pro", monospace; box-shadow: 0 3px 12px rgba(22,38,61,.18); }
+.circ .calc-bar { font-size: 14px; letter-spacing: .06em; color: #90b6d6; border-bottom: 1px solid #2a4053; padding-bottom: 6px; margin-bottom: 10px; }
+.circ .calc-in { font-size: 15.5px; line-height: 1.55; word-break: break-word; }
+.circ .calc-out { font-size: 15.5px; text-align: right; color: #9fe0ad; margin-top: 4px; }
+.circ .calc .ce { color: #f4c95d; font-style: italic; }
+
+/* sliders and live equations */
+.circ .ctrl { margin-top: 13px; background: var(--card); border: 1.5px solid var(--line); border-radius: 10px; padding: 14px 18px; }
+.circ .ctrl label { display: flex; justify-content: space-between; font-weight: 600; font-size: .9em; margin-bottom: 5px; }
+.circ .ctrl label output { color: var(--ido); font-variant-numeric: tabular-nums; }
+.circ .ctrl input[type=range] { width: 100%; accent-color: var(--ido); cursor: pointer; }
+.circ .eq-live { text-align: center; padding: 8px 6px 2px; font-size: 1.3em; min-height: 42px; }
+.circ .readout { margin-top: 8px; font-size: .9em; color: var(--muted); }
+.circ .readout b { color: var(--ink); }
+
+/* parameter cards */
+.circ .param-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-top: 14px; }
+.circ .pcard { background: var(--card); border: 1.5px solid var(--line); border-top: 5px solid var(--muted); border-radius: 10px; padding: 14px 16px; }
+.circ .pcard .sym { font-weight: 800; font-size: 1.5em; line-height: 1.1; margin-bottom: 6px; }
+.circ .pcard p { font-size: .9em; color: var(--muted); } .circ .pcard p b { color: var(--ink); }
+.circ .pcard.c-red { border-top-color: var(--red); } .circ .pcard.c-red .sym { color: var(--red); }
+.circ .pcard.c-blue { border-top-color: var(--blue); } .circ .pcard.c-blue .sym { color: var(--blue); }
+.circ .pcard.c-amber { border-top-color: var(--amber); } .circ .pcard.c-amber .sym { color: var(--amber); }
+.circ .pcard.c-green { border-top-color: var(--youdo); } .circ .pcard.c-green .sym { color: var(--youdo); }
+
+/* identity and relation boxes (14J, 14K, 14M) */
+.circ .idbox { background: var(--card); border: 2px solid var(--ido); border-radius: 12px; padding: 14px 20px;
+  font-size: clamp(18px, 2.4vw, 26px); text-align: center; color: var(--ink); }
+.circ .rel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 6px; }
+.circ .rel { background: var(--card); border: 1.5px solid var(--line); border-left: 5px solid var(--ido); border-radius: 10px; padding: 12px 16px; font-size: 1.1em; }
+.circ .rel.swap, .circ .rel.sin { border-left-color: var(--red); } .circ .rel.cos { border-left-color: var(--blue); } .circ .rel.tan { border-left-color: var(--tan); }
+.circ .rel .lab { font-size: .8em; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 3px; }
+.circ .stage-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 920px; margin: 0 auto 14px; }
+@media (max-width: 900px) { .circ .stage-grid { grid-template-columns: 1fr; } }
+.circ .stage { position: relative; text-align: center; padding-top: 12px; }
+.circ .stage svg { width: 100%; height: auto; display: block; }
+.circ .stage .stage-no { position: absolute; top: 8px; left: 10px; width: 25px; height: 25px; border-radius: 50%; background: var(--ido); color: #fff;
+  font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; z-index: 2; }
+.circ .stage .cap { font-size: .88em; color: var(--muted); padding: 2px 6px; line-height: 1.4; }
+.circ .proof-foot { display: flex; gap: 18px; align-items: stretch; flex-wrap: wrap; max-width: 920px; margin: 0 auto; }
+.circ .proof-foot .note { margin: 0; flex: 1; min-width: 280px; }
+.circ .idbar { display: flex; height: 30px; border-radius: 7px; overflow: hidden; border: 1.5px solid var(--line); margin-top: 10px; font-size: .88em; font-weight: 700; color: #fff; }
+.circ .idbar .c { background: var(--blue); display: flex; align-items: center; justify-content: center; transition: width .1s; }
+.circ .idbar .s { background: var(--red); display: flex; align-items: center; justify-content: center; transition: width .1s; }
+
+/* function pickers (14M) */
+.circ .fbtns, .circ .fmbtns { display: flex; gap: 8px; margin-bottom: 10px; }
+.circ .fbtn, .circ .fmbtn { border: 1.5px solid var(--line); background: var(--card); padding: 7px 18px; border-radius: 999px;
+  font-family: Georgia, serif; font-weight: 700; font-size: 1em; cursor: pointer; color: var(--muted); }
+.circ .fbtn.on, .circ .fmbtn.on { color: #fff; border-color: transparent; }
+.circ .fbtn.on[data-f=cos], .circ .fmbtn.on[data-fm=cos] { background: var(--blue); }
+.circ .fbtn.on[data-f=sin], .circ .fmbtn.on[data-fm=sin] { background: var(--red); }
+.circ .fbtn.on[data-f=tan], .circ .fmbtn.on[data-fm=tan] { background: var(--tan); }
+
+/* method tags (14I), part-by-part working (14N) */
+.circ .method { display: inline-block; font-size: .8em; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: #fff;
+  border-radius: 6px; padding: 4px 11px; vertical-align: middle; margin-left: 8px; }
+.circ .method.cas { background: var(--cas); } .circ .method.hand { background: var(--pos); }
+.circ .parts { list-style: none; padding: 0; margin: 4px 0 0; }
+.circ .parts li { display: flex; gap: 9px; align-items: baseline; padding: 6px 11px; border-radius: 8px; border: 1.5px solid transparent;
+  margin-bottom: 3px; font-size: .9em; color: var(--muted); transition: background .2s, border-color .2s; }
+.circ .parts li b { color: var(--ido); min-width: 1.1em; }
+.circ .parts li.active { background: var(--ido-bg); border-color: var(--ido); color: var(--ink); }
+.circ .parts li.active b { color: var(--red); }
+.circ .parts li.done b::after { content: " \2713"; color: var(--youdo); font-size: .85em; }
+.circ .workpanel { margin-top: 12px; background: var(--card); border: 1.5px solid var(--line); border-radius: 10px; padding: 15px 18px; min-height: 248px; }
+.circ .partwork { display: none; }
+.circ .partwork.active { display: block; animation: circFade .25s ease; }
+.circ .partwork h3 { font-size: 1.05em; margin-bottom: 8px; color: var(--ido); }
+.circ .partwork p { margin-bottom: 6px; } .circ .partwork > div { margin-bottom: 5px; }
+.circ .workpanel .hint { color: var(--muted); font-size: .9em; }
+@keyframes circFade { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+@media print { .circ .partwork { display: block !important; border-top: 1px solid var(--line); margin-top: 8px; padding-top: 6px; } .circ .parts li { color: var(--ink) !important; } .circ #ex33-hint { display: none !important; } }
+.circ .recap-tag { display: inline-block; font-size: .78em; font-weight: 700; letter-spacing: .05em; color: var(--muted); border: 1.5px solid var(--line);
+  border-radius: 999px; padding: 1px 9px; margin-left: 6px; vertical-align: middle; }
+.circ .qgrid.three { grid-template-columns: 1fr 1fr 1fr; }
+.circ .steps.lg > li { font-size: 1.08em; margin-bottom: 16px; line-height: 1.55; }

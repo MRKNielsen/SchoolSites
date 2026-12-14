@@ -2192,12 +2192,28 @@ Recap slide to `.exit-slide`) are written down there.
       `10AB_…_No_WWE_Warmup` variant (17 slides, same deck minus the WWE
       slide) — swap it in by re-running the port on that file if wanted.
       Nine decks became thirteen; no inline-styled content is left.
+      **Methods cover shelf added 2026-12-15**: `year11-methods/index.html` shows the 12
+      unit covers (`year11-methods/covers/`, 1024w + 480w) in course-outline order;
+      units spanning several chapters (Gallery of Graphs and Transformations,
+      Differentiation, Antidifferentiation, Counting Methods and Distributions) open
+      a unit page in `year11-methods/` that links the decks in their chapter folders.
+      Circular Functions links to Chapter 14 (added 2026-12-15, see below).
       **Chapters 17, 18, 20 and 21 added 2026-12-10** (19 decks; 20A from V3, 18F–G
       not in the source folder). Part-paged steps: `graphlib.js` gained
       `stageSyncPart`, `__shownNow`, `__watchBtn` and a `__partGraphs` registry so
       the decks' per-deck sync code follows deck.js whichever way it advances.
-      **Chapter 14 and a Chapter 19 are not ported** (no Chapter 19 in `HTML Lessons`;
-      Chapter 14 decks each carry their own trig graph/unit-circle helpers).
+      **Chapter 14 added 2026-12-15** (14 decks: 14A–14N without 14L, plus the 14A–14G
+      recap). Two families, two converters, one optional layer `assets/css/circular.css`
+      (body class `circ`). 14A–14E are the older single-file layout with bespoke
+      unit-circle widgets (radian builder, converter, coordinate tracer, tangent
+      builder, ASTC explorer, angle explorer): the widget script is kept, nav/reveal
+      code is replaced by deck.js, I do / We do / You do blocks stay as `.phase`
+      (circular.css). 14F–14N and the recap each carry their own graph engine, so each
+      deck's script is wrapped in an IIFE (its own `Graph`/`el`/palette shadow
+      graphlib's; graphlib.js is loaded only for `el`, `__shownNow` and `__watchList`),
+      the staged-reveal functions follow `data-shown` instead of owning their button,
+      and `display:none` inline styles on SVG layers are kept because the widget
+      scripts toggle them. **A Chapter 19 is not ported** (not in `HTML Lessons`).
       **Chapter 13 added 2026-12-10** (8 decks, 13A–13H; the "side by side" variants were not used).
       **Chapter 6 added 2026-12-10** (11 decks, 6A–6K, V2 sources), same converter.
       **Chapters 4, 5 and 7 added 2026-12-10** (17 decks: 4A, 4B, 4D, 4F,

@@ -39,3 +39,13 @@ and checking for errors (VC2M8A04, VC2M8N04). Number Patterns: AL3 index laws
 (VC2M8N02); AL4 negative indices & very small numbers (VC2M8N02, VC2M9M02);
 AL5 square roots & irrational numbers (VC2M8N01, VC2M9N01); AL6 algorithms
 for HCF & LCM (VC2M8A04, VC2M8N02); AL7 linear patterns (VC2M8A02, VC2M8A05).
+
+## Statistics and Data (Dec 2026)
+
+`al_statistics.py`: AL3 Sampling methods (VC2M8ST01/02), AL4 Samples, populations and variation
+(VC2M8ST03/04), AL5 Histograms and the shape of data (VC2M9ST03/04), AL6 Misleading graphs and choosing
+displays (VC2M9ST01/02/04), plus `EXTRA_PRACTICE` for the older AL1–AL2 (their textbook slides are now
+"Booklet practice"). A worked example may carry an optional `fig` (an SVG histogram from `hist()`, site
+classes only); make_al.py puts it in a `.graph-card fit` under the question and export_figs.py captures it.
+Book: `Statistics_and_Data_Above_Level_Yr7` (53 pp.), built with `--practice al_statistics`; figures in
+`booklet/figs/al-statistics/`.

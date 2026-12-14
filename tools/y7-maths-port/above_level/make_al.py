@@ -25,6 +25,14 @@ VC = {
  'VC2M9N01': (9, 'recognise that the real number system includes the rational numbers and the irrational numbers, and solve problems involving real numbers with and without using digital tools'),
  'VC2M9A01': (9, 'apply the exponent laws to numerical expressions with integer exponents and the zero exponent, and extend to variables'),
  'VC2M9M02': (9, 'solve problems involving very small and very large measurements, timescales and intervals expressed in scientific notation'),
+ 'VC2M8ST01': (8, 'distinguish between a population and a sample, and investigate techniques for data collection including census, sampling, experiment and observation, and explain the practicalities and implications of obtaining data through these techniques'),
+ 'VC2M8ST02': (8, 'analyse and report on the distribution of data from primary and secondary sources using random and non-random sampling techniques'),
+ 'VC2M8ST03': (8, 'compare variations in distributions and proportions obtained from random samples of the same size drawn from a population and recognise the effect of sample size on this variation'),
+ 'VC2M8ST04': (8, 'plan and conduct statistical investigations involving samples of a population; use ethical and fair methods to make inferences about the population and report findings, acknowledging uncertainty'),
+ 'VC2M9ST01': (9, 'analyse reports of surveys in digital media and elsewhere for information on how data was obtained around everyday questions and issues involving at least one numerical and at least one categorical variable, to estimate population means and medians'),
+ 'VC2M9ST02': (9, 'analyse how different sampling methods, and different samples using the same method, can affect the results of surveys and how choice of representation can be used to support a particular point of view'),
+ 'VC2M9ST03': (9, 'represent the distribution of multiple data sets for numerical variables using comparative representations such as back-to-back stem-and-leaf plots and histograms; describe data, using terms including ‘skewed’, ‘symmetric’ and ‘bi-modal’; compare data distributions using mean, median and range to describe and interpret numerical data sets with consideration of centre, spread and shape, and the effect of outliers on these measures'),
+ 'VC2M9ST04': (9, 'choose appropriate forms of display or visualisation for a given type of data; justify selections and interpret displays for a given context'),
  'VC2M9M04': (9, 'calculate and interpret absolute, relative and percentage errors in measurements'),
 }
 
@@ -145,7 +153,7 @@ def deck(L, unit, n, of):
     <div>
       <span class="phase-tag ido">I Do</span>
       <div class="box key"><span class="lbl">%s</span><p>%s</p></div>
-      <div class="box question"><span class="lbl">Example %d</span><p><b>%s</b></p></div>
+      <div class="box question"><span class="lbl">Example %d</span><p><b>%s</b></p></div>%s
       <button class="reveal-btn" data-target="#ex%d">Reveal &rarr;</button>
       <ul class="steps" id="ex%d">%s</ul>
     </div>
@@ -154,7 +162,7 @@ def deck(L, unit, n, of):
       %s
     </div>
   </div>%s
-</section>''' % (menu(e['h']), e['eb'].replace('·', '&middot;'), e['h'], e['key'][0], e['key'][1], k, e['q'], k, k, steps,
+</section>''' % (menu(e['h']), e['eb'].replace('·', '&middot;'), e['h'], e['key'][0], e['key'][1], k, e['q'], ('\n      <div class="graph-card fit">%s</div>' % e['fig']) if e.get('fig') else '', k, k, steps,
                  '\n      '.join(qcard('%s. %s' % ('abcdefgh'[i], q), a) for i, (q, a) in enumerate(e['wedo'])), flag))
     h = L['hinge']
     add('''<section data-menu="Hinge question — hold up A, B, C or D" class="slide">

@@ -265,6 +265,26 @@ window.SITEMAP = {
            "t": "AL2 — Comparing Data Sets",
            "h": "year7-mathematics/statistics/AL2_Comparing_Data_Sets_Slides.html",
            "k": "maths"
+          },
+          {
+           "t": "AL3 — Sampling Methods",
+           "h": "year7-mathematics/statistics/AL3_Sampling_Methods_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "AL4 — Samples, Populations and Variation",
+           "h": "year7-mathematics/statistics/AL4_Samples_Populations_and_Variation_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "AL5 — Histograms and the Shape of Data",
+           "h": "year7-mathematics/statistics/AL5_Histograms_and_the_Shape_of_Data_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "AL6 — Misleading Graphs and Choosing Displays",
+           "h": "year7-mathematics/statistics/AL6_Misleading_Graphs_and_Choosing_Displays_Slides.html",
+           "k": "maths"
           }
          ]
         },
@@ -272,6 +292,16 @@ window.SITEMAP = {
          "t": "Resources",
          "g": 1,
          "c": [
+          {
+           "t": "Unit Plan · Statistics and Data — ACE (above level)",
+           "h": "year7-mathematics/statistics/planner-ace.html",
+           "k": "maths"
+          },
+          {
+           "t": "Unit Plan",
+           "h": "year7-mathematics/statistics/planner.html",
+           "k": "maths"
+          },
           {
            "t": "Statistics and Data workbook",
            "h": "year7-mathematics/statistics/workbook.html",
@@ -3645,6 +3675,90 @@ window.SITEMAP = {
        "k": "methods"
       },
       {
+       "t": "Chapter 14 · Circular Functions",
+       "h": "year11-methods/chapter-14/index.html",
+       "u": 1,
+       "c": [
+        {
+         "t": "Lessons",
+         "g": 1,
+         "c": [
+          {
+           "t": "14A–14G Recap — Circular Functions",
+           "h": "year11-methods/chapter-14/14_Recap_14A-14G_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "14A — Measuring Angles in Degrees and Radians",
+           "h": "year11-methods/chapter-14/14A_Degrees_and_Radians_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "14B — Defining Circular Functions: Sine and Cosine",
+           "h": "year11-methods/chapter-14/14B_Defining_Sine_Cosine_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "14C — Another Circular Function: Tangent",
+           "h": "year11-methods/chapter-14/14C_Tangent_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "14D — Symmetry Properties of Circular Functions",
+           "h": "year11-methods/chapter-14/14D_Symmetry_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "14E — Exact Values of Circular Functions",
+           "h": "year11-methods/chapter-14/14E_Exact_Values_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "14F — Graphs of Sine and Cosine",
+           "h": "year11-methods/chapter-14/14F_Graphs_of_Sine_Cosine_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "14G — Solution of Trigonometric Equations",
+           "h": "year11-methods/chapter-14/14G_Solution_of_Trigonometric_Equations_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "14H — Sketch Graphs with Phase",
+           "h": "year11-methods/chapter-14/14H_Sketch_Graphs_Phase_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "14I — Vertical Translations",
+           "h": "year11-methods/chapter-14/14I_Vertical_Translations_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "14J — Symmetry & the Pythagorean Identity",
+           "h": "year11-methods/chapter-14/14J_Symmetry_Pythagorean_Identity_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "14K — The Tangent Function",
+           "h": "year11-methods/chapter-14/14K_The_Tangent_Function_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "14M — General Solution of Trigonometric Equations",
+           "h": "year11-methods/chapter-14/14M_General_Solution_Trig_Equations_Slides.html",
+           "k": "methods"
+          },
+          {
+           "t": "14N — Applications of Circular Functions",
+           "h": "year11-methods/chapter-14/14N_Applications_of_Circular_Functions_Slides.html",
+           "k": "methods"
+          }
+         ]
+        }
+       ],
+       "k": "methods"
+      },
+      {
        "t": "Chapter 17 · Differentiation",
        "h": "year11-methods/chapter-17/index.html",
        "u": 1,
@@ -3793,6 +3907,26 @@ window.SITEMAP = {
          ]
         }
        ],
+       "k": "methods"
+      },
+      {
+       "t": "Antidifferentiation",
+       "h": "year11-methods/antidifferentiation.html",
+       "k": "methods"
+      },
+      {
+       "t": "Counting Methods and Distributions",
+       "h": "year11-methods/counting-distributions.html",
+       "k": "methods"
+      },
+      {
+       "t": "Differentiation",
+       "h": "year11-methods/differentiation.html",
+       "k": "methods"
+      },
+      {
+       "t": "Gallery of Graphs and Transformations",
+       "h": "year11-methods/gallery-transformations.html",
        "k": "methods"
       }
      ],

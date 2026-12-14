@@ -325,6 +325,15 @@ Optional modules — link only when a deck uses them:
   scheme with **no hex literals in the deck** — don't add any. These
   helpers were copied byte-for-byte into all nine decks before; fix a bug
   once, here.
+- `assets/css/circular.css` — Year 11 Methods Chapter 14 (circular functions).
+  Optional layer after workbook.css; put `circ` on `<body>`. It carries the
+  I do / We do / You do `.phase` blocks and the unit-circle widgets of 14A–14E
+  (radian builder, converter, tracer, tangent builder, ASTC and angle explorers,
+  exact-values table) and the controls of 14F–14N (`.ctrl`, `.pcard`, `.rel`,
+  `.idbox`, `.parts`/`.workpanel`, function pickers) and `.glayer`. The three
+  circular-function hues are `--sin` / `--cos` / `--tan` (token mixes, set on
+  `body.circ`). Those chapter 14 decks bring their own graph code inside an IIFE
+  rather than using graphlib's `Graph`.
 - `assets/js/graphlib.js` — the coordinate-plane helpers for the Year 11
   Methods decks in `year11-methods/chapter-2`, `chapter-3`, `chapter-4`, `chapter-5`, `chapter-6`, `chapter-7`, `chapter-13`, `chapter-17`, `chapter-18`, `chapter-20` and `chapter-21` (the last four page their steps with `li[data-part]`, so they also use `stageSyncPart`, `__shownNow` and `__watchBtn` from the same file): `Graph`
   (axes, grid, `.curve .seg .arrow .point .label .angle .poly .area`), the
