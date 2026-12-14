@@ -5,7 +5,7 @@
      <div class="solsim"></div>
 
    Optional attributes:
-     data-substance="kno3"          kno3 | nacl | kcl (first one shown)
+     data-substance="kno3"          kno3 | nacl | kcl | nahco3 (first one shown)
      data-substances="kno3,nacl,kcl" the substance buttons offered
      data-temp="20"                 starting temperature, °C (0–100)
      data-controls="full"           full | simple (no substance or graph buttons)
@@ -24,6 +24,9 @@
                        (246 g at 100 °C)
      salt              36, 36, 37, 37, 38 (39 at 100 °C)
      potassium chloride 28, 34, 40, 46, 51 (56 at 100 °C)
+     sodium bicarbonate 6.9, 9.6, 12.7, 16.5, 19.5 (23.6 at 100 °C;
+                       Experiment 5, Dec 2026; it starts to break down
+                       above about 50 °C)
    Between the points the solubility follows a smooth (Catmull-Rom)
    curve, the same one drawn on the slides, so potassium nitrate reads
    about 85 g at 50 °C as in Worked Example 12.1.
@@ -37,7 +40,8 @@
   var SUBST = {
     kno3: { name: 'Potassium nitrate', short: 'KNO₃', pts: [[0, 13], [20, 32], [40, 64], [60, 110], [80, 169], [100, 246]], ymax: 260, ystep: 20, grain: 'needle' },
     nacl: { name: 'Salt', short: 'salt', pts: [[0, 36], [20, 36], [40, 37], [60, 37], [80, 38], [100, 39]], ymax: 60, ystep: 10, grain: 'cube' },
-    kcl: { name: 'Potassium chloride', short: 'KCl', pts: [[0, 28], [20, 34], [40, 40], [60, 46], [80, 51], [100, 56]], ymax: 60, ystep: 10, grain: 'cube' }
+    kcl: { name: 'Potassium chloride', short: 'KCl', pts: [[0, 28], [20, 34], [40, 40], [60, 46], [80, 51], [100, 56]], ymax: 60, ystep: 10, grain: 'cube' },
+    nahco3: { name: 'Sodium bicarbonate', short: 'NaHCO₃', pts: [[0, 6.9], [20, 9.6], [40, 12.7], [60, 16.5], [80, 19.5], [100, 23.6]], ymax: 30, ystep: 5, grain: 'cube' }
   };
 
   function sv(tag, attrs, parent) {
