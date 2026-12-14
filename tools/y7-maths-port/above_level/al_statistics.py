@@ -29,6 +29,35 @@ def hist(labels, freqs, xlab, ylab='Frequency', w=360, h=210):
     out.append('</svg>')
     return ''.join(out)
 
+def boxplot(rows, lo, hi, step, xlab, w=380):
+    """horizontal box plots on one scale: rows = [(label, min, q1, med, q3, max, [outliers])]"""
+    left, right, top, rowh = 58, w - 14, 10, 46
+    h = top + rowh * len(rows) + 40
+    x = lambda v: left + (right - left) * (v - lo) / (hi - lo)
+    out = ['<svg class="svgc" viewBox="0 0 %d %d" width="%d" role="img" aria-label="Box plot of %s">' % (w, h, w, xlab)]
+    axis = top + rowh * len(rows) + 4
+    v = lo
+    while v <= hi + 1e-9:
+        out.append('<line class="s-rule" x1="%.1f" y1="%d" x2="%.1f" y2="%d"/>' % (x(v), top, x(v), axis))
+        out.append('<text class="f-ink" x="%.1f" y="%d" font-size="13" text-anchor="middle">%g</text>' % (x(v), axis + 16, v))
+        v += step
+    out.append('<line class="s-ink" x1="%d" y1="%d" x2="%d" y2="%d"/>' % (left, axis, right, axis))
+    for i, (lab, mn, q1, md, q3, mx, outl) in enumerate(rows):
+        cy = top + rowh * i + rowh / 2
+        out.append('<line class="s-ink" x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/>' % (x(mn), cy, x(q1), cy))
+        out.append('<line class="s-ink" x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/>' % (x(q3), cy, x(mx), cy))
+        for e in (mn, mx):
+            out.append('<line class="s-ink" x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/>' % (x(e), cy - 8, x(e), cy + 8))
+        out.append('<rect class="f-tint2 s-accent" x="%.1f" y="%.1f" width="%.1f" height="28"/>' % (x(q1), cy - 14, x(q3) - x(q1)))
+        out.append('<line class="s-accent" x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke-width="3"/>' % (x(md), cy - 14, x(md), cy + 14))
+        for o in outl:
+            out.append('<circle class="f-warm s-ink" cx="%.1f" cy="%.1f" r="4"/>' % (x(o), cy))
+        if lab:
+            out.append('<text class="f-ink" x="%d" y="%.1f" font-size="13" text-anchor="end">%s</text>' % (left - 8, cy + 4, lab))
+    out.append('<text class="f-ink" x="%.1f" y="%d" font-size="14" text-anchor="middle">%s</text>' % ((left + right) / 2, h - 4, xlab))
+    out.append('</svg>')
+    return ''.join(out)
+
 UNIT = dict(slug='statistics', name='Statistics and Data')
 
 LESSONS = [
@@ -277,7 +306,7 @@ dict(code='AL6', title='Misleading Graphs and Choosing Displays',
  trap='Comparing bar heights without checking where the axis starts.',
  exit=[('Best display for daily temperature over a month?', 'Line graph'), ('An icon is doubled in both directions. Area looks how many times bigger?', '4 times'),
        ('Profit rose from 50 to 55 on an axis from 45. Real increase?', '10%')],
- next='your teacher’s next unit',
+ next='AL7 — box plots',
  practice=dict(
   fluency=[('Best display for the favourite colours of 25 students?', '<b>Column graph</b> (or sector graph).'), ('Best display for the temperature each hour?', '<b>Line graph</b>.'),
            ('Best display to compare two classes’ test scores?', '<b>Back-to-back stem-and-leaf plot</b>.'),
@@ -292,6 +321,70 @@ dict(code='AL6', title='Misleading Graphs and Choosing Displays',
   reasoning=[('When is it reasonable for a graph’s axis not to start at 0?', 'When small changes matter (e.g. body temperature over a day), as long as the axis is clearly <b>labelled</b> or shows a <b>break</b>.'),
              ('Why can a percentage change mislead without the actual numbers?', 'A big percentage of a <b>small number</b> is still small; the reader cannot judge the real size.'),
              ('Explain how the same data can support two different points of view.', 'Choices of <b>scale, time period and display</b> change the impression; e.g. a truncated axis makes growth look big, a full axis makes it look small.')]),
+),
+# ------------------------------------------------------------------ AL7
+dict(code='AL7', title='Box Plots and the Five-Number Summary',
+ sub='Summarise a data set with five numbers, draw a <b>box plot</b>, test for <b>outliers</b> with the fences, and compare groups with <b>parallel box plots</b>.',
+ key='min 3 · Q1 6 · median 9 · Q3 13 · max 15 &nbsp;·&nbsp; IQR = Q3 − Q1 = 7',
+ focus='Box plots', codes=['VC2M10ST01', 'VC2M9ST03'],
+ li=['Find the <b>five-number summary</b> and the <b>interquartile range</b> (IQR).', 'Draw a <b>box plot</b>, using the fences Q1 − 1.5 × IQR and Q3 + 1.5 × IQR to show outliers.',
+     'Compare data sets with <b>parallel box plots</b>.'],
+ sc=['I can find Q1 and Q3 as the medians of the lower and upper halves.', 'I can show 30 is an outlier when the upper fence is 23.', 'I can compare two box plots by median, IQR and range.'],
+ notes=['Level 10: VC2M10ST01 (quartiles, IQR and box plots; comparing distributions) with VC2M9ST03 (comparing centre, spread and the effect of outliers).',
+        'Quartiles here use the usual Australian school method: leave the median out of both halves when n is odd.', 'Builds on the IQR and fences lesson; each box section holds about 25% of the data.'],
+ warm_title='medians recall',
+ warm=[('Find the median of 3, 5, 7, 8.', '<b>6</b>.'), ('Find the median of 11, 12, 14, 15.', '<b>13</b>.'), ('Find the range of 3, 5, 7, 8, 9, 11, 12, 14, 15.', '<b>12</b>.'),
+       ('What is 1.5 × 6?', '<b>9</b>.'), ('What fraction of the data is below the median?', '<b>Half</b>.')],
+ ex=[dict(eb='01 · Five-number summary', h='Five numbers sum up the data',
+          key=('Five-number summary', '<b>Minimum, Q1, median, Q3, maximum.</b> Q1 is the median of the lower half, Q3 of the upper half. IQR = Q3 − Q1.'),
+          q='Find the five-number summary and the IQR of 3, 5, 7, 8, 9, 11, 12, 14, 15, and draw the box plot.',
+          fig=boxplot([('', 3, 6, 9, 13, 15, [])], 0, 16, 2, 'Value'),
+          steps=['Median: the 5th of 9 values = 9. Lower half 3, 5, 7, 8 → Q1 = 6. Upper half 11, 12, 14, 15 → Q3 = 13.', 'Min 3, max 15; IQR = 13 − 6.'],
+          ans='<b>3, 6, 9, 13, 15</b>; IQR = <b>7</b>.',
+          wedo=[('Five-number summary of 2, 4, 5, 7, 9, 10, 12?', '<b>2, 4, 7, 10, 12</b>.'), ('Its IQR?', '<b>6</b>.'),
+                ('Five-number summary of 1, 3, 4, 6, 8, 9 (even count)?', 'Median 5; <b>1, 3, 5, 8, 9</b>.')]),
+     dict(eb='02 · Outliers', h='Fences decide what is unusual',
+          key=('The 1.5 × IQR rule', 'Lower fence = Q1 − 1.5 × IQR; upper fence = Q3 + 1.5 × IQR. Values beyond a fence are <b>outliers</b>: drawn as dots, with the whiskers stopping at the last value inside.'),
+          q='Draw a box plot of 2, 10, 11, 12, 13, 14, 15, 16, 30, showing any outliers.',
+          fig=boxplot([('', 10, 10.5, 13, 15.5, 16, [2, 30])], 0, 32, 4, 'Value'),
+          steps=['Median 13; Q1 = (10 + 11) ÷ 2 = 10.5; Q3 = (15 + 16) ÷ 2 = 15.5; IQR = 5.', 'Fences: 10.5 − 7.5 = 3 and 15.5 + 7.5 = 23.'],
+          ans='<b>2 and 30 are outliers</b>; the whiskers run from 10 to 16.',
+          wedo=[('Q1 = 20, Q3 = 28. Find the IQR and the fences.', 'IQR 8; fences <b>8 and 40</b>.'), ('With those fences, is 45 an outlier? Is 9?', '<b>45 yes</b>; 9 no.'),
+                ('Where does the whisker end if the largest value is an outlier?', 'At the <b>largest value inside</b> the fence.')]),
+     dict(eb='03 · Parallel box plots', h='Compare groups at a glance',
+          key=('Compare centre and spread', 'Draw the box plots on <b>one scale</b>. Compare the <b>medians</b> (centre) and the <b>IQRs</b> and ranges (spread).'),
+          q='Class A: 40, 55, 65, 72, 90. Class B: 50, 60, 62, 66, 80 (five-number summaries of test scores). Compare the classes.',
+          fig=boxplot([('A', 40, 55, 65, 72, 90, []), ('B', 50, 60, 62, 66, 80, [])], 40, 90, 10, 'Test score'),
+          steps=['Medians: A 65, B 62, so A scored a little higher.', 'IQRs: A 17, B 6; ranges: A 50, B 30.'],
+          ans='<b>A scored slightly higher; B was much more consistent.</b>',
+          wedo=[('Which class had the higher top score?', '<b>A</b> (90).'), ('About what percentage of class B scored between 60 and 66?', '<b>50%</b>.'),
+                ('In class A, what percentage scored 72 or more?', 'About <b>25%</b>.')],
+          flag=('Quarters, not equal lengths', 'Each section holds about <b>25%</b> of the data. A long section means the values are <b>spread out</b>, not that there are more of them.'))],
+ hinge=dict(q='A box plot has Q1 = 20, median = 28 and Q3 = 35. What is the IQR?', opts=['15', '8', '28', '35'], ok=0,
+            a='IQR = Q3 − Q1 = 35 − 20 = <b>15</b>. 8 is median − Q1; 28 is the median; 35 is Q3.'),
+ ps=[('The five-number summary of some heights (cm) is 128, 140, 146, 150, 171. Is 171 an outlier?', 'IQR 10; upper fence 150 + 15 = 165, so <b>yes</b>.'),
+     ('Two box plots have the same median, but one box is three times as wide. What does that tell you?', 'Same typical value, but the middle 50% of the wider one is <b>three times as spread out</b>.'),
+     ('Why can a box plot hide the shape of bi-modal data? What would show it better?', 'It only shows five numbers, so two peaks disappear; a <b>histogram</b> or dot plot shows them.')],
+ practice_label='box plots',
+ summary=[('Five-number summary', ['Min, Q1, median, Q3, max.', 'Q1, Q3: medians of each half.', 'IQR = Q3 − Q1: the middle 50%.']),
+          ('Box plots', ['Fences: Q1 − 1.5 × IQR, Q3 + 1.5 × IQR.', 'Outliers as dots; whiskers to the last value inside.', 'Compare medians and IQRs on one scale.'])],
+ trap='Thinking a longer section of the box holds more values.',
+ exit=[('Five-number summary of 1, 4, 6, 7, 10, 12, 13?', '1, 4, 7, 12, 13'), ('Q1 = 12, Q3 = 18. Upper fence?', '27'),
+       ('What percentage of data lies inside the box?', '50%')],
+ next='your teacher’s next unit',
+ practice=dict(
+  fluency=[('Find the five-number summary of 2, 4, 5, 7, 9, 10, 12.', '<b>2, 4, 7, 10, 12</b>.'), ('Find the IQR of 2, 4, 5, 7, 9, 10, 12.', '<b>6</b>.'),
+           ('Find the five-number summary of 11, 13, 14, 16, 18, 21, 22, 25.', '<b>11, 13.5, 17, 21.5, 25</b>.'), ('Find the IQR of 11, 13, 14, 16, 18, 21, 22, 25.', '<b>8</b>.'),
+           ('A box plot shows 5, 12, 15, 20, 31. Find the range and the IQR.', 'Range <b>26</b>, IQR <b>8</b>.'),
+           ('For the box plot 5, 12, 15, 20, 31, find the upper fence. Is 31 an outlier?', '20 + 12 = <b>32</b>: <b>no</b>.'),
+           ('About what percentage of the data lies between Q1 and Q3?', '<b>50%</b>.'), ('About what percentage of the data lies below Q1?', '<b>25%</b>.')],
+  ps=[('Scores: 45, 52, 58, 60, 63, 67, 70, 74, 78, 81, 95. Find the five-number summary and test for outliers.', '<b>45, 58, 67, 78, 95</b>; fences 28 and 108: <b>no outliers</b>.'),
+      ('Team A’s summary is 12, 18, 22, 25, 30; Team B’s is 15, 20, 21, 23, 26. Compare the teams.', 'Medians 22 and 21 (A slightly higher); IQRs <b>7</b> and <b>3</b>: <b>B is more consistent</b>.'),
+      ('Reaction times (s): 0.21, 0.24, 0.25, 0.27, 0.28, 0.30, 0.31, 0.33, 0.62. Is 0.62 an outlier?', 'Q1 0.245, Q3 0.32, IQR 0.075; upper fence 0.4325: <b>yes</b>.'),
+      ('Write a set of 7 values with five-number summary 2, 5, 8, 10, 15.', 'e.g. <b>2, 5, 5, 8, 9, 10, 15</b>.')],
+  reasoning=[('Two different data sets can have the same box plot. Explain how.', 'A box plot shows only <b>five numbers</b>; the values between them can be arranged differently.'),
+             ('Why is the median not always in the middle of the box?', 'If the data is <b>skewed</b>, the middle half is spread more on one side of the median.'),
+             ('Why is the IQR a better measure of spread than the range when there is an outlier?', 'The range uses the extreme values, so one outlier changes it a lot; the IQR uses the <b>middle 50%</b> only.')]),
 ),
 ]
 
@@ -349,5 +442,11 @@ def checks():
          mean([12, 15, 18, 20, 25]) == 18 == mean([17, 18, 18, 19, 18]), 25 - 12 == 13 and 19 - 17 == 2,
          median([45, 52, 58, 61, 67, 73]) == 59.5 and 73 - 45 == 28, median([38, 49, 55, 56, 59, 82]) == 55.5 and 82 - 38 == 44,
          mean([60, 62, 65, 70]) == 64.25 and median([60, 62, 65, 70]) == 63.5, mean([60, 62, 65, 70, 95]) == 70.4 and median([60, 62, 65, 70, 95]) == 65]
+    C += [median([2, 4, 5]) == 4 and median([9, 10, 12]) == 10, median([11, 13, 14, 16]) == 13.5 and median([18, 21, 22, 25]) == 21.5 and (16 + 18) / 2 == 17,
+          31 - 5 == 26 and 20 - 12 == 8, 20 + 1.5 * 8 == 32, median([3, 5, 7, 8]) == 6 and median([11, 12, 14, 15]) == 13, median([1, 3, 4]) == 3 and median([8, 9, 1e9]) == 9,
+          median([2, 10, 11, 12]) == 10.5 and median([14, 15, 16, 30]) == 15.5 and 10.5 - 7.5 == 3 and 15.5 + 7.5 == 23, 20 - 12 == 8 and 28 + 12 == 40,
+          150 + 1.5 * 10 == 165, median([45, 52, 58, 60, 63]) == 58 and median([70, 74, 78, 81, 95]) == 78 and 58 - 30 == 28 and 78 + 30 == 108,
+          25 - 18 == 7 and 23 - 20 == 3, median([0.21, 0.24, 0.25, 0.27]) == 0.245 and median([0.30, 0.31, 0.33, 0.62]) == 0.32 and round(0.32 + 1.5 * 0.075, 4) == 0.4325,
+          median([2, 5, 5]) == 5 and median([9, 10, 15]) == 10, median([1, 4, 6]) == 4 and median([10, 12, 13]) == 12, 18 + 9 == 27, 72 - 55 == 17 and 66 - 60 == 6]
     assert all(C), [i for i, c in enumerate(C) if not c]
 checks()

@@ -285,6 +285,11 @@ window.SITEMAP = {
            "t": "AL6 — Misleading Graphs and Choosing Displays",
            "h": "year7-mathematics/statistics/AL6_Misleading_Graphs_and_Choosing_Displays_Slides.html",
            "k": "maths"
+          },
+          {
+           "t": "AL7 — Box Plots and the Five-Number Summary",
+           "h": "year7-mathematics/statistics/AL7_Box_Plots_and_the_Five_Number_Summary_Slides.html",
+           "k": "maths"
           }
          ]
         },
@@ -390,6 +395,31 @@ window.SITEMAP = {
            "t": "3J — Finding a Percentage of a Number | Fractions",
            "h": "year7-mathematics/fractions/3J_Finding_a_Percentage_of_a_Number_Slides.html",
            "k": "maths"
+          },
+          {
+           "t": "AL1 — Efficient Strategies with Fractions",
+           "h": "year7-mathematics/fractions/AL1_Efficient_Strategies_with_Fractions_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "AL2 — Multi-Step Fraction Problems",
+           "h": "year7-mathematics/fractions/AL2_Multi_Step_Fraction_Problems_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "AL3 — Percentage Increase and Decrease",
+           "h": "year7-mathematics/fractions/AL3_Percentage_Increase_and_Decrease_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "AL4 — Profit, Loss and Discounts",
+           "h": "year7-mathematics/fractions/AL4_Profit_Loss_and_Discounts_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "AL5 — Reverse Percentages and Repeated Change",
+           "h": "year7-mathematics/fractions/AL5_Reverse_Percentages_and_Repeated_Change_Slides.html",
+           "k": "maths"
           }
          ]
         },
@@ -397,6 +427,16 @@ window.SITEMAP = {
          "t": "Resources",
          "g": 1,
          "c": [
+          {
+           "t": "Unit Plan · Fractions and Percentages — ACE (above level)",
+           "h": "year7-mathematics/fractions/planner-ace.html",
+           "k": "maths"
+          },
+          {
+           "t": "Unit Plan",
+           "h": "year7-mathematics/fractions/planner.html",
+           "k": "maths"
+          },
           {
            "t": "Fractions and Percentages workbook",
            "h": "year7-mathematics/fractions/workbook.html",
@@ -460,6 +500,31 @@ window.SITEMAP = {
            "t": "5I — Proportions",
            "h": "year7-mathematics/decimals/5I_Proportions_Slides.html",
            "k": "maths"
+          },
+          {
+           "t": "AL1 — Terminating and Recurring Decimals",
+           "h": "year7-mathematics/decimals/AL1_Terminating_and_Recurring_Decimals_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "AL2 — Recurring Decimals to Fractions",
+           "h": "year7-mathematics/decimals/AL2_Recurring_Decimals_to_Fractions_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "AL3 — Percentage Error and Accuracy",
+           "h": "year7-mathematics/decimals/AL3_Percentage_Error_and_Accuracy_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "AL4 — Rates and Best Buys",
+           "h": "year7-mathematics/decimals/AL4_Rates_and_Best_Buys_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "AL5 — Simple Interest",
+           "h": "year7-mathematics/decimals/AL5_Simple_Interest_Slides.html",
+           "k": "maths"
           }
          ]
         },
@@ -467,6 +532,16 @@ window.SITEMAP = {
          "t": "Resources",
          "g": 1,
          "c": [
+          {
+           "t": "Unit Plan · Decimals and Percentages — ACE (above level)",
+           "h": "year7-mathematics/decimals/planner-ace.html",
+           "k": "maths"
+          },
+          {
+           "t": "Unit Plan",
+           "h": "year7-mathematics/decimals/planner.html",
+           "k": "maths"
+          },
           {
            "t": "Decimals and Percentages workbook",
            "h": "year7-mathematics/decimals/workbook.html",

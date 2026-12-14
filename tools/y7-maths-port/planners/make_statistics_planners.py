@@ -29,10 +29,11 @@ DESC = {
  'VC2M9ST01': 'analyse reports of surveys in digital media and elsewhere for information on how data was obtained around everyday questions and issues involving at least one numerical and at least one categorical variable, to estimate population means and medians',
  'VC2M9ST02': 'analyse how different sampling methods, and different samples using the same method, can affect the results of surveys and how choice of representation can be used to support a particular point of view',
  'VC2M9ST03': 'represent the distribution of multiple data sets for numerical variables using comparative representations such as back-to-back stem-and-leaf plots and histograms; describe data, using terms including ‘skewed’, ‘symmetric’ and ‘bi-modal’; compare data distributions using mean, median and range to describe and interpret numerical data sets with consideration of centre, spread and shape, and the effect of outliers on these measures',
+ 'VC2M10ST01': 'compare data distributions for continuous numerical variables using quartiles and interquartile range and appropriate data displays including boxplots, histograms and dot plots; discuss the shapes of these distributions in terms of centre, spread, shape and outliers in the context of the data',
  'VC2M9ST04': 'choose appropriate forms of display or visualisation for a given type of data; justify selections and interpret displays for a given context',
 }
 AT = ['VC2M7ST01', 'VC2M7ST02', 'VC2M7ST03']
-ABOVE = ['VC2M8ST01', 'VC2M8ST02', 'VC2M8ST03', 'VC2M8ST04', 'VC2M9ST01', 'VC2M9ST02', 'VC2M9ST03', 'VC2M9ST04']
+ABOVE = ['VC2M8ST01', 'VC2M8ST02', 'VC2M8ST03', 'VC2M8ST04', 'VC2M9ST01', 'VC2M9ST02', 'VC2M9ST03', 'VC2M9ST04', 'VC2M10ST01']
 
 def wb(a, b): return '[Workbook pp. %d–%d](%s#page=%d)' % (a, b, WB, a)
 def ab(a, b): return '[Above-level workbook pp. %d–%d](%s#page=%d)' % (a, b, AB, a)
@@ -153,6 +154,9 @@ A = {
  'AL6': al('AL6', 'AL6_Misleading_Graphs_and_Choosing_Displays_Slides.html', 'Misleading graphs & choosing displays', ['VC2M9ST02', 'VC2M9ST04', 'VC2M9ST01'],
            ['Choose and justify a display for a type of data.', 'Spot **truncated axes**, scaled pictures and cherry-picked data, and question how a survey’s data was obtained.'],
            ['I can work out the real percentage change behind a truncated graph and list questions to ask about a survey in the media.'], (46, 53)),
+ 'AL7': al('AL7', 'AL7_Box_Plots_and_the_Five_Number_Summary_Slides.html', 'Box plots & the five-number summary', ['VC2M10ST01', 'VC2M9ST03'],
+           ['Find the **five-number summary** and draw a **box plot**, showing outliers beyond the fences.', 'Compare data sets with **parallel box plots** (median, IQR and range).'],
+           ['I can draw the box plot of 2, 10, 11, …, 30 with 2 and 30 as outliers, and compare two classes from their box plots.'], (54, 61)),
 }
 
 def merge(title, items, li, sc, extra_guided=None, above=False):
@@ -194,7 +198,8 @@ ACE_LIST = [
  merge('Mean, median, mode & range, and outliers', [L['8B'], L['8B2']],
        li=['Find the **range**, **mean**, **mode** and **median** quickly, including for an even number of values.', 'Describe the effect of an **outlier** and choose the best measure of centre.'],
        sc=['I can find all four statistics of a list and justify reporting the median when there is an outlier.']),
- dict(L['8B3'], guided=L['8B3']['guided'] + ['Early finishers: box plots from the five-number summary']),
+ L['8B3'],
+ A['AL7'],
  A['AL4'],
  merge('Displays: dot plots, column graphs & line graphs', [L['8C'], L['8D']],
        li=['Interpret **dot plots** and construct **column graphs** with a sensible scale.', 'Draw **line graphs** and describe trends.'],
@@ -209,10 +214,11 @@ ACE_LIST = [
  dict(L['INV'], title='Statistical investigations with a sample', codes=['VC2M7ST03', 'VC2M8ST04'],
       li=L['INV']['li'] + ['Choose a **random sample** for the investigation and report findings as **estimates**.'],
       sc=['I can plan an investigation with a fair sample and say how certain my conclusion is.']),
- dict(L['REV'], title='Statistics review & CAT review', guided=L['REV']['guided'] + ['[CAT review](%s#page=43), workbook pp. 43–46' % WB, 'Above-level booklet: any unfinished Reasoning questions (13–15) from AL1–AL6']),
+ dict(L['REV'], title='Statistics review & CAT review', guided=L['REV']['guided'] + ['[CAT review](%s#page=43), workbook pp. 43–46' % WB, 'Above-level booklet: any unfinished Reasoning questions (13–15) from AL1–AL7']),
  dict(L['CAT1'], guided=[INV, 'Same CAT 2 as the other Year 7 classes; ACE students can use a random sample and report with uncertainty']),
- L['CAT2'], L['CAT3'],
- dict(L['WRAP'], guided=['Students who have submitted: the above-level booklet’s remaining Problem-solving questions']),
+ L['CAT2'],
+ dict(L['CAT3'], title='CAT 2 — Data and Statistics investigation: interpret, report & submit',
+      li=['Interpret the results in terms of shape and summary statistics (box plots welcome), and write and submit the report.']),
 ]
 ACE = number(ACE_LIST)
 
@@ -234,7 +240,7 @@ std = dict(COMMON, slug='statistics', unit='Statistics and Data',
   description='Students classify and collect data, summarise it with the mean, median, mode and range, judge the effect of outliers and choose the best measure of centre, then display numerical data with dot plots, column and line graphs, stem-and-leaf plots and sector graphs. The unit ends with a statistical investigation, CAT 2. The plan follows the faculty’s Units 1–5 planner; every lesson has a slide deck or a teacher-led activity and workbook pages.',
   descriptors=[dict(code=c, text=DESC[c]) for c in AT],
   extension=['The [ACE plan](planner-ace.html) weaves the Level 8–9 above-level decks into this unit for the above-level class.',
-             'The above-level decks (AL1–AL6) and the [above-level workbook](%s) for individual students working beyond Year 7; Spicy textbook questions.' % AB],
+             'The above-level decks (AL1–AL7) and the [above-level workbook](%s) for individual students working beyond Year 7; Spicy textbook questions.' % AB],
   notes=['This is the **standard plan**, following the Statistics section of George’s Units 1–5 planner. The [ACE plan](planner-ace.html) covers the same at-level content with the above-level material woven in.',
          'Dated to the **2027 course outline**. Labour Day (Mon 8 Mar), the Week 8 Wednesday and Week 9 Thursday PTSC days and Good Friday (26 Mar) each take a day, so Weeks 7–9 are planned as 3-lesson weeks. If your class keeps a fourth lesson, use it for the Comparing data lesson (10) before the holidays.',
          'Lesson 4 (quartiles, IQR and fences) comes from the planner’s outliers notes; it has no slide deck or workbook pages yet.',
@@ -243,16 +249,16 @@ std = dict(COMMON, slug='statistics', unit='Statistics and Data',
 
 ace = dict(COMMON, slug='statistics-ace', unit='Statistics and Data — ACE (above level)',
   length='2027 · Term 1 Weeks 7–9 and Term 2 Weeks 1–2 · 17 lessons, the same as the standard plan · CAT 2 in Term 2 Week 2',
-  description='The ACE class learns every at-level idea of Statistics and Data at a faster pace (several pairs of at-level lessons are taken together), with six above-level lessons woven in straight after the at-level idea they extend: populations, samples and bias with data collection, sampling methods and sample variation after the measures of centre, back-to-back stem plots and histograms after stem-and-leaf plots, and misleading graphs after sector graphs. Students sit the same CAT 2 investigation as every Year 7 class, using a random sample.',
-  descriptors=[dict(code=c, text=DESC[c]) for c in AT] + [dict(code=c, text='(Level %s) %s' % (c[4], DESC[c]), above=True) for c in ABOVE],
+  description='The ACE class learns every at-level idea of Statistics and Data at a faster pace (several pairs of at-level lessons are taken together), with seven above-level lessons woven in straight after the at-level idea they extend: populations, samples and bias with data collection, sampling methods after the measures of centre, box plots straight after the IQR and fences, sample variation after that, back-to-back stem plots and histograms after stem-and-leaf plots, and misleading graphs after sector graphs. Students sit the same CAT 2 investigation as every Year 7 class, using a random sample.',
+  descriptors=[dict(code=c, text=DESC[c]) for c in AT] + [dict(code=c, text='(Level %s) %s' % (c[4:-4], DESC[c]), above=True) for c in ABOVE],
   descColumns=True,
   extension=['Reasoning questions 13–15 in every above-level booklet lesson; the Spicy textbook columns.',
-             'Box plots from the five-number summary (Level 9) for students who finish the IQR lesson early.'],
-  notes=['This is the **ACE plan**. Lessons tagged *Above level* use the above-level decks (AL1–AL6) and the [above-level workbook](%s); untagged lessons are the at-level decks and the student workbook, the same as the [standard plan](planner.html).' % AB,
-         'Combined lessons (1, 3, 6 and 7) take two lessons in one: teach the worked examples of both, and set the We Do and textbook questions at Medium/Spicy.',
-         'Dated to the **2027 course outline**: Weeks 7–9 are planned as 3-lesson weeks (Labour Day, the PTSC days and Good Friday). If a lesson is lost, set Lesson 8 (comparing data sets) as booklet work.',
+             'Box plots of the class’s own data (spreadsheet or Desmos) for students who finish AL7 early.'],
+  notes=['This is the **ACE plan**. Lessons tagged *Above level* use the above-level decks (AL1–AL7) and the [above-level workbook](%s); untagged lessons are the at-level decks and the student workbook, the same as the [standard plan](planner.html).' % AB,
+         'Combined lessons (1, 3, 7 and 8) take two lessons in one: teach the worked examples of both, and set the We Do and textbook questions at Medium/Spicy.',
+         'Dated to the **2027 course outline**: Weeks 7–9 are planned as 3-lesson weeks (Labour Day, the PTSC days and Good Friday). CAT 2 has three lessons in this plan (15–17), one fewer than the standard plan, to make room for AL7 (box plots). If a lesson is lost, set Lesson 9 (comparing data sets) as booklet work.',
          'AL1 and AL2 are Level 7 extension decks that teach Level 8–9 ideas; their textbook slides are now *Booklet practice* in the above-level workbook.'],
-  print=COMMON['print'] + [dict(text='Above-level workbook — Statistics and Data (A4, 53 pp.)', href=AB)],
+  print=COMMON['print'] + [dict(text='Above-level workbook — Statistics and Data (A4, 61 pp.)', href=AB)],
   lessons=ACE)
 
 for name, data in (('planner-data.json', std), ('planner-ace-data.json', ace)):

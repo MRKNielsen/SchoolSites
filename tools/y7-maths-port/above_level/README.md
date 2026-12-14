@@ -44,8 +44,22 @@ for HCF & LCM (VC2M8A04, VC2M8N02); AL7 linear patterns (VC2M8A02, VC2M8A05).
 
 `al_statistics.py`: AL3 Sampling methods (VC2M8ST01/02), AL4 Samples, populations and variation
 (VC2M8ST03/04), AL5 Histograms and the shape of data (VC2M9ST03/04), AL6 Misleading graphs and choosing
-displays (VC2M9ST01/02/04), plus `EXTRA_PRACTICE` for the older AL1–AL2 (their textbook slides are now
+displays (VC2M9ST01/02/04), AL7 Box plots and the five-number summary (VC2M10ST01, with a `boxplot()` SVG helper), plus `EXTRA_PRACTICE` for the older AL1–AL2 (their textbook slides are now
 "Booklet practice"). A worked example may carry an optional `fig` (an SVG histogram from `hist()`, site
 classes only); make_al.py puts it in a `.graph-card fit` under the question and export_figs.py captures it.
-Book: `Statistics_and_Data_Above_Level_Yr7` (53 pp.), built with `--practice al_statistics`; figures in
+Book: `Statistics_and_Data_Above_Level_Yr7` (61 pp.), built with `--practice al_statistics`; figures in
 `booklet/figs/al-statistics/`.
+
+## Fractions and Percentages, Decimals and Percentages (Dec 2026)
+
+`al_fractions.py`: AL1 Efficient strategies with fractions (VC2M8N04), AL2 Multi-step fraction problems
+(VC2M8N04/06), AL3 Percentage increase and decrease (VC2M8N05), AL4 Profit, loss and discounts
+(VC2M8N06, VC2M8A03), AL5 Reverse percentages and repeated change (VC2M8N05/06). Book: 41 pp.
+`al_decimals.py`: AL1 Terminating and recurring decimals (VC2M8N03), AL2 Recurring decimals to fractions
+(VC2M8N03, VC2M9N01), AL3 Percentage error and accuracy (VC2M8N05, VC2M9M04), AL4 Rates and best buys
+(VC2M8M05/07), AL5 Simple interest (VC2M9A06). Book: 42 pp. Negative fractions/decimals are left until
+after Directed Numbers (Term 3).
+
+`unit_page.py SITE_ROOT unit …` puts the above-level workbook card in the unit page's **Workbooks** section,
+above the lesson slides (the old "Above-level workbook" section at the bottom is removed); its helpers build
+the Unit plans and Above level sections for new units.
