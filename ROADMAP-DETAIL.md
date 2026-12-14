@@ -2276,8 +2276,14 @@ Recap slide to `.exit-slide`) are written down there.
         alternates 10D2 and 10IJ, AL1–AL5). JS figures baked to static SVG
         by `gm_bake.py`; `cat6/rubric.html` (CAT paper kept off the site) (4 strands, 59
         marks, from George's rubric workbook); Volume of Prisms worksheet
-        PDF on the measurement page. No workbook yet.
-  - [ ] Next unit from the same OneDrive folder: Probability. **M**
+        PDF on the measurement page. Workbook (135 pp., one CAT) added 14 Dec.
+  - [x] **Probability (Ch 8G–8I + L8 two-step), with its workbook** (14 Dec 2026)
+        → `year7-mathematics/probability` (+ AL1–AL3); 31-page workbook,
+        `questions_probability.py`. All eleven Year 7 units are now live.
+  - [x] **Above-level program: Whole Numbers + Number Patterns** (14 Dec 2026, for George's review)
+        → WN AL3–AL6, NP AL3–AL7 (Levels 8–9, written in `tools/y7-maths-port/above_level/`)
+        and `booklet/Whole_Numbers_Number_Patterns_Above_Level_Yr7.pdf` (69 pp.).
+  - [ ] Above-level decks and workbooks for the other nine units, after George's review. **L**
   - [ ] Add a `.numfig` / `.colcalc` slide to `styleguide/deck-demo.html`. **S**
 
 ### Tier 3 — LaTeX → HTML conversions (several sessions each)

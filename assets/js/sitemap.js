@@ -10,7 +10,7 @@
      p = PDF
    ============================================================ */
 window.SITEMAP = {
- "generated": "2026-12-13",
+ "generated": "2026-12-14",
  "tree": [
   {
    "t": "Home",
@@ -75,6 +75,26 @@ window.SITEMAP = {
           {
            "t": "AL2 — Problem Solving & Modelling",
            "h": "year7-mathematics/whole-numbers/AL2_Problem_Solving_and_Modelling_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "AL3 — Significant Figures, Estimation & Accuracy",
+           "h": "year7-mathematics/whole-numbers/AL3_Significant_Figures_Estimation_and_Accuracy_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "AL4 — Scientific Notation for Large Numbers",
+           "h": "year7-mathematics/whole-numbers/AL4_Scientific_Notation_for_Large_Numbers_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "AL5 — Smart Mental Strategies",
+           "h": "year7-mathematics/whole-numbers/AL5_Smart_Mental_Strategies_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "AL6 — Algorithms and Checking for Errors",
+           "h": "year7-mathematics/whole-numbers/AL6_Algorithms_and_Checking_for_Errors_Slides.html",
            "k": "maths"
           }
          ]
@@ -149,6 +169,31 @@ window.SITEMAP = {
           {
            "t": "AL2 — Special Number Patterns",
            "h": "year7-mathematics/number-patterns/AL2_Special_Number_Patterns_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "AL3 — The Index Laws",
+           "h": "year7-mathematics/number-patterns/AL3_The_Index_Laws_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "AL4 — Negative Indices and Very Small Numbers",
+           "h": "year7-mathematics/number-patterns/AL4_Negative_Indices_and_Very_Small_Numbers_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "AL5 — Square Roots and Irrational Numbers",
+           "h": "year7-mathematics/number-patterns/AL5_Square_Roots_and_Irrational_Numbers_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "AL6 — Algorithms for HCF and LCM",
+           "h": "year7-mathematics/number-patterns/AL6_Algorithms_for_HCF_and_LCM_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "AL7 — Linear Patterns: Tables, Rules and Graphs",
+           "h": "year7-mathematics/number-patterns/AL7_Linear_Patterns_Tables_Rules_and_Graphs_Slides.html",
            "k": "maths"
           }
          ]
@@ -680,6 +725,17 @@ window.SITEMAP = {
            "k": "maths"
           }
          ]
+        },
+        {
+         "t": "Resources",
+         "g": 1,
+         "c": [
+          {
+           "t": "Geometry & Measurement workbook",
+           "h": "year7-mathematics/geometry/workbook.html",
+           "k": "maths"
+          }
+         ]
         }
        ],
        "k": "maths"
@@ -776,6 +832,66 @@ window.SITEMAP = {
           {
            "t": "AL5 — Modelling: Rates & Distance–Time",
            "h": "year7-mathematics/measurement/AL5_Modelling_Rates_and_Distance_Time_Slides.html",
+           "k": "maths"
+          }
+         ]
+        }
+       ],
+       "k": "maths"
+      },
+      {
+       "t": "Probability",
+       "h": "year7-mathematics/probability/index.html",
+       "u": 1,
+       "c": [
+        {
+         "t": "Lessons",
+         "g": 1,
+         "c": [
+          {
+           "t": "8G — Describing Probability",
+           "h": "year7-mathematics/probability/8G_Describing_Probability_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "8H — Theoretical Probability",
+           "h": "year7-mathematics/probability/8H_Theoretical_Probability_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "8I — Experimental Probability",
+           "h": "year7-mathematics/probability/8I_Experimental_Probability_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "AL1 — Complementary Events",
+           "h": "year7-mathematics/probability/AL1_Complementary_Events_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "AL2 — Trees, Tables and Venn Diagrams",
+           "h": "year7-mathematics/probability/AL2_Trees_Tables_and_Venn_Diagrams_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "AL3 — Compound Events",
+           "h": "year7-mathematics/probability/AL3_Compound_Events_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "L8 — Two-Step Experiments",
+           "h": "year7-mathematics/probability/L8_Two-Step_Experiments_Slides.html",
+           "k": "maths"
+          }
+         ]
+        },
+        {
+         "t": "Resources",
+         "g": 1,
+         "c": [
+          {
+           "t": "Probability workbook",
+           "h": "year7-mathematics/probability/workbook.html",
            "k": "maths"
           }
          ]

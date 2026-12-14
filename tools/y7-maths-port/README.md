@@ -102,3 +102,16 @@ CAT 6 (shared by both units): `year7-mathematics/cat6/` holds the rubric
 marker only (George keeps the paper off the site) (`rubric-data.js`, built from the xlsm's Mark
 Sheet and Rubric sheet: four strands — length & circles, area, volume,
 angles — with Towards = band 1, the Level 7 skills bands 2–3, Level 8 band 4).
+
+## Probability (Ch 8G–8I, L8)
+
+8G, 8H, 8I, L8 and AL1–AL3 → `year7-mathematics/probability/`. Same older
+template as Geometry/Measurement: `gm_bake.py`, then `old2v1.py … Probability 4
+'{"8G":560,"8H":569,"8I":574}'`, then `port_unit.py probability.json`. Before
+old2v1: fix the `__TITLE__mdash;` titles, give the Lesson 4 deck the code L8
+in its `<title>` (George's file name says "(L8)"; the textbook has no
+exercise for two-step experiments), and rename the AL files and titles as
+for Measurement. old2v1 knows George's purple figure colours (the Venn
+circles get see-through fills, `.f-accent-a` / `.f-pos-a` in deck.css) and
+keeps L8's "To consolidate" table as it is (`bridge()`); port_unit unwraps
+`.sbs-stack`.

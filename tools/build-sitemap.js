@@ -107,6 +107,7 @@ const UNIT_ORDER = {
   "year7-mathematics/equations": 8,
   "year7-mathematics/geometry": 9,
   "year7-mathematics/measurement": 10,
+  "year7-mathematics/probability": 11,
 };
 
 /* Unit folder names → the label used for the unit itself. Derived from

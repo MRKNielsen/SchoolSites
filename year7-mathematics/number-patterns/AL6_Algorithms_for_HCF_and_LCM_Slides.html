@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+    svg: { fontCache: 'global' },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] },
+    startup: { pageReady: () => MathJax.startup.defaultPageReady()
+      .then(() => window.dispatchEvent(new Event('resize'))) }
+  };
+</script>
+<script src="../../assets/vendor/mathjax/tex-svg.js" async></script>
+<title>AL6 &mdash; Algorithms for HCF and LCM | Number Patterns</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=Outfit:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/deck.css">
+<link rel="stylesheet" href="../../assets/css/workbook.css">
+<script src="../../assets/js/workbook.js"></script>
+<link rel="stylesheet" href="../../assets/css/teachtools.css">
+<link rel="stylesheet" href="../../assets/css/sitenav.css">
+<script src="../../assets/js/sitenav.js" defer></script>
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/icons/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<meta name="theme-color" content="#24576f">
+</head>
+<body class="deck-page theme-maths workbook wb-maths">
+<div class="progress"></div>
+<div class="lessontag">Number Patterns &middot; AL6</div>
+<a class="homebtn" href="index.html" title="Number Patterns home">&#8962; Number Patterns</a>
+<main class="deck answers-blind">
+<section data-menu="Title" class="slide title-slide active">
+  <p class="eyebrow">Year 7 Number Patterns &middot; <b>Above level</b></p>
+  <h1>Algorithms for HCF and LCM</h1>
+  <p class="subtitle">Find the HCF with <b>Euclid’s algorithm</b> and with prime factors in index form &mdash; then get the LCM for free.</p>
+  <div class="box key"><p><b>HCF(84, 36): 84 = 2 × 36 + 12, 36 = 3 × 12 + 0 → 12</b></p></div>
+  <div class="head-meta">
+    <span class="pill">Above level &middot; Lesson 4 of 5</span>
+    <span class="pill">Euclid’s algorithm</span>
+    <span class="pill">Level 8 &middot; VC2M8A04</span><span class="pill">Level 8 &middot; VC2M8N02</span>
+  </div>
+  <p class="start-hint">Press <span class="key">&rarr;</span> or <span class="key">Space</span> to begin. <span class="key">F</span> for fullscreen.</p>
+</section>
+
+<section data-menu="Learning intentions" class="slide">
+  <p class="eyebrow">Where we're going &middot; <b>above level</b></p>
+  <h2>Learning intentions</h2>
+  <div class="cols even">
+    <div class="box key"><span class="lbl">By the end you can&hellip;</span><ul><li>Use <b>Euclid’s algorithm</b> to find the HCF of two numbers.</li><li>Find the HCF and LCM from prime factors in <b>index form</b>.</li><li>Use HCF × LCM = a × b, and test answers.</li></ul></div>
+    <div class="box key"><span class="lbl">Success criteria</span><ul><li>I can find HCF(60, 42) = 6 with Euclid’s algorithm.</li><li>I can find HCF and LCM of 2<sup>3</sup> × 3<sup>2</sup> and 2<sup>2</sup> × 3 × 5.</li><li>I can find LCM(84, 36) = 84 × 36 ÷ 12 = 252.</li></ul></div>
+  </div>
+  <div class="box hint"><span class="lbl">Victorian Curriculum 2.0 &mdash; above level</span><ul><li><b>VC2M8A04</b> (Level 8): use algorithms and related testing procedures to identify and correct errors.</li><li><b>VC2M8N02</b> (Level 8): establish and apply the exponent laws with integer exponents and the zero exponent, using exponent notation with numbers.</li></ul></div>
+  <details class="teacher"><summary>Teacher notes</summary><div class="inner-d"><ul><li>Euclid’s algorithm (c. 300 BC) is one of the oldest algorithms still in use &mdash; a good example for VC2M8A04.</li><li>Test answers: the HCF must divide both numbers; the LCM must be a multiple of both.</li><li>Builds on Year 7 2B (HCF and LCM) and 2F (prime decomposition).</li></ul></div></details>
+</section>
+
+<section data-menu="5 questions — HCF &amp; LCM recall" class="slide">
+  <p class="eyebrow">Retrieve &middot; <b>Mini-whiteboards</b></p>
+  <h2><span class="phase-tag warm">Warm-up</span> 5 questions &mdash; HCF & LCM recall</h2>
+  <div class="cue">Write each answer, hold up on &ldquo;three&rdquo;, then we check together.</div>
+  <div class="qgrid">
+    <div class="qcard"><div class="q">Find the HCF of 12 and 18.</div>
+        <button class="reveal-btn">Show answer</button><div class="a"><b>6</b>.</div></div>
+    <div class="qcard"><div class="q">Find the LCM of 4 and 6.</div>
+        <button class="reveal-btn">Show answer</button><div class="a"><b>12</b>.</div></div>
+    <div class="qcard"><div class="q">Write 72 as a product of primes in index form.</div>
+        <button class="reveal-btn">Show answer</button><div class="a"><b>2<sup>3</sup> × 3<sup>2</sup></b>.</div></div>
+    <div class="qcard"><div class="q">What is the remainder when 84 is divided by 36?</div>
+        <button class="reveal-btn">Show answer</button><div class="a">84 = 2 × 36 + <b>12</b>.</div></div>
+    <div class="qcard"><div class="q">Is 7 a factor of 91?</div>
+        <button class="reveal-btn">Show answer</button><div class="a"><b>Yes</b> (7 × 13).</div></div>
+  </div>
+</section>
+
+<section data-menu="Divide, keep the remainder, repeat" class="slide">
+  <p class="eyebrow">01 &middot; Euclid’s algorithm</p>
+  <h2>Divide, keep the remainder, repeat</h2>
+  <div class="cols even split">
+    <div>
+      <span class="phase-tag ido">I Do</span>
+      <div class="box key"><span class="lbl">Euclid’s algorithm</span><p>1. Divide the larger number by the smaller. 2. Replace the larger by the smaller, and the smaller by the remainder. 3. Repeat until the remainder is 0. The last divisor is the HCF.</p></div>
+      <div class="box question"><span class="lbl">Example 1</span><p><b>Find HCF(84, 36).</b></p></div>
+      <button class="reveal-btn" data-target="#ex1">Reveal &rarr;</button>
+      <ul class="steps" id="ex1"><li><span class="stepno">1</span>84 = 2 × 36 + 12.</li><li><span class="stepno">2</span>36 = 3 × 12 + 0 (remainder 0).</li><li class="ans"><span class="stepno">=</span>HCF = <b>12</b>.</li></ul>
+    </div>
+    <div>
+      <span class="phase-tag wedo">We Do</span>
+      <div class="qcard"><div class="q">a. Find HCF(60, 42).</div>
+        <button class="reveal-btn">Show answer</button><div class="a">60 = 1 × 42 + 18; 42 = 2 × 18 + 6; 18 = 3 × 6: <b>6</b>.</div></div>
+      <div class="qcard"><div class="q">b. Find HCF(91, 35).</div>
+        <button class="reveal-btn">Show answer</button><div class="a">91 = 2 × 35 + 21; 35 = 1 × 21 + 14; 21 = 1 × 14 + 7; 14 = 2 × 7: <b>7</b>.</div></div>
+      <div class="qcard"><div class="q">c. Find HCF(144, 64).</div>
+        <button class="reveal-btn">Show answer</button><div class="a">144 = 2 × 64 + 16; 64 = 4 × 16: <b>16</b>.</div></div>
+    </div>
+  </div>
+</section>
+
+<section data-menu="HCF and LCM from prime factors" class="slide">
+  <p class="eyebrow">02 &middot; Index form</p>
+  <h2>HCF and LCM from prime factors</h2>
+  <div class="cols even split">
+    <div>
+      <span class="phase-tag ido">I Do</span>
+      <div class="box key"><span class="lbl">Lowest powers / highest powers</span><p>HCF: each <b>shared</b> prime to its <b>lowest</b> power. LCM: <b>every</b> prime to its <b>highest</b> power.</p></div>
+      <div class="box question"><span class="lbl">Example 2</span><p><b>Find the HCF and LCM of 72 = 2<sup>3</sup> × 3<sup>2</sup> and 60 = 2<sup>2</sup> × 3 × 5.</b></p></div>
+      <button class="reveal-btn" data-target="#ex2">Reveal &rarr;</button>
+      <ul class="steps" id="ex2"><li><span class="stepno">1</span>HCF: 2<sup>2</sup> × 3 = 12.</li><li><span class="stepno">2</span>LCM: 2<sup>3</sup> × 3<sup>2</sup> × 5 = 8 × 9 × 5.</li><li class="ans"><span class="stepno">=</span>HCF = <b>12</b>, LCM = <b>360</b>.</li></ul>
+    </div>
+    <div>
+      <span class="phase-tag wedo">We Do</span>
+      <div class="qcard"><div class="q">a. Find the HCF and LCM of 48 = 2<sup>4</sup> × 3 and 180 = 2<sup>2</sup> × 3<sup>2</sup> × 5.</div>
+        <button class="reveal-btn">Show answer</button><div class="a">HCF 2<sup>2</sup> × 3 = <b>12</b>; LCM 2<sup>4</sup> × 3<sup>2</sup> × 5 = <b>720</b>.</div></div>
+      <div class="qcard"><div class="q">b. Find the HCF and LCM of 2<sup>3</sup> × 5<sup>2</sup> and 2 × 5<sup>3</sup> × 7.</div>
+        <button class="reveal-btn">Show answer</button><div class="a">HCF 2 × 5<sup>2</sup> = <b>50</b>; LCM 2<sup>3</sup> × 5<sup>3</sup> × 7 = <b>7 000</b>.</div></div>
+    </div>
+  </div>
+</section>
+
+<section data-menu="LCM = a × b ÷ HCF" class="slide">
+  <p class="eyebrow">03 &middot; The shortcut</p>
+  <h2>LCM = a × b ÷ HCF</h2>
+  <div class="cols even split">
+    <div>
+      <span class="phase-tag ido">I Do</span>
+      <div class="box key"><span class="lbl">HCF × LCM = a × b</span><p>Once you have the HCF, the LCM is one multiplication and one division away.</p></div>
+      <div class="box question"><span class="lbl">Example 3</span><p><b>Find LCM(84, 36).</b></p></div>
+      <button class="reveal-btn" data-target="#ex3">Reveal &rarr;</button>
+      <ul class="steps" id="ex3"><li><span class="stepno">1</span>HCF(84, 36) = 12 (Example 1).</li><li><span class="stepno">2</span>84 × 36 = 3 024; 3 024 ÷ 12 = 252.</li><li class="ans"><span class="stepno">=</span>LCM = <b>252</b>. Test: 252 ÷ 84 = 3 and 252 ÷ 36 = 7 ✓.</li></ul>
+    </div>
+    <div>
+      <span class="phase-tag wedo">We Do</span>
+      <div class="qcard"><div class="q">a. Find LCM(60, 42).</div>
+        <button class="reveal-btn">Show answer</button><div class="a">2 520 ÷ 6 = <b>420</b>.</div></div>
+      <div class="qcard"><div class="q">b. Find LCM(18, 24).</div>
+        <button class="reveal-btn">Show answer</button><div class="a">HCF 6: 432 ÷ 6 = <b>72</b>.</div></div>
+    </div>
+  </div>
+  <div class="box flag"><span class="lbl">Test your answer</span><p>The HCF must <b>divide</b> both numbers; the LCM must be a <b>multiple</b> of both.</p></div>
+</section>
+
+<section data-menu="Hinge question — hold up A, B, C or D" class="slide">
+  <p class="eyebrow">Check &middot; <b>Mini-whiteboards</b></p>
+  <h2><span class="phase-tag warm">Check</span> Hinge question &mdash; hold up A, B, C or D</h2>
+  <div class="cue">On the count of three, hold up your letter &mdash; everyone answers at once.</div>
+  <div class="qcard">
+    <div class="q">What is the HCF of <b>2<sup>3</sup> × 3<sup>2</sup></b> and <b>2<sup>2</sup> × 3<sup>4</sup></b>?</div>
+    <div class="hopts">
+      <div class="hopt ok"><b>A</b>&nbsp; 2<sup>2</sup> × 3<sup>2</sup></div>
+      <div class="hopt"><b>B</b>&nbsp; 2<sup>3</sup> × 3<sup>4</sup></div>
+      <div class="hopt"><b>C</b>&nbsp; 2<sup>5</sup> × 3<sup>6</sup></div>
+      <div class="hopt"><b>D</b>&nbsp; 6</div>
+    </div>
+    <button class="reveal-btn">Show answer</button>
+    <div class="a"><b>Answer: A.</b> Lowest power of each shared prime: <b>2<sup>2</sup> × 3<sup>2</sup> = 36</b>. 2<sup>3</sup> × 3<sup>4</sup> is the LCM; 2<sup>5</sup> × 3<sup>6</sup> is the product; 6 is a common factor but not the highest.</div>
+  </div>
+</section>
+
+<section data-menu="Problem solving" class="slide">
+  <p class="eyebrow">04 &middot; Problem solving</p>
+  <h2><span class="phase-tag youdo">You Do</span> Problem solving</h2>
+  <div class="box try"><span class="lbl">Problem Solving Practice</span>
+    <ol><li>Two lighthouses flash every 18 s and every 30 s. They flash together now. When do they next flash together?</li><li>A room is 4.2 m by 3.6 m. What is the largest square tile (whole cm) that fits exactly with no cutting?</li><li>Use Euclid’s algorithm to find HCF(1 071, 462).</li></ol></div>
+  <div class="box answer"><span class="lbl">Answers &mdash; worked solutions</span>
+    <button class="reveal-btn" data-answer="#ans-nu-al6">Show answers</button>
+    <div class="a" id="ans-nu-al6">
+      <b>1.</b> LCM(18, 30) = <b>90 s</b>.<br><b>2.</b> HCF(420, 360) = <b>60 cm</b>.<br><b>3.</b> 1 071 = 2 × 462 + 147; 462 = 3 × 147 + 21; 147 = 7 × 21: <b>21</b>.
+    </div></div>
+</section>
+
+<section data-menu="Booklet practice" class="slide">
+  <p class="eyebrow">Independent practice &middot; <b>Above-level booklet</b></p>
+  <h2><span class="phase-tag youdo">You Do</span> Booklet practice</h2>
+  <p class="lede">Turn to AL6 practice in your above-level booklet. Start at your level, then push up.</p>
+  <div class="box example"><span class="lbl">Above-level booklet &mdash; AL6 HCF & LCM algorithms</span>
+    <table class="tbl">
+      <tr><th>AL6 practice</th><th class="c-green">Mild</th><th class="c-amber">Medium</th><th class="c-red">Spicy &#127798;</th></tr>
+      <tr><td><b>Fluency</b> 1&ndash;8</td><td>1&ndash;6</td><td>2&ndash;8</td><td>4&ndash;8</td></tr>
+      <tr><td><b>Problem solving</b> 9&ndash;12</td><td>9, 10</td><td>9&ndash;11</td><td>10&ndash;12</td></tr>
+      <tr><td><b>Reasoning</b> 13&ndash;15</td><td>13</td><td>13, 14</td><td>13&ndash;15</td></tr>
+    </table>
+    <p class="mini">No textbook for this lesson: every question is in the booklet, with working space.</p>
+  </div>
+</section>
+
+<section data-menu="The whole idea on one page" class="slide">
+  <p class="eyebrow">05 &middot; Summary AL6</p>
+  <h2>The whole idea on one page</h2>
+  <div class="cols even">
+    <div class="box key"><span class="lbl">Euclid’s algorithm</span><ul><li>Divide; keep the remainder.</li><li>Repeat with divisor and remainder.</li><li>Last non-zero remainder = HCF.</li></ul></div>
+    <div class="box hint"><span class="lbl">Index form</span><ul><li>HCF: shared primes, <b>lowest</b> powers.</li><li>LCM: all primes, <b>highest</b> powers.</li><li>LCM = a × b ÷ HCF.</li></ul></div>
+  </div>
+  <div class="box flag"><span class="lbl">The #1 trap</span><p>Swapping the rules: the HCF takes the <b>lowest</b> powers, the LCM the <b>highest</b>.</p></div>
+</section>
+
+<section data-menu="Exit ticket" class="slide exit-slide">
+  <div class="exit-wrap">
+    <p class="eyebrow">Exit ticket</p>
+    <h1>Before you go</h1>
+    <ol>
+      <li>Use Euclid’s algorithm to find HCF(56, 21).</li>
+      <li>Find the HCF and LCM of 2<sup>4</sup> × 3 and 2<sup>2</sup> × 3<sup>3</sup>.</li>
+      <li>Find LCM(15, 25).</li>
+    </ol>
+    <div class="qcard">
+      <button class="reveal-btn">Show key</button>
+      <div class="a">
+        <b>1.</b> 56 = 2 × 21 + 14; 21 = 1 × 14 + 7; 14 = 2 × 7: 7. &nbsp; <b>2.</b> HCF 12, LCM 432. &nbsp; <b>3.</b> 75.
+      </div>
+    </div>
+    <p class="start-hint">Next: <b>AL7 — linear patterns: tables, rules and graphs</b>.</p>
+  </div>
+</section>
+
+</main>
+
+<div class="keyhint"><span class="key">&rarr;</span> reveals then advances &middot; <span class="key">&larr;</span> back &middot; <span class="key">M</span> slide menu &middot; <span class="key">F</span> fullscreen &middot; tools on the right edge</div>
+<div class="chrome">
+  <button class="navbtn" data-nav="prev" aria-label="Previous slide">&larr;</button>
+  <span class="counter">1 / 11</span>
+  <button class="navbtn" data-nav="next" aria-label="Next slide">&rarr;</button>
+  <button class="navbtn menubtn" aria-label="Slide menu">&#9776;</button>
+</div>
+<div class="slidemenu" hidden>
+  <button class="menuclose" aria-label="Close menu">&times;</button>
+  <h2>AL6 &mdash; Algorithms for HCF and LCM &mdash; slide overview</h2>
+  <div class="menugrid"></div>
+</div>
+
+<script src="../../assets/js/deck.js" defer></script>
+<script src="../../assets/js/teachtools.js" defer></script>
+</body>
+</html>

@@ -19,8 +19,9 @@ from playwright.async_api import async_playwright
 ROOT, OUT, DECKS = sys.argv[1], sys.argv[2], sys.argv[3:]
 
 PRINT_CSS = """
-.graph-card, .balance-card, .area-card, .rectfig, .fmachine, .tiles, .exprbig, .moves, .lr, .subjbox, .sq, .anlegend { background:#fff !important; box-shadow:none !important; }
+.graph-card, .balance-card, .area-card, .rectfig, .fmachine, .tiles, .exprbig, .moves, .lr, .subjbox, .sq, .anlegend, .termgrid, .typegrid, .quadgrid { background:#fff !important; box-shadow:none !important; }
 .reveal-btn { display:none !important; }
+.graph-card .figcap { display:none !important; }   /* the book prints the caption itself (figcap) */
 .answers-blind .a { color: inherit !important; background: #fff !important; border-color: transparent !important; }
 """
 
@@ -29,7 +30,7 @@ PRINT_CSS = """
 # stopping at a figure; then the figures in its question cards' answers
 FIGSEL = ('.graph-card, .balance-card, .area-card, .rectfig, .fmachine, .tiles, '
           'table.vtable, .exprbig, .moves, .lr, .subjbox, '
-          '.steps4, .attempt, .work, .sq, .anlegend')
+          '.steps4, .attempt, .work, .sq, .anlegend, .termgrid, .typegrid, .quadgrid')
 FIND = """(slide) => {
   const FIGCLS = new Set(%s);
   const s = document.querySelectorAll('main > section')[slide];
@@ -59,7 +60,7 @@ def roles(path):
     """teaching slides: after the warm-up, before the hinge (as build_workbook.py)"""
     secs = re.findall(r'<section[^>]*>.*?</section>', open(path, encoding='utf-8').read(), re.S)
     h2 = [re.sub(r'<[^>]+>', ' ', (re.search(r'<h2[^>]*>(.*?)</h2>', x, re.S) or [None, ''])[1]) for x in secs]
-    li = next(i for i, h in enumerate(h2) if 'Learning intentions' in h)
+    li = next(i for i, h in enumerate(h2) if 'Learning intention' in h)
     num = next((i for i, h in enumerate(h2) if 'Quick-fire' in h), 0)
     hinge = next(i for i, h in enumerate(h2) if 'Hinge question' in h)
     return range(max(li, num) + 2, hinge)

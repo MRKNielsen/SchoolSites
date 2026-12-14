@@ -40,11 +40,22 @@ def opt(name, default):
     return default
 BOOK = opt('--book', 'Whole Numbers & Number Patterns')
 QNAME = opt('--questions', None)
+PRACMODS = opt('--practice', None)        # above-level books: al_<unit>.py modules (comma list); no textbook, no reviews
+COVERSUB = opt('--cover-sub', None)
+COVERBLURB = opt('--cover-blurb', None)
 WEDO = float(opt('--wedo-space', '1'))   # scale the We Do working space (Whole Numbers & Number Patterns: 0.5)
 PSSP = float(opt('--ps-space', '1'))     # and the problem-solving space (3.6 cm; Whole Numbers & Number Patterns: 0.5)
 OUT, FIGDIR, SPECS = args[0], args[1], args[2:]
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-if QNAME:
+PRACTICE = {}
+if PRACMODS:
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'above_level'))
+    for _m in PRACMODS.split(','):
+        _mod = __import__(_m)                        # importing it runs the answer checks
+        for _L in _mod.LESSONS:
+            PRACTICE[(_mod.UNIT['slug'], _L['code'])] = _L['practice']
+    EXIT = HINGE = CATQ = {}
+elif QNAME:
     _q = __import__('questions_' + QNAME)            # importing it runs the answer checks
     EXIT, HINGE, CATQ = _q.EXIT, _q.HINGE, _q.QUESTIONS
 else:
@@ -200,6 +211,13 @@ def table_tex(t):
     rows = [[T(c) for c in tr.find_all(['th', 'td'])] for tr in t.select('tr')]
     n = max(len(r) for r in rows)
     head = t.select_one('tr').find('th') is not None
+    if max(len(t_.get_text(strip=True)) for t_ in t.find_all(['th', 'td'])) > 24:   # a table of words (Probability 8G): wrap, normal size
+        out = [r'\par\smallskip{\small\renewcommand{\arraystretch}{1.25}\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.6cm} *{%d}{>{\raggedright\arraybackslash}X}}' % (n - 1)]
+        for i, r in enumerate(rows):
+            r = r + [''] * (n - len(r))
+            out.append(' & '.join((r'\textbf{\color{Navy}%s}' % c) if head and i == 0 else c for c in r) + r' \\' + (r' \hline' if head and i == 0 else ''))
+        out.append(r'\end{tabularx}}\par\smallskip')
+        return '\n'.join(out)
     out = [r'\begin{center}\renewcommand{\arraystretch}{1.3}\begin{tabular}{%s}' % ('c' * n)]
     for i, r in enumerate(rows):
         r = r + [''] * (n - len(r))
@@ -211,7 +229,7 @@ def table_tex(t):
 # the same order): the site's figures, and the Algebra / Equations components
 FIGSEL = ('.graph-card, .balance-card, .area-card, .rectfig, .fmachine, .tiles, '
           'table.vtable, .exprbig, .moves, .lr, .subjbox, '
-          '.steps4, .attempt, .work, .sq, .anlegend')
+          '.steps4, .attempt, .work, .sq, .anlegend, .termgrid, .typegrid, .quadgrid')
 
 FIGCLS = {x.strip().split('.')[-1] for x in FIGSEL.split(',')}
 def is_fig(el):
@@ -222,9 +240,9 @@ def role(s):
     h2 = s.find('h2'); h = h2.get_text(' ') if h2 else ''
     if 'exit-slide' in s.get('class', []): return 'exit'
     if 'Quick-fire' in h: return 'num'
-    if 'Learning intentions' in h: return 'li'
+    if 'Learning intention' in h: return 'li'
     if 'Hinge question' in h: return 'hinge'
-    if 'Required textbook' in h: return 'tb'
+    if 'Required textbook' in h or 'Booklet practice' in h: return 'tb'
     if s.select_one('.box.try'): return 'yd'
     if 'Exercise' in h and s.select_one('.phase-tag.youdo'): return 'ex'   # set work + its start page (Directed Numbers)
     if 'youdo-ans' in s.get('class', []): return 'ans'
@@ -256,11 +274,20 @@ def walk_ido(el, figs, w, qs, code):
         elif ch.name == 'div' and ch.find(True): walk_ido(ch, figs, w, qs, code)
         elif T(ch): w(T(ch) + r'\par')
 
+QNUM = re.compile(r'^\d{1,2}\.(?:\s+|\\ |~)')
+def qtext(q):
+    """a numeracy / warm-up question without its "1." — the boxes separate
+    them, and "1. 0.5 × 4" reads like a decimal (George, 14 Dec 2026)"""
+    return QNUM.sub('', T(q.select_one('.q')), count=1)
+
 def lesson(path, num, of, unit, figs_log):
     soup = BeautifulSoup(open(path, encoding='utf-8').read(), 'html.parser')
     S = soup.select('main > section')
     R = [role(s) for s in S]
     code = re.match(r'(\w+?)_', os.path.basename(path)).group(1)
+    slug = os.path.basename(os.path.dirname(os.path.abspath(path)))
+    PRAC = PRACTICE.get((slug, code))
+    lab = code if not PRACTICE else '%s-%s' % (slug, code)   # AL3 is in both units of an above-level book
     get = lambda r: S[R.index(r)] if r in R else None
     NUM, LI, HING, YD, TB, EXITS = get('num'), get('li'), get('hinge'), get('yd'), get('tb'), get('exit')
     EX = get('ex')
@@ -283,8 +310,8 @@ def lesson(path, num, of, unit, figs_log):
     marks = {}
     def mark(sl):
         i = S.index(sl)
-        marks[i] = '%s:%d' % (code, i)
-        w(r'\wbmark{%s}{%d}' % (code, i))
+        marks[i] = '%s:%d' % (lab, i)
+        w(r'\wbmark{%s}{%d}' % (lab, i))
     mark(S[0])
 
     # numeracy (V1 decks only)
@@ -296,7 +323,7 @@ def lesson(path, num, of, unit, figs_log):
             w(r'\numhead{%s}' % T(c.h3))
             w(r'\begin{quickrow}[4]')
             for q in c.select('.qcard'):
-                w(r'\quick{%s}{%s}' % (T(q.select_one('.q')), T(q.select_one('.a'))))
+                w(r'\quick{%s}{%s}' % (qtext(q), T(q.select_one('.a'))))
             w(r'\end{quickrow}')
 
     # warm-up
@@ -305,7 +332,7 @@ def lesson(path, num, of, unit, figs_log):
     mark(WARM)
     w(r'\begin{quickrow}[%d]' % (5 if len(wq) == 5 else 4))
     for q in wq:
-        w(r'\quick{%s}{%s}' % (T(q.select_one('.q')), T(q.select_one('.a'))))
+        w(r'\quick{%s}{%s}' % (qtext(q), T(q.select_one('.a'))))
     w(r'\end{quickrow}')
 
     # lesson intentions
@@ -313,6 +340,8 @@ def lesson(path, num, of, unit, figs_log):
     mark(LI)
     b = LI.select('.box')
     w(r'\intentions{%s}{%s}{%s}{%s}' % (lbl(b[0]), body(b[0]), lbl(b[1]), body(b[1])))
+    for cb in b[2:]:   # the above-level decks name their curriculum ideas under the intentions
+        if lbl(cb).startswith('Victorian Curriculum'): w(r'\tip{%s}{%s}' % (lbl(cb), body(cb)))
 
     # key idea (the summary slide)
     w(wbpart('Key idea', T(SUMM.h2)))
@@ -330,12 +359,12 @@ def lesson(path, num, of, unit, figs_log):
         qs = []
         split = s.select_one('.cols.split')
         if split:
-            ido, wedo = split.find_all('div', recursive=False)
+            ido, *wedo = split.find_all('div', recursive=False)   # 10I: a stray We Do card after the two columns
             w(r'\begin{ido}')
             mark(s)   # inside the box: a heading left at the foot of a page doesn't count
             walk_ido(ido, figs, w, qs, code)
             w(r'\end{ido}')
-            qs += wedo.select('.qcard')
+            qs += [q for x in wedo for q in ([x] if 'qcard' in x.get('class', []) else x.select('.qcard'))]
         else:
             tag = s.select_one('h2 .phase-tag')
             w(r'\begin{ido}[%s]' % (T(tag).upper() if tag else 'I DO'))
@@ -372,7 +401,18 @@ def lesson(path, num, of, unit, figs_log):
 
 
     # You Do: the textbook exercise (a table of levels where the deck has one)
-    if TB:
+    if TB and PRAC:
+        H = lambda x: T(BeautifulSoup(x, 'html.parser'))
+        w(r'\Needspace{12\baselineskip}')
+        w(wbpart('You Do', 'Booklet practice: fluency, then problem solving, then reasoning. Start at your level (see the slide), then push up. Show your working.'))
+        mark(TB)
+        n = 0
+        for key, head, h in (('fluency', 'Fluency', '2.1cm'), ('ps', 'Problem solving', '3.6cm'), ('reasoning', 'Reasoning', '3.4cm')):
+            w(r'\practicehead{%s}' % head)
+            for q, a in PRAC[key]:
+                n += 1
+                w(r'\pq{%d}{%s}{%s}{%s}' % (n, H(q), H(a), h))
+    elif TB:
         w(r'\Needspace{16\baselineskip}')   # heading + the whole table
         w(wbpart('You Do', T(TB.select_one('.lede'))))
         mark(TB)
@@ -454,11 +494,24 @@ for spec in SPECS:
         t, data, k = lesson(d, i, len(decks), unit, {})
         body_parts.append(t)
         lessons.append(data)
-    body_parts.append(unit_review(unit, chap, lessons))
+    if not PRACTICE:
+        body_parts.append(unit_review(unit, chap, lessons))
     units.append((unit, chap, lessons))
-body_parts.append(cat_review(units))
+if not PRACTICE:
+    body_parts.append(cat_review(units))
 
 pre = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'workbook_preamble.tex'), encoding='utf-8').read()
+if PRACTICE:   # the above-level book: cover wording, and the practice-question macros
+    pre = pre.replace('Student workbook', COVERSUB or 'Above-level workbook')
+    pre = pre.replace('#3 lessons, then a unit review', '#3 above-level lessons, each with fluency, problem-solving and reasoning questions')
+    pre = re.sub(r'Every lesson follows its slides:.*?textbook questions\.', lambda m: COVERBLURB or m.group(0), pre, flags=re.S)
+    pre = pre.replace('\\begin{document}', '') + r'''
+\newcommand{\practicehead}[1]{\Needspace{8\baselineskip}\vspace{4pt}{\headfont\small\bfseries\color{Navy}\MakeUppercase{#1}}\par\vspace{2pt}}
+\newcommand{\pq}[4]{%
+  \Needspace{\dimexpr #4+3\baselineskip\relax}{\bfseries #1.}\ #2\par
+  \begin{tcolorbox}[colback=Space, colframe=Line, boxrule=0.5pt, arc=2pt, height=#4, left=6pt, right=6pt, top=4pt, bottom=4pt, before skip=2pt, after skip=6pt]
+    \small\ans{#3}\end{tcolorbox}}
+'''
 if PSSP != 1:
     assert pre.count('3.6cm') == 2
     pre = pre.replace('3.6cm', '%gcm' % round(3.6 * PSSP, 2))

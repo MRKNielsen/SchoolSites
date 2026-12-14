@@ -238,6 +238,7 @@ def convert_body(b, code):
         return '<div>' + inner + '</div>'
     def sbsgrid(m, inner):
         return '<div class="cols even split">' + sub_divs(inner, r'<div class="sbscol [lr]">', sbscol) + '</div>'
+    b = sub_divs(b, r'<div class="sbs-stack">', lambda m, inner: '<div>' + inner + '</div>')   # Probability: a figure and its note, stacked
     b = sub_divs(b, r'<div class="sbsgrid">', sbsgrid)
 
     # ---- notes -> boxes ----

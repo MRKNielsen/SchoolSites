@@ -53,7 +53,9 @@ for m in re.finditer(r'Lesson \d+\s*\S\s*(\w+)\b.*?(\d+)\s*$', txt, re.M):
     toc[m.group(1)] = m.group(2)
 for name in REVIEWS:
     toc[name] = re.search(re.escape(name) + r'[\s.]*(\d+)', txt).group(1)
-assert all(c in toc for c, _, _ in lessons), (toc, lessons)
+assert all(c in toc for c, _, _ in lessons if not re.fullmatch(r'\d+[A-Z][A-Z0-9]', c)), (toc, lessons)
+# alternative decks (Measurement's 10D2, 10IJ) aren't in the book: no workbook link for them
+per_unit = [(u, c, t, [l for l in ls if l[0] in toc]) for u, c, t, ls in per_unit]
 
 strips = ['\n'.join('  <a class="ws-link" href="%s"><span class="wl-num">%s</span><span class="wl-title">%s</span><span class="wl-marks">p.&nbsp;%s</span></a>'
                   % (h, c, t, toc[c]) for c, h, t in ls) for *_, ls in per_unit]

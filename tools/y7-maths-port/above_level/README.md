@@ -1,0 +1,39 @@
+# Year 7 above-level decks and workbooks (Dec 2026)
+
+Above-level lessons are written here, not ported: one Python module per unit
+(`al_<unit>.py`) holds every lesson's content as HTML (warm-up, three I Do /
+We Do examples, hinge, problem solving, summary, exit ticket) plus its
+booklet PRACTICE (fluency 1–8, problem solving 9–12, reasoning 13–15). Each
+module re-works every numeric answer in `checks()` when imported.
+
+Curriculum ideas come from VCAA Levels 8–9 (VC2 codes, wording in `make_al.py`)
+and George's Year 8 / Year 9 programs (OneDrive: HTML Lessons/Above Level
+Resources). Each deck names its codes on the title slide and, in full, on the
+learning-intentions slide; the booklet prints the same box.
+
+```bash
+# decks (from the repo root)
+python3 tools/y7-maths-port/above_level/make_al.py . al_whole_numbers al_number_patterns
+# booklet (in a scratch copy of year7-mathematics/booklet, with fonts/)
+python3 ../../tools/y7-maths-port/workbook/build_workbook.py Whole_Numbers_Number_Patterns_Above_Level_Yr7.tex figs \
+  --book "Whole Numbers & Number Patterns" --practice al_whole_numbers,al_number_patterns \
+  --cover-sub "Above-level workbook" --cover-blurb "…" \
+  "Whole Numbers|Above level · Levels 8 and 9|../whole-numbers/AL3_…,…AL6_…" \
+  "Number Patterns|Above level · Levels 8 and 9|../number-patterns/AL3_…,…AL7_…"
+# xelatex ×3 (student + _Teacher wrapper, gitignored), then
+python3 ../../tools/y7-maths-port/workbook/wb_pagemap.py Whole_Numbers_Number_Patterns_Above_Level_Yr7.tex ../..
+```
+
+`--practice` turns build_workbook.py into the above-level book: the You Do
+slide ("Booklet practice") prints the PRACTICE questions with working space,
+there are no unit or CAT reviews, and page labels carry the unit
+(`whole-numbers-AL3`) because both units have an AL3. The older AL1–AL2 decks
+(Level 7 extension) are not in this book.
+
+Lessons — Whole Numbers: AL3 significant figures, estimation & accuracy
+(VC2M8N04, VC2M9M04); AL4 scientific notation for large numbers (VC2M9M02,
+VC2M9A01); AL5 smart mental strategies (VC2M8N04, VC2M8A01); AL6 algorithms
+and checking for errors (VC2M8A04, VC2M8N04). Number Patterns: AL3 index laws
+(VC2M8N02); AL4 negative indices & very small numbers (VC2M8N02, VC2M9M02);
+AL5 square roots & irrational numbers (VC2M8N01, VC2M9N01); AL6 algorithms
+for HCF & LCM (VC2M8A04, VC2M8N02); AL7 linear patterns (VC2M8A02, VC2M8A05).

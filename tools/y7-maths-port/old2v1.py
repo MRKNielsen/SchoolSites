@@ -40,6 +40,9 @@ HEX = {
     '#eef5f4': 'tint', '#f4f9f8': 'tint', '#0b5c55': 'accent',
     'rgba(37,86,166,0.10)': 'tint', 'rgba(37,86,166,0.2)': 'tint2', 'rgba(15,118,110,0.12)': 'tint',
     'rgba(15,118,110,0.10)': 'tint', 'rgba(61,90,128,0.32)': 'tint2', 'rgba(154,100,16,0.30)': 'warm-tint2',
+    # Probability figures (George's purple theme)
+    '#54209c': 'accent', '#6d28d9': 'accent', '#8b5cf6': 'accent', '#1b1033': 'ink', '#faf8ff': 'tint',
+    '#c4b5fd': 'tint2', '#a78bfa': 'alt-tint2', '#6d28d922': 'accent-a', '#1e7d5622': 'pos-a',
 }
 EMOJI = re.compile('[\U0001F300-\U0001FAFF☀-➿️]')
 
@@ -254,6 +257,10 @@ def textbook(sec, soup, code):
     table's own (a deck may not be named for it: 10D2, 10IJ); a slide with two
     exercises gets both start pages in its lede, from George's "Textbook pages" line."""
     tables = sec.select('table')
+    first = tables[0].find('tr').find(['th', 'td']).get_text(strip=True) if tables else ''
+    if tables and not first.startswith('Exercise'):
+        bridge(sec, soup, tables[0])     # Probability L8: no exercise of its own
+        return
     exs = []
     for tb in tables:
         rows = tb.find_all('tr')
@@ -282,6 +289,33 @@ def textbook(sec, soup, code):
     for d in sec.find_all('div', recursive=False):
         if d.get_text(strip=True).startswith('Start at your level') and not d.find('table'):
             d.decompose()
+
+def bridge(sec, soup, tb):
+    """a lesson the textbook has no exercise for (Probability L8): George's
+    consolidation table, kept as it is, and a lede with the start page from
+    his "Textbook pages" line"""
+    note = tb.find_parent('div', class_='note')
+    h3 = note.find('h3'); ps = note.find_all('p'); mini = note.find_all('div')[-1] if note.find_all('div') else None
+    tb.attrs = {'class': ['tbx']}
+    for th in tb.find_all('th'):
+        st = th.get('style', '')
+        if st: del th['style']
+        th.attrs.update({'style': st} if st in ('color:var(--youdo)', 'color:var(--amber)', 'color:var(--red)') else {})
+    new = BeautifulSoup(
+        '<div class="note" style="border-left:5px solid var(--amber)"><h3>%s</h3>%s%s'
+        '<div style="font-size:14.5px;color:var(--muted);margin-top:6px">%s</div></div>'
+        % (''.join(str(c) for c in h3.contents), ''.join(str(p) for p in ps), str(tb),
+           ''.join(str(c) for c in mini.contents) if mini else ''), 'html.parser')
+    note.replace_with(new)
+    tp = sec.select_one('p.tbpages')
+    pg = re.findall(r'Exercise (\w+), pp\. (\d+)\D(\d+)', tp.get_text()) if tp else []
+    lede = sec.select_one('p.lede')
+    if lede is None:
+        lede = soup.new_tag('p', attrs={'class': 'lede'}); sec.h2.insert_after(lede)
+    lede.clear()
+    lede.append(BeautifulSoup(' '.join('Exercise&nbsp;%s starts on <b>page&nbsp;%s</b> (pp.&nbsp;%s&ndash;%s).' % (k, a, a, b) for k, a, b in pg)
+                              + ' Consolidate with the questions below, then move on to the extension decks.', 'html.parser'))
+    if tp: tp.decompose()
 
 def exit_slide(sec, soup):
     w = sec.select_one('.exit-wrap')

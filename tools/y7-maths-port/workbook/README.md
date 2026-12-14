@@ -188,3 +188,27 @@ and updates the chip on every slide change. A slide with no content of its
 own (hinge, answers) shows the page before it; the exit ticket shows none;
 a deck in no book (above level) gets no chip. The .slides.json and .aux are
 build files — don't commit them.
+
+**Numeracy and warm-up boxes carry no question numbers** (George, 14 Dec 2026):
+`qtext()` drops a leading "1. " from each quick-fire question, because
+"1. 0.5 × 4" reads like a decimal; the boxes separate the questions. The
+slides keep their numbers. Only "n. " with a space is removed, never "0.5".
+
+## Geometry & Measurement, and Probability (Dec 2026)
+
+`Geometry_and_Measurement_Workbook_Yr7` (7A–7J + 10A–10J, 135 pages; one book,
+one CAT: CAT 6), `--book "Geometry & Measurement" --questions
+geometry_measurement`, unit specs "Geometry|Chapter 7|7A…7J" and
+"Measurement|Chapter 10|10A…10J". The alternative decks (10D2 Pizza Party,
+10IJ combined volume) and the above-level decks are not in the book; the
+workbook page (`geometry/workbook.html`, card also on measurement/) skips
+them. `Probability_Workbook_Yr7` (8G, 8H, 8I, L8; 31 pages), `--questions
+probability`, page `probability/workbook.html`.
+
+New in the generator for these decks: a "Learning intention" (singular)
+heading counts (7D); a stray We Do card after the two columns is read (10I);
+George's term/type/quadrilateral grids (`.termgrid`, `.typegrid`,
+`.quadgrid`) print as pictures; a table of words wraps (8G's vocabulary
+table); and `export_figs.py` hides a figure's caption in the picture because
+the book prints it underneath (it printed twice). Fluency-practice slides,
+10J's challenge slides and the hinges aren't in the book, as before.
