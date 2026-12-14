@@ -16,6 +16,13 @@
    VCAA's scope-and-sequence charts by tools/build-curriculum.py). Without it
    the builder still works; codes are typed by hand.
 
+   Strand libraries: window.STRAND_LIBRARIES from assets/js/strands/*.js —
+   shared, reviewed strands a teacher ticks instead of writing their own
+   (Year 8 Mathematics first). A strand taken from one keeps
+   `library: {set, strand, version}`, and its card says whether its wording
+   still matches the library, because only unchanged strands compare across
+   tasks.
+
    Inputs carry data-f="path.to.field" and are bound by one delegated
    listener. Typing never re-renders the input being typed in — the marking
    grid learnt that a re-render under the caret loses the cell — so a tab is
@@ -42,6 +49,7 @@ const $$ = s => Array.from(app.querySelectorAll(s));
 const esc = t => String(t == null ? "" : t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const clone = o => JSON.parse(JSON.stringify(o));
 const cap = t => t ? t.charAt(0).toUpperCase() + t.slice(1) : t;
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const store = {
   get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
   set(k, v){ try{ localStorage.setItem(k, v); return true; }catch(e){ return false; } },
@@ -290,7 +298,8 @@ const VERBS = new Set(("use apply solve find order add subtract multiply divide 
    count as verbs only after "and" — after a bare comma, "measures of
    central tendency" is a noun */
 const isBase = w => VERBS.has(w);
-const isVerb = (w, andJoin) => isBase(w) || (andJoin && w.length > 3 && ((/s$/.test(w) && VERBS.has(w.slice(0, -1))) || (/es$/.test(w) && VERBS.has(w.slice(0, -2)))));
+const isVerb = (w, andJoin) => isBase(w) || (andJoin && w.length > 3 && ((/s$/.test(w) && VERBS.has(w.slice(0, -1))) || (/es$/.test(w) && VERBS.has(w.slice(0, -2)))
+  || (/ies$/.test(w) && VERBS.has(w.slice(0, -3) + "y"))));   /* "multiplies", "identifies" */
 function splitSkills(text){
   let t = String(text || "").trim()
     .replace(/^By the end of Levels? [^,]+,\s*students\s+/i, "").replace(/^(They|Students|Can)\s+/i, "").replace(/[.;:\s]+$/, "");
@@ -304,6 +313,9 @@ function splitSkills(text){
       const left = part.slice(start, m.index);
       const words = (left.toLowerCase().match(/[a-z]+/g) || []);
       if(!words.some(w => !isBase(w) && w !== "and")) continue;         // no object yet: "add and subtract"
+      /* a descriptor's own verb, third person: "Adds and subtracts integers",
+         "Writes and solves an inequality" — one word, so no object yet */
+      if(words.length === 1 && isVerb(words[0], true)) continue;
       /* shared object: "write and order decimals". Base forms only — a plural
          noun ("experiments", "graphs") is not a verb waiting for an object */
       if(isBase(words[words.length - 1])) continue;
@@ -492,6 +504,134 @@ function bandFor(role, s){
   return at >= 0 ? at + 1 : Math.max(1, mb - 1);
 }
 
+/* ============================ STRAND LIBRARIES ============================
+   A library is a reviewed set of strands for one subject and level, written
+   once and shared (assets/js/strands/). Teachers tick what a task assesses
+   instead of drafting strands for every assessment, so the same skill reads
+   the same in every rubric. A library entry keeps each band's descriptor and
+   comment phrases together ({level, d, can, next}); taking it turns it into
+   an ordinary rubric strand that remembers where it came from. */
+const LIB_FORMAT = "strand-library/1";
+const LIBS = (window.STRAND_LIBRARIES || []).filter(L => L && L.format === LIB_FORMAT && L.id && Array.isArray(L.strands));
+const libOf = s => s && s.library ? LIBS.find(L => L.id === s.library.set) || null : null;
+const libEntry = s => { const L = libOf(s); return L ? L.strands.find(e => e.id === s.library.strand) || null : null; };
+let libSet = LIBS.length ? LIBS[0].id : "";
+let libChosen = new Set();
+let libQ = "";
+function libToStrand(L, e){
+  return {id: e.id, code: e.code, name: e.name, maxBand: 4, start: e.start || "",
+    bands: e.bands.map(b => ({q: "", d: b.d})), can: e.bands.map(b => b.can), next: e.bands.map(b => b.next),
+    library: {set: L.id, strand: e.id, version: L.version || 1}};
+}
+/* has the wording moved away from the library? Only the words count: a
+   lower top band or the evidence labels are this task's business */
+function libEdited(s){
+  const e = libEntry(s); if(!e) return null;
+  const mb = Math.min(+s.maxBand || 4, e.bands.length);
+  if((s.name || "") !== e.name || (s.code || "") !== (e.code || "") || (s.start || "") !== (e.start || "")) return true;
+  for(let j = 0; j < mb; j++){
+    const b = e.bands[j];
+    if(((s.bands[j] || {}).d || "") !== b.d || (s.can[j] || "") !== b.can || (s.next[j] || "") !== b.next) return true;
+  }
+  return false;
+}
+const inRubric = (L, e) => doc.strands.some(s => s.library && s.library.set === L.id && s.library.strand === e.id);
+/* the starting strand of a new rubric, never typed in */
+const isBlankStrand = s => !s.name && !s.code && !(s.start || "").trim() && !s.library
+  && s.bands.every(b => !(b.d || "").trim()) && s.can.every(x => !(x || "").trim()) && s.next.every(x => !(x || "").trim())
+  && !doc.criteria.some(c => c.strand === s.id);
+function libListHTML(L){
+  const q = libQ.toLowerCase().split(/\s+/).filter(Boolean);
+  const hit = e => q.every(w => (e.name + " " + e.code + " " + e.group + " " + e.bands.map(b => b.d).join(" ")).toLowerCase().includes(w));
+  const groups = (L.groups && L.groups.length ? L.groups : [...new Set(L.strands.map(e => e.group || ""))]);
+  let h = "";
+  groups.forEach(g => {
+    const rows = L.strands.filter(e => (e.group || "") === g && hit(e));
+    if(!rows.length) return;
+    h += `<h4>${esc(g || "Strands")}</h4>`;
+    rows.forEach(e => {
+      const have = inRubric(L, e), on = have || libChosen.has(e.id), cid = "lb-" + e.id;
+      h += `<div class="bpick-row blib-row${have ? " have" : ""}"><input type="checkbox" id="${esc(cid)}" data-lib-strand="${esc(e.id)}"${on ? " checked" : ""}${have ? " disabled" : ""}>
+        <div class="t"><label for="${esc(cid)}"><b>${esc(e.name)}</b></label> <span class="ckcode cur">${esc(e.code || "")}</span>${have ? ' <span class="bpick-tag">in this rubric</span>' : ""}
+        <details class="blib-bands"><summary>Bands</summary><ol>${e.bands.map((b, j) =>
+          `<li><span class="bnum b${j + 1}">${j + 1}</span> ${esc(b.d)}${b.level ? ` <span class="blib-lv">Level ${esc(b.level)}</span>` : ""}</li>`).join("")}</ol></details></div></div>`;
+    });
+  });
+  return h || '<p class="hint">No strands match.</p>';
+}
+function libAddLabel(){
+  const L = LIBS.find(x => x.id === libSet), n = L ? L.strands.filter(e => libChosen.has(e.id) && !inRubric(L, e)).length : 0;
+  return n ? "Add " + n + " strand" + (n === 1 ? "" : "s") : "Tick the strands to add";
+}
+function openLibrary(){
+  const p = document.getElementById("bPick");
+  if(!LIBS.length){
+    p.innerHTML = `<div class="bpick-in card"><div class="card-head"><div><h2>Strand libraries</h2></div><button class="btn ghost small" data-lib="close">Close</button></div>
+      <div class="card-body"><p>No strand library is loaded on this page.</p></div></div>`;
+    p.hidden = false; return;
+  }
+  const L = LIBS.find(x => x.id === libSet) || LIBS[0]; libSet = L.id;
+  p.innerHTML = `<div class="bpick-in card" role="dialog" aria-modal="true" aria-label="Strand library">
+  <div class="card-head"><div><h2>Choose strands from a library</h2>
+    <p>Reviewed strands, worded the same for every teacher. Tick the skills this ${esc(doc.noun.task || "task")} assesses. Each band is one skill: band 1 the level below, bands 2–3 the level, band 4 the level above.</p></div>
+    <button class="btn ghost small" data-lib="close">Close</button></div>
+  <div class="card-body">
+    <div class="grid3">
+      <label class="field"><span>Library</span><select id="lbSet">${LIBS.map(x => `<option value="${esc(x.id)}"${x.id === L.id ? " selected" : ""}>${esc(x.title)}</option>`).join("")}</select></label>
+      <label class="field"><span>Search</span><input id="lbQ" value="${esc(libQ)}" placeholder="word or code"></label>
+    </div>
+    <div class="bpick-list" id="lbList">${libListHTML(L)}</div>
+    <div class="iobar"><button class="btn" data-lib="add" id="lbAdd">${esc(libAddLabel())}</button>
+      <span class="hint">A strand you edit becomes this rubric’s own copy; the library stays as it is.</span></div>
+    ${L.attribution ? `<p class="hint">${esc(L.attribution)}</p>` : ""}
+  </div></div>`;
+  p.hidden = false;
+  document.getElementById("lbSet").onchange = e => { libSet = e.target.value; libChosen = new Set(); openLibrary(); };
+  const qi = document.getElementById("lbQ");
+  qi.oninput = () => { libQ = qi.value; document.getElementById("lbList").innerHTML = libListHTML(L); };
+}
+function onLib(e){
+  const box = e.target.closest("[data-lib-strand]");
+  if(box){
+    if(e.target !== box) return true;          /* the label's own click comes through the box */
+    box.checked ? libChosen.add(box.dataset.libStrand) : libChosen.delete(box.dataset.libStrand);
+    document.getElementById("lbAdd").textContent = libAddLabel();
+    return true;
+  }
+  const b = e.target.closest("[data-lib]");
+  if(!b) return false;
+  if(b.dataset.lib === "close"){ closePicker(); return true; }
+  if(b.dataset.lib === "add"){
+    const L = LIBS.find(x => x.id === libSet);
+    const take = L.strands.filter(e => libChosen.has(e.id) && !inRubric(L, e));
+    if(!take.length){ toast("Tick the strands this task assesses first"); return true; }
+    if(doc.strands.length === 1 && isBlankStrand(doc.strands[0])) doc.strands = [];
+    const used = new Set(doc.strands.map(s => s.id));
+    take.forEach(e => {
+      const s = libToStrand(L, e);
+      let id = s.id, n = 2; while(used.has(id)) id = s.id + "-" + n++;
+      s.id = id; used.add(id); doc.strands.push(s);
+    });
+    const msgs = [take.length + " strand" + (take.length === 1 ? "" : "s") + " added from " + L.title];
+    if(L.bands && same(doc.bands, blank().bands)){ doc.bands = L.bands.slice(); if(L.band0) doc.band0 = L.band0; msgs.push("band labels set to the library’s levels"); }
+    if(!doc.theme && L.theme) doc.theme = L.theme;
+    libChosen = new Set();
+    closePicker(); tab = "strands"; render();
+    toast(msgs.join("; ") + ". Now add the questions and tag each one to a strand and band.");
+    return true;
+  }
+  return true;
+}
+function restoreLibrary(i){
+  const s = doc.strands[i], L = libOf(s), e = libEntry(s);
+  if(!e) return;
+  const f = libToStrand(L, e);
+  ["name","code","start"].forEach(k => s[k] = f[k]);
+  f.bands.forEach((b, j) => { s.bands[j] = {q: (s.bands[j] || {}).q || "", d: b.d}; s.can[j] = f.can[j]; s.next[j] = f.next[j]; });
+  s.library.version = f.library.version;
+  delete s.focus;
+}
+
 /* ============================ RENDER ============================ */
 function shell(){
   app.innerHTML = `
@@ -601,6 +741,7 @@ function strandCard(s, i){
   </span>
 </div>
 <div class="card-body">
+  ${libLineHTML(s, i)}
   ${field("What students do — the row heading", `strands.${i}.name`, s.name, {area: true, rows: 2, text: true, placeholder: "e.g. Explains day, night and the seasons from Earth’s rotation and tilt"})}
   <div class="grid3">
     <div class="field"><span>Curriculum</span>
@@ -614,7 +755,7 @@ function strandCard(s, i){
     h += `<div class="bcur">` + known.map(k => `<div class="bcd"><span class="ckcode cur">${esc(k.code)}</span> ${esc(k.text)} <span class="hint">${esc(k.subject)} · Level ${esc(k.level)} · ${esc(k.substrand || k.strand)}</span>
       <button class="chipbtn" data-act="snip" data-t="${esc(k.text)}">use text</button></div>`).join("");
     const cs = codeSkills(known), focus = Array.isArray(s.focus) ? s.focus : [];
-    if(cs.length > 1){
+    if(cs.length > 1 && !s.library){
       h += `<div class="bfocus"><span class="bfocus-h">${cs.length} skills in ${esc(known.map(x => x.code).join(", "))} — which does this strand assess?</span>`
         + cs.map(t => `<button class="chipbtn" data-act="focus" data-i="${i}" data-t="${esc(t)}" aria-pressed="${focus.includes(t)}">${esc(cap(t))}</button>`).join("")
         + `<span class="hint">${focus.length ? "The standards below are ranked against the chosen skill" + (focus.length === 1 ? "" : "s") + "." : "None chosen: ranked against the whole description."}</span>`
@@ -622,6 +763,8 @@ function strandCard(s, i){
     }
     const k = Object.assign({}, known[0], {ref: strandRef(s, known)}), cols = ladder(k), picks = (defaultsFor(s) || {}).picks || {};
     const name = {towards: "Towards", at: "At", above: "Above"};
+    /* a library strand is already written: the standards are reference only */
+    if(s.library) h += `<details class="blib-std"><summary>Achievement standards (Towards / At / Above) — for reference</summary>`;
     h += `<div class="bladder"><div class="bladder-h"><b>Achievement standards</b>
         <span class="iobar flush"><button class="btn ghost small" data-act="defaults" data-i="${i}" title="Drafts from the Towards / At / Above sentences; boxes with text are left alone">Fill empty boxes with defaults</button>
         <button class="chipbtn" data-act="std-whole" aria-pressed="${stdWhole}">${stdWhole ? "Showing whole standards — show just " + esc(k.substrand) : "Showing " + esc(k.substrand) + " — show whole standards"}</button></span></div>
@@ -636,6 +779,7 @@ function strandCard(s, i){
           + `</div>`;
       }).join("") + `</div>
       <p class="hint">VCAA writes one achievement standard per level, so <b>Towards</b> and <b>Above</b> are the standards for the levels either side of ${esc(k.code)}’s. Each sentence is broken into its separate skills, because a band can only be awarded for what its questions show. Click a skill to add it to that band’s descriptor — or to the box you’re writing in, if it’s on this strand — then make it specific to the task.</p></div>`;
+    if(s.library) h += `</details>`;
     h += `</div>`;
   } else if(codes.length && VC){
     h += `<p class="hint">${esc(codes.join(", "))} isn’t in the curriculum data here (Science 7–10, Mathematics 7–10A). It will still be shown on the rubric.</p>`;
@@ -660,10 +804,21 @@ function strandCard(s, i){
 </div></div>`;
   return h;
 }
+/* where a library strand came from, and whether it still matches */
+function libLineHTML(s, i){
+  if(!s.library) return "";
+  const L = libOf(s), e = libEntry(s);
+  if(!e) return `<div class="blib-from">From the strand library “${esc(s.library.set)}”, which isn’t loaded on this page.</div>`;
+  return libEdited(s)
+    ? `<div class="blib-from edited">From the <b>${esc(L.title)}</b> library · ${esc(e.group || "")} — <b>edited for this ${esc(doc.noun.task || "task")}</b>, so its results won’t line up with other rubrics that use it. <button class="btn ghost small" data-act="lib-restore" data-i="${i}">Restore library wording</button></div>`
+    : `<div class="blib-from">From the <b>${esc(L.title)}</b> library · ${esc(e.group || "")} — unchanged, so results line up with other rubrics that use it.</div>`;
+}
 function renderStrands(){
-  return `<div class="note">A strand is one row of the rubric. Each band needs a descriptor, the phrases the marker writes comments with, and at least one question behind it (tag questions on the next tab). ${VC ? "Start a strand from a Victorian Curriculum content description with <b>Add from the curriculum</b>." : ""}</div>`
+  const libs = LIBS.length ? LIBS.map(L => L.title).join(", ") : "";
+  return `<div class="note">A strand is one row of the rubric. Each band needs a descriptor, the phrases the marker writes comments with, and at least one question behind it (tag questions on the next tab). ${libs ? "Start with <b>Choose from a strand library</b> (" + esc(libs) + "): reviewed strands, worded the same in every rubric, so results compare across tasks. " : ""}${VC ? "To write your own, start a strand from a Victorian Curriculum content description with <b>Add from the curriculum</b>." : ""}</div>`
+    + (libs ? `<div class="iobar"><button class="btn" data-act="library">Choose from a strand library…</button></div>` : "")
     + doc.strands.map(strandCard).join("")
-    + `<div class="iobar"><button class="btn" data-act="s-add">Add a strand</button>${VC ? '<button class="btn ghost" data-act="pick" data-i="new">Add from the curriculum…</button>' : ""}</div>`;
+    + `<div class="iobar">${libs ? '<button class="btn ghost" data-act="library">Choose from a strand library…</button>' : ""}<button class="btn${libs ? " ghost" : ""}" data-act="s-add">Add a strand</button>${VC ? '<button class="btn ghost" data-act="pick" data-i="new">Add from the curriculum…</button>' : ""}</div>`;
 }
 
 function coverageHTML(){
@@ -1024,6 +1179,11 @@ const ACT = {
     toast(n ? n + " empty box" + (n === 1 ? "" : "es") + " filled from the curriculum — each needs editing to fit the task." + (fillDefaults.gaps && fillDefaults.gaps.length ? " Left for you: " + fillDefaults.gaps.join(", ") + "." : "") : "Nothing to fill — every box already has text");
   },
   "bank"(){ openBank(); },
+  "library"(){ openLibrary(); },
+  "lib-restore"(i){
+    if(!confirm("Put strand " + (i + 1) + "’s heading, descriptors and comment phrases back to the library wording? Your edits to them are lost.")) return;
+    restoreLibrary(i); render(); toast("Strand " + (i + 1) + " matches the library again");
+  },
   "new"(){ if(!confirm("Start a new, empty rubric? Download this one first if you want to keep it.")) return;
     doc = blank(); baseline = null; store.del(BASELINE); notice = ""; tab = "task"; render(); toast("New rubric"); },
   "open"(){ $("#bFile").click(); },
@@ -1117,6 +1277,7 @@ function list(){
 }
 function onPick(e){
   if(onBank(e)) return;
+  if(onLib(e)) return;
   const b = e.target.closest("[data-pick]"), p = document.getElementById("bPick");
   if(!b){ if(e.target === p) closePicker(); return; }
   const what = b.dataset.pick;
@@ -1197,7 +1358,8 @@ function wire(){
 window.rubricBuilder = {splitSkills, defaultsFor: i => defaultsFor(doc.strands[i]),
   get doc(){ return doc; }, set doc(d){ doc = tidy(d); render(); },
   exportRubric, check, parseBooklet, autoEvidence: (sid, b) => autoEvidence(doc, sid, b), render, act: (n, i) => ACT[n](i),
-  showTab: t => { tab = t; render(); }, adopt, impact, classInUse, get baseline(){ return baseline; }
+  showTab: t => { tab = t; render(); }, adopt, impact, classInUse, get baseline(){ return baseline; },
+  libraries: LIBS, libEdited: i => libEdited(doc.strands[i])
 };
 
 /* ============================ BOOT ============================ */
@@ -1222,7 +1384,8 @@ if(!doc && draft){
 }
 if(!doc){
   doc = blank();
-  notice = "Build a rubric step by step, or start from one that already exists: "
+  notice = (LIBS.length ? "Start from shared curriculum strands: <button class=\"btn small\" data-act=\"library\">Choose from a strand library…</button> Or build a rubric step by step, or start from one that already exists: "
+    : "Build a rubric step by step, or start from one that already exists: ")
     + "<button class=\"btn ghost small\" data-act=\"open\">Open a rubric file…</button>"
     + EXAMPLES.map((x, i) => " <button class=\"btn ghost small\" data-act=\"example\" data-i=\"" + i + "\">" + esc(x.label) + "</button>").join("")
     + (STARTER ? " or download the <a href=\"" + esc(STARTER) + "\" download>starter rubric</a> and open it." : "");

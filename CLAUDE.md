@@ -1607,7 +1607,10 @@ right that are easy to lose:
   — and *One strand per skill* splits it into a strand each. The Check tab
   flags a descriptor naming more skills than it has questions behind it.
   `VERBS` in rubric-builder.js is the list the splitter knows; a skill that
-  fails to split usually means a missing verb.
+  fails to split usually means a missing verb. A descriptor's own
+  third-person verb pair ("Adds and subtracts integers", "Multiplies and
+  divides …") is one skill: a lone `-s`/`-ies` verb before "and" is not taken
+  as an object (fixed 14 Dec 2026 — the Check tab used to flag these).
 - **Default statements.** *Fill empty boxes with defaults* on a linked
   strand (and automatically for a strand started from the picker) drafts the
   heading, every band descriptor, both comment phrases and the band 0 first
@@ -1630,6 +1633,32 @@ right that are easy to lose:
   box last written in. Exported and imported as a
   `rubric-statement-bank/1` file to share with colleagues; importing skips
   duplicates. It is per browser, not part of any rubric.
+- **Strand libraries — the default way to start a rubric** (Kodie's call,
+  14 Dec 2026). A library is a shared, reviewed set of strands for one
+  subject and level, in `assets/js/strands/<id>.js`, each pushing one
+  `strand-library/1` object onto `window.STRAND_LIBRARIES`; the builder page
+  loads each with a script tag. *Choose from a strand library…* (Strands tab,
+  and the new-rubric notice) lists them by curriculum strand with tick boxes;
+  ticked strands become ordinary rubric strands carrying
+  `library: {set, strand, version}`, the empty starting strand is replaced,
+  and default band labels become the library's. Live: **Year 8 Mathematics**
+  (`vc2-maths-8.js`, 33 strands). Rules for every library strand, all checked
+  by `test-rubric-builder.js`: one strand per skill family (a bundled content
+  description is split — VC2M8A01, A02 and N04 are); each band is **one**
+  skill as the builder's `splitSkills()` reads it; bands run **Level 7, 8, 8,
+  9** (band 1 the skill it builds on, band 3 the harder Level 8 case, band 4
+  the Level 9 skill it leads to) and say so in `level`; a band entry keeps
+  `{level, d, can, next}` together; only `{their}` as a placeholder.
+  **Library ids never change** — a strand keeps its id in every rubric, which
+  is what lets results compare across tasks; reword freely and bump
+  `version`, but a different skill is a new id. A strand whose wording no
+  longer matches its library entry says so on its card ("edited for this
+  task") with *Restore library wording*; a lowered top band or an evidence
+  label is not an edit. Library strands hide the split-by-skill chips and fold
+  the Towards / At / Above panel into a closed "for reference" section. The
+  per-strand curriculum picker and defaults stay for anything a library
+  doesn't cover. Next libraries: Year 7 Science (from the Space, Forces and
+  Ecosystems rubrics), then the other Maths levels.
 - **Sentence tagging.** Each standard is stored a sentence at a time with its
   strand and sub-strand. Mathematics' chart already splits the standard by
   strand. Science's doesn't, so `tag_standard()` places each paragraph by the

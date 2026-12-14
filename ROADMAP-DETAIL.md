@@ -101,6 +101,32 @@ with the unit's 2027 decks where those decks are still to be written.
 - [ ] A Year 7 page listing every interactive once there are three or
       more (not before — no placeholder pages).
 
+### Landed — strand libraries in the rubric builder: Year 8 Mathematics (14 Dec 2026)
+
+Kodie's call: rubrics start from a shared, reviewed set of curriculum strands
+that teachers tick, rather than each teacher drafting strands per assessment.
+`assets/js/strands/vc2-maths-8.js` holds 33 Level 8 strands (Number 7,
+Algebra 8, Measurement 7, Space 4, Statistics 4, Probability 3), one per
+skill family — VC2M8A01 splits into expanding and factorising, VC2M8A02 into
+graphing, equations and inequalities, VC2M8N04 into integers and rationals.
+Every band is one skill, banded Level 7 → 8 → 8 → 9, with its descriptor and
+both comment phrases written by hand (not the curriculum defaults). In
+`tools/rubric-builder.html`: *Choose from a strand library…* on the Strands
+tab and the new-rubric notice; ticked strands keep the library id and a
+`library` link; band labels become "Towards the level (Level 7)" … "Above the
+level (Level 9)" when still the defaults; a card says whether its wording
+still matches the library, with *Restore library wording*. Also fixed: the
+skill splitter read "Adds and subtracts integers" (any third-person verb
+pair) as two skills, so the Check tab flagged hand-written descriptors in
+existing rubrics too. Tests: builder 153 (27 new: every library strand's
+rules, the panel end to end, edit/restore, round trip), marker 80, Space 65;
+panel and cards checked rendered in Chromium; links clean.
+
+Not yet: Year 7 Science library (lift the Space, Forces and Ecosystems
+strands), other Mathematics levels, and the Analysis tab comparing a
+student's band on the same library strand across tasks (the ids make it
+possible; nothing reads them yet).
+
 ### Landed — one-sheet revision worksheets for every Year 7 Science lesson (11 Dec 2026)
 
 75 revision worksheets, one per lesson across all seven units, each **one A4
@@ -2650,6 +2676,14 @@ starting a new one.
       copyright terms** before offering it beyond this school. Could also
       read a booklet PDF's `QN.M (n marks)` lines to prefill questions. **L**
       *(done 2026-11-01 — see "Landed — rubric builder")*
+- [ ] **Strand libraries for the rubric builder — Year 8 Mathematics first.**
+      Kodie's call (14 Dec 2026): rubrics start from a shared, reviewed set
+      of curriculum strands that teachers tick, instead of each teacher
+      drafting strands per assessment. One strand per discrete skill, bands
+      as a progression (band 1 Level 7, bands 2–3 Level 8, band 4 Level 9),
+      stable ids so results compare across tasks. Then Year 7 Science from
+      the Space / Forces / Ecosystems rubrics, and the other levels. **M**
+      *(Year 8 Mathematics done 2026-12-14 — see "Landed — strand libraries"; Year 7 Science and other levels still to do)*
 - [ ] **More of the curriculum in the builder.** `vc2-curriculum.js` has
       Science 7–10 and Mathematics 7–10A — the areas taught here. Another
       area or F–6 is a download into `tools/vcaa/` and a re-run of

@@ -16,6 +16,9 @@
       snippets, and puts VCAA's CC BY-NC line on the exported rubric.
    7. The real curriculum data, when present: unique well-formed codes,
       every level has an achievement standard.
+   8. Strand libraries: every library strand meets the library rules (real
+      code, four one-skill bands at Levels 7/8/8/9), and ticking strands in
+      the panel builds a valid rubric that remembers where they came from.
 
    Needs jsdom (outside the repo root — see CLAUDE.md "Rubric marker"). */
 
@@ -529,6 +532,92 @@ const click = (w, el) => el.dispatchEvent(new w.MouseEvent('click', { bubbles: t
     type(w, $('[data-f="id"]'), 'space-cat5-2027');
     const idx = B.impact().items.find(x => x.kind === 'id');
     ok(idx && idx.level === 'warn' && /7C’s marks stay saved under the old id/.test(idx.text), 'changing the id warns that 7C’s marks stay with the old id');
+  }
+
+  console.log('\n=== strand libraries (Year 8 Mathematics) ===');
+  {
+    const { w, B, $, $$, errs } = await open();
+    w.confirm = () => true;
+    const L = (B.libraries || []).find(x => x.id === 'vc2-maths-8');
+    ok(errs.length === 0 && L, 'the builder loads the Year 8 Mathematics strand library');
+    /* the library itself: every strand meets the rules in its header */
+    const codes = new Set(); w.VC2.subjects.forEach(s => s.levels.forEach(l => l.strands.forEach(st => st.substrands.forEach(ss => (ss.cds || []).forEach(c => codes.add(c.code))))));
+    const probs = [], ids = new Set();
+    L.strands.forEach(e => {
+      if (!/^[A-Za-z0-9_-]{1,40}$/.test(e.id) || ids.has(e.id)) probs.push(e.id + ': id'); ids.add(e.id);
+      if (!codes.has(e.code)) probs.push(e.id + ': code ' + e.code + ' is not in the curriculum data');
+      if (!L.groups.includes(e.group)) probs.push(e.id + ': group');
+      if (!e.name || !e.start) probs.push(e.id + ': name/start');
+      if (e.bands.length !== 4) probs.push(e.id + ': needs 4 bands');
+      e.bands.forEach((b, j) => {
+        if (!b.d || !b.can || !b.next || !b.level) probs.push(e.id + ' band ' + (j + 1) + ': empty field');
+        const k = B.splitSkills(b.d); if (k.length !== 1) probs.push(e.id + ' band ' + (j + 1) + ': ' + k.length + ' skills');
+        if (/^[A-Z]|\.$/.test(b.can) || /^[A-Z]|\.$/.test(b.next)) probs.push(e.id + ' band ' + (j + 1) + ': comment phrase case/full stop');
+        if (/\{(?!their\})/.test(b.d + b.can + b.next)) probs.push(e.id + ' band ' + (j + 1) + ': unknown placeholder');
+      });
+      if (e.bands.map(b => b.level).join() !== '7,8,8,9') probs.push(e.id + ': levels should run 7, 8, 8, 9');
+    });
+    ok(probs.length === 0, L.strands.length + ' library strands: unique ids, real codes, four one-skill bands at Levels 7, 8, 8, 9' + (probs.length ? ' — ' + probs.slice(0, 4).join('; ') : ''));
+    ok(L.groups.every(g => L.strands.some(e => e.group === g)), 'every curriculum strand (' + L.groups.join(', ') + ') has library strands');
+    /* the splitter reads third-person descriptors as one skill */
+    ok(B.splitSkills('Adds and subtracts integers.').length === 1 && B.splitSkills('Multiplies and divides integers, applying the sign rules.').length === 1
+       && B.splitSkills('Writes and solves an inequality to model a practical situation.').length === 1, 'splitter: "Adds and subtracts …", "Multiplies and divides …" are one skill');
+    ok(B.splitSkills('Identifies similar triangles and finds a missing side.').length === 2, 'splitter: still splits two skills ("identifies … and finds …")');
+
+    ok(/Choose from a strand library/.test($('#bNotice').textContent), 'a new rubric offers to start from a strand library');
+    click(w, $('[data-tab="strands"]'));
+    click(w, $('[data-act="library"]'));
+    ok(!$('#bPick').hidden && $$('[data-lib-strand]').length === L.strands.length, 'the library panel lists all ' + L.strands.length + ' strands');
+    const tick = id => click(w, $('#lb-' + id));
+    ['m8-a02-equations', 'm8-a02-inequalities', 'm8-n05-percentages'].forEach(tick);
+    ok($('#lbAdd').textContent === 'Add 3 strands', 'ticking three strands offers "Add 3 strands"');
+    type(w, $('#lbQ'), 'pythagoras');
+    ok($$('[data-lib-strand]').length === 1 && $('#lb-m8-a02-equations') === null, 'search narrows the list');
+    type(w, $('#lbQ'), '');
+    ok($('#lb-m8-a02-equations').checked, 'ticks survive a search');
+    click(w, $('[data-lib="add"]'));
+    const d = B.doc;
+    ok($('#bPick').hidden && d.strands.length === 3, 'adding closes the panel and replaces the empty starting strand: 3 strands');
+    ok(d.strands.map(s => s.id).join() === 'm8-n05-percentages,m8-a02-equations,m8-a02-inequalities', 'strands keep the library ids, in curriculum order');
+    ok(d.strands.every(s => s.library && s.library.set === 'vc2-maths-8' && s.library.version === L.version), 'each strand records its library and version');
+    ok(same(d.bands, L.bands) && d.theme === 'maths', 'band labels set to the library’s levels, theme to maths');
+    ok($$('.blib-from').length === 3 && $$('.blib-from.edited').length === 0 && /unchanged/.test($('.blib-from').textContent), 'each card says it is from the library, unchanged');
+    ok(!$('.bfocus'), 'library strands are not offered for splitting by skill');
+    click(w, $('[data-act="library"]'));
+    ok($('#lb-m8-a02-equations').disabled && $('#lb-m8-a02-equations').checked && $('#lbAdd').textContent === 'Tick the strands to add', 'reopened, strands already in the rubric are ticked and locked');
+    click(w, $('[data-lib="add"]'));
+    ok(B.doc.strands.length === 3, 'adding nothing adds nothing');
+    click(w, $('[data-lib="close"]'));
+
+    /* questions, then the marker's own check */
+    B.doc = Object.assign(B.doc, { title: 'Equations and percentages test', criteria: [
+      { q: 'Q1', sub: '', part: 'A', max: 2, strand: 'm8-a02-equations', band: 1, _new: true },
+      { q: 'Q2', sub: '', part: 'A', max: 2, strand: 'm8-a02-equations', band: 3, _new: true },
+      { q: 'Q3', sub: '', part: 'A', max: 1, strand: 'm8-a02-inequalities', band: 2, _new: true },
+      { q: 'Q4', sub: '', part: 'A', max: 3, strand: 'm8-n05-percentages', band: 4, _new: true }] });
+    const r = B.check();
+    ok(r.errors.length === 0, 'tagged, the rubric is ready for the marker (' + (r.errors[0] || 'no errors') + ')');
+    ok(!r.warnings.some(x => /default wording|separate skills/.test(x)), 'no "default wording" or "several skills" warnings for library strands');
+
+    /* editing makes it the rubric's own copy; restore puts the library back */
+    click(w, $('[data-tab="strands"]'));
+    type(w, $('[data-f="strands.0.bands.1.d"]'), 'Increases a price by a percentage.');
+    ok(B.libEdited(0) === true && B.libEdited(1) === false, 'editing a descriptor marks that strand (only) as edited');
+    click(w, $('[data-tab="strands"]'));
+    ok($$('.blib-from.edited').length === 1 && /Restore library wording/.test($('.blib-from.edited').textContent), 'its card says so and offers to restore');
+    type(w, $('[data-f="strands.0.bands.0.q"]'), 'Q1 (warm-up)');
+    click(w, $('[data-act="lib-restore"]'));
+    ok(B.libEdited(0) === false && B.doc.strands[0].bands[1].d === L.strands.find(e => e.id === 'm8-n05-percentages').bands[1].d, 'restore puts the library wording back');
+    ok(B.doc.strands[0].bands[0].q === 'Q1 (warm-up)', '…and keeps this task’s evidence label');
+    choose(w, $('[data-f="strands.2.maxBand"]'), '3');
+    ok(B.libEdited(2) === false, 'lowering a strand’s top band is not a change of wording');
+    choose(w, $('[data-f="strands.2.maxBand"]'), '4');
+
+    /* round trip */
+    const out = B.exportRubric();
+    ok(out.strands.every(s => s.library && s.library.strand === s.id) && /VCAA/.test(out.attribution || ''), 'the exported rubric keeps the library links and VCAA’s attribution');
+    B.adopt(out);
+    ok(same(B.exportRubric(), out) && B.libEdited(0) === false, 'and opens again unchanged, still matching the library');
   }
 
   console.log('\n' + (fail ? fail + ' CHECK(S) FAILED' : 'ALL CHECKS PASSED'));
