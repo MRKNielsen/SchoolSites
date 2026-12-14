@@ -11,10 +11,10 @@ its own **per-year folder** named `yearNN-subject`:
 ```
 /
 ├── index.html                    ← landing page (grouped by year 7–12)
-├── assets/css/site.css           ← shared styles — edit colours/fonts here once
+├── assets/css/                   ← shared design system (colours live in tokens.css)
 ├── year7-mathematics/
-│   ├── index.html                ← subject page (list of resources)
-│   └── number-sense-games.html   ← a resource (placeholder — replace this)
+│   ├── index.html                ← subject page (course page)
+│   └── <unit>/                   ← one folder per unit: decks, worksheets, booklet
 ├── year7-science/
 ├── year8-mathematics/
 ├── year9-mathematics/
@@ -33,24 +33,23 @@ its own **per-year folder** named `yearNN-subject`:
 └── .nojekyll
 ```
 
-## Replacing a placeholder, one at a time
+## Adding materials
 
-1. **Single HTML tool** — overwrite the placeholder file in the subject folder
-   (e.g. `year12-specialist/slope-fields.html`).
-2. **Multi-file resource** — make a sub-folder with an `index.html` inside the
-   subject folder (e.g. `year7-science/electricity/index.html`). Note: a page one
-   level deeper needs `../../assets/...` for the stylesheet.
-3. **PDF** — put it in `pdfs/`, then link to `../pdfs/yourfile.pdf` from the
-   subject page and set the `kind` label to "PDF".
+Every page uses the shared design system in `assets/css/` (tokens, decks,
+worksheets, course and hub pages). How to build each page type is in
+**`CLAUDE.md`**; the working rules and per-session checklist are in
+**`ROADMAP.md`**. Read both before adding anything.
 
-Then edit the subject `index.html` so the link text and filename match.
+- **A new subject** (no folder yet): use the prompt in
+  **[`NEW-SUBJECT-PROMPT.md`](NEW-SUBJECT-PROMPT.md)**. It walks a Claude
+  session through surveying your materials, setting up the subject folder,
+  theme and home-page card, and porting one unit as a trial before the rest.
+- **An existing subject:** open `ROADMAP-DETAIL.md` to see where that
+  subject is up to, and claim the item you're picking up.
 
-## Adding a new subject to a year
-
-1. Make the folder: `yearNN-subject/`
-2. Copy an existing subject's `index.html` into it and edit the titles/labels.
-3. Add a matching `<a class="card">` inside that year's `<section class="year-block">`
-   on the root `index.html`.
+After adding, renaming or moving a page, run the checklist in `ROADMAP.md`
+(`node tools/build-sitemap.js`, `add-sitenav.js`, `add-favicon.js`,
+`check-links.js`).
 
 ## Relative paths
 

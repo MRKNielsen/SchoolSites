@@ -54,10 +54,10 @@ VOCAB = {
     'condense': r'To change from a gas back into a liquid by cooling.',
     'boiling-point': r'The temperature at which a liquid boils: 100\,\textdegree C for pure water.',
     'boiling-chip': r'A small, rough chip added to a liquid so that it boils smoothly.',
-    'property': r'A feature of a substance, such as its size, whether it is magnetic, or whether it dissolves.',
-    'sieving': r'Separating pieces by size, using a mesh that small pieces fall through.',
-    'magnetic-separation': r'Using a magnet to pull iron or steel out of a mixture.',
-    'flow-chart': r'A diagram of boxes and arrows that shows steps in order.',
+    'mass': r'The amount of matter in an object, measured in grams (g) or kilograms (kg).',
+    'electronic-balance': r'An instrument that measures mass; ours read to the nearest 0.1\,g.',
+    'mass-by-difference': r'Finding the mass of a substance by weighing its container with and without it, then subtracting.',
+    'conservation-of-mass': r'Mass is not made or destroyed when substances are mixed or separated.',
 }
 
 ROWS = [(r'\label{voc:%s}' % k, [v]) for k, v in VOCAB.items()]
@@ -84,8 +84,8 @@ ROWS += [
     (r'& Caster sugar & & & & \\', [r'own time', r'own time', r'own time', r'mean of the three']),
 
     # ── Experiment 3 ──────────────────────────────────────────────────────────
-    (r'& Fast (Bunsen) & & & \\', [r'own time (a few minutes)', r'e.g.\ small, many tiny crystals', r'e.g.\ white crust of tiny cubes']),
-    (r'& Slow (windowsill) & & & \\', [r'until next lesson', r'e.g.\ larger, easy to see one by one', r'e.g.\ clear cubes, some joined']),
+    (r'& Fast (highest setting) & & & \\', [r'own time', r'e.g.\ small, many tiny crystals', r'e.g.\ white crust of tiny cubes']),
+    (r'& Slow (setting 3) & & & \\', [r'own time (longer than fast)', r'e.g.\ larger, easy to see one by one', r'e.g.\ clear cubes, some joined']),
 
     # ── Experiment 4 ──────────────────────────────────────────────────────────
     (r'& Independent & \\', [r'e.g.\ (for surface area) the surface area of the container: Petri dish, beaker, test tube']),
@@ -112,10 +112,10 @@ ROWS += [
     (r'& Day 14 & & \\', [r'own measurement', r'e.g.\ large blue crystal; small crystals on the glass']),
 
     # ── Experiment 7 ──────────────────────────────────────────────────────────
-    (r'& Dependent (two) & \\', [r'Time to filter (s); clearness of the filtrate (1 to 5)']),
-    (r'& Filter paper & & & & \\', [r'own time', r'own volume', r'own rating', r'own observation']),
-    (r'& Coffee filter & & & & \\', [r'own time', r'own volume', r'own rating', r'own observation']),
-    (r'& Cotton cloth & & & & \\', [r'own time', r'own volume', r'own rating', r'own observation']),
+    (r'& Chalk and water & & \\', [r'e.g.\ white chalk, because chalk does not dissolve', r'e.g.\ clear water, because the chalk stays behind']),
+    (r'& Copper sulfate solution & & \\', [r'e.g.\ nothing, or a faint blue stain', r'e.g.\ the same blue solution, because the copper sulfate is dissolved']),
+    (r'& Chalk and water & & & \\', [r'e.g.\ white and cloudy', r'own; e.g.\ clear and colourless', r'own; e.g.\ a white layer of chalk']),
+    (r'& Copper sulfate solution & & & \\', [r'e.g.\ clear and blue', r'own; e.g.\ clear and blue, the same as before', r'own; e.g.\ no solid, but the paper is stained blue']),
 
     # ── Experiment 8 ──────────────────────────────────────────────────────────
     (r'& Conical flask & \\', [r'Holds the solution while it is heated']),
@@ -128,25 +128,26 @@ ROWS += [
     (r'& Distillate in the test tube & \\', [r'e.g.\ clear, colourless liquid']),
     (r'& Liquid left in the flask & \\', [r'e.g.\ a darker blue liquid']),
     (r'& Watch glass: drop of distillate (next lesson) & \\', [r'e.g.\ nothing left when the drop has gone']),
-    (r'& Watch glass: drop of original solution & \\', [r'e.g.\ a ring of salt and blue colouring left']),
+    (r'& Watch glass: drop of original solution & \\', [r'e.g.\ a ring of blue copper sulfate crystals left']),
 
     # ── Experiment 9 ──────────────────────────────────────────────────────────
-    (r'& Iron filings & & & \\', [r'Magnetic', r'Magnetic separation', r'Magnet in a plastic bag']),
-    (r'& Sand & & & \\', [r'Insoluble in water', r'Dissolve the salt, then filter', r'Beaker, rod, funnel, filter paper']),
-    (r'& Salt & & & \\', [r'Soluble in water', r'Evaporate the filtrate', r'Evaporating basin']),
-    (r'& Green colouring & & & \\', [r'Soluble in water', r'Goes with the salt (see Task 9.9)', r'---']),
-    (r'  & 2 & \\ \hline', [r'The iron filings were pulled out with a magnet in a plastic bag.']),
-    (r'  & 3 & \\ \hline', [r'Water was added to the sand and salt, and the mixture was stirred until the salt dissolved.']),
-    (r'  & 4 & \\ \hline', [r'The mixture was filtered, and the sand was collected as the residue.']),
-    (r'  & 5 & \\ \hline', [r'The filtrate was poured into an evaporating basin.']),
-    (r'  & 6 & \\ \hline', [r'The filtrate was heated gently, and the Bunsen was turned off when crystals appeared.']),
-    (r'  & 7 & \\ \hline', [r'The salt was left to cool and dry, and each substance was rated for purity.']),
-    (r'& Split peas & & \\', [r'own', r'e.g.\ still stained green; a little sand stuck to them']),
-    (r'& Iron filings & & \\', [r'own', r'e.g.\ almost pure: only they are magnetic']),
-    (r'& Sand & & \\', [r'own', r'e.g.\ a little salt still on the sand']),
-    (r'& Salt & & \\', [r'own', r'e.g.\ green colouring, and some sand if the paper tore']),
+    (r'& A & Empty measuring cylinder & \\', [r'own']),
+    (r'& B & Measuring cylinder with the Great Green Mix Up & \\', [r'own']),
+    (r'& C & Empty conical flask & \\', [r'own']),
+    (r'& D & Conical flask after filtration & \\', [r'own']),
+    (r'& E & Conical flask after distillation & \\', [r'own']),
+    (r'& F & Measuring cylinder after distillation & \\', [r'own']),
+    (r'& Residue in the filter paper & \\', [r'own; e.g.\ a damp solid, stained by the colouring']),
+    (r'& Filtrate in the conical flask & \\', [r'own; e.g.\ clearer than the mixture, but still coloured']),
+    (r'& Inside the flask while it was heated & \\', [r'e.g.\ bubbles, and steam rising into the tubing']),
+    (r'& Left in the conical flask after distillation & \\', [r'own; e.g.\ a little dark, coloured liquid or a coloured solid']),
+    (r'& Liquid collected in the boiling tube & \\', [r'e.g.\ clear and colourless']),
+    (r'& Great Green Mix Up & B $-$ A & \\', [r'own']),
+    (r'& Filtrate & D $-$ C & \\', [r'own']),
+    (r'& Residue (left in the filter paper) & mixture $-$ filtrate & \\', [r'own']),
+    (r'& Solids left after distillation & E $-$ C & \\', [r'own']),
+    (r'& Water collected & F $-$ A & \\', [r'own']),
 ]
-
 BLANK_ROWS = [
     # Experiment 2: sources of error
     (r'Deciding when the last sugar has gone', 1, None, [
@@ -155,24 +156,14 @@ BLANK_ROWS = [
     ]),
     # Experiment 4: Table 4.1 (the class's own containers)
     (r'\scaf{Petri dish} & \scaf{62.4}', 1, None, [
-        [r'e.g.\ beaker', r'own', r'own', r'own', r'own', r'start $-$ last'],
-        [r'e.g.\ test tube', r'own', r'own', r'own', r'own', r'start $-$ last'],
-        [r'own container', r'own', r'own', r'own', r'own', r'start $-$ last'],
+        [r'e.g.\ beaker', r'own', r'own', r'start $-$ end'],
+        [r'e.g.\ test tube', r'own', r'own', r'start $-$ end'],
+        [r'own container', r'own', r'own', r'start $-$ end'],
     ]),
     # Experiment 4: sources of error
     (r'Water spilled when moving the container', 1, None, [
         [r'Weighing on different balances', r'Use the same balance every time, and check it reads 0.0\,g empty'],
         [r'Containers in different places get more sun or draught', r'Keep them side by side, unless place is your factor'],
-    ]),
-    # Experiment 7: sources of error
-    (r'The mud settled, so later pours were less muddy', 1, None, [
-        [r'Different people judged the clearness', r'One person rates every filtrate, against the same white card'],
-        [r'Mixture ran down the outside of the paper', r'Keep the paper below the rim and pour down a rod'],
-    ]),
-    # Experiment 9: risk assessment
-    (r'Iron filings get in eyes', 1, None, [
-        [r'Hot salt spits from the basin', r'Turn the Bunsen off when crystals appear', r'Cool the skin under running water; tell the teacher'],
-        [r'Spilled peas or sand on the floor', r'Work over a tray', r'Sweep up straight away so nobody slips'],
     ]),
 ]
 
@@ -195,9 +186,6 @@ SEQ = [
         ctrl(r'e.g.\ volume of water (the same in every container)'),
         ctrl(r'e.g.\ place: all containers side by side'),
         ctrl(r'e.g.\ the same balance, and the same days for weighing'),
-        # Experiment 7
-        ctrl(r'Volume of muddy water (50\,mL), stirred the same before each pour'),
-        ctrl(r'The same funnel; the same rule for stopping the stopwatch'),
     ]),
 ]
 
@@ -250,12 +238,12 @@ BOXES = [
      r'Answers will vary. e.g.\ PC8: I will start the stopwatch at the same moment as I tip in the solid, every time.'),
 
     # ── Experiment 3: Fast and Slow Evaporation ───────────────────────────────
-    (r'A student drew the set-up in pen, shaded the flame',
-     r'Draw in pencil, with a ruler, so mistakes can be fixed.\newline Draw outlines only: no shading.\newline Put the labels to the side, each joined to its part by a straight line that does not cross another.'),
+    (r'A student drew the set-up in pen, drew the hot plate as a 3D box',
+     r'Draw in pencil, with a ruler, so mistakes can be fixed.\newline Draw a 2D side view, in outline only.\newline Put the labels to the side, each joined to its part by a straight line that does not cross another.'),
     (r'\task Predict which method will make the larger crystals.',
      r'e.g.\ Slow evaporation will make the larger crystals, because the particles have more time to join the crystals in a regular pattern.'),
     (r'\task Was your prediction correct? Use your observations to answer.',
-     r'Answers will vary. e.g.\ Yes: I predicted slow evaporation would make larger crystals. The crystals on the watch glass were larger and could be seen one by one; the fast crystals were small and formed a crust.'),
+     r'Answers will vary. e.g.\ Yes: I predicted slow evaporation would make larger crystals. The crystals from setting 3 were larger and could be seen one by one; the fast crystals were small and formed a crust.'),
     (r'\task Complete the sentence:',
      r'\dots smaller the crystals. In fast evaporation many tiny crystals start at once, with no time for particles to line up. In slow evaporation a few crystals start, and the particles have time to join them in a regular pattern, so they grow large.'),
     (r'\task The salt crystals were white, but there was no sign of water',
@@ -264,8 +252,8 @@ BOXES = [
      r'Water evaporates from the surface. A wide, shallow pond has a large surface for the volume of water, and the Sun warms it through, so the water evaporates much faster.'),
     (r'\task Write one question about crystals that you could test',
      r'e.g.\ Does the temperature of the room affect the size of the salt crystals that form?'),
-    (r'\exttask A student says, ``The crystals were bigger on the windowsill',
-     r'Only something that happened at the same time: slow evaporation is the likely cause. Test it with two watch glasses of the same solution, one in the sun and one in the shade, everything else the same, and compare the crystals.'),
+    (r'\exttask A student says, ``The slow crystals were bigger because that evaporating basin',
+     r'Only something that happened at the same time: slow evaporation is the likely cause. Test it with two basins of different shapes, both on the same setting, with the same volume of the same solution, and compare the crystals.'),
     (r'\task Which skill will you focus on in Experiment 4?',
      r'Answers will vary. e.g.\ CO2: I will draw in pencil with a ruler and put every label to the side.'),
 
@@ -281,7 +269,7 @@ BOXES = [
     (r'\task Write your hypothesis. \skr{QP1}' + '\n' + r'\answerbox{3.5cm}',
      r'e.g.\ If the surface area of the water is increased, the mass of water lost will increase, because more particles are at the surface where they can escape.'),
     (r'\task Write your method as numbered steps.',
-     r'e.g.\ (surface area)\newline 1.\ Measure 20\,mL of water with a measuring cylinder and pour it into a Petri dish.\newline 2.\ Do the same for a beaker and a test tube, and label each with masking tape.\newline 3.\ Weigh each container and its water on the electronic balance, to 0.1\,g, and record the masses in Table 4.1.\newline 4.\ Leave the containers side by side on the back bench, away from the window and heater.\newline 5.\ At the start of each of the next three lessons, weigh each one again on the same balance and record the mass.\newline 6.\ Calculate the mass lost by each container.'),
+     r'e.g.\ (surface area)\newline 1.\ Measure 20\,mL of water with a measuring cylinder and pour it into a Petri dish.\newline 2.\ Do the same for a beaker and a test tube, and label each with masking tape.\newline 3.\ Weigh each container and its water on the electronic balance, to 0.1\,g, and record the masses in Table 4.1.\newline 4.\ Leave the containers side by side on the back bench, away from the window and heater.\newline 5.\ At the end of the experiment, weigh each one again on the same balance and record the mass.\newline 6.\ Calculate the mass lost by each container: start mass $-$ end mass.'),
     (r'\task Show how you calculated one mass lost.',
      r'Check the example: $62.4 - 49.5 = 12.9$\,g'),
     (r'\task Which container or condition had the fastest rate of evaporation?',
@@ -289,9 +277,9 @@ BOXES = [
     (r'from Table 4.1, and say \emph{supported}',
      r'The trend, backed by numbers from Table 4.1, and \emph{supported} or \emph{not supported}. e.g.\ Supported: the wider the container, the more mass it lost (quote two masses with units). One experiment cannot prove a hypothesis.'),
     (r'\task Explain your results using the particle model.',
-     r'Only particles at the surface with enough energy can escape. More surface, a warmer place or moving air (which carries escaped particles away) lets more escape each minute. A cover traps them, so few are lost.'),
+     r'Only particles at the surface with enough energy can escape. More surface or a warmer place lets more escape each minute. A cover traps them, so few are lost.'),
     (r'\task Was your method repeatable?',
-     r'Answers will vary. e.g.\ Step 4 (\textquotedblleft leave them somewhere for a while\textquotedblright) was hard to follow: another group did not know where to put the containers. Rewritten: Leave the three containers side by side on the back bench, away from the window and heater, until the start of the next lesson.'),
+     r'Answers will vary. e.g.\ Step 4 (\textquotedblleft leave them somewhere for a while\textquotedblright) was hard to follow: another group did not know where to put the containers. Rewritten: Leave the three containers side by side on the back bench, away from the window and heater, until the end of the experiment.'),
     (r'\exttask Rate means \emph{how much per unit of time}.',
      r'$\text{rate} = \text{mass lost} \div \text{number of days}$, in g per day\newline $\text{days left} = \text{water remaining} \div \text{rate}$\newline (own numbers for the fastest container)'),
     (r'\task Which skill will you focus on in Experiment 5?',
@@ -303,15 +291,15 @@ BOXES = [
     (r'\task Write a hypothesis: ',
      r'\dots will increase, because faster-moving water particles hit the solid harder and more often, pulling more of its particles away into the solution.'),
     (r'\task Describe the trend shown by your solubility curve.',
-     r'As the temperature increased, the mass of potassium nitrate that dissolved increased. Quote two values from the curve with units, e.g.\ from about 3\,g at 20\,\textdegree C to (own value) at 60\,\textdegree C. The curve rises more steeply at higher temperatures.'),
+     r'As the temperature increased, the mass of sodium bicarbonate that dissolved increased. Quote two values from the curve with units, e.g.\ from about 1.9\,g at 20\,\textdegree C to (own value) at 60\,\textdegree C. The curve rises steadily, a little more steeply at higher temperatures.'),
     (r'\task Look at the results of each group in Table 5.1.',
      r'One group\textquotesingle s value far from the others at the same temperature, circled. A cause that fits: too low, the tube cooled while adding; too high, a portion was counted that had not fully dissolved.'),
     (r'\task Use your curve to estimate the mass',
-     r'Draw a line up from 45\,\textdegree C to the curve, then across to the mass axis, and read the value with its unit. With the published values it is about 7.4\,g.'),
-    (r'\task The published solubility of potassium nitrate is shown below.',
-     r'Class values are usually lower, e.g.\ at 40\,\textdegree C the class average is below 6.4\,g. Adding 0.5\,g at a time means the last part-portion is never counted, and the tube cools a little each time solid goes in.'),
+     r'Draw a line up from 45\,\textdegree C to the curve, then across to the mass axis, and read the value with its unit. With the published values it is about 2.7\,g.'),
+    (r'\task The published solubility of sodium bicarbonate is shown below.',
+     r'Class values are usually lower, e.g.\ at 40\,\textdegree C the class average is below 2.5\,g. Adding 0.2\,g at a time means the last part-portion is never counted; sodium bicarbonate dissolves slowly, so a minute of stirring may not be enough; and the tube cools a little each time solid goes in.'),
     (r'\task A saturated solution at 60',
-     r'Crystals of potassium nitrate appear. At 60\,\textdegree C, 11.0\,g dissolves in 10\,mL; at 20\,\textdegree C only 3.2\,g can. So $11.0 - 3.2 = 7.8$\,g comes out of solution.'),
+     r'Crystals of sodium bicarbonate appear. At 60\,\textdegree C, 3.3\,g dissolves in 20\,mL; at 20\,\textdegree C only 1.9\,g can. So $3.3 - 1.9 = 1.4$\,g comes out of solution.'),
     (r'\exttask The solubility of table salt hardly changes',
      r'An almost flat line (36\,g to 39\,g per 100\,g of water). Cooling barely changes how much salt can dissolve, so almost none comes out. Evaporate the water instead.'),
     (r'\task Which skill will you focus on in Experiment 6?',
@@ -338,14 +326,18 @@ BOXES = [
     # ── Experiment 7: Filtration ──────────────────────────────────────────────
     (r'Name the residue and the filtrate, and explain why the salt does not stay on the filter paper.',
      r'Residue: sand. Filtrate: salt water. The salt is dissolved: its particles are spread through the water and are far smaller than the pores, so they pass through with it.'),
-    (r'\task Predict which filter will give the clearest filtrate',
-     r'Filter paper will be clearest, because it has the smallest pores; the cloth will be fastest, because its gaps are biggest.'),
-    (r'\task Which filter gave the clearest filtrate, and which was fastest?',
-     r'Answers will vary. e.g.\ Filter paper gave the clearest filtrate and the cotton cloth was fastest. Quote both from Table 7.1: the clearness rating and the time, with units.'),
-    (r'\task The clearest filter was not the fastest.',
-     r'Small pores trap even small bits of mud, so the filtrate is clearer. But water has to squeeze through narrow holes, and the residue soon blocks them, so it filters slowly. Big pores let water through fast, and fine mud with it.'),
-    (r'\task Even the clearest filtrate may not be safe to drink.',
-     r'Germs and dissolved substances are far smaller than the pores, so they pass through. Boiling the water, or disinfecting it with chlorine, kills the germs.'),
+    (r'\pt{a}Chalk and water',
+     r'Residue: chalk. Filtrate: water, clear and colourless.'),
+    (r'\pt{b}Copper sulfate solution',
+     r'No residue, only a blue stain on the paper. Filtrate: the copper sulfate solution, still blue.'),
+    (r'\task Which substance is soluble in water, and which is insoluble?',
+     r'Copper sulfate is soluble: it passed through the filter paper and the filtrate stayed blue. Chalk is insoluble: it was left on the filter paper and the filtrate was clear.'),
+    (r'\task Explain why the copper sulfate passed through the filter paper',
+     r'Dissolved copper sulfate is spread through the water as particles far smaller than the pores in the filter paper, so they pass through with the water. Chalk does not dissolve: it stays as pieces much bigger than the pores, so it is trapped.'),
+    (r'\task Compare your results with your predictions.',
+     r'Answers will vary. e.g.\ My prediction for the chalk was right. I expected some blue to stay on the paper, but the filtrate was just as blue as the solution.'),
+    (r'\task The copper sulfate filtrate is clear, but it is not pure water.',
+     r'Evaporate the water: heat the filtrate gently in an evaporating basin (Experiment 3), or leave it somewhere still so that copper sulfate crystals grow slowly (Experiment 6).'),
     (r'\task Decanting is quicker than filtering.',
      r'When there is a lot of solid that settles quickly: pour off most of the clear liquid first, so the filter does not clog, then filter the rest.'),
     (r"\exttask Melbourne's drinking water passes through layers of sand and gravel",
@@ -355,41 +347,51 @@ BOXES = [
 
     # ── Experiment 8: Distillation ────────────────────────────────────────────
     (r'\task Predict the colour of the distillate',
-     r'The distillate will be colourless, because only the water boils off. The salt and blue colouring stay in the flask, which turns a darker blue as the water leaves.'),
+     r'The distillate will be colourless, because only the water boils off. The blue copper sulfate stays in the flask, which turns a darker blue as the water leaves.'),
     (r'\task Describe what happened to the water, naming the two changes of state.',
      r'In the flask the water boiled (liquid to gas). The vapour travelled down the delivery tube and condensed (gas to liquid) in the cold test tube.'),
     (r'\task How do the watch glasses show that the distillate was pure water?',
-     r'The distillate drop left nothing behind when it evaporated. The original solution left a ring of salt and blue colouring. So nothing was dissolved in the distillate.'),
-    (r'\task Why did the salt and colouring stay in the flask?',
-     r'Water boils at 100\,\textdegree C. Salt\textquotesingle s boiling point is over 1400\,\textdegree C, and the colouring does not boil either, so at the flask\textquotesingle s temperature only the water turned into vapour.'),
+     r'The distillate drop left nothing behind when it evaporated. The original solution left a ring of blue copper sulfate crystals. So nothing was dissolved in the distillate.'),
+    (r'\task Why did the copper sulfate stay in the flask?',
+     r'Water boils at 100\,\textdegree C. Copper sulfate does not boil anywhere near the temperature in the flask, so only the water turns to vapour and leaves; the copper sulfate stays behind and the solution gets darker blue.'),
     (r'\task Compare distillation with the water cycle.',
-     r'The Bunsen is like the Sun, giving water the energy to evaporate. The ice water is like the cold air high up, where vapour condenses into clouds and falls as rain.'),
+     r'The hot plate is like the Sun, giving water the energy to evaporate. The ice water is like the cold air high up, where vapour condenses into clouds and falls as rain.'),
     (r'\task Never taste the distillate',
-     r'Lab glassware may hold traces of chemicals from other experiments; and salt water may have splashed or been sucked across, so it may not be pure. (Never taste anything in the lab.)'),
+     r'Lab glassware may hold traces of chemicals from other experiments; and copper sulfate solution may have splashed or been sucked across, so it may not be pure. (Never taste anything in the lab.)'),
     (r"\exttask Wonthaggi's desalination plant",
      r'Boiling water takes a huge amount of energy: every litre must be heated to 100\,\textdegree C and turned into vapour. Reverse osmosis pumps water through a very fine membrane, which uses far less energy.'),
     (r'\task Which skill will you focus on in Experiment 9?',
      r'Answers will vary. e.g.\ PC1: I will write my method as numbered steps in the third person, with the amounts and units.'),
 
     # ── Experiment 9: The Great Green Mix Up ──────────────────────────────────
-    (r'A mixture contains rice, flour and salt.',
-     r'1.\ Sieve while it is dry: the rice stays in the sieve (size of the pieces).\newline 2.\ Add water and stir: the salt dissolves, the flour does not.\newline 3.\ Filter: the flour is the residue, the salt water is the filtrate (insoluble).\newline 4.\ Evaporate the filtrate to leave the salt. Sieve first: wet flour would stick to the rice.'),
-    (r'\task Write the aim of the challenge.',
-     r'To separate a mixture of split peas, sand, iron filings and salt into its substances, as pure as possible.'),
-    (r'\task Which separation worked best?',
-     r'One separation, its purity rating from Table 9.1, and the property it relied on. e.g.\ the iron filings were almost pure, because only they are magnetic.'),
-    (r'\task Which substance was least pure?',
-     r'The substance, what was in it, and the step that let it in. e.g.\ the salt, with sand in it, because the filter paper tore or the filtrate overflowed the paper.'),
-    (r'\task Did the order you planned work?',
-     r'Yes or no, and the reason, linked to a property. e.g.\ the magnet had to come before the water, because wet sand would stick to the iron; or the wet peas carried sand with them.'),
-    (r'\task The green colouring dissolved in the water',
-     r'Dissolve the salt and let it crystallise slowly: pure salt crystals form, and most colouring stays in the leftover liquid, which is poured off. Distillation would get the water back, but leaves the colouring with the salt.'),
-    (r'\task Suggest two improvements to your method',
-     r'Two changes, each tied to one substance. e.g.\ Rinse the peas with a little water over the beaker, so sand and salt wash off into the next step. Filter twice, so less sand reaches the salt.'),
-    (r'\exttask Recycling plants separate mixed household waste.',
-     r'Steel cans: magnetic, so big magnets lift them out. Glass: breaks into small pieces, so it is sieved out through screens. Paper and cardboard: large and light, so screens and blowers lift them off.'),
+    (r'Find the mass of the salt.',
+     r'54.1\,g $-$ 52.8\,g $=$ \textbf{1.3\,g} of salt'),
+    (r'Calculate the missing mass and suggest where it went.',
+     r'20.0\,g $-$ (17.5\,g $+$ 0.6\,g) $=$ \textbf{1.9\,g} missing.\newline e.g.\ steam escaped before it condensed in the collecting tube; drops stayed inside the delivery tube and the flask.'),
+    (r'\task Predict what will be left in the filter paper',
+     r'e.g.\ Filter paper: the insoluble solid, because its pieces are too big for the pores.\newline Flask: the dissolved solids and the green colouring, because they do not boil away.\newline Boiling tube: clear, colourless water, because only the water boils and condenses.'),
+    (r'\task Show your working for the mass of the filtrate.',
+     r'Mass of filtrate $=$ D $-$ C, using own masses from Table 9.1.'),
+    (r'\pt{a}Filtration',
+     r'The insoluble solid stayed in the filter paper as the residue, because its pieces are too big to pass through the pores. The water and the dissolved substances passed through.'),
+    (r'\pt{b}Distillation',
+     r'The water boiled off and condensed in the boiling tube. The dissolved solids and the colouring stayed in the flask, because their boiling points are much higher.'),
+    (r'\task Add up the residue,',
+     r'Own values. The total is usually a little less than the mass of the Great Green Mix Up; the difference is the mass that was lost.'),
+    (r'\task Give two places where mass was lost',
+     r'Any two, e.g.\ water soaked into the filter paper, so it never reached the filtrate; steam escaped from the end of the tubing before it condensed; drops stayed on the inside of the measuring cylinder, flask or tubing.'),
+    (r'\task The measuring cylinder was rinsed',
+     r'Rinse water left in the cylinder is weighed with the distillate, so F is too big and the mass of water collected comes out too large. Dry the cylinder, or weigh it again after rinsing.'),
+    (r'\task Why was the hot plate turned off before the flask boiled dry?',
+     r'A dry flask overheats and can crack, and the solids left in it can spit or burn. The hot plate stays hot, so it finishes evaporating the last of the liquid.'),
+    (r'\task Was the liquid in the boiling tube pure water?',
+     r'e.g.\ Probably, if it was clear and colourless. Put a drop on a watch glass and let it evaporate: pure water leaves nothing behind, but a drop of the mixture leaves a ring of solid.'),
+    (r'\task Suggest two improvements to the method',
+     r'Any two, each linked to accuracy. e.g.\ Dry the measuring cylinder before step 11, so rinse water is not weighed as distillate. Stand the boiling tube in ice water, so less steam escapes. Dry and weigh the filter paper before and after, to find the residue directly.'),
+    (r'\exttask A student says, \emph{``The parts weighed less',
+     r'Mass cannot be destroyed: every part of the mixture is still somewhere. The missing mass is water soaked into the filter paper, liquid stuck to the glass, and steam that escaped into the room. If all of it were collected, the parts would add up to the mass of the mixture.'),
     (r'\task Look back over all nine experiments.',
-     r'Answers will vary. e.g.\ PC2 has improved most: in Experiment 1 I forgot the controlled variables, but in Experiment 7 I named the volume of muddy water, the funnel and the stopping rule before I began.'),
+     r'Answers will vary. e.g.\ PC2 has improved most: in Experiment 1 I forgot the controlled variables, but in Experiment 4 I named the volume of water, the place and the balance before I began.'),
 ]
 
 # ── Drawings and graphs ───────────────────────────────────────────────────────
@@ -444,7 +446,7 @@ GRAPH_EXP4 = columns_graph(
     r'Own masses lost from Table 4.1. The Petri dish (12.9\,g) is the booklet\textquotesingle s example; dashed columns show where the others go.')
 
 # Experiment 5: the published values give the expected shape of the solubility curve
-PUB = [(20, 3.2), (30, 4.6), (40, 6.4), (50, 8.5), (60, 11.0)]
+PUB = [(20, 1.9), (30, 2.2), (40, 2.5), (50, 2.9), (60, 3.3)]
 
 
 def gx(t):
@@ -452,7 +454,7 @@ def gx(t):
 
 
 def gy(m):
-    return 1.2 + m * 0.62
+    return 1.2 + m * 2.0
 
 
 GRAPH_EXP5 = '\n'.join([
@@ -460,15 +462,15 @@ GRAPH_EXP5 = '\n'.join([
     r'\draw[AnsRed, line width=0.8pt, ->] (2,1.2) -- (2,{\AH-1.2});',
     '\n'.join(r'\draw[AnsRed] (%.2f,1.2) -- (%.2f,1.05) node[below, font=\scriptsize, text=AnsRed, fill=white, inner sep=1pt] {%d};' % (gx(t), gx(t), t)
               for t in range(20, 61, 10)),
-    '\n'.join(r'\draw[AnsRed] (2,%.2f) -- (1.85,%.2f) node[left, font=\scriptsize, text=AnsRed, fill=white, inner sep=1pt] {%d};' % (gy(m), gy(m), m)
-              for m in range(0, 13, 2)),
+    '\n'.join(r'\draw[AnsRed] (2,%.2f) -- (1.85,%.2f) node[left, font=\scriptsize, text=AnsRed, fill=white, inner sep=1pt] {%.1f};' % (gy(k / 2), gy(k / 2), k / 2)
+              for k in range(0, 8)),
     r'\node[text=AnsRed, fill=white, inner sep=1pt, font=\small] at (8,0.3) {Temperature (\textdegree C)};',
-    r'\node[text=AnsRed, fill=white, inner sep=1pt, font=\small, rotate=90] at (0.6,{(\AH+0.2)/2}) {Mass dissolved in 10\,mL (g)};',
-    r'\node[text=AnsRed, fill=white, inner sep=1pt, font=\small\bfseries] at (8.4,{\AH-0.45}) {Mass of potassium nitrate that dissolves in 10\,mL of water};',
+    r'\node[text=AnsRed, fill=white, inner sep=1pt, font=\small, rotate=90] at (0.6,{(\AH+0.2)/2}) {Mass dissolved in 20\,mL (g)};',
+    r'\node[text=AnsRed, fill=white, inner sep=1pt, font=\small\bfseries] at (8.4,{\AH-0.45}) {Mass of sodium bicarbonate that dissolves in 20\,mL of water};',
     '\n'.join(r'\draw[AnsRed, line width=0.8pt] (%.2f,%.2f) -- ++(0.2,0.2) (%.2f,%.2f) -- ++(-0.2,0.2) ;' % (gx(t) - 0.1, gy(m) - 0.1, gx(t) + 0.1, gy(m) - 0.1) for t, m in PUB),
     r'\draw[AnsRed, line width=0.9pt] plot[smooth] coordinates {%s};' % ' '.join('(%.2f,%.2f)' % (gx(t), gy(m) + 0.0) for t, m in PUB),
-    r'\draw[AnsRed, dashed] (%.2f,1.2) -- (%.2f,%.2f) -- (2,%.2f);' % (gx(45), gx(45), gy(7.4), gy(7.4)),
-    r'\node[%s, fill=white, inner sep=1pt, anchor=west] at (%.2f,%.2f) {45\,\textdegree C: about 7.4\,g};' % (TXT, gx(45) + 0.15, gy(7.4) - 0.5),
+    r'\draw[AnsRed, dashed] (%.2f,1.2) -- (%.2f,%.2f) -- (2,%.2f);' % (gx(45), gx(45), gy(2.7), gy(2.7)),
+    r'\node[%s, fill=white, inner sep=1pt, anchor=west] at (%.2f,%.2f) {45\,\textdegree C: about 2.7\,g};' % (TXT, gx(45) + 0.15, gy(2.7) - 0.5),
     r'\node[anchor=north west, text=AnsRed, fill=white, inner sep=2pt, font=\small, align=left, text width=5.4cm] at (2.6,{\AH-1.1}) '
     r'{Shape shown with the published values. The class averages should follow it, a little lower. Smooth line of best fit, not dot-to-dot.};',
 ])
@@ -517,51 +519,28 @@ def crystal(cx, cy, a, length):
     ])
 
 
-# Experiment 9: flow chart
-FB = r'\tikzset{fb/.style={draw=AnsRed, rounded corners=2pt, fill=white, text=AnsRed, font=\small, align=center, inner sep=3pt, minimum height=0.75cm}}'
-FLOW = FB + r'''
-\node[fb, text width=7cm] (a) at (6,8.2) {Whole mixture: split peas, sand, iron filings, salt, green colouring};
-\node[fb, text width=7cm] (b) at (6,6.3) {Sand, iron filings, salt, green colouring};
-\node[fb, text width=7cm] (c) at (6,4.5) {Sand, salt, green colouring};
-\node[fb, text width=7cm] (d) at (6,2.7) {Salt water with the colouring (filtrate)};
-\node[fb, text width=7cm] (e) at (6,1.0) {Salt (with the colouring)};
-\draw[AnsRed, ->] (a.south) -- (b.north) node[midway, left=0.1cm, text=AnsRed, font=\scriptsize] {sieving};
-\draw[AnsRed, ->] (b.south) -- (c.north) node[midway, left=0.1cm, text=AnsRed, font=\scriptsize] {magnetic separation};
-\draw[AnsRed, ->] (c.south) -- (d.north) node[midway, left=0.1cm, text=AnsRed, font=\scriptsize, align=right] {add water, stir, filter};
-\draw[AnsRed, ->] (d.south) -- (e.north) node[midway, left=0.1cm, text=AnsRed, font=\scriptsize] {evaporation};
-\node[fb, text width=2.6cm] (p) at (13.6,7.25) {Split peas};
-\node[fb, text width=2.6cm] (i) at (13.6,5.4) {Iron filings};
-\node[fb, text width=2.6cm] (s) at (13.6,3.6) {Sand (residue)};
-\draw[AnsRed, ->] (6,7.25) -- (p.west);
-\draw[AnsRed, ->] (6,5.4) -- (i.west);
-\draw[AnsRed, ->] (6,3.6) -- (s.west);'''
-
 # Experiment 7: filtration set-up, drawn from the booklet's own equipment shapes
 FILTER = r'''\solred
-\begin{scope}[shift={(3.0,1.0)}]
-  \begin{scope}[shift={(-0.57,1.0)}]\eqStand\end{scope}
-  \begin{scope}[shift={(0.8,0)}]\eqBeaker\end{scope}
-  \fill[AnsRed!12] (0.82,0.02) rectangle (2.58,0.85);
-  \draw[AnsRed, line width=0.8pt] (0.82,0.85) -- (2.58,0.85);
-  \begin{scope}[shift={(0.75,2.2)}]\eqFunnel\end{scope}
-  \draw[AnsRed, line width=1.1pt, fill=AnsRed!10] (1.0,4.25) -- (1.675,3.2) -- (2.35,4.25) -- cycle;
-  \draw[AnsRed, line width=0.8pt] (1.15,3.95) -- (2.2,3.95);
-  \foreach \p in {(1.55,3.45),(1.75,3.4),(1.65,3.6),(1.85,3.55),(1.45,3.7)}{\fill[AnsRed] \p circle (0.05);}
-  \draw[AnsRed, line width=1.6pt] (3.9,5.3) -- (2.1,4.1);
-  \eqlab{(3.5,5.05)}{(4.3,5.5)}{stirring rod}
-  \eqlab{(2.45,4.4)}{(4.3,4.7)}{funnel}
-  \eqlab{(2.2,3.95)}{(4.3,4.0)}{muddy water (the mixture)}
-  \eqlab{(2.0,3.6)}{(4.3,3.4)}{filter paper}
-  \eqlab{(1.65,3.45)}{(4.3,2.8)}{residue (stays in the paper)}
-  \eqlab{(2.6,1.6)}{(4.3,1.7)}{beaker}
-  \eqlab{(2.58,0.5)}{(4.3,0.7)}{filtrate (passes through)}
-  \eqlabl{(0.1,4.3)}{(-0.7,4.6)}{retort stand}
+\begin{scope}[shift={(3.5,1.2)}]
+  \fill[AnsRed!8] (0.08,0.02) -- (2.12,0.02) -- (1.77,0.7) -- (0.43,0.7) -- cycle;
+  \draw[AnsRed, line width=0.8pt] (0.43,0.7) -- (1.77,0.7);
+  \draw[eq] (0.75,2.7) -- (0.8,2.6) -- (0.8,1.4) -- (0,0) -- (2.2,0) -- (1.4,1.4) -- (1.4,2.6) -- (1.45,2.7);
+  \begin{scope}[shift={(0,-0.55)}]
+    \draw[AnsRed, line width=0.8pt, fill=white] (0.32,4.15) -- (1.88,4.15) -- (1.1,3.1) -- cycle;
+    \fill[AnsRed!35] (0.75,3.62) -- (1.45,3.62) -- (1.1,3.15) -- cycle;
+    \draw[eq] (0.1,4.3) -- (0.97,3.05) -- (0.97,1.6) (2.1,4.3) -- (1.23,3.05) -- (1.23,1.5) -- (0.97,1.6);
+  \end{scope}
+  \eqlab{(1.95,3.67)}{(3.4,3.95)}{filter funnel}
+  \eqlab{(1.62,3.35)}{(3.4,3.35)}{filter paper}
+  \eqlab{(1.3,2.85)}{(3.4,2.75)}{residue: chalk}
+  \eqlab{(1.4,1.9)}{(3.4,2.0)}{conical flask}
+  \eqlab{(1.6,0.4)}{(3.4,0.6)}{filtrate: clear water}
 \end{scope}'''
 
 # Experiment 8: the distillation set-up, redrawn from the technique box
 DISTIL = reuse('exp8.tex', '0.95', '6.0,1.6')
 # Experiment 3: the evaporation set-up, redrawn from the worked example
-BASIN = reuse('exp3.tex', '0.9', '3.0,0.8')
+BASIN = reuse('exp3.tex', '1.5', '4.0,1.2')
 
 DRAWS = [
     # Experiment 2 · Task 2.5
@@ -579,9 +558,7 @@ DRAWS = [
      crystal(2.6, 2.0, 0.8, r'own measurement (smallest)')),
     (r'\nameline{Day 0}', crystal(2.0, 1.6, 2.6, r'own measurement (the longest side)')),
     # Experiment 7 · Task 7.3
-    (r'\task Draw a scientific diagram of your filtration set-up.', FILTER),
+    (r'\task Draw a scientific diagram of your filtration set-up for the chalk and water.', FILTER),
     # Experiment 8 · Task 8.3
     (r'\task Draw a scientific diagram of your set-up without looking at the technique box.', DISTIL),
-    # Experiment 9 · Task 9.3
-    (r'\task Draw a flow chart of your separations', FLOW),
 ]

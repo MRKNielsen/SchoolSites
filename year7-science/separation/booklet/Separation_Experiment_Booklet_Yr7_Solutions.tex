@@ -784,14 +784,27 @@
 \newcommand{\eqFunnel}{\draw[eq] (0,2.2) -- (0.75,1.0) -- (0.75,0) (1.85,2.2) -- (1.1,1.0) -- (1.1,0);}
 \newcommand{\eqBasin}{\draw[eq] (0,0.9) .. controls (0.15,0.02) and (2.25,0.02) .. (2.4,0.9);}
 \newcommand{\eqTripod}{%
-  \draw[eq] (-0.15,2.0) rectangle (2.55,2.12);
-  \draw[eq] (0.25,2.0) -- (0,0) (2.15,2.0) -- (2.4,0) (1.2,2.0) -- (1.2,0.15);}
+  \draw[eq] (-0.1,2.0) rectangle (2.5,2.12);
+  \draw[eq] (0.15,2.0) -- (-0.15,0) (2.25,2.0) -- (2.55,0);}
+% Gauze mat: put it on the tripod ring with \begin{scope}[shift={(x,2.12)}]
+\newcommand{\eqGauze}{\draw[eq] (-0.3,0) rectangle (2.7,0.08);}
 \newcommand{\eqBunsen}{%
-  \draw[eq] (0,0) rectangle (1.6,0.22);
-  \draw[eq] (0.58,0.85) -- (0.58,2.3) (1.02,0.85) -- (1.02,2.3);
-  \draw[eq] (0.5,0.22) rectangle (1.1,0.85);
-  \fill[Ink] (0.72,0.42) rectangle (0.88,0.62);
-  \draw[eq] (-0.65,0.06) rectangle (0,0.16);}
+  \draw[eq] (0,0) rectangle (1.4,0.18);
+  \draw[eq] (0.42,0.18) rectangle (0.98,0.62);
+  \fill[Ink] (0.62,0.32) rectangle (0.78,0.48);
+  \draw[eq] (0.55,0.62) -- (0.55,1.35) (0.85,0.62) -- (0.85,1.35);
+  \draw[eq] (0.42,0.3) -- (-1.3,0.3) (0.42,0.42) -- (-1.3,0.42);}
+% Hot plate: its heating plate is 0.82 high, so a flask on it starts at y = 0.82
+\newcommand{\eqHotplate}{%
+  \draw[eq, rounded corners=1.5pt] (0,0) rectangle (2.6,0.64);
+  \draw[eq] (0.08,0.64) rectangle (2.52,0.82);
+  \draw[eq] (2.15,0.32) circle (0.14); \draw[Ink, line width=0.7pt] (2.15,0.32) -- (2.15,0.46);
+  \fill[Ink] (0.4,0.32) circle (0.06);}
+% A blue flame, outline only, on top of \eqBunsen
+\newcommand{\eqFlame}{%
+  \draw[Ink, line width=0.6pt] (0.56,1.37) .. controls (0.5,1.6) and (0.62,1.8) .. (0.7,1.95)
+        .. controls (0.78,1.8) and (0.9,1.6) .. (0.84,1.37);
+  \draw[Ink, line width=0.5pt] (0.6,1.37) -- (0.7,1.62) -- (0.8,1.37);}
 \newcommand{\eqThermometer}{%
   \draw[eq] (0.25,0.25) circle (0.2);
   \draw[eq] (0.15,0.43) -- (0.15,3.9) arc[start angle=180,end angle=0,radius=0.1] -- (0.35,0.43);
@@ -1526,13 +1539,32 @@ In a fair test you change \textbf{one} thing (the independent variable), measure
 
 \begin{center}
 \begin{tikzpicture}[scale=0.8]
-  \begin{scope}[shift={(0,0)}]\eqTestTube\fill[black!8] (0.02,0.3) arc[start angle=180,end angle=360,radius=0.28] -- (0.58,1.6) -- (0.02,1.6) -- cycle;\end{scope}
-  \begin{scope}[shift={(2.2,0)}]\eqTestTube\fill[black!30] (0.02,0.3) arc[start angle=180,end angle=360,radius=0.28] -- (0.58,1.6) -- (0.02,1.6) -- cycle;\end{scope}
-  \begin{scope}[shift={(4.4,0)}]\eqTestTube\fill[black!70] (0.02,0.3) arc[start angle=180,end angle=360,radius=0.28] -- (0.58,0.5) -- (0.02,0.5) -- cycle;\end{scope}
-  \foreach \x in {0,2.2,4.4}{\draw[Ink, line width=0.8pt] (\x,1.6) -- (\x+0.6,1.6);}
-  \node[eqtext, align=center] at (0.3,-0.45) {clear:\\soluble};
-  \node[eqtext, align=center] at (2.5,-0.45) {cloudy:\\suspension};
-  \node[eqtext, align=center] at (4.7,-0.45) {solid settled:\\insoluble};
+  % rack
+  \draw[eq] (-0.7,0) rectangle (6.9,0.15);
+  \draw[eq] (-0.7,0.15) rectangle (-0.55,1.95) (6.75,0.15) rectangle (6.9,1.95);
+  % clear: soluble
+  \begin{scope}[shift={(0,0.15)}]
+    \fill[black!6] (0.02,0.3) arc[start angle=180,end angle=360,radius=0.28] -- (0.58,1.6) -- (0.02,1.6) -- cycle;
+    \draw[Ink, line width=0.7pt] (0.02,1.6) -- (0.58,1.6); \eqTestTube
+  \end{scope}
+  % cloudy: suspension
+  \begin{scope}[shift={(3.1,0.15)}]
+    \fill[black!22] (0.02,0.3) arc[start angle=180,end angle=360,radius=0.28] -- (0.58,1.6) -- (0.02,1.6) -- cycle;
+    \foreach \p in {(0.15,0.4),(0.4,0.25),(0.3,0.6),(0.12,0.85),(0.45,0.8),(0.25,1.05),(0.42,1.3),(0.15,1.4)}{\fill[black!60] \p circle (0.035);}
+    \draw[Ink, line width=0.7pt] (0.02,1.6) -- (0.58,1.6); \eqTestTube
+  \end{scope}
+  % solid settled: insoluble
+  \begin{scope}[shift={(6.2,0.15)}]
+    \fill[black!4] (0.02,0.3) arc[start angle=180,end angle=360,radius=0.28] -- (0.58,1.6) -- (0.02,1.6) -- cycle;
+    \fill[black!60] (0.02,0.3) arc[start angle=180,end angle=360,radius=0.28] -- (0.58,0.42)
+          .. controls (0.42,0.5) and (0.2,0.36) .. (0.02,0.46) -- cycle;
+    \draw[Ink, line width=0.7pt] (0.02,1.6) -- (0.58,1.6); \eqTestTube
+  \end{scope}
+  % top board of the rack, in front of the tubes
+  \draw[eq, fill=white] (-0.7,1.95) rectangle (6.9,2.15);
+  \node[eqtext, align=center, anchor=north] at (0.3,-0.12) {\textbf{clear}\\soluble};
+  \node[eqtext, align=center, anchor=north] at (3.4,-0.12) {\textbf{cloudy}\\suspension};
+  \node[eqtext, align=center, anchor=north] at (6.5,-0.12) {\textbf{solid settled}\\insoluble};
 \end{tikzpicture}
 \expfigcap{What to look for after stirring.}
 \end{center}
@@ -1861,12 +1893,12 @@ Wear safety glasses. Do not eat the sugar: lab equipment is not clean enough for
 % ─── TECHNIQUE ────────────────────────────────────────────────────────────────
 \exppart{Technique spotlight}{Blue}
 
-\begin{technique}{Evaporating a solution with a Bunsen burner}{PC3}
+\begin{technique}{Evaporating a solution on a hot plate}{PC3}
 \begin{enumerate}[leftmargin=1.6em, itemsep=1pt, topsep=3pt]
-  \item Stand the evaporating basin on a gauze mat on a tripod, with a heatproof mat under the Bunsen.
-  \item Use a \textbf{blue} flame, about half open. Stand up, wear safety glasses, and tie back long hair.
-  \item Heat gently. When the first crystals appear at the edge, \textbf{turn the Bunsen off}. The hot basin finishes the job; heating to dryness makes the salt spit out.
-  \item Leave the basin to cool on the gauze. Move it only with tongs once it has cooled.
+  \item Stand the evaporating basin in the middle of the hot plate while the plate is still off.
+  \item Turn the knob to the setting you have been given: setting 3 for slow evaporation, the highest setting for fast. Wear safety glasses.
+  \item When the first crystals appear at the edge, \textbf{turn the hot plate off}. The hot basin finishes the job; heating to dryness makes the salt spit out.
+  \item Leave the basin to cool on the plate. Move it only with tongs once it has cooled.
 \end{enumerate}
 \end{technique}
 
@@ -1875,23 +1907,25 @@ A scientific diagram is a 2D side view drawn in pencil with a ruler. Every label
 
 \smallskip
 \begin{center}
-\begin{tikzpicture}[scale=0.62]
-  \begin{scope}[shift={(0,0)}]\eqBunsen\end{scope}
-  \begin{scope}[shift={(-0.4,2.4)}]\eqTripod\end{scope}
-  \draw[eq] (-0.6,4.52) -- (2.4,4.52);
-  \begin{scope}[shift={(-0.4,4.52)}]\eqBasin\end{scope}
-  \fill[black!15] (-0.3,4.9) .. controls (0.2,4.6) and (1.6,4.6) .. (2.1,4.9) -- cycle;
-  \eqlab{(2.0,5.3)}{(3.6,5.8)}{evaporating basin}
-  \eqlab{(2.3,4.52)}{(3.6,4.7)}{gauze mat}
-  \eqlab{(2.0,3.5)}{(3.6,3.5)}{tripod}
-  \eqlab{(1.0,1.6)}{(3.6,1.8)}{Bunsen burner}
+\begin{tikzpicture}[scale=1.3]
+  \eqHotplate
+  \begin{scope}
+    \clip (0.2,1.7) .. controls (0.35,0.56) and (2.25,0.56) .. (2.4,1.7) -- cycle;
+    \fill[black!12] (0,0.8) rectangle (2.6,1.25);
+    \draw[Ink, line width=0.7pt] (0,1.25) -- (2.6,1.25);
+  \end{scope}
+  \draw[eq] (0.2,1.7) .. controls (0.35,0.56) and (2.25,0.56) .. (2.4,1.7);
+  \eqlab{(2.35,1.55)}{(3.2,1.75)}{evaporating basin}
+  \eqlab{(2.0,1.1)}{(3.2,1.2)}{salt solution}
+  \eqlab{(2.29,0.32)}{(3.2,0.5)}{setting knob}
+  \eqlabl{(0,0.4)}{(-0.6,0.4)}{hot plate}
 \end{tikzpicture}
 \end{center}
 \end{workedex}
 
 \begin{wedo}{Spot the mistakes}
-A student drew the set-up in pen, shaded the flame, and wrote the labels on the drawing. List what they should change.
-\setans{Draw in pencil, with a ruler, so mistakes can be fixed.\newline Draw outlines only: no shading.\newline Put the labels to the side, each joined to its part by a straight line that does not cross another.}\answerbox{3.5cm}
+A student drew the set-up in pen, drew the hot plate as a 3D box, and wrote the labels on the drawing. List what they should change.
+\setans{Draw in pencil, with a ruler, so mistakes can be fixed.\newline Draw a 2D side view, in outline only.\newline Put the labels to the side, each joined to its part by a straight line that does not cross another.}\answerbox{3.5cm}
 \end{wedo}
 
 % ─── PLAN AND SAFETY / METHOD ────────────────────────────────────────────────
@@ -1903,22 +1937,22 @@ A student drew the set-up in pen, shaded the flame, and wrote the labels on the 
 \setans{e.g.\ Slow evaporation will make the larger crystals, because the particles have more time to join the crystals in a regular pattern.}\answerbox{4cm}
 
 \subsubsection*{Equipment}
-Saturated salt solution \textbullet{} 10\,mL measuring cylinder \textbullet{} evaporating basin \textbullet{} watch glass \textbullet{} Bunsen burner, tripod, gauze mat and heatproof mat \textbullet{} tongs \textbullet{} hand lens \textbullet{} safety glasses
+Saturated salt solution \textbullet{} 10\,mL measuring cylinder \textbullet{} 2 evaporating basins \textbullet{} 2 hot plates, one on setting 3 and one on the highest setting \textbullet{} timer \textbullet{} tongs \textbullet{} hand lens \textbullet{} safety glasses
 
 \begin{infobox}{Safety}
-Hot glass and hot basins look exactly like cold ones: touch them only with tongs. Turn the Bunsen off as soon as crystals appear, so that hot salt does not spit. Keep the gas off when you are not using it.
+Hot basins and hot plates look exactly like cold ones: touch the basins only with tongs, and never touch the plate. Turn each hot plate off as soon as crystals appear, so that hot salt does not spit. The plates stay hot long after they are turned off.
 \end{infobox}
 
 \subsubsection*{Method}
 \textbf{Fast evaporation}
 \begin{enumerate}[itemsep=2pt]
-  \item Pour 10\,mL of salt solution into the evaporating basin and set up the Bunsen as in the technique box.
-  \item Heat gently until crystals start to form at the edge. Turn off the gas and leave the basin to cool.
+  \item Pour 10\,mL of salt solution into an evaporating basin. Stand it on the hot plate on the highest setting and start the timer.
+  \item When crystals start to form at the edge, turn the hot plate off and record the time. Leave the basin to cool.
 \end{enumerate}
 \textbf{Slow evaporation}
 \begin{enumerate}[itemsep=2pt, resume]
-  \item Pour 5\,mL of salt solution onto a watch glass and label it with your names.
-  \item Leave it on the windowsill until next lesson.
+  \item Pour 10\,mL of salt solution into the second evaporating basin. Stand it on the hot plate on setting 3 and start the timer.
+  \item When crystals start to form at the edge, turn the hot plate off and record the time. Leave the basin to cool.
 \end{enumerate}
 \textbf{Both}
 \begin{enumerate}[itemsep=2pt, resume]
@@ -1929,16 +1963,18 @@ Hot glass and hot basins look exactly like cold ones: touch them only with tongs
 \exppart{Results}{Amber}
 
 \task Draw a scientific diagram of the fast-evaporation set-up. \skr{CO2}
-\setdraw{\solred\begin{scope}[shift={(3.0,0.8)}, scale=0.9]
-  \begin{scope}[shift={(0,0)}]\eqBunsen\end{scope}
-  \begin{scope}[shift={(-0.4,2.4)}]\eqTripod\end{scope}
-  \draw[eq] (-0.6,4.52) -- (2.4,4.52);
-  \begin{scope}[shift={(-0.4,4.52)}]\eqBasin\end{scope}
-  \fill[AnsRed!15] (-0.3,4.9) .. controls (0.2,4.6) and (1.6,4.6) .. (2.1,4.9) -- cycle;
-  \eqlab{(2.0,5.3)}{(3.6,5.8)}{evaporating basin}
-  \eqlab{(2.3,4.52)}{(3.6,4.7)}{gauze mat}
-  \eqlab{(2.0,3.5)}{(3.6,3.5)}{tripod}
-  \eqlab{(1.0,1.6)}{(3.6,1.8)}{Bunsen burner}
+\setdraw{\solred\begin{scope}[shift={(4.0,1.2)}, scale=1.5]
+  \eqHotplate
+  \begin{scope}
+    \clip (0.2,1.7) .. controls (0.35,0.56) and (2.25,0.56) .. (2.4,1.7) -- cycle;
+    \fill[AnsRed!12] (0,0.8) rectangle (2.6,1.25);
+    \draw[AnsRed, line width=0.7pt] (0,1.25) -- (2.6,1.25);
+  \end{scope}
+  \draw[eq] (0.2,1.7) .. controls (0.35,0.56) and (2.25,0.56) .. (2.4,1.7);
+  \eqlab{(2.35,1.55)}{(3.2,1.75)}{evaporating basin}
+  \eqlab{(2.0,1.1)}{(3.2,1.2)}{salt solution}
+  \eqlab{(2.29,0.32)}{(3.2,0.5)}{setting knob}
+  \eqlabl{(0,0.4)}{(-0.6,0.4)}{hot plate}
 \end{scope}}\drawbox{7cm}{}
 
 \subsubsection*{Table 3.1: Crystals from fast and slow evaporation \skr{PC6}}
@@ -1946,8 +1982,8 @@ Hot glass and hot basins look exactly like cold ones: touch them only with tongs
 \begin{tabular}{|SW{3.4cm}|W{3.4cm}|W{3.6cm}|W{4.6cm}|}
   \hline\hd & \thead{Method} & \thead{Time taken} & \thead{Size of crystals} & \thead{Shape and appearance} \\ \hline
   & \scaf{Example: sugar, fast} & \scaf{5 minutes} & \scaf{Too small to see one by one} & \scaf{White crust, like powder} \\ \hline
-  & Fast (Bunsen) & \ans{own time (a few minutes)} & \ans{e.g.\ small, many tiny crystals} & \ans{e.g.\ white crust of tiny cubes} \\ \hline
-  & Slow (windowsill) & \ans{until next lesson} & \ans{e.g.\ larger, easy to see one by one} & \ans{e.g.\ clear cubes, some joined} \\ \hline
+  & Fast (highest setting) & \ans{own time} & \ans{e.g.\ small, many tiny crystals} & \ans{e.g.\ white crust of tiny cubes} \\ \hline
+  & Slow (setting 3) & \ans{own time (longer than fast)} & \ans{e.g.\ larger, easy to see one by one} & \ans{e.g.\ clear cubes, some joined} \\ \hline
 \end{tabular}
 \end{ctab}
 
@@ -2039,7 +2075,7 @@ Hot glass and hot basins look exactly like cold ones: touch them only with tongs
 \exppart{Analysis and evaluation}{Coral}
 
 \task Was your prediction correct? Use your observations to answer.
-\setans{Answers will vary. e.g.\ Yes: I predicted slow evaporation would make larger crystals. The crystals on the watch glass were larger and could be seen one by one; the fast crystals were small and formed a crust.}\answerbox{3.5cm}
+\setans{Answers will vary. e.g.\ Yes: I predicted slow evaporation would make larger crystals. The crystals from setting 3 were larger and could be seen one by one; the fast crystals were small and formed a crust.}\answerbox{3.5cm}
 
 \needspace{12\baselineskip}
 \task Complete the sentence: \emph{The faster a solution evaporates, the \dots\ the crystals.} Then use the particle model to explain why. \skr{PA6}
@@ -2059,8 +2095,8 @@ Hot glass and hot basins look exactly like cold ones: touch them only with tongs
 
 \begin{yr8box}
 \begin{keepext}
-\exttask A student says, ``The crystals were bigger on the windowsill because the windowsill was sunny.'' Is this a cause, or only something that happened at the same time? Plan how you could test it.
-\setans{Only something that happened at the same time: slow evaporation is the likely cause. Test it with two watch glasses of the same solution, one in the sun and one in the shade, everything else the same, and compare the crystals.}\answerbox{5cm}
+\exttask A student says, ``The slow crystals were bigger because that evaporating basin was a different shape.'' Is this a cause, or only something that happened at the same time? Plan how you could test it.
+\setans{Only something that happened at the same time: slow evaporation is the likely cause. Test it with two basins of different shapes, both on the same setting, with the same volume of the same solution, and compare the crystals.}\answerbox{5cm}
 \end{keepext}
 \end{yr8box}
 
@@ -2111,7 +2147,7 @@ Hot glass and hot basins look exactly like cold ones: touch them only with tongs
 \focus{QP1}{Write a testable hypothesis.}
 \focus{PC1}{Plan a method someone else could repeat.}
 \focus{PC2}{Choose the variable to change and those to keep the same.}
-\focus{PC4}{Weigh to 0.1\,g on the same balance each time.}
+\focus{PC4}{Weigh to 0.1\,g on the same balance both times.}
 \focus{PA2}{Graph the mass lost.}
 \focus{PA3}{Calculate the mass lost.}
 \focus{EV3}{Find sources of error.}
@@ -2172,8 +2208,8 @@ Choose \textbf{one} factor to test. Tick it.
 
 \medskip
 \begin{tabular}{@{}l l@{}}
-\tickbox\enspace Surface area (Petri dish, beaker, test tube) & \tickbox\enspace Air movement (fan on, fan off) \\[3pt]
-\tickbox\enspace Temperature (warm spot, cool spot) & \tickbox\enspace Covered or uncovered \\
+\tickbox\enspace Surface area (Petri dish, beaker, test tube) & \tickbox\enspace Temperature (warm spot, cool spot) \\[3pt]
+\tickbox\enspace Covered or uncovered & \\
 \end{tabular}
 
 \task Write your aim. \skr{QP2}
@@ -2197,14 +2233,14 @@ Choose \textbf{one} factor to test. Tick it.
 \end{ctab}
 
 \subsubsection*{Equipment}
-Containers for your factor \textbullet{} 50\,mL measuring cylinder \textbullet{} electronic balance (0.1\,g) \textbullet{} water \textbullet{} marker and masking tape \textbullet{} anything else your factor needs (fan, plastic wrap, a warm and a cool place)
+Containers for your factor \textbullet{} 50\,mL measuring cylinder \textbullet{} electronic balance (0.1\,g) \textbullet{} water \textbullet{} marker and masking tape \textbullet{} anything else your factor needs (plastic wrap, a warm and a cool place)
 
 \needspace{14\baselineskip}
-\task Write your method as numbered steps. Include how you will weigh the containers and how often. \skr{PC1}
-\setans{e.g.\ (surface area)\newline 1.\ Measure 20\,mL of water with a measuring cylinder and pour it into a Petri dish.\newline 2.\ Do the same for a beaker and a test tube, and label each with masking tape.\newline 3.\ Weigh each container and its water on the electronic balance, to 0.1\,g, and record the masses in Table 4.1.\newline 4.\ Leave the containers side by side on the back bench, away from the window and heater.\newline 5.\ At the start of each of the next three lessons, weigh each one again on the same balance and record the mass.\newline 6.\ Calculate the mass lost by each container.}\answerbox{9cm}
+\task Write your method as numbered steps. You will weigh each container twice: at the start, and once more at the end of the experiment. Include where the containers will be left in between. \skr{PC1}
+\setans{e.g.\ (surface area)\newline 1.\ Measure 20\,mL of water with a measuring cylinder and pour it into a Petri dish.\newline 2.\ Do the same for a beaker and a test tube, and label each with masking tape.\newline 3.\ Weigh each container and its water on the electronic balance, to 0.1\,g, and record the masses in Table 4.1.\newline 4.\ Leave the containers side by side on the back bench, away from the window and heater.\newline 5.\ At the end of the experiment, weigh each one again on the same balance and record the mass.\newline 6.\ Calculate the mass lost by each container: start mass $-$ end mass.}\answerbox{9cm}
 
 \begin{infobox}{Safety}
-Keep the water well away from the balance's power cable and from any fan. Wipe up spills straight away. Have your teacher check your method before you start.\par\smallskip
+Keep the water well away from the balance's power cable. Wipe up spills straight away. Have your teacher check your method before you start.\par\smallskip
 Teacher's initials: \rule{2.5cm}{0.4pt}
 \end{infobox}
 
@@ -2213,12 +2249,12 @@ Teacher's initials: \rule{2.5cm}{0.4pt}
 
 \subsubsection*{Table 4.1: Mass of each container and its water \skr{PC4}}
 \begin{ctab}
-\begin{tabular}{|SW{2.8cm}|C{2.2cm}|C{2.2cm}|C{2.2cm}|C{2.2cm}|C{2.2cm}|}
-  \hline\hd & \thead{Container or condition} & \thead{Start (g)} & \thead{Lesson 2 (g)} & \thead{Lesson 3 (g)} & \thead{Lesson 4 (g)} & \thead{Mass lost (g)} \\ \hline
-  & \scaf{Petri dish} & \scaf{62.4} & \scaf{58.1} & \scaf{53.7} & \scaf{49.5} & \scaf{12.9} \\ \hline
-  & \ans{e.g.\ beaker} & \ans{own} & \ans{own} & \ans{own} & \ans{own} & \ans{start $-$ last} \\ \hline
-  & \ans{e.g.\ test tube} & \ans{own} & \ans{own} & \ans{own} & \ans{own} & \ans{start $-$ last} \\ \hline
-  & \ans{own container} & \ans{own} & \ans{own} & \ans{own} & \ans{own} & \ans{start $-$ last} \\ \hline
+\begin{tabular}{|SW{4.4cm}|C{3.4cm}|C{3.4cm}|C{3.4cm}|}
+  \hline\hd & \thead{Container or condition} & \thead{Start (g)} & \thead{End (g)} & \thead{Mass lost (g)} \\ \hline
+  & \scaf{Petri dish} & \scaf{62.4} & \scaf{49.5} & \scaf{12.9} \\ \hline
+  & \ans{e.g.\ beaker} & \ans{own} & \ans{own} & \ans{start $-$ end} \\ \hline
+  & \ans{e.g.\ test tube} & \ans{own} & \ans{own} & \ans{start $-$ end} \\ \hline
+  & \ans{own container} & \ans{own} & \ans{own} & \ans{start $-$ end} \\ \hline
 \end{tabular}
 \end{ctab}
 
@@ -2259,7 +2295,7 @@ Teacher's initials: \rule{2.5cm}{0.4pt}
 
 \needspace{12\baselineskip}
 \task Explain your results using the particle model.
-\setans{Only particles at the surface with enough energy can escape. More surface, a warmer place or moving air (which carries escaped particles away) lets more escape each minute. A cover traps them, so few are lost.}\answerbox{5cm}
+\setans{Only particles at the surface with enough energy can escape. More surface or a warmer place lets more escape each minute. A cover traps them, so few are lost.}\answerbox{5cm}
 
 \needspace{12\baselineskip}
 \task Give two sources of error and how each could be reduced. \skr{EV3}
@@ -2274,11 +2310,11 @@ Teacher's initials: \rule{2.5cm}{0.4pt}
 
 \needspace{10\baselineskip}
 \task Was your method repeatable? Name one step another group found hard to follow, and rewrite it. \skr{PC1}
-\setans{Answers will vary. e.g.\ Step 4 (\textquotedblleft leave them somewhere for a while\textquotedblright) was hard to follow: another group did not know where to put the containers. Rewritten: Leave the three containers side by side on the back bench, away from the window and heater, until the start of the next lesson.}\answerbox{4cm}
+\setans{Answers will vary. e.g.\ Step 4 (\textquotedblleft leave them somewhere for a while\textquotedblright) was hard to follow: another group did not know where to put the containers. Rewritten: Leave the three containers side by side on the back bench, away from the window and heater, until the end of the experiment.}\answerbox{4cm}
 
 \begin{yr8box}
 \begin{keepext}
-\exttask Rate means \emph{how much per unit of time}. Calculate the rate of evaporation of your fastest container in grams per day, and use it to predict how many days it would take for all its water to evaporate.
+\exttask Rate means \emph{how much per unit of time}. Calculate the rate of evaporation of your fastest container in grams per day, using the number of days between your two weighings, and use it to predict how many days it would take for all its water to evaporate.
 \setans{$\text{rate} = \text{mass lost} \div \text{number of days}$, in g per day\newline $\text{days left} = \text{water remaining} \div \text{rate}$\newline (own numbers for the fastest container)}\workbox{5cm}
 \end{keepext}
 \end{yr8box}
@@ -2291,7 +2327,7 @@ Teacher's initials: \rule{2.5cm}{0.4pt}
 \scrow{QP1}{I can write a testable hypothesis that names both variables.}
 \scrow{PC1}{I wrote a method another group could repeat.}
 \scrow{PC2}{I changed one variable and kept the others the same.}
-\scrow{PC4}{I weighed to 0.1\,g on the same balance each time.}
+\scrow{PC4}{I weighed to 0.1\,g on the same balance both times.}
 \scrow{PA2}{I drew a column graph of my results.}
 \scrow{PA3}{I calculated mass lost correctly.}
 \scrow{EV3}{I can name sources of error and how to reduce them.}
@@ -2330,7 +2366,7 @@ Teacher's initials: \rule{2.5cm}{0.4pt}
 
 \begin{skillsfocus}
 \focus{PC4}{Measure mass and temperature precisely.}
-\focus{PC6}{Collect your group's result for the class.}
+\focus{PC6}{Collect a result at every temperature.}
 \focus{PA1}{Pool the class data in one table.}
 \focus{PA2}{Plot a solubility curve.}
 \focus{PA5}{Describe the trend.}
@@ -2360,7 +2396,7 @@ Add the solid a little at a time and stir until each portion has dissolved. The 
 \end{technique}
 
 \begin{workedex}{Choosing a scale}
-The largest mass is 10.5\,g and the grid is 16 squares high. 16 squares $\times$ 1\,g would fit, but 2 squares per gram (0.5\,g a square) would not (that needs 21 squares). Use 1\,g per square.
+The largest mass is 3.3\,g and the grid is 20 squares high. At 0.2\,g a square it needs 17 squares, so it fits and fills most of the grid. At 0.1\,g a square it would need 33 squares, which is too many. Use 0.2\,g per square.
 \end{workedex}
 
 \begin{wedo}{Choosing a scale}
@@ -2371,52 +2407,55 @@ The temperatures go from 20\,\textdegree C to 60\,\textdegree C and the grid is 
 % ─── PLAN AND SAFETY / METHOD ────────────────────────────────────────────────
 \exppart{Plan, safety and method}{Teal}
 
-\textbf{Aim:} To investigate the effect of changing the temperature of water on the mass of potassium nitrate that dissolves in it.
+\textbf{Aim:} To investigate the effect of changing the temperature of water on the mass of sodium bicarbonate that dissolves in it.
 
-Each group tests one temperature, then the class pools its results.\quad Our temperature: \rule{2cm}{0.4pt}\,\textdegree C
-
-\task Write a hypothesis: \emph{If the temperature of the water is increased, the mass of potassium nitrate that dissolves will \dots} Add a reason using the particle model. \skr{QP1}
+\task Write a hypothesis: \emph{If the temperature of the water is increased, the mass of sodium bicarbonate that dissolves will \dots} Add a reason using the particle model. \skr{QP1}
 \setans{\dots will increase, because faster-moving water particles hit the solid harder and more often, pulling more of its particles away into the solution.}\answerbox{4cm}
 
 \subsubsection*{Equipment}
-Boiling tube \textbullet{} 10\,mL measuring cylinder \textbullet{} electronic balance (0.1\,g) \textbullet{} weighing boats \textbullet{} spatula \textbullet{} stirring rod \textbullet{} thermometer \textbullet{} 250\,mL beaker as a water bath, with kettle water mixed to your temperature \textbullet{} potassium nitrate
+Boiling tube \textbullet{} 25\,mL measuring cylinder \textbullet{} electronic balance (0.1\,g) \textbullet{} weighing boats \textbullet{} spatula \textbullet{} stirring rod \textbullet{} thermometer \textbullet{} water baths at 20, 30, 40, 50 and 60\,\textdegree C (one at each station) \textbullet{} sodium bicarbonate
 
 \begin{center}
 \begin{tikzpicture}[scale=0.8]
   \eqBeaker
-  \fill[black!8] (0.02,0.02) rectangle (1.78,1.9); \draw[Ink, line width=0.8pt] (0.02,1.9) -- (1.78,1.9);
-  \begin{scope}[shift={(0.6,0.35)}]\eqTestTube\end{scope}
-  \fill[black!25] (0.62,0.65) arc[start angle=180,end angle=360,radius=0.28] -- (1.18,1.6) -- (0.62,1.6) -- cycle;
-  \begin{scope}[shift={(1.35,0.5)}, scale=0.95]\eqThermometer\end{scope}
-  \eqlab{(1.2,3.3)}{(3.0,3.6)}{boiling tube}
-  \eqlab{(1.6,2.9)}{(3.0,2.9)}{thermometer}
-  \eqlab{(0.9,1.2)}{(3.0,1.8)}{10\,mL water $+$ potassium nitrate}
-  \eqlab{(1.78,0.6)}{(3.0,0.6)}{water bath at your temperature}
+  \fill[black!8] (0.02,0.02) rectangle (1.78,1.75); \draw[Ink, line width=0.8pt] (0.02,1.75) -- (1.78,1.75);
+  \fill[white] (0.5,0.475) arc[start angle=180,end angle=360,radius=0.375] -- (1.25,3.5) -- (0.5,3.5) -- cycle;
+  \fill[black!25] (0.52,0.475) arc[start angle=180,end angle=360,radius=0.355] -- (1.23,1.5) -- (0.52,1.5) -- cycle;
+  \draw[Ink, line width=0.8pt] (0.52,1.5) -- (1.23,1.5);
+  \draw[eq] (0.44,3.6) -- (0.5,3.5) -- (0.5,0.475) arc[start angle=180,end angle=360,radius=0.375] -- (1.25,3.5) -- (1.31,3.6);
+  \draw[eq, fill=white] (0.875,0.55) circle (0.12);
+  \draw[eq] (0.81,0.66) -- (0.81,4.3) arc[start angle=180,end angle=0,radius=0.065] -- (0.94,0.66);
+  \draw[Ink, line width=1.2pt] (0.875,0.62) -- (0.875,2.0);
+  \eqlab{(0.94,3.9)}{(2.5,3.9)}{thermometer}
+  \eqlab{(1.25,3.0)}{(2.5,3.05)}{boiling tube}
+  \eqlab{(1.1,0.9)}{(2.5,2.15)}{20\,mL water $+$ sodium bicarbonate}
+  \eqlab{(1.8,0.5)}{(2.5,0.5)}{water bath at the station\textquotesingle s temperature}
 \end{tikzpicture}
 \expfigcap{The boiling tube stands in a water bath to hold its temperature.}
 \end{center}
 
 \begin{infobox}{Safety}
-Wear safety glasses. Potassium nitrate is an oxidiser: keep it away from flames, and wash your hands after the lesson. Hot water scalds: your teacher fills the water bath. Put leftover solutions in the labelled waste container, not down the sink.
+Wear safety glasses. Sodium bicarbonate is low hazard, but rinse any that gets in your eyes with water and tell your teacher. Hot water scalds: your teacher fills the water baths, and you carry only your own boiling tube between stations. Put leftover solutions in the labelled waste container, not down the sink.
 \end{infobox}
 
 \subsubsection*{Method}
 \begin{enumerate}[itemsep=2pt]
-  \item Measure 10\,mL of water into the boiling tube and stand it in the water bath. Wait until the thermometer reads your temperature.
-  \item Weigh 0.5\,g of potassium nitrate and add it to the tube. Stir until it has all dissolved.
-  \item Keep adding 0.5\,g portions, one at a time, stirring after each.
+  \item Each station has a water bath at a different temperature. Start at the station your teacher gives you, and record all your group's results in your group's column of Table 5.1.
+  \item Measure 20\,mL of water into the boiling tube and stand it in the water bath. Wait until the thermometer reads the station's temperature.
+  \item Weigh 0.2\,g of sodium bicarbonate, add it to the tube and stir until it has all dissolved. Keep adding 0.2\,g portions one at a time, stirring after each.
   \item Stop when a portion will not dissolve after a minute of stirring. Record the total mass that \emph{did} dissolve.
-  \item Write your result on the class table on the board, and copy the whole class's results into Table 5.1.
+  \item Empty and rinse the boiling tube. Rotate to the next station and repeat steps 2 to 4, until your group has tested all five temperatures.
+  \item Write your results on the class table on the board, and copy the other groups' results into Table 5.1.
 \end{enumerate}
 
 % ─── RESULTS ─────────────────────────────────────────────────────────────────
 \exppart{Results}{Amber}
 
-\subsubsection*{Table 5.1: Mass of potassium nitrate that dissolves in 10\,mL of water (class data) \skr{PA1}}
+\subsubsection*{Table 5.1: Mass of sodium bicarbonate that dissolves in 20\,mL of water (class data) \skr{PA1}}
 \begin{ctab}
 \begin{tabular}{|SW{3.0cm}|C{1.9cm}|C{1.9cm}|C{1.9cm}|C{1.9cm}|C{2.6cm}|}
   \hline\hd & \thead{Temperature (\textdegree C)} & \thead{Group 1 (g)} & \thead{Group 2 (g)} & \thead{Group 3 (g)} & \thead{Group 4 (g)} & \thead{Average (g)} \\ \hline
-  & \scaf{20} & \scaf{3.0} & \scaf{3.5} & \scaf{3.0} & \scaf{---} & \scaf{3.2} \\ \hline
+  & \scaf{20} & \scaf{1.8} & \scaf{2.0} & \scaf{1.8} & \scaf{---} & \scaf{1.9} \\ \hline
   & 20 & \ans{own} & \ans{own} & \ans{own} & \ans{own} & \ans{mean of the groups} \\ \hline
   & 30 & \ans{own} & \ans{own} & \ans{own} & \ans{own} & \ans{mean of the groups} \\ \hline
   & 40 & \ans{own} & \ans{own} & \ans{own} & \ans{own} & \ans{mean of the groups} \\ \hline
@@ -2434,53 +2473,54 @@ Wear safety glasses. Potassium nitrate is an oxidiser: keep it away from flames,
 \draw[AnsRed] (8.00,1.2) -- (8.00,1.05) node[below, font=\scriptsize, text=AnsRed, fill=white, inner sep=1pt] {40};
 \draw[AnsRed] (11.00,1.2) -- (11.00,1.05) node[below, font=\scriptsize, text=AnsRed, fill=white, inner sep=1pt] {50};
 \draw[AnsRed] (14.00,1.2) -- (14.00,1.05) node[below, font=\scriptsize, text=AnsRed, fill=white, inner sep=1pt] {60};
-\draw[AnsRed] (2,1.20) -- (1.85,1.20) node[left, font=\scriptsize, text=AnsRed, fill=white, inner sep=1pt] {0};
-\draw[AnsRed] (2,2.44) -- (1.85,2.44) node[left, font=\scriptsize, text=AnsRed, fill=white, inner sep=1pt] {2};
-\draw[AnsRed] (2,3.68) -- (1.85,3.68) node[left, font=\scriptsize, text=AnsRed, fill=white, inner sep=1pt] {4};
-\draw[AnsRed] (2,4.92) -- (1.85,4.92) node[left, font=\scriptsize, text=AnsRed, fill=white, inner sep=1pt] {6};
-\draw[AnsRed] (2,6.16) -- (1.85,6.16) node[left, font=\scriptsize, text=AnsRed, fill=white, inner sep=1pt] {8};
-\draw[AnsRed] (2,7.40) -- (1.85,7.40) node[left, font=\scriptsize, text=AnsRed, fill=white, inner sep=1pt] {10};
-\draw[AnsRed] (2,8.64) -- (1.85,8.64) node[left, font=\scriptsize, text=AnsRed, fill=white, inner sep=1pt] {12};
+\draw[AnsRed] (2,1.20) -- (1.85,1.20) node[left, font=\scriptsize, text=AnsRed, fill=white, inner sep=1pt] {0.0};
+\draw[AnsRed] (2,2.20) -- (1.85,2.20) node[left, font=\scriptsize, text=AnsRed, fill=white, inner sep=1pt] {0.5};
+\draw[AnsRed] (2,3.20) -- (1.85,3.20) node[left, font=\scriptsize, text=AnsRed, fill=white, inner sep=1pt] {1.0};
+\draw[AnsRed] (2,4.20) -- (1.85,4.20) node[left, font=\scriptsize, text=AnsRed, fill=white, inner sep=1pt] {1.5};
+\draw[AnsRed] (2,5.20) -- (1.85,5.20) node[left, font=\scriptsize, text=AnsRed, fill=white, inner sep=1pt] {2.0};
+\draw[AnsRed] (2,6.20) -- (1.85,6.20) node[left, font=\scriptsize, text=AnsRed, fill=white, inner sep=1pt] {2.5};
+\draw[AnsRed] (2,7.20) -- (1.85,7.20) node[left, font=\scriptsize, text=AnsRed, fill=white, inner sep=1pt] {3.0};
+\draw[AnsRed] (2,8.20) -- (1.85,8.20) node[left, font=\scriptsize, text=AnsRed, fill=white, inner sep=1pt] {3.5};
 \node[text=AnsRed, fill=white, inner sep=1pt, font=\small] at (8,0.3) {Temperature (\textdegree C)};
-\node[text=AnsRed, fill=white, inner sep=1pt, font=\small, rotate=90] at (0.6,{(\AH+0.2)/2}) {Mass dissolved in 10\,mL (g)};
-\node[text=AnsRed, fill=white, inner sep=1pt, font=\small\bfseries] at (8.4,{\AH-0.45}) {Mass of potassium nitrate that dissolves in 10\,mL of water};
-\draw[AnsRed, line width=0.8pt] (1.90,3.08) -- ++(0.2,0.2) (2.10,3.08) -- ++(-0.2,0.2) ;
-\draw[AnsRed, line width=0.8pt] (4.90,3.95) -- ++(0.2,0.2) (5.10,3.95) -- ++(-0.2,0.2) ;
-\draw[AnsRed, line width=0.8pt] (7.90,5.07) -- ++(0.2,0.2) (8.10,5.07) -- ++(-0.2,0.2) ;
-\draw[AnsRed, line width=0.8pt] (10.90,6.37) -- ++(0.2,0.2) (11.10,6.37) -- ++(-0.2,0.2) ;
-\draw[AnsRed, line width=0.8pt] (13.90,7.92) -- ++(0.2,0.2) (14.10,7.92) -- ++(-0.2,0.2) ;
-\draw[AnsRed, line width=0.9pt] plot[smooth] coordinates {(2.00,3.18) (5.00,4.05) (8.00,5.17) (11.00,6.47) (14.00,8.02)};
-\draw[AnsRed, dashed] (9.50,1.2) -- (9.50,5.79) -- (2,5.79);
-\node[text=AnsRed, font=\scriptsize, fill=white, inner sep=1pt, anchor=west] at (9.65,5.29) {45\,\textdegree C: about 7.4\,g};
+\node[text=AnsRed, fill=white, inner sep=1pt, font=\small, rotate=90] at (0.6,{(\AH+0.2)/2}) {Mass dissolved in 20\,mL (g)};
+\node[text=AnsRed, fill=white, inner sep=1pt, font=\small\bfseries] at (8.4,{\AH-0.45}) {Mass of sodium bicarbonate that dissolves in 20\,mL of water};
+\draw[AnsRed, line width=0.8pt] (1.90,4.90) -- ++(0.2,0.2) (2.10,4.90) -- ++(-0.2,0.2) ;
+\draw[AnsRed, line width=0.8pt] (4.90,5.50) -- ++(0.2,0.2) (5.10,5.50) -- ++(-0.2,0.2) ;
+\draw[AnsRed, line width=0.8pt] (7.90,6.10) -- ++(0.2,0.2) (8.10,6.10) -- ++(-0.2,0.2) ;
+\draw[AnsRed, line width=0.8pt] (10.90,6.90) -- ++(0.2,0.2) (11.10,6.90) -- ++(-0.2,0.2) ;
+\draw[AnsRed, line width=0.8pt] (13.90,7.70) -- ++(0.2,0.2) (14.10,7.70) -- ++(-0.2,0.2) ;
+\draw[AnsRed, line width=0.9pt] plot[smooth] coordinates {(2.00,5.00) (5.00,5.60) (8.00,6.20) (11.00,7.00) (14.00,7.80)};
+\draw[AnsRed, dashed] (9.50,1.2) -- (9.50,6.60) -- (2,6.60);
+\node[text=AnsRed, font=\scriptsize, fill=white, inner sep=1pt, anchor=west] at (9.65,6.10) {45\,\textdegree C: about 2.7\,g};
 \node[anchor=north west, text=AnsRed, fill=white, inner sep=2pt, font=\small, align=left, text width=5.4cm] at (2.6,{\AH-1.1}) {Shape shown with the published values. The class averages should follow it, a little lower. Smooth line of best fit, not dot-to-dot.};}\graphgrid{10cm}
 
 % ─── ANALYSIS ────────────────────────────────────────────────────────────────
 \exppart{Analysis and evaluation}{Coral}
 
 \task Describe the trend shown by your solubility curve. \skr{PA5}
-\setans{As the temperature increased, the mass of potassium nitrate that dissolved increased. Quote two values from the curve with units, e.g.\ from about 3\,g at 20\,\textdegree C to (own value) at 60\,\textdegree C. The curve rises more steeply at higher temperatures.}\answerbox{4cm}
+\setans{As the temperature increased, the mass of sodium bicarbonate that dissolved increased. Quote two values from the curve with units, e.g.\ from about 1.9\,g at 20\,\textdegree C to (own value) at 60\,\textdegree C. The curve rises steadily, a little more steeply at higher temperatures.}\answerbox{4cm}
 
 \needspace{10\baselineskip}
 \task Look at the results of each group in Table 5.1. Is there an anomaly? Circle it and suggest what might have caused it. \skr{PA7}
 \setans{One group\textquotesingle s value far from the others at the same temperature, circled. A cause that fits: too low, the tube cooled while adding; too high, a portion was counted that had not fully dissolved.}\answerbox{4cm}
 
 \needspace{10\baselineskip}
-\task Use your curve to estimate the mass of potassium nitrate that would dissolve in 10\,mL of water at 45\,\textdegree C. Show on the graph how you found it.
-\setans{Draw a line up from 45\,\textdegree C to the curve, then across to the mass axis, and read the value with its unit. With the published values it is about 7.4\,g.}\answerbox{2cm}
+\task Use your curve to estimate the mass of sodium bicarbonate that would dissolve in 20\,mL of water at 45\,\textdegree C. Show on the graph how you found it.
+\setans{Draw a line up from 45\,\textdegree C to the curve, then across to the mass axis, and read the value with its unit. With the published values it is about 2.7\,g.}\answerbox{2cm}
 
 \needspace{14\baselineskip}
-\task The published solubility of potassium nitrate is shown below. Compare it with the class results. Are the class values higher or lower? Suggest a reason. \skr{EV2}
+\task The published solubility of sodium bicarbonate is shown below. Compare it with the class results. Are the class values higher or lower? Suggest a reason. \skr{EV2}
 \begin{ctab}
 \begin{tabular}{|L{5.4cm}|C{1.6cm}|C{1.6cm}|C{1.6cm}|C{1.6cm}|C{1.6cm}|}
   \hline\thead{Temperature (\textdegree C)} & 20 & 30 & 40 & 50 & 60 \\ \hline
-  \thead{Mass in 10\,mL of water (g)} & 3.2 & 4.6 & 6.4 & 8.5 & 11.0 \\ \hline
+  \thead{Mass in 20\,mL of water (g)} & 1.9 & 2.2 & 2.5 & 2.9 & 3.3 \\ \hline
 \end{tabular}
 \end{ctab}
-\setans{Class values are usually lower, e.g.\ at 40\,\textdegree C the class average is below 6.4\,g. Adding 0.5\,g at a time means the last part-portion is never counted, and the tube cools a little each time solid goes in.}\answerbox{4cm}
+\setans{Class values are usually lower, e.g.\ at 40\,\textdegree C the class average is below 2.5\,g. Adding 0.2\,g at a time means the last part-portion is never counted; sodium bicarbonate dissolves slowly, so a minute of stirring may not be enough; and the tube cools a little each time solid goes in.}\answerbox{4cm}
 
 \needspace{10\baselineskip}
 \task A saturated solution at 60\,\textdegree C is cooled to 20\,\textdegree C. Predict what you would see, and explain using your curve.
-\setans{Crystals of potassium nitrate appear. At 60\,\textdegree C, 11.0\,g dissolves in 10\,mL; at 20\,\textdegree C only 3.2\,g can. So $11.0 - 3.2 = 7.8$\,g comes out of solution.}\answerbox{4cm}
+\setans{Crystals of sodium bicarbonate appear. At 60\,\textdegree C, 3.3\,g dissolves in 20\,mL; at 20\,\textdegree C only 1.9\,g can. So $3.3 - 1.9 = 1.4$\,g comes out of solution.}\answerbox{4cm}
 
 \begin{yr8box}
 \begin{keepext}
@@ -2494,7 +2534,7 @@ Wear safety glasses. Potassium nitrate is an oxidiser: keep it away from flames,
 
 \begin{skillcheck}
 \scrow{PC4}{I measured mass to 0.1\,g and kept the temperature steady.}
-\scrow{PC6}{I collected a result the class could use.}
+\scrow{PC6}{I collected a result at every temperature.}
 \scrow{PA1}{I pooled the class data and calculated averages.}
 \scrow{PA2}{I plotted a line graph with a line of best fit.}
 \scrow{PA5}{I can describe the trend in a solubility curve.}
@@ -2586,13 +2626,15 @@ A student says, ``It's only a few drops, it won't matter if I tip it down the si
 \begin{tikzpicture}[scale=0.8]
   \eqBeaker
   \fill[black!15] (0.02,0.02) rectangle (1.78,1.8); \draw[Ink, line width=0.8pt] (0.02,1.8) -- (1.78,1.8);
-  \draw[eq] (-0.5,2.75) -- (2.3,2.75);
-  \draw[Ink, line width=0.8pt] (0.9,2.75) -- (0.9,1.0);
-  \draw[eq, fill=black!55] (0.9,1.05) -- (1.1,0.85) -- (1.0,0.6) -- (0.8,0.6) -- (0.7,0.85) -- cycle;
-  \eqlab{(2.2,2.75)}{(3.2,3.1)}{pencil across the top}
-  \eqlab{(0.9,1.4)}{(3.2,2.2)}{cotton thread}
-  \eqlab{(1.1,0.85)}{(3.2,1.2)}{seed crystal, off the bottom}
-  \eqlab{(1.78,0.4)}{(3.2,0.4)}{saturated copper sulfate solution}
+  \draw[Ink, line width=0.8pt] (0.9,2.5) -- (0.9,1.05);
+  \draw[eq, fill=black!55] (0.9,1.08) -- (1.12,0.86) -- (0.9,0.62) -- (0.68,0.86) -- cycle;
+  \draw[eq, fill=white] (-0.45,2.5) rectangle (2.05,2.7);
+  \draw[eq, fill=white] (2.05,2.5) -- (2.4,2.6) -- (2.05,2.7);
+  \fill[Ink] (2.31,2.575) -- (2.4,2.6) -- (2.31,2.625) -- cycle;
+  \eqlab{(2.25,2.65)}{(3.0,3.0)}{pencil across the top}
+  \eqlab{(0.9,2.15)}{(3.0,2.2)}{cotton thread}
+  \eqlab{(1.12,0.86)}{(3.0,1.3)}{seed crystal, off the bottom}
+  \eqlab{(1.5,0.45)}{(3.0,0.45)}{saturated copper sulfate solution}
 \end{tikzpicture}
 \expfigcap{The seed crystal hangs in the solution without touching the glass.}
 \end{center}
@@ -2688,7 +2730,7 @@ Wear safety glasses and gloves. Copper sulfate is harmful if swallowed and irrit
 % ══════════════════════════════════════════════════════════════════════════════
 %  EXPERIMENT 7 — FILTRATION                                     (Lesson 15, Term 2 Week 6)
 % ══════════════════════════════════════════════════════════════════════════════
-\experimentdiv{Filtration}{Folding and using a filter paper \textbullet{} Comparing filters fairly \textbullet{} Residue and filtrate}{Lesson 15 \textbullet\ Term 2, Week 6 \textbullet\ Lab}\label{sec:7}
+\experimentdiv{Filtration}{Folding and using a filter paper \textbullet{} Residue and filtrate \textbullet{} Using filtration to test solubility}{Lesson 15 \textbullet\ Term 2, Week 6 \textbullet\ Lab}\label{sec:7}
 \lessoncodes{VC2S8U06, U07 \textbullet{} VC2S8I02, I03, I06, I08}
 
 \vocabhead
@@ -2704,22 +2746,22 @@ Wear safety glasses and gloves. Copper sulfate is harmful if swallowed and irrit
 \end{ctab}
 
 \begin{lipanel}
-\inquiryli{Set up filtration correctly and compare three filters in a fair test.}
-\understandli{Explain how a filter separates an insoluble solid from a liquid.}
+\inquiryli{Set up filtration correctly and use it to test whether two substances dissolve in water.}
+\understandli{Explain why a dissolved substance passes through a filter but an insoluble solid does not.}
 \sctitle
 \begin{itemize}[leftmargin=1.4em, itemsep=0pt, topsep=1pt]
   \item I can fold a filter paper and set up a funnel correctly.
   \item I can name the residue and the filtrate.
-  \item I can compare filters and explain which works best.
+  \item I can use my results to say whether a substance is soluble or insoluble.
 \end{itemize}
 \end{lipanel}
 
 \begin{skillsfocus}
-\focus{PC2}{Keep the test of each filter fair.}
+\focus{QP1}{Predict what the filter will separate.}
 \focus{PC7}{Set up the filtration equipment correctly.}
-\focus{PC6}{Time each filter and rate the filtrate.}
+\focus{PC6}{Record what each mixture looks like before and after filtering.}
 \focus{CO2}{Draw the set-up as a scientific diagram.}
-\focus{EV3}{Find sources of error.}
+\focus{EV1}{Compare the results with your prediction.}
 \end{skillsfocus}
 
 % ─── TECHNIQUE ────────────────────────────────────────────────────────────────
@@ -2727,23 +2769,30 @@ Wear safety glasses and gloves. Copper sulfate is harmful if swallowed and irrit
 
 \begin{technique}{Folding a filter paper}{PC7}
 \begin{center}
-\begin{tikzpicture}[scale=0.62]
-  \draw[eq] (0,0) circle (1.2);
-  \draw[Ink, dashed, line width=0.7pt] (-1.2,0) -- (1.2,0);
-  \node[eqtext, align=center] at (0,-1.9) {1. Fold\\in half};
-  \begin{scope}[shift={(4.2,-0.3)}]
-    \draw[eq] (-1.2,0) arc[start angle=180,end angle=0,radius=1.2] -- cycle;
-    \draw[Ink, dashed, line width=0.7pt] (0,0) -- (0,1.2);
-    \node[eqtext, align=center] at (0,-1.6) {2. Fold in\\half again};
+\begin{tikzpicture}[scale=0.7, fold/.style={Ink, line width=0.6pt, -{Stealth[length=1.6mm]}}]
+  % 1
+  \draw[eq] (0,0) circle (1.1);
+  \draw[Ink, dashed, line width=0.7pt] (-1.1,0) -- (1.1,0);
+  \draw[fold] (0.35,0.7) to[bend left=40] (0.35,-0.55);
+  \node[eqtext, align=center, anchor=north] at (0,-1.4) {1. Fold\\in half};
+  % 2
+  \begin{scope}[shift={(4.3,-0.55)}]
+    \draw[eq] (-1.1,0) arc[start angle=180,end angle=0,radius=1.1] -- cycle;
+    \draw[Ink, dashed, line width=0.7pt] (0,0) -- (0,1.1);
+    \draw[fold] (0.65,0.3) to[bend right=45] (-0.5,0.3);
+    \node[eqtext, align=center, anchor=north] at (0,-0.85) {2. Fold in\\half again};
   \end{scope}
-  \begin{scope}[shift={(8.4,-0.3)}]
-    \draw[eq] (0,0) -- (1.2,0) arc[start angle=0,end angle=90,radius=1.2] -- cycle;
-    \node[eqtext, align=center] at (0.5,-1.6) {3. Open one layer\\to make a cone};
+  % 3
+  \begin{scope}[shift={(8.6,-0.55)}]
+    \draw[eq] (-0.55,0) -- (0.55,0) arc[start angle=0,end angle=90,radius=1.1] -- cycle;
+    \draw[fold] (0.25,0.75) to[bend left=30] (0.95,1.15);
+    \node[eqtext, align=center, anchor=north] at (0,-0.85) {3. Open one layer\\to make a cone};
   \end{scope}
-  \begin{scope}[shift={(13.0,-1.1)}]
-    \draw[eq] (0,2.4) -- (0.9,0.9) -- (0.9,0) (2.2,2.4) -- (1.3,0.9) -- (1.3,0);
-    \draw[Ink, line width=1.1pt, fill=black!10] (0.25,2.25) -- (1.1,1.05) -- (1.95,2.25) -- cycle;
-    \node[eqtext, align=center] at (1.1,-0.8) {4. Fit it in the funnel;\\wet it to stick};
+  % 4
+  \begin{scope}[shift={(13.1,0)}]
+    \draw[Ink, line width=0.8pt, fill=black!8] (-0.78,0.85) -- (0.78,0.85) -- (0,-0.15) -- cycle;
+    \draw[eq] (-1.0,1.0) -- (-0.13,-0.2) -- (-0.13,-1.05) (1.0,1.0) -- (0.13,-0.2) -- (0.13,-1.15) -- (-0.13,-1.05);
+    \node[eqtext, align=center, anchor=north] at (0,-1.4) {4. Fit it in the funnel;\\wet it to stick};
   \end{scope}
 \end{tikzpicture}
 \end{center}
@@ -2766,101 +2815,91 @@ Sand and salt water are filtered. Name the residue and the filtrate, and explain
 % ─── PLAN AND SAFETY / METHOD ────────────────────────────────────────────────
 \exppart{Plan, safety and method}{Teal}
 
-\textbf{Aim:} To investigate the effect of changing the type of filter on how fast and how clearly it filters muddy water.
+\textbf{Aim:} To use filtration to find out whether copper sulfate and chalk are soluble in water.
 
-\task Name the variables. \skr{PC2}
+\task Predict what you will see on the filter paper and in the filtrate for each mixture. Give a reason for each prediction. \skr{QP1}
 \begin{ctab}
-\begin{tabular}{|SW{4.4cm}|W{10.8cm}|}
-  \hline\hd & \thead{Variable} & \thead{In this experiment} \\ \hline
-  & \scaf{Independent} & \scaf{The type of filter} \\ \hline
-  & Dependent (two) & \ans{Time to filter (s); clearness of the filtrate (1 to 5)} \\ \hline
-  & Controlled & \ans{Volume of muddy water (50\,mL), stirred the same before each pour} \\ \hline
-  & Controlled & \ans{The same funnel; the same rule for stopping the stopwatch} \\ \hline
+\begin{tabular}{|SW{3.8cm}|W{5.6cm}|W{5.6cm}|}
+  \hline\hd & \thead{Mixture} & \thead{On the filter paper} & \thead{In the filtrate} \\ \hline
+  & \scaf{Muddy water} & \scaf{Brown soil, because soil does not dissolve} & \scaf{Clearer water, because the soil stays behind} \\ \hline
+  & Chalk and water & \ans{e.g.\ white chalk, because chalk does not dissolve} & \ans{e.g.\ clear water, because the chalk stays behind} \\ \hline
+  & Copper sulfate solution & \ans{e.g.\ nothing, or a faint blue stain} & \ans{e.g.\ the same blue solution, because the copper sulfate is dissolved} \\ \hline
 \end{tabular}
 \end{ctab}
 
-\needspace{8\baselineskip}
-\task Predict which filter will give the clearest filtrate, and which will be fastest. Give a reason for each. \skr{QP1}
-\setans{Filter paper will be clearest, because it has the smallest pores; the cloth will be fastest, because its gaps are biggest.}\answerbox{2.4cm}
-
 \subsubsection*{Equipment}
-Filter funnel \textbullet{} retort stand and ring clamp (or a conical flask to sit the funnel in) \textbullet{} 3 beakers \textbullet{} 100\,mL measuring cylinder \textbullet{} stirring rod \textbullet{} filter paper, coffee filter and a square of cotton cloth \textbullet{} 300\,mL of muddy water (stir well before each pour) \textbullet{} stopwatch \textbullet{} white card
+2 filter funnels \textbullet{} 2 filter papers \textbullet{} 2 conical flasks to stand the funnels in \textbullet{} 25\,mL measuring cylinder \textbullet{} stirring rod \textbullet{} white card \textbullet{} chalk and water (chalk powder stirred into water) \textbullet{} copper sulfate solution \textbullet{} gloves and safety glasses
 
 \begin{infobox}{Safety}
-Wear safety glasses. Glass funnels and beakers break easily: keep them in the middle of the bench. Pour the muddy residue into the bucket, not the sink, so the drain does not block.
+Wear safety glasses and gloves. Copper sulfate is harmful if swallowed and irritates the eyes and skin: wash any splash off with water and tell your teacher. Glass funnels and flasks break easily, so keep them in the middle of the bench. Put the copper sulfate filtrate and both filter papers in the waste containers, not down the sink.
 \end{infobox}
 
 \subsubsection*{Method}
 \begin{enumerate}[itemsep=2pt]
-  \item Fold the filter paper and fit it in the funnel. Stand the funnel in a clean beaker.
-  \item Stir the muddy water, then measure 50\,mL of it.
-  \item Pour it into the filter down the stirring rod and start the stopwatch.
-  \item Stop the stopwatch when drips are more than 5 seconds apart. Record the time and the volume of filtrate.
-  \item Hold the beaker against the white card and rate the filtrate's clearness from 1 (as muddy as at the start) to 5 (completely clear).
-  \item Repeat with the coffee filter and then the cloth, using a clean beaker each time.
+  \item Fold two filter papers and fit one in each funnel. Stand each funnel in a clean conical flask, and label the flasks \emph{chalk} and \emph{copper sulfate}.
+  \item Hold each mixture against the white card, and record what it looks like in Table 7.1.
+  \item Stir the chalk and water, measure 25\,mL of it, and pour it into its funnel down the stirring rod.
+  \item Rinse the measuring cylinder and the rod. Measure 25\,mL of copper sulfate solution and pour it into the other funnel in the same way.
+  \item When the dripping stops, hold each flask against the white card. Record what the filtrate looks like and what is left on each filter paper.
+  \item Put the filtrates and the filter papers in the waste containers your teacher shows you.
 \end{enumerate}
 
 % ─── RESULTS ─────────────────────────────────────────────────────────────────
 \exppart{Results}{Amber}
 
-\subsubsection*{Table 7.1: Comparing three filters \skr{PC6}}
+\subsubsection*{Table 7.1: Filtering two mixtures \skr{PC6}}
 \begin{ctab}
-\begin{tabular}{|SW{3.4cm}|C{2.4cm}|C{2.8cm}|C{2.6cm}|W{3.2cm}|}
-  \hline\hd & \thead{Filter} & \thead{Time (s)} & \thead{Volume of filtrate (mL)} & \thead{Clearness (1--5)} & \thead{Residue} \\ \hline
-  & \scaf{Paper towel} & \scaf{95} & \scaf{38} & \scaf{3} & \scaf{Thin brown layer} \\ \hline
-  & Filter paper & \ans{own time} & \ans{own volume} & \ans{own rating} & \ans{own observation} \\ \hline
-  & Coffee filter & \ans{own time} & \ans{own volume} & \ans{own rating} & \ans{own observation} \\ \hline
-  & Cotton cloth & \ans{own time} & \ans{own volume} & \ans{own rating} & \ans{own observation} \\ \hline
+\begin{tabular}{|SW{3.4cm}|W{3.8cm}|W{3.8cm}|W{3.8cm}|}
+  \hline\hd & \thead{Mixture} & \thead{Before filtering} & \thead{Filtrate} & \thead{Left on the filter paper} \\ \hline
+  & \scaf{Muddy water (worked example)} & \scaf{Brown and cloudy} & \scaf{Clearer, pale brown water} & \scaf{A layer of brown soil} \\ \hline
+  & Chalk and water & \ans{e.g.\ white and cloudy} & \ans{own; e.g.\ clear and colourless} & \ans{own; e.g.\ a white layer of chalk} \\ \hline
+  & Copper sulfate solution & \ans{e.g.\ clear and blue} & \ans{own; e.g.\ clear and blue, the same as before} & \ans{own; e.g.\ no solid, but the paper is stained blue} \\ \hline
 \end{tabular}
 \end{ctab}
 
 \needspace{20\baselineskip}
-\task Draw a scientific diagram of your filtration set-up. Label the funnel, filter paper, residue, filtrate and beaker. \skr{CO2}
+\task Draw a scientific diagram of your filtration set-up for the chalk and water. Label the funnel, filter paper, residue, filtrate and conical flask. \skr{CO2}
 \setdraw{\solred
-\begin{scope}[shift={(3.0,1.0)}]
-  \begin{scope}[shift={(-0.57,1.0)}]\eqStand\end{scope}
-  \begin{scope}[shift={(0.8,0)}]\eqBeaker\end{scope}
-  \fill[AnsRed!12] (0.82,0.02) rectangle (2.58,0.85);
-  \draw[AnsRed, line width=0.8pt] (0.82,0.85) -- (2.58,0.85);
-  \begin{scope}[shift={(0.75,2.2)}]\eqFunnel\end{scope}
-  \draw[AnsRed, line width=1.1pt, fill=AnsRed!10] (1.0,4.25) -- (1.675,3.2) -- (2.35,4.25) -- cycle;
-  \draw[AnsRed, line width=0.8pt] (1.15,3.95) -- (2.2,3.95);
-  \foreach \p in {(1.55,3.45),(1.75,3.4),(1.65,3.6),(1.85,3.55),(1.45,3.7)}{\fill[AnsRed] \p circle (0.05);}
-  \draw[AnsRed, line width=1.6pt] (3.9,5.3) -- (2.1,4.1);
-  \eqlab{(3.5,5.05)}{(4.3,5.5)}{stirring rod}
-  \eqlab{(2.45,4.4)}{(4.3,4.7)}{funnel}
-  \eqlab{(2.2,3.95)}{(4.3,4.0)}{muddy water (the mixture)}
-  \eqlab{(2.0,3.6)}{(4.3,3.4)}{filter paper}
-  \eqlab{(1.65,3.45)}{(4.3,2.8)}{residue (stays in the paper)}
-  \eqlab{(2.6,1.6)}{(4.3,1.7)}{beaker}
-  \eqlab{(2.58,0.5)}{(4.3,0.7)}{filtrate (passes through)}
-  \eqlabl{(0.1,4.3)}{(-0.7,4.6)}{retort stand}
+\begin{scope}[shift={(3.5,1.2)}]
+  \fill[AnsRed!8] (0.08,0.02) -- (2.12,0.02) -- (1.77,0.7) -- (0.43,0.7) -- cycle;
+  \draw[AnsRed, line width=0.8pt] (0.43,0.7) -- (1.77,0.7);
+  \draw[eq] (0.75,2.7) -- (0.8,2.6) -- (0.8,1.4) -- (0,0) -- (2.2,0) -- (1.4,1.4) -- (1.4,2.6) -- (1.45,2.7);
+  \begin{scope}[shift={(0,-0.55)}]
+    \draw[AnsRed, line width=0.8pt, fill=white] (0.32,4.15) -- (1.88,4.15) -- (1.1,3.1) -- cycle;
+    \fill[AnsRed!35] (0.75,3.62) -- (1.45,3.62) -- (1.1,3.15) -- cycle;
+    \draw[eq] (0.1,4.3) -- (0.97,3.05) -- (0.97,1.6) (2.1,4.3) -- (1.23,3.05) -- (1.23,1.5) -- (0.97,1.6);
+  \end{scope}
+  \eqlab{(1.95,3.67)}{(3.4,3.95)}{filter funnel}
+  \eqlab{(1.62,3.35)}{(3.4,3.35)}{filter paper}
+  \eqlab{(1.3,2.85)}{(3.4,2.75)}{residue: chalk}
+  \eqlab{(1.4,1.9)}{(3.4,2.0)}{conical flask}
+  \eqlab{(1.6,0.4)}{(3.4,0.6)}{filtrate: clear water}
 \end{scope}}\drawbox{8cm}{}
 
 % ─── ANALYSIS ────────────────────────────────────────────────────────────────
 \exppart{Analysis and evaluation}{Coral}
 
-\task Which filter gave the clearest filtrate, and which was fastest? Use your results.
-\setans{Answers will vary. e.g.\ Filter paper gave the clearest filtrate and the cotton cloth was fastest. Quote both from Table 7.1: the clearness rating and the time, with units.}\answerbox{4cm}
-
-\needspace{12\baselineskip}
-\task The clearest filter was not the fastest. Explain why, using the idea of the size of the holes (pores) in the filter.
-\setans{Small pores trap even small bits of mud, so the filtrate is clearer. But water has to squeeze through narrow holes, and the residue soon blocks them, so it filters slowly. Big pores let water through fast, and fine mud with it.}\answerbox{4.5cm}
+\task Use Table 7.1 to name the residue and the filtrate for each mixture.
+\pt{a}Chalk and water
+\setans{Residue: chalk. Filtrate: water, clear and colourless.}\answerbox{2.5cm}
+\pt{b}Copper sulfate solution
+\setans{No residue, only a blue stain on the paper. Filtrate: the copper sulfate solution, still blue.}\answerbox{2.5cm}
 
 \needspace{10\baselineskip}
-\task Even the clearest filtrate may not be safe to drink. Explain why. What could be done to make it safe?
-\setans{Germs and dissolved substances are far smaller than the pores, so they pass through. Boiling the water, or disinfecting it with chlorine, kills the germs.}\answerbox{4cm}
+\task Which substance is soluble in water, and which is insoluble? Use your observations as evidence. \skr{EV1}
+\setans{Copper sulfate is soluble: it passed through the filter paper and the filtrate stayed blue. Chalk is insoluble: it was left on the filter paper and the filtrate was clear.}\answerbox{4cm}
 
 \needspace{12\baselineskip}
-\task Give two sources of error and how each could be reduced. \skr{EV3}
-\begin{ctab}
-\begin{tabular}{|SW{7.2cm}|W{7.8cm}|}
-  \hline\hd & \thead{Source of error} & \thead{How to reduce it} \\ \hline
-  & \scaf{The mud settled, so later pours were less muddy} & \scaf{Stir the muddy water for the same time before every pour} \\ \hline
-  & \ans{Different people judged the clearness} & \ans{One person rates every filtrate, against the same white card} \\ \hline
-  & \ans{Mixture ran down the outside of the paper} & \ans{Keep the paper below the rim and pour down a rod} \\ \hline
-\end{tabular}
-\end{ctab}
+\task Explain why the copper sulfate passed through the filter paper but the chalk did not. Use the idea of the size of the particles and the pores.
+\setans{Dissolved copper sulfate is spread through the water as particles far smaller than the pores in the filter paper, so they pass through with the water. Chalk does not dissolve: it stays as pieces much bigger than the pores, so it is trapped.}\answerbox{4.5cm}
+
+\needspace{10\baselineskip}
+\task Compare your results with your predictions. Explain any prediction that was wrong. \skr{EV1}
+\setans{Answers will vary. e.g.\ My prediction for the chalk was right. I expected some blue to stay on the paper, but the filtrate was just as blue as the solution.}\answerbox{4cm}
+
+\needspace{10\baselineskip}
+\task The copper sulfate filtrate is clear, but it is not pure water. How could you get the copper sulfate back out of it? Think back to Experiments 3 and 6.
+\setans{Evaporate the water: heat the filtrate gently in an evaporating basin (Experiment 3), or leave it somewhere still so that copper sulfate crystals grow slowly (Experiment 6).}\answerbox{4cm}
 
 \needspace{10\baselineskip}
 \task Decanting is quicker than filtering. Explain when you would decant first and then filter.
@@ -2877,11 +2916,11 @@ Wear safety glasses. Glass funnels and beakers break easily: keep them in the mi
 \exppart{Skill check}{NavyBlue}
 
 \begin{skillcheck}
-\scrow{PC2}{I kept the test of each filter fair.}
+\scrow{QP1}{I predicted what the filter would separate, with a reason.}
 \scrow{PC7}{I folded the filter paper and set up the funnel correctly.}
-\scrow{PC6}{I timed each filter and rated each filtrate.}
+\scrow{PC6}{I recorded each mixture before and after filtering.}
 \scrow{CO2}{I drew and labelled the filtration set-up.}
-\scrow{EV3}{I can name sources of error and how to reduce them.}
+\scrow{EV1}{I compared my results with my predictions.}
 \end{skillcheck}
 
 \task Which skill will you focus on in Experiment 8? Explain what you will do differently.
@@ -2928,34 +2967,38 @@ Wear safety glasses. Glass funnels and beakers break easily: keep them in the mi
 
 \begin{technique}{The distillation set-up}{PC7}
 \begin{center}
-\begin{tikzpicture}[scale=0.78]
-  % stand and clamp holding the flask
-  \begin{scope}[shift={(-1.6,0)}]\draw[eq] (0,0) rectangle (2.0,0.2); \draw[eq] (0.3,0.2) -- (0.3,5.6) (0.45,0.2) -- (0.45,5.6);\end{scope}
-  \draw[eq] (-1.15,4.6) -- (0.6,4.6) (-1.15,4.75) -- (0.6,4.75);
-  % tripod, gauze, Bunsen
-  \begin{scope}[shift={(-0.35,0.2)}]\eqBunsen\end{scope}
-  \begin{scope}[shift={(-0.6,2.2)}]\draw[eq] (-0.15,0.0) rectangle (2.55,0.1);\draw[eq] (0.25,0) -- (0,-1.95) (2.15,0) -- (2.4,-1.95);\end{scope}
-  % conical flask
-  \begin{scope}[shift={(-0.15,2.3)}]\eqFlask\end{scope}
-  \fill[black!15] (-0.12,2.33) -- (0.22,3.3) -- (1.53,3.3) -- (1.72,2.33) -- cycle;
-  \draw[Ink, line width=0.8pt] (0.22,3.3) -- (1.53,3.3);
-  \foreach \p in {(0.5,2.5),(0.9,2.6),(1.2,2.45)}{\draw[Ink, fill=white] \p circle (0.07);}
-  \fill[Ink] (0.45,5.1) rectangle (1.15,5.45);
-  % delivery tube
-  \draw[Ink, line width=1.6pt] (0.8,5.45) -- (0.8,5.8) -- (4.4,4.3) -- (4.4,2.0);
-  % ice bath and collecting tube
-  \begin{scope}[shift={(3.5,0.2)}]\eqBeaker\end{scope}
-  \fill[black!6] (3.52,0.22) rectangle (5.28,2.0); \draw[Ink, line width=0.8pt] (3.52,2.0) -- (5.28,2.0);
-  \foreach \p in {(3.8,1.6),(5.0,1.2),(3.9,0.7),(5.0,0.5)}{\draw[Ink] \p ++(-0.15,-0.15) rectangle ++(0.3,0.3);}
-  \begin{scope}[shift={(4.1,0.4)}]\eqTestTube\end{scope}
-  \fill[black!3] (4.12,0.7) arc[start angle=180,end angle=360,radius=0.28] -- (4.68,1.0) -- (4.12,1.0) -- cycle;
-  \eqlabl{(0.2,3.0)}{(-2.2,3.6)}{salty coloured water}
-  \eqlabl{(0.5,2.5)}{(-2.2,2.6)}{boiling chips}
-  \eqlabl{(0.45,5.3)}{(-2.2,5.9)}{rubber bung}
-  \eqlab{(2.6,5.05)}{(3.6,5.9)}{delivery tube}
-  \eqlab{(5.28,1.5)}{(6.0,1.9)}{ice and water}
-  \eqlab{(4.68,0.85)}{(6.0,0.9)}{distillate}
-  \eqlabl{(-0.1,0.8)}{(-2.2,1.4)}{Bunsen burner}
+\begin{tikzpicture}[scale=0.9]
+  % hot plate
+  \begin{scope}[shift={(-0.1,0)}]\eqHotplate\end{scope}
+  % conical flask with the copper sulfate solution and boiling chips
+  \fill[black!22] (0.22,0.83) -- (2.18,0.83) -- (1.85,1.52) -- (0.55,1.52) -- cycle;
+  \draw[Ink, line width=0.8pt] (0.55,1.52) -- (1.85,1.52);
+  \foreach \p in {(0.8,1.0),(1.2,1.1),(1.6,0.98)}{\draw[Ink, line width=0.6pt, fill=white] \p circle (0.07);}
+  \draw[eq] (0.85,3.12) -- (0.9,3.02) -- (0.9,2.22) -- (0.2,0.82) -- (2.2,0.82) -- (1.5,2.22) -- (1.5,3.02) -- (1.55,3.12);
+  \fill[Ink] (0.86,2.82) rectangle (1.54,3.27);
+  % clamp stand holding the neck of the flask
+  \draw[eq] (2.85,0) rectangle (4.15,0.18);
+  \draw[eq] (3.3,0.18) -- (3.3,3.5) -- (3.45,3.5) -- (3.45,0.18);
+  \draw[eq] (3.18,2.32) rectangle (3.57,2.62);
+  \draw[eq] (1.62,2.42) -- (3.18,2.42) (1.62,2.52) -- (3.18,2.52);
+  \draw[eq] (1.5,2.3) -- (1.62,2.3) -- (1.62,2.64) -- (1.5,2.64);
+  % ice and water, with the collecting tube
+  \begin{scope}[shift={(4.7,0)}]\eqBeaker\end{scope}
+  \fill[black!6] (4.72,0.02) rectangle (6.48,1.9); \draw[Ink, line width=0.8pt] (4.72,1.9) -- (6.48,1.9);
+  \foreach \p in {(5.0,1.45),(5.0,0.55),(6.2,1.45)}{\draw[Ink, line width=0.6pt, fill=white] \p ++(-0.15,-0.15) rectangle ++(0.3,0.3);}
+  \fill[white] (5.3,0.55) arc[start angle=180,end angle=360,radius=0.3] -- (5.9,3.15) -- (5.3,3.15) -- cycle;
+  \fill[black!6] (5.32,0.55) arc[start angle=180,end angle=360,radius=0.28] -- (5.88,0.85) -- (5.32,0.85) -- cycle;
+  \draw[Ink, line width=0.7pt] (5.32,0.85) -- (5.88,0.85);
+  \begin{scope}[shift={(5.3,0.25)}]\eqTestTube\end{scope}
+  % delivery tube, sloping down to the collecting tube
+  \draw[Ink, line width=1.6pt, line join=round] (1.2,3.27) -- (1.2,4.1) -- (5.6,3.5) -- (5.6,1.3);
+  \eqlabl{(0.86,3.2)}{(-0.9,3.5)}{rubber bung}
+  \eqlabl{(0.6,1.37)}{(-0.9,1.95)}{copper sulfate solution}
+  \eqlabl{(0.73,1.0)}{(-0.9,1.2)}{boiling chips}
+  \eqlabl{(-0.1,0.4)}{(-0.9,0.4)}{hot plate}
+  \eqlab{(4.3,3.68)}{(6.95,4.1)}{delivery tube}
+  \eqlab{(6.5,1.7)}{(6.95,2.0)}{ice and water}
+  \eqlab{(5.85,0.65)}{(6.95,0.9)}{distillate}
 \end{tikzpicture}
 \end{center}
 \begin{itemize}[leftmargin=1.4em, itemsep=1pt, topsep=2pt]
@@ -2971,7 +3014,7 @@ Wear safety glasses. Glass funnels and beakers break easily: keep them in the mi
 \begin{ctab}
 \begin{tabular}{|SW{4.0cm}|W{11.0cm}|}
   \hline\hd & \thead{Equipment} & \thead{Its job in distillation} \\ \hline
-  & \scaf{Bunsen burner} & \scaf{Heats the solution until the water boils} \\ \hline
+  & \scaf{Hot plate} & \scaf{Heats the solution until the water boils} \\ \hline
   & Conical flask & \ans{Holds the solution while it is heated} \\ \hline
   & Rubber bung & \ans{Seals the flask, so the vapour can only leave through the delivery tube} \\ \hline
   & Delivery tube & \ans{Carries the vapour from the flask to the collecting tube} \\ \hline
@@ -2984,25 +3027,25 @@ Wear safety glasses. Glass funnels and beakers break easily: keep them in the mi
 % ─── PLAN AND SAFETY / METHOD ────────────────────────────────────────────────
 \exppart{Plan, safety and method}{Teal}
 
-\textbf{Aim:} To separate pure water from salty, coloured water by distillation.
+\textbf{Aim:} To separate pure water from copper sulfate solution by distillation.
 
 \task Predict the colour of the distillate and what will be left in the flask. Explain your prediction. \skr{QP1}
-\setans{The distillate will be colourless, because only the water boils off. The salt and blue colouring stay in the flask, which turns a darker blue as the water leaves.}\answerbox{4cm}
+\setans{The distillate will be colourless, because only the water boils off. The blue copper sulfate stays in the flask, which turns a darker blue as the water leaves.}\answerbox{4cm}
 
 \subsubsection*{Equipment}
-250\,mL conical flask \textbullet{} rubber bung with a bent delivery tube \textbullet{} retort stand and clamp \textbullet{} tripod, gauze mat, Bunsen burner and heatproof mat \textbullet{} test tube \textbullet{} 250\,mL beaker of ice and water \textbullet{} 3 boiling chips \textbullet{} 50\,mL of salt water with blue food colouring \textbullet{} 2 watch glasses \textbullet{} dropper
+250\,mL conical flask \textbullet{} rubber bung with a bent delivery tube \textbullet{} retort stand and clamp \textbullet{} hot plate \textbullet{} test tube \textbullet{} 250\,mL beaker of ice and water \textbullet{} 3 boiling chips \textbullet{} 50\,mL of copper sulfate solution \textbullet{} 2 watch glasses \textbullet{} gloves and safety glasses
 
 \begin{infobox}{Safety}
-Wear safety glasses. Your teacher checks the set-up before you light the Bunsen. Never heat a sealed container: the delivery tube must be open at the end. Turn the gas off \emph{before} the flask boils dry, and lift the delivery tube out of the collecting tube when you stop heating. The flask, tube and steam stay hot for several minutes.
+Wear safety glasses and gloves. Copper sulfate is harmful if swallowed and irritates the eyes and skin. Your teacher checks the set-up before you turn the hot plate on. Never heat a sealed container: the delivery tube must be open at the end. Turn the hot plate off \emph{before} the flask boils dry, and lift the delivery tube out of the collecting tube when you stop heating. The hot plate stays hot long after it is turned off, and so do the flask and tube. Put the leftover solution in the waste container, not down the sink.
 \end{infobox}
 
 \subsubsection*{Method}
 \begin{enumerate}[itemsep=2pt]
-  \item Put 50\,mL of salty coloured water and three boiling chips into the conical flask.
-  \item Clamp the flask above the tripod and gauze, and fit the bung and delivery tube.
+  \item Put 50\,mL of copper sulfate solution and three boiling chips into the conical flask.
+  \item Stand the flask on the hot plate, clamp its neck, and fit the bung and delivery tube.
   \item Stand the test tube in the ice water with the end of the delivery tube inside it, above the bottom.
-  \item Ask your teacher to check the set-up, then heat gently with a blue flame.
-  \item When the test tube is about a quarter full, lift the delivery tube out, then turn off the gas.
+  \item Ask your teacher to check the set-up, then turn the hot plate on to a medium-high setting.
+  \item When the test tube is about a quarter full, lift the delivery tube out, then turn off the hot plate.
   \item Put one drop of the distillate on a watch glass and one drop of the original solution on another. Leave them on the windowsill until next lesson, then compare.
 \end{enumerate}
 
@@ -3019,40 +3062,44 @@ Wear safety glasses. Your teacher checks the set-up before you light the Bunsen.
   & Distillate in the test tube & \ans{e.g.\ clear, colourless liquid} \\ \hline
   & Liquid left in the flask & \ans{e.g.\ a darker blue liquid} \\ \hline
   & Watch glass: drop of distillate (next lesson) & \ans{e.g.\ nothing left when the drop has gone} \\ \hline
-  & Watch glass: drop of original solution & \ans{e.g.\ a ring of salt and blue colouring left} \\ \hline
+  & Watch glass: drop of original solution & \ans{e.g.\ a ring of blue copper sulfate crystals left} \\ \hline
 \end{tabular}
 \end{ctab}
 
 \needspace{20\baselineskip}
 \task Draw a scientific diagram of your set-up without looking at the technique box. Label every piece of equipment, the solution and the distillate. \skr{CO2}
 \setdraw{\solred\begin{scope}[shift={(6.0,1.6)}, scale=0.95]
-  % stand and clamp holding the flask
-  \begin{scope}[shift={(-1.6,0)}]\draw[eq] (0,0) rectangle (2.0,0.2); \draw[eq] (0.3,0.2) -- (0.3,5.6) (0.45,0.2) -- (0.45,5.6);\end{scope}
-  \draw[eq] (-1.15,4.6) -- (0.6,4.6) (-1.15,4.75) -- (0.6,4.75);
-  % tripod, gauze, Bunsen
-  \begin{scope}[shift={(-0.35,0.2)}]\eqBunsen\end{scope}
-  \begin{scope}[shift={(-0.6,2.2)}]\draw[eq] (-0.15,0.0) rectangle (2.55,0.1);\draw[eq] (0.25,0) -- (0,-1.95) (2.15,0) -- (2.4,-1.95);\end{scope}
-  % conical flask
-  \begin{scope}[shift={(-0.15,2.3)}]\eqFlask\end{scope}
-  \fill[AnsRed!15] (-0.12,2.33) -- (0.22,3.3) -- (1.53,3.3) -- (1.72,2.33) -- cycle;
-  \draw[AnsRed, line width=0.8pt] (0.22,3.3) -- (1.53,3.3);
-  \foreach \p in {(0.5,2.5),(0.9,2.6),(1.2,2.45)}{\draw[AnsRed, fill=white] \p circle (0.07);}
-  \fill[AnsRed] (0.45,5.1) rectangle (1.15,5.45);
-  % delivery tube
-  \draw[AnsRed, line width=1.6pt] (0.8,5.45) -- (0.8,5.8) -- (4.4,4.3) -- (4.4,2.0);
-  % ice bath and collecting tube
-  \begin{scope}[shift={(3.5,0.2)}]\eqBeaker\end{scope}
-  \fill[AnsRed!6] (3.52,0.22) rectangle (5.28,2.0); \draw[AnsRed, line width=0.8pt] (3.52,2.0) -- (5.28,2.0);
-  \foreach \p in {(3.8,1.6),(5.0,1.2),(3.9,0.7),(5.0,0.5)}{\draw[AnsRed] \p ++(-0.15,-0.15) rectangle ++(0.3,0.3);}
-  \begin{scope}[shift={(4.1,0.4)}]\eqTestTube\end{scope}
-  \fill[AnsRed!3] (4.12,0.7) arc[start angle=180,end angle=360,radius=0.28] -- (4.68,1.0) -- (4.12,1.0) -- cycle;
-  \eqlabl{(0.2,3.0)}{(-2.2,3.6)}{salty coloured water}
-  \eqlabl{(0.5,2.5)}{(-2.2,2.6)}{boiling chips}
-  \eqlabl{(0.45,5.3)}{(-2.2,5.9)}{rubber bung}
-  \eqlab{(2.6,5.05)}{(3.6,5.9)}{delivery tube}
-  \eqlab{(5.28,1.5)}{(6.0,1.9)}{ice and water}
-  \eqlab{(4.68,0.85)}{(6.0,0.9)}{distillate}
-  \eqlabl{(-0.1,0.8)}{(-2.2,1.4)}{Bunsen burner}
+  % hot plate
+  \begin{scope}[shift={(-0.1,0)}]\eqHotplate\end{scope}
+  % conical flask with the copper sulfate solution and boiling chips
+  \fill[AnsRed!22] (0.22,0.83) -- (2.18,0.83) -- (1.85,1.52) -- (0.55,1.52) -- cycle;
+  \draw[AnsRed, line width=0.8pt] (0.55,1.52) -- (1.85,1.52);
+  \foreach \p in {(0.8,1.0),(1.2,1.1),(1.6,0.98)}{\draw[AnsRed, line width=0.6pt, fill=white] \p circle (0.07);}
+  \draw[eq] (0.85,3.12) -- (0.9,3.02) -- (0.9,2.22) -- (0.2,0.82) -- (2.2,0.82) -- (1.5,2.22) -- (1.5,3.02) -- (1.55,3.12);
+  \fill[AnsRed] (0.86,2.82) rectangle (1.54,3.27);
+  % clamp stand holding the neck of the flask
+  \draw[eq] (2.85,0) rectangle (4.15,0.18);
+  \draw[eq] (3.3,0.18) -- (3.3,3.5) -- (3.45,3.5) -- (3.45,0.18);
+  \draw[eq] (3.18,2.32) rectangle (3.57,2.62);
+  \draw[eq] (1.62,2.42) -- (3.18,2.42) (1.62,2.52) -- (3.18,2.52);
+  \draw[eq] (1.5,2.3) -- (1.62,2.3) -- (1.62,2.64) -- (1.5,2.64);
+  % ice and water, with the collecting tube
+  \begin{scope}[shift={(4.7,0)}]\eqBeaker\end{scope}
+  \fill[AnsRed!6] (4.72,0.02) rectangle (6.48,1.9); \draw[AnsRed, line width=0.8pt] (4.72,1.9) -- (6.48,1.9);
+  \foreach \p in {(5.0,1.45),(5.0,0.55),(6.2,1.45)}{\draw[AnsRed, line width=0.6pt, fill=white] \p ++(-0.15,-0.15) rectangle ++(0.3,0.3);}
+  \fill[white] (5.3,0.55) arc[start angle=180,end angle=360,radius=0.3] -- (5.9,3.15) -- (5.3,3.15) -- cycle;
+  \fill[AnsRed!6] (5.32,0.55) arc[start angle=180,end angle=360,radius=0.28] -- (5.88,0.85) -- (5.32,0.85) -- cycle;
+  \draw[AnsRed, line width=0.7pt] (5.32,0.85) -- (5.88,0.85);
+  \begin{scope}[shift={(5.3,0.25)}]\eqTestTube\end{scope}
+  % delivery tube, sloping down to the collecting tube
+  \draw[AnsRed, line width=1.6pt, line join=round] (1.2,3.27) -- (1.2,4.1) -- (5.6,3.5) -- (5.6,1.3);
+  \eqlabl{(0.86,3.2)}{(-0.9,3.5)}{rubber bung}
+  \eqlabl{(0.6,1.37)}{(-0.9,1.95)}{copper sulfate solution}
+  \eqlabl{(0.73,1.0)}{(-0.9,1.2)}{boiling chips}
+  \eqlabl{(-0.1,0.4)}{(-0.9,0.4)}{hot plate}
+  \eqlab{(4.3,3.68)}{(6.95,4.1)}{delivery tube}
+  \eqlab{(6.5,1.7)}{(6.95,2.0)}{ice and water}
+  \eqlab{(5.85,0.65)}{(6.95,0.9)}{distillate}
 \end{scope}}\drawbox{9cm}{}
 
 % ─── ANALYSIS ────────────────────────────────────────────────────────────────
@@ -3063,19 +3110,19 @@ Wear safety glasses. Your teacher checks the set-up before you light the Bunsen.
 
 \needspace{10\baselineskip}
 \task How do the watch glasses show that the distillate was pure water? \skr{PC6}
-\setans{The distillate drop left nothing behind when it evaporated. The original solution left a ring of salt and blue colouring. So nothing was dissolved in the distillate.}\answerbox{4cm}
+\setans{The distillate drop left nothing behind when it evaporated. The original solution left a ring of blue copper sulfate crystals. So nothing was dissolved in the distillate.}\answerbox{4cm}
 
 \needspace{10\baselineskip}
-\task Why did the salt and colouring stay in the flask? Use the idea of boiling point.
-\setans{Water boils at 100\,\textdegree C. Salt\textquotesingle s boiling point is over 1400\,\textdegree C, and the colouring does not boil either, so at the flask\textquotesingle s temperature only the water turned into vapour.}\answerbox{4cm}
+\task Why did the copper sulfate stay in the flask? Use the idea of boiling point.
+\setans{Water boils at 100\,\textdegree C. Copper sulfate does not boil anywhere near the temperature in the flask, so only the water turns to vapour and leaves; the copper sulfate stays behind and the solution gets darker blue.}\answerbox{4cm}
 
 \needspace{10\baselineskip}
-\task Compare distillation with the water cycle. Which part of the water cycle is like the Bunsen burner, and which is like the ice water? \skr{EV2}
-\setans{The Bunsen is like the Sun, giving water the energy to evaporate. The ice water is like the cold air high up, where vapour condenses into clouds and falls as rain.}\answerbox{4.5cm}
+\task Compare distillation with the water cycle. Which part of the water cycle is like the hot plate, and which is like the ice water? \skr{EV2}
+\setans{The hot plate is like the Sun, giving water the energy to evaporate. The ice water is like the cold air high up, where vapour condenses into clouds and falls as rain.}\answerbox{4.5cm}
 
 \needspace{10\baselineskip}
 \task Never taste the distillate, even though it should be pure water. Give two reasons.
-\setans{Lab glassware may hold traces of chemicals from other experiments; and salt water may have splashed or been sucked across, so it may not be pure. (Never taste anything in the lab.)}\answerbox{3.5cm}
+\setans{Lab glassware may hold traces of chemicals from other experiments; and copper sulfate solution may have splashed or been sucked across, so it may not be pure. (Never taste anything in the lab.)}\answerbox{3.5cm}
 
 \begin{yr8box}
 \begin{keepext}
@@ -3100,11 +3147,9 @@ Wear safety glasses. Your teacher checks the set-up before you light the Bunsen.
 % ══════════════════════════════════════════════════════════════════════════════
 %  EXPERIMENT 9 — THE GREAT GREEN MIX UP                         (Lesson 18, Term 2 Week 7)
 % ══════════════════════════════════════════════════════════════════════════════
-% NOTE FOR KODIE: written without the faculty GGMU sheet, as a general
-% "plan your own separation" practical. The mixture below (split peas, sand,
-% iron filings, salt, green food colouring) is an assumption: swap it for the
-% faculty mixture and the tasks still work.
-\experimentdiv{The Great Green Mix Up}{Planning a sequence of separations \textbullet{} Writing a method in the third person \textbullet{} Judging how well it worked}{Lesson 18 \textbullet\ Term 2, Week 7 \textbullet\ Lab}\label{sec:9}
+% Follows the faculty Great Green Mix Up sheet (2023): filter the mixture into a
+% conical flask, distil the filtrate, and weigh at each step.
+\experimentdiv{The Great Green Mix Up}{Filtering, then distilling, a mixture \textbullet{} Finding masses by difference \textbullet{} Accounting for every gram}{Lesson 18 \textbullet\ Term 2, Week 7 \textbullet\ Lab}\label{sec:9}
 \lessoncodes{VC2S8U06, U07 \textbullet{} VC2S8I01--I03, I06, I08}
 
 \vocabhead
@@ -3112,177 +3157,255 @@ Wear safety glasses. Your teacher checks the set-up before you light the Bunsen.
 \begin{tabular}{|SW{4.2cm}|W{11.6cm}|}
   \hline\hd & \thead{Word} & \thead{Definition (copy from the slide)} \\ \hline
   & \scaf{\textbf{Mixture}\label{voc:mixture}} & \scaf{Two or more substances mixed together but not chemically joined.} \\ \hline
-  & \textbf{Property}\label{voc:property} & \ans{A feature of a substance, such as its size, whether it is magnetic, or whether it dissolves.} \\ \hline
-  & \textbf{Sieving}\label{voc:sieving} & \ans{Separating pieces by size, using a mesh that small pieces fall through.} \\ \hline
-  & \textbf{Magnetic separation}\label{voc:magnetic-separation} & \ans{Using a magnet to pull iron or steel out of a mixture.} \\ \hline
-  & \textbf{Flow chart}\label{voc:flow-chart} & \ans{A diagram of boxes and arrows that shows steps in order.} \\ \hline
+  & \textbf{Mass}\label{voc:mass} & \ans{The amount of matter in an object, measured in grams (g) or kilograms (kg).} \\ \hline
+  & \textbf{Electronic balance}\label{voc:electronic-balance} & \ans{An instrument that measures mass; ours read to the nearest 0.1\,g.} \\ \hline
+  & \textbf{Mass by difference}\label{voc:mass-by-difference} & \ans{Finding the mass of a substance by weighing its container with and without it, then subtracting.} \\ \hline
+  & \textbf{Conservation of mass}\label{voc:conservation-of-mass} & \ans{Mass is not made or destroyed when substances are mixed or separated.} \\ \hline
 \end{tabular}
 \end{ctab}
 
 \begin{lipanel}
-\inquiryli{Plan, carry out and evaluate a sequence of separations; write the method in the third person.}
-\understandli{Choose a separation technique for each substance based on its properties.}
+\inquiryli{Separate a mixture by filtration and then distillation, weighing the equipment at each step.}
+\understandli{Explain which part of the mixture each technique removes, and account for the mass of each part.}
 \sctitle
 \begin{itemize}[leftmargin=1.4em, itemsep=0pt, topsep=1pt]
-  \item I can match each substance to a property that lets me separate it.
-  \item I can put the separations in an order that works, and show it as a flow chart.
-  \item I can say how pure each separated substance was.
+  \item I can set up filtration and distillation equipment and use it safely.
+  \item I can record masses to 0.1\,g and find the mass of each part by difference.
+  \item I can explain where any missing mass went.
 \end{itemize}
 \end{lipanel}
 
 \begin{skillsfocus}
-\focus{QP2}{Write the aim of the challenge.}
-\focus{PC1}{Plan the order of the separations.}
-\focus{PC3}{Plan the safety of every step.}
-\focus{PC7}{Choose equipment for each separation.}
-\focus{CO1}{Write the method in the third person.}
-\focus{EV3}{Judge how well each separation worked.}
+\focus{PC7}{Set up the filtration and distillation equipment.}
+\focus{PC3}{Heat the flask safely and stop before it boils dry.}
+\focus{PA1}{Record every mass in a results table.}
+\focus{PA3}{Calculate the mass of each part by difference.}
+\focus{EV3}{Explain where mass was lost and how to lose less.}
 \end{skillsfocus}
 
 % ─── TECHNIQUE ────────────────────────────────────────────────────────────────
 \exppart{Technique spotlight}{Blue}
 
-\begin{technique}{Choosing a separation by property}{PC7}
-Every separation uses a \textbf{property} that one substance has and the others do not.
-\begin{ctab}
-\renewcommand{\arraystretch}{1.3}
-\begin{tabular}{|L{4.4cm}|L{4.6cm}|L{5.4cm}|}
-  \hline\thead{Property} & \thead{Technique} & \thead{Example} \\ \hline
-  Size of the pieces & Sieving & Gravel from sand \\ \hline
-  Magnetic & Magnetic separation & Steel cans from aluminium cans \\ \hline
-  Insoluble in water & Filtration, decanting & Sand from salt water \\ \hline
-  Soluble in water & Dissolving, then evaporation & Salt from sand \\ \hline
-  Different boiling points & Distillation & Pure water from salt water \\ \hline
-  Different solubility in a solvent & Chromatography & The dyes in green ink \\ \hline
-\end{tabular}
-\end{ctab}
+\begin{technique}{Finding a mass by difference}{PA3}
+You cannot weigh a liquid or a powder on its own: it has to be in a container. So you weigh the container twice.
+\begin{enumerate}[leftmargin=1.6em, itemsep=0pt, topsep=2pt]
+  \item Weigh the container \textbf{empty} and write the mass down.
+  \item Weigh it again \textbf{with the substance in it}.
+  \item Mass of the substance $=$ mass with the substance $-$ mass of the empty container.
+\end{enumerate}
+Use the same balance for both readings, and keep the container dry and clean between them.
 \end{technique}
 
-\begin{workedex}{Planning the order}
-\textbf{Mixture:} sand, salt and paperclips.
-\begin{enumerate}[leftmargin=1.6em, itemsep=0pt, topsep=2pt]
-  \item Magnetic separation removes the paperclips (steel is magnetic).
-  \item Water is added and stirred: the salt dissolves, the sand does not.
-  \item Filtration: the sand is the residue, the salt water is the filtrate.
-  \item Evaporation of the filtrate leaves the salt.
-\end{enumerate}
-The magnet goes first: once the water is added, wet sand would stick to the paperclips.
+\begin{workedex}{Finding a mass by difference}
+\begin{center}
+\balancefig{106.3 g}\qquad\balancefig{131.5 g}
+\end{center}
+An empty beaker reads 106.3\,g. With sand in it, it reads 131.5\,g.
+
+Mass of sand $=$ 131.5\,g $-$ 106.3\,g $=$ \textbf{25.2\,g}
 \end{workedex}
 
-\begin{wedo}{Planning the order}
-A mixture contains rice, flour and salt. Plan the order of separations and give the property each step uses.
-\setans{1.\ Sieve while it is dry: the rice stays in the sieve (size of the pieces).\newline 2.\ Add water and stir: the salt dissolves, the flour does not.\newline 3.\ Filter: the flour is the residue, the salt water is the filtrate (insoluble).\newline 4.\ Evaporate the filtrate to leave the salt. Sieve first: wet flour would stick to the rice.}\answerbox{5cm}
+\begin{wedo}{Finding a mass by difference}
+An empty evaporating basin has a mass of 52.8\,g. After the salt water has evaporated, the basin and the salt have a mass of 54.1\,g. Find the mass of the salt.
+\setans{54.1\,g $-$ 52.8\,g $=$ \textbf{1.3\,g} of salt}\workbox{3cm}
 \end{wedo}
 
-% ─── PLAN ────────────────────────────────────────────────────────────────────
-\exppart{Plan the separation}{Teal}
+\needspace{16\baselineskip}
+\begin{technique}{Accounting for every gram}{EV3}
+No substance is made or destroyed when a mixture is separated, so the parts should add up to the mixture. This is \textbf{conservation of mass}.
+\begin{center}
+mass of the mixture $=$ mass of the residue $+$ mass of the dissolved solids $+$ mass of the water
+\end{center}
+In a real experiment the parts nearly always add up to a little less. Some liquid soaks into the filter paper, some sticks to the glass, and some steam escapes before it condenses.
+\end{technique}
 
-Your teacher gives your group a beaker of the \textbf{Great Green Mix Up}: green split peas, sand, iron filings and salt, all dyed with green food colouring. Your challenge is to get back as much of each as you can, as pure as you can.
+\begin{workedex}{Where did the mass go?}
+A student filtered 25.0\,g of muddy water. The filtrate had a mass of 21.6\,g.
 
-\task Write the aim of the challenge. \skr{QP2}
-\setans{To separate a mixture of split peas, sand, iron filings and salt into its substances, as pure as possible.}\answerbox{2.5cm}
+The residue should be 25.0\,g $-$ 21.6\,g $=$ 3.4\,g. It is not all soil: the wet filter paper also holds back some of the water.
+\end{workedex}
 
-\needspace{12\baselineskip}
-\task Complete the table. \skr{PC7}
-\begin{ctab}
-\begin{tabular}{|SW{3.4cm}|W{4.8cm}|W{3.6cm}|W{3.2cm}|}
-  \hline\hd & \thead{Substance} & \thead{Property I will use} & \thead{Technique} & \thead{Equipment} \\ \hline
-  & \scaf{Split peas} & \scaf{Much larger pieces} & \scaf{Sieving} & \scaf{Kitchen sieve} \\ \hline
-  & Iron filings & \ans{Magnetic} & \ans{Magnetic separation} & \ans{Magnet in a plastic bag} \\ \hline
-  & Sand & \ans{Insoluble in water} & \ans{Dissolve the salt, then filter} & \ans{Beaker, rod, funnel, filter paper} \\ \hline
-  & Salt & \ans{Soluble in water} & \ans{Evaporate the filtrate} & \ans{Evaporating basin} \\ \hline
-  & Green colouring & \ans{Soluble in water} & \ans{Goes with the salt (see Task 9.9)} & \ans{---} \\ \hline
-\end{tabular}
-\end{ctab}
+\begin{wedo}{Where did the mass go?}
+A student distilled 20.0\,g of salt water and collected 17.5\,g of distilled water. The salt left in the flask had a mass of 0.6\,g. Calculate the missing mass and suggest where it went.
+\setans{20.0\,g $-$ (17.5\,g $+$ 0.6\,g) $=$ \textbf{1.9\,g} missing.\newline e.g.\ steam escaped before it condensed in the collecting tube; drops stayed inside the delivery tube and the flask.}\answerbox{4cm}
+\end{wedo}
 
-\needspace{20\baselineskip}
-\task Draw a flow chart of your separations, from the whole mixture at the top to the separate substances at the bottom. Write the technique on each arrow. \skr{PC1}
-\setdraw{\tikzset{fb/.style={draw=AnsRed, rounded corners=2pt, fill=white, text=AnsRed, font=\small, align=center, inner sep=3pt, minimum height=0.75cm}}
-\node[fb, text width=7cm] (a) at (6,8.2) {Whole mixture: split peas, sand, iron filings, salt, green colouring};
-\node[fb, text width=7cm] (b) at (6,6.3) {Sand, iron filings, salt, green colouring};
-\node[fb, text width=7cm] (c) at (6,4.5) {Sand, salt, green colouring};
-\node[fb, text width=7cm] (d) at (6,2.7) {Salt water with the colouring (filtrate)};
-\node[fb, text width=7cm] (e) at (6,1.0) {Salt (with the colouring)};
-\draw[AnsRed, ->] (a.south) -- (b.north) node[midway, left=0.1cm, text=AnsRed, font=\scriptsize] {sieving};
-\draw[AnsRed, ->] (b.south) -- (c.north) node[midway, left=0.1cm, text=AnsRed, font=\scriptsize] {magnetic separation};
-\draw[AnsRed, ->] (c.south) -- (d.north) node[midway, left=0.1cm, text=AnsRed, font=\scriptsize, align=right] {add water, stir, filter};
-\draw[AnsRed, ->] (d.south) -- (e.north) node[midway, left=0.1cm, text=AnsRed, font=\scriptsize] {evaporation};
-\node[fb, text width=2.6cm] (p) at (13.6,7.25) {Split peas};
-\node[fb, text width=2.6cm] (i) at (13.6,5.4) {Iron filings};
-\node[fb, text width=2.6cm] (s) at (13.6,3.6) {Sand (residue)};
-\draw[AnsRed, ->] (6,7.25) -- (p.west);
-\draw[AnsRed, ->] (6,5.4) -- (i.west);
-\draw[AnsRed, ->] (6,3.6) -- (s.west);}\drawbox{9cm}{}
+% ─── PLAN AND SAFETY / METHOD ────────────────────────────────────────────────
+\exppart{Plan, safety and method}{Teal}
 
-\needspace{12\baselineskip}
-\task Complete the risk assessment. \skr{PC3}
-\begin{ctab}
-\begin{tabular}{|SW{4.4cm}|W{5.2cm}|W{5.4cm}|}
-  \hline\hd & \thead{Risk (what could go wrong)} & \thead{Prevention} & \thead{Responding (if it happens)} \\ \hline
-  & \scaf{Iron filings get in eyes} & \scaf{Safety glasses; keep the magnet in a plastic bag} & \scaf{Do not rub; rinse at the eyewash station; tell the teacher} \\ \hline
-  & \ans{Hot salt spits from the basin} & \ans{Turn the Bunsen off when crystals appear} & \ans{Cool the skin under running water; tell the teacher} \\ \hline
-  & \ans{Spilled peas or sand on the floor} & \ans{Work over a tray} & \ans{Sweep up straight away so nobody slips} \\ \hline
-\end{tabular}
-\end{ctab}
+\textbf{Aim:} To separate the Great Green Mix Up by filtration and then distillation, and to find the mass of each part.
 
-{\small Teacher's initials before you start: \rule{2.5cm}{0.4pt}}
+\task Predict what will be left in the filter paper, what will be left in the conical flask after distillation, and what will collect in the boiling tube. Give a reason for each. \skr{QP1}
+\setans{e.g.\ Filter paper: the insoluble solid, because its pieces are too big for the pores.\newline Flask: the dissolved solids and the green colouring, because they do not boil away.\newline Boiling tube: clear, colourless water, because only the water boils and condenses.}\answerbox{5cm}
+
+\subsubsection*{Equipment}
+25\,mL measuring cylinder \textbullet{} filter paper \textbullet{} filter funnel \textbullet{} 125\,mL conical flask \textbullet{} boiling chips \textbullet{} glass tubing with a tick-shaped bend \textbullet{} rubber stopper to fit the flask and tubing \textbullet{} boiling tube \textbullet{} hot plate \textbullet{} retort stand and clamp \textbullet{} electronic balance \textbullet{} Great Green Mix Up bottle
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  % conical flask with the funnel in its neck
+  \fill[black!8] (0.08,0.02) -- (2.12,0.02) -- (1.77,0.7) -- (0.43,0.7) -- cycle;
+  \draw[Ink, line width=0.8pt] (0.43,0.7) -- (1.77,0.7);
+  \draw[eq] (0.75,2.7) -- (0.8,2.6) -- (0.8,1.4) -- (0,0) -- (2.2,0) -- (1.4,1.4) -- (1.4,2.6) -- (1.45,2.7);
+  \begin{scope}[shift={(0,-0.55)}]
+    \draw[Ink, line width=0.8pt, fill=black!8] (0.32,4.15) -- (1.88,4.15) -- (1.1,3.1) -- cycle;
+    \draw[eq] (0.1,4.3) -- (0.97,3.05) -- (0.97,1.6) (2.1,4.3) -- (1.23,3.05) -- (1.23,1.5) -- (0.97,1.6);
+  \end{scope}
+  \eqlab{(1.95,3.67)}{(3.2,3.8)}{filter funnel}
+  \eqlab{(1.6,3.3)}{(3.2,3.1)}{filter paper}
+  \eqlab{(1.45,2.2)}{(3.2,2.2)}{125\,mL conical flask}
+  \eqlab{(1.6,0.4)}{(3.2,0.6)}{filtrate}
+\end{tikzpicture}
+\expfigcap{Filtering the mixture into the conical flask.}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+  % hot plate
+  \begin{scope}[shift={(-0.1,0)}]\eqHotplate\end{scope}
+  % conical flask with the filtrate and boiling chips
+  \fill[black!8] (0.22,0.83) -- (2.18,0.83) -- (1.95,1.32) -- (0.45,1.32) -- cycle;
+  \draw[Ink, line width=0.8pt] (0.45,1.32) -- (1.95,1.32);
+  \foreach \p in {(0.8,0.98),(1.2,1.06),(1.6,0.96)}{\draw[Ink, line width=0.6pt, fill=white] \p circle (0.07);}
+  \draw[eq] (0.85,3.12) -- (0.9,3.02) -- (0.9,2.22) -- (0.2,0.82) -- (2.2,0.82) -- (1.5,2.22) -- (1.5,3.02) -- (1.55,3.12);
+  \fill[Ink] (0.86,2.82) rectangle (1.54,3.27);
+  % boiling tube, clamped so that it slopes down, away from the flask
+  \begin{scope}[shift={(6.3,1.9)}, rotate=60]
+    \begin{scope}
+      \clip (-0.3,1.0) -- (-0.3,-1.6) arc[start angle=180,end angle=360,radius=0.3] -- (0.3,1.0) -- cycle;
+      \begin{scope}[rotate=-60]
+        \fill[black!6] (-2,-2) rectangle (3,-0.65);
+        \draw[Ink, line width=0.7pt] (-2,-0.65) -- (3,-0.65);
+      \end{scope}
+    \end{scope}
+    \draw[eq] (-0.36,1.1) -- (-0.3,1.0) -- (-0.3,-1.6) arc[start angle=180,end angle=360,radius=0.3] -- (0.3,1.0) -- (0.36,1.1);
+  \end{scope}
+  % retort stand and clamp holding the middle of the boiling tube
+  \draw[eq] (7.9,0) rectangle (9.3,0.18);
+  \draw[eq] (8.45,0.18) -- (8.45,2.6) -- (8.6,2.6) -- (8.6,0.18);
+  \draw[eq] (8.33,1.5) rectangle (8.72,1.8);
+  \draw[eq] (7.42,1.6) -- (8.33,1.6) (7.25,1.7) -- (8.33,1.7);
+  % glass tubing: a short rise, then a long slope into the boiling tube
+  \draw[Ink, line width=1.6pt, line join=round] (1.2,3.27) -- (1.2,3.73) -- (6.13,2.0);
+  \eqlabl{(0.86,3.2)}{(-0.8,3.5)}{one-holed rubber stopper}
+  \eqlabl{(0.55,1.2)}{(-0.8,1.75)}{filtrate}
+  \eqlabl{(0.73,0.98)}{(-0.8,1.1)}{boiling chips}
+  \eqlabl{(-0.1,0.4)}{(-0.8,0.4)}{hot plate}
+  \eqlab{(3.0,3.1)}{(3.6,3.6)}{glass tubing}
+  \eqlab{(6.45,2.16)}{(7.4,3.0)}{boiling tube}
+  \eqlabl{(7.55,1.0)}{(6.6,0.45)}{distillate}
+  \eqlab{(8.6,0.9)}{(9.0,0.9)}{retort stand and clamp}
+\end{tikzpicture}
+\expfigcap{Distilling the filtrate.}
+\end{center}
+
+\begin{infobox}{Safety}
+Wear safety glasses. Your teacher checks the distillation set-up before you turn the hot plate on. Never heat a sealed container: the end of the glass tubing must be open, and above the liquid in the boiling tube. Turn the hot plate off \emph{before} the flask boils dry. The hot plate, flask and tubing stay hot for a long time: leave them to cool before you touch or weigh them.
+\end{infobox}
+
+\subsubsection*{Method}
+\begin{enumerate}[itemsep=2pt]
+  \item Collect the equipment. Weigh the empty measuring cylinder (A) and the empty conical flask (C), and record both masses in Table 9.1.
+  \item Set up the filtering equipment as in Figure E9.1. Fold the filter paper into quarters, open out one side to make a cone and put it in the funnel.
+  \item Shake the Great Green Mix Up bottle well, and measure out 25\,mL with the measuring cylinder.
+  \item Weigh the measuring cylinder with the mixture in it (B) and record the mass.
+  \item Pour the mixture slowly into the filter funnel and wait for it to filter through. Rinse out the measuring cylinder.
+  \item Record the colour of the residue in the filter paper and of the filtrate in the conical flask. Weigh the conical flask with the filtrate (D).
+  \item Add the boiling chips and set up the distillation equipment as in Figure E9.2.
+  \item Turn the hot plate on to a medium-high setting. Heat until the liquid in the flask has \emph{almost} all evaporated, then turn the hot plate off.
+  \item Record what is left in the conical flask and in the boiling tube. Leave the equipment to cool.
+  \item Weigh the cooled conical flask (E).
+  \item Pour the liquid from the boiling tube into the measuring cylinder. Read its volume, then weigh the measuring cylinder (F).
+  \item Clean and pack up the equipment.
+\end{enumerate}
 
 % ─── RESULTS ─────────────────────────────────────────────────────────────────
 \exppart{Results}{Amber}
 
-\task Write the method your group actually followed, as numbered steps in the third person. \skr{CO1}
+\subsubsection*{Table 9.1: Masses \skr{PA1}}
 \begin{ctab}
-\begin{tabular}{|SW{1.4cm}|W{13.6cm}|}
-  \hline\hd & \thead{Step} & \thead{What was done} \\ \hline
-  & \scaf{1} & \scaf{The mixture was poured through a sieve and the peas were collected on paper towel.} \\ \hline
-  & 2 & \ans{The iron filings were pulled out with a magnet in a plastic bag.} \\ \hline
-  & 3 & \ans{Water was added to the sand and salt, and the mixture was stirred until the salt dissolved.} \\ \hline
-  & 4 & \ans{The mixture was filtered, and the sand was collected as the residue.} \\ \hline
-  & 5 & \ans{The filtrate was poured into an evaporating basin.} \\ \hline
-  & 6 & \ans{The filtrate was heated gently, and the Bunsen was turned off when crystals appeared.} \\ \hline
-  & 7 & \ans{The salt was left to cool and dry, and each substance was rated for purity.} \\ \hline
+\begin{tabular}{|SW{1.2cm}|W{9.0cm}|C{3.6cm}|}
+  \hline\hd & \thead{} & \thead{What was weighed} & \thead{Mass (g)} \\ \hline
+  & \scaf{e.g.} & \scaf{Empty beaker (from the worked example)} & \scaf{106.3} \\ \hline
+  & A & Empty measuring cylinder & \ans{own} \\ \hline
+  & B & Measuring cylinder with the Great Green Mix Up & \ans{own} \\ \hline
+  & C & Empty conical flask & \ans{own} \\ \hline
+  & D & Conical flask after filtration & \ans{own} \\ \hline
+  & E & Conical flask after distillation & \ans{own} \\ \hline
+  & F & Measuring cylinder after distillation & \ans{own} \\ \hline
 \end{tabular}
 \end{ctab}
 
+Volume of water collected in the measuring cylinder: \rule{2.5cm}{0.4pt}\,mL
+
 \needspace{12\baselineskip}
-\subsubsection*{Table 9.1: How pure was each substance?}
+\subsubsection*{Table 9.2: Observations \skr{PC6}}
 \begin{ctab}
-\begin{tabular}{|SW{3.0cm}|C{3.2cm}|W{8.6cm}|}
-  \hline\hd & \thead{Substance} & \thead{Purity (1 to 5)} & \thead{What was still mixed in, or lost} \\ \hline
-  & \scaf{Split peas} & \scaf{4} & \scaf{Still stained green; a little sand stuck to them} \\ \hline
-  & Split peas & \ans{own} & \ans{e.g.\ still stained green; a little sand stuck to them} \\ \hline
-  & Iron filings & \ans{own} & \ans{e.g.\ almost pure: only they are magnetic} \\ \hline
-  & Sand & \ans{own} & \ans{e.g.\ a little salt still on the sand} \\ \hline
-  & Salt & \ans{own} & \ans{e.g.\ green colouring, and some sand if the paper tore} \\ \hline
+\begin{tabular}{|SW{5.4cm}|W{9.6cm}|}
+  \hline\hd & \thead{What was observed} & \thead{Observation} \\ \hline
+  & \scaf{The Great Green Mix Up at the start} & \scaf{e.g.\ green and cloudy, with bits that settle} \\ \hline
+  & Residue in the filter paper & \ans{own; e.g.\ a damp solid, stained by the colouring} \\ \hline
+  & Filtrate in the conical flask & \ans{own; e.g.\ clearer than the mixture, but still coloured} \\ \hline
+  & Inside the flask while it was heated & \ans{e.g.\ bubbles, and steam rising into the tubing} \\ \hline
+  & Left in the conical flask after distillation & \ans{own; e.g.\ a little dark, coloured liquid or a coloured solid} \\ \hline
+  & Liquid collected in the boiling tube & \ans{e.g.\ clear and colourless} \\ \hline
 \end{tabular}
 \end{ctab}
+
+\needspace{14\baselineskip}
+\subsubsection*{Table 9.3: The mass of each part \skr{PA3}}
+\begin{ctab}
+\begin{tabular}{|SW{5.2cm}|C{3.8cm}|C{3.4cm}|}
+  \hline\hd & \thead{Part} & \thead{How to find it} & \thead{Mass (g)} \\ \hline
+  & \scaf{Sand (worked example)} & \scaf{131.5 $-$ 106.3} & \scaf{25.2} \\ \hline
+  & Great Green Mix Up & B $-$ A & \ans{own} \\ \hline
+  & Filtrate & D $-$ C & \ans{own} \\ \hline
+  & Residue (left in the filter paper) & mixture $-$ filtrate & \ans{own} \\ \hline
+  & Solids left after distillation & E $-$ C & \ans{own} \\ \hline
+  & Water collected & F $-$ A & \ans{own} \\ \hline
+\end{tabular}
+\end{ctab}
+
+\task Show your working for the mass of the filtrate. \skr{PA3}
+\setans{Mass of filtrate $=$ D $-$ C, using own masses from Table 9.1.}\workbox{2.5cm}
 
 % ─── ANALYSIS ────────────────────────────────────────────────────────────────
 \exppart{Analysis and evaluation}{Coral}
 
-\task Which separation worked best? Explain why, using the property it relied on.
-\setans{One separation, its purity rating from Table 9.1, and the property it relied on. e.g.\ the iron filings were almost pure, because only they are magnetic.}\answerbox{4cm}
+\task Name the part of the mixture that each technique separated out, and the property that made it possible.
+\pt{a}Filtration
+\setans{The insoluble solid stayed in the filter paper as the residue, because its pieces are too big to pass through the pores. The water and the dissolved substances passed through.}\answerbox{2.5cm}
+\pt{b}Distillation
+\setans{The water boiled off and condensed in the boiling tube. The dissolved solids and the colouring stayed in the flask, because their boiling points are much higher.}\answerbox{2.5cm}
 
 \needspace{10\baselineskip}
-\task Which substance was least pure? Name what was still mixed in, and how it got there. \skr{EV3}
-\setans{The substance, what was in it, and the step that let it in. e.g.\ the salt, with sand in it, because the filter paper tore or the filtrate overflowed the paper.}\answerbox{4cm}
+\task Add up the residue, the solids left after distillation and the water collected. Compare the total with the mass of the Great Green Mix Up. \skr{PA3}
+\setans{Own values. The total is usually a little less than the mass of the Great Green Mix Up; the difference is the mass that was lost.}\answerbox{4cm}
 
 \needspace{10\baselineskip}
-\task Did the order you planned work? If you changed it during the lesson, explain why.
-\setans{Yes or no, and the reason, linked to a property. e.g.\ the magnet had to come before the water, because wet sand would stick to the iron; or the wet peas carried sand with them.}\answerbox{4cm}
+\task Give two places where mass was lost, and explain how each one happened. \skr{EV3}
+\setans{Any two, e.g.\ water soaked into the filter paper, so it never reached the filtrate; steam escaped from the end of the tubing before it condensed; drops stayed on the inside of the measuring cylinder, flask or tubing.}\answerbox{4cm}
 
 \needspace{10\baselineskip}
-\task The green colouring dissolved in the water, so it ended up with the salt. Suggest how the salt could have been made white again, or how the colouring could be separated from the water.
-\setans{Dissolve the salt and let it crystallise slowly: pure salt crystals form, and most colouring stays in the leftover liquid, which is poured off. Distillation would get the water back, but leaves the colouring with the salt.}\answerbox{4cm}
+\task The measuring cylinder was rinsed at step 5 and then used again at step 11. How could water left inside it change the mass of water collected? \skr{EV3}
+\setans{Rinse water left in the cylinder is weighed with the distillate, so F is too big and the mass of water collected comes out too large. Dry the cylinder, or weigh it again after rinsing.}\answerbox{4cm}
 
 \needspace{10\baselineskip}
-\task Suggest two improvements to your method and explain how each would make a substance purer. \skr{EV3}
-\setans{Two changes, each tied to one substance. e.g.\ Rinse the peas with a little water over the beaker, so sand and salt wash off into the next step. Filter twice, so less sand reaches the salt.}\answerbox{5cm}
+\task Why was the hot plate turned off before the flask boiled dry?
+\setans{A dry flask overheats and can crack, and the solids left in it can spit or burn. The hot plate stays hot, so it finishes evaporating the last of the liquid.}\answerbox{3.5cm}
+
+\needspace{10\baselineskip}
+\task Was the liquid in the boiling tube pure water? Describe a test from Experiment 8 that would show it.
+\setans{e.g.\ Probably, if it was clear and colourless. Put a drop on a watch glass and let it evaporate: pure water leaves nothing behind, but a drop of the mixture leaves a ring of solid.}\answerbox{4cm}
+
+\needspace{10\baselineskip}
+\task Suggest two improvements to the method and explain how each would make the masses more accurate. \skr{EV3}
+\setans{Any two, each linked to accuracy. e.g.\ Dry the measuring cylinder before step 11, so rinse water is not weighed as distillate. Stand the boiling tube in ice water, so less steam escapes. Dry and weigh the filter paper before and after, to find the residue directly.}\answerbox{5cm}
 
 \begin{yr8box}
 \begin{keepext}
-\exttask Recycling plants separate mixed household waste. Choose three materials that a plant must separate, and for each give the property and technique it could use.
-\setans{Steel cans: magnetic, so big magnets lift them out. Glass: breaks into small pieces, so it is sieved out through screens. Paper and cardboard: large and light, so screens and blowers lift them off.}\answerbox{5cm}
+\exttask A student says, \emph{``The parts weighed less than the mixture, so some of the mixture was destroyed.''} Use the idea of conservation of mass to explain why the student is wrong.
+\setans{Mass cannot be destroyed: every part of the mixture is still somewhere. The missing mass is water soaked into the filter paper, liquid stuck to the glass, and steam that escaped into the room. If all of it were collected, the parts would add up to the mass of the mixture.}\answerbox{5cm}
 \end{keepext}
 \end{yr8box}
 
@@ -3290,16 +3413,15 @@ Your teacher gives your group a beaker of the \textbf{Great Green Mix Up}: green
 \exppart{Skill check}{NavyBlue}
 
 \begin{skillcheck}
-\scrow{QP2}{I can write the aim of a challenge.}
-\scrow{PC1}{I planned the separations in an order that works.}
-\scrow{PC3}{I planned how to make each step safe.}
-\scrow{PC7}{I chose equipment that suits each separation.}
-\scrow{CO1}{I wrote the method in the third person.}
-\scrow{EV3}{I can judge how pure each substance was and suggest improvements.}
+\scrow{PC7}{I set up the filtration and distillation equipment correctly.}
+\scrow{PC3}{I heated the flask safely and stopped before it boiled dry.}
+\scrow{PA1}{I recorded every mass to 0.1\,g in Table 9.1.}
+\scrow{PA3}{I found the mass of each part by difference.}
+\scrow{EV3}{I can explain where mass was lost and how to lose less.}
 \end{skillcheck}
 
 \task Look back over all nine experiments. Which skill have you improved most this unit? Give an example.
-\setans{Answers will vary. e.g.\ PC2 has improved most: in Experiment 1 I forgot the controlled variables, but in Experiment 7 I named the volume of muddy water, the funnel and the stopping rule before I began.}\answerbox{5cm}
+\setans{Answers will vary. e.g.\ PC2 has improved most: in Experiment 1 I forgot the controlled variables, but in Experiment 4 I named the volume of water, the place and the balance before I began.}\answerbox{5cm}
 
 \clearpage
 \hypertarget{glossary}{}\pdfbookmark[1]{Glossary}{glossarybm}
@@ -3315,6 +3437,7 @@ Every key vocabulary word in this booklet, and the page where you wrote what it 
 \glossrow{Boiling point}{voc:boiling-point}
 \glossrow{Cause and effect}{voc:cause-and-effect}
 \glossrow{Condense}{voc:condense}
+\glossrow{Conservation of mass}{voc:conservation-of-mass}
 \glossrow{Crystal}{voc:crystal}
 \glossrow{Crystallisation}{voc:crystallisation}
 \glossrow{Decanting}{voc:decanting}
@@ -3322,20 +3445,20 @@ Every key vocabulary word in this booklet, and the page where you wrote what it 
 \glossrow{Dissolve}{voc:dissolve}
 \glossrow{Distillate}{voc:distillate}
 \glossrow{Distillation}{voc:distillation}
+\glossrow{Electronic balance}{voc:electronic-balance}
 \glossrow{Ethical}{voc:ethical}
 \glossrow{Evaporation}{voc:evaporation}
 \glossrow{Filtrate}{voc:filtrate}
 \glossrow{Filtration}{voc:filtration}
-\glossrow{Flow chart}{voc:flow-chart}
 \glossrow{Hazard}{voc:hazard}
 \glossrow{Insoluble}{voc:insoluble}
 \glossrow{Line of best fit}{voc:line-of-best-fit}
-\glossrow{Magnetic separation}{voc:magnetic-separation}
+\glossrow{Mass}{voc:mass}
+\glossrow{Mass by difference}{voc:mass-by-difference}
 \glossrow{Mass lost}{voc:mass-lost}
 \glossrow{Method}{voc:method}
 \glossrow{Mixture}{voc:mixture}
 \glossrow{Pore}{voc:pore}
-\glossrow{Property}{voc:property}
 \glossrow{Rate}{voc:rate}
 \glossrow{Rate of evaporation}{voc:rate-of-evaporation}
 \glossrow{Repeatable}{voc:repeatable}
@@ -3343,7 +3466,6 @@ Every key vocabulary word in this booklet, and the page where you wrote what it 
 \glossrow{Risk}{voc:risk}
 \glossrow{Saturated}{voc:saturated}
 \glossrow{Seed crystal}{voc:seed-crystal}
-\glossrow{Sieving}{voc:sieving}
 \glossrow{Solubility}{voc:solubility}
 \glossrow{Solubility curve}{voc:solubility-curve}
 \glossrow{Soluble}{voc:soluble}

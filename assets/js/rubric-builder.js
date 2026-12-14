@@ -135,7 +135,7 @@ function exportRubric(src){
       let id = base, n = 2; while(used.has(id)) id = base + "-" + n++;
       c.id = id; used.add(id);
     }
-    delete c._new;
+    delete c._new; delete c._auto;
     if(c.subpart != null){ c.subpart = String(c.subpart).trim().replace(/^\(|\)$/g, ""); if(!c.subpart) delete c.subpart; }
     if(c.strand === "" || c.strand == null) c.strand = null;
     if(c.strand === null) delete c.band;
@@ -607,18 +607,20 @@ function onLib(e){
     const take = L.strands.filter(e => libChosen.has(e.id) && !inRubric(L, e));
     if(!take.length){ toast("Tick the strands this task assesses first"); return true; }
     if(doc.strands.length === 1 && isBlankStrand(doc.strands[0])) doc.strands = [];
-    const used = new Set(doc.strands.map(s => s.id));
+    const used = new Set(doc.strands.map(s => s.id)), qs = [];
     take.forEach(e => {
       const s = libToStrand(L, e);
       let id = s.id, n = 2; while(used.has(id)) id = s.id + "-" + n++;
       s.id = id; used.add(id); doc.strands.push(s);
+      if(addStrandQuestion(s)) qs.push(doc.criteria[doc.criteria.length - 1].q);
     });
-    const msgs = [take.length + " strand" + (take.length === 1 ? "" : "s") + " added from " + L.title];
+    const msgs = [take.length + " strand" + (take.length === 1 ? "" : "s") + " added from " + L.title
+      + (qs.length ? ", with " + (qs.length === 1 ? "question " + qs[0] : "questions " + qs[0] + "–" + qs[qs.length - 1]) + " (one part per band)" : "")];
     if(L.bands && same(doc.bands, blank().bands)){ doc.bands = L.bands.slice(); if(L.band0) doc.band0 = L.band0; msgs.push("band labels set to the library’s levels"); }
     if(!doc.theme && L.theme) doc.theme = L.theme;
     libChosen = new Set();
     closePicker(); tab = "strands"; render();
-    toast(msgs.join("; ") + ". Now add the questions and tag each one to a strand and band.");
+    toast(msgs.join("; ") + (qs.length ? ". Set each part’s marks on the Questions tab." : ". Now add the questions and tag each one to a strand and band."));
     return true;
   }
   return true;
@@ -817,7 +819,8 @@ function libLineHTML(s, i){
 function renderStrands(){
   const libs = LIBS.length ? LIBS.map(L => L.title).join(", ") : "";
   return `<div class="note">A strand is one row of the rubric. Each band needs a descriptor, the phrases the marker writes comments with, and at least one question behind it (tag questions on the next tab). ${libs ? "Start with <b>Choose from a strand library</b> (" + esc(libs) + "): reviewed strands, worded the same in every rubric, so results compare across tasks. " : ""}${VC ? "To write your own, start a strand from a Victorian Curriculum content description with <b>Add from the curriculum</b>." : ""}</div>`
-    + (libs ? `<div class="iobar"><button class="btn" data-act="library">Choose from a strand library…</button></div>` : "")
+    + `<div class="iobar">${libs ? `<button class="btn" data-act="library">Choose from a strand library…</button>` : ""}
+       <label class="bautoq"><input type="checkbox" id="bAutoQ"${autoQ ? " checked" : ""}> Add a question for each new strand, one part per band</label></div>`
     + doc.strands.map(strandCard).join("")
     + `<div class="iobar">${libs ? '<button class="btn ghost" data-act="library">Choose from a strand library…</button>' : ""}<button class="btn${libs ? " ghost" : ""}" data-act="s-add">Add a strand</button>${VC ? '<button class="btn ghost" data-act="pick" data-i="new">Add from the curriculum…</button>' : ""}</div>`;
 }
@@ -904,7 +907,9 @@ function renderCheck(){
     <button class="btn" data-act="dl-json">Download rubric (.json)</button>
     <button class="btn ghost" data-act="dl-js">Download for the site (rubric-data.js)</button>
     <button class="btn ghost" data-act="copy">Copy as JSON</button>
+    ${window.RubricDocx ? '<button class="btn ghost" data-act="dl-docx">Download question paper (.docx)</button>' : ""}
   </div>
+  ${window.RubricDocx ? '<p class="hint">The <b>question paper</b> is a Word document laid out from this rubric: a heading for each question, a part for each band, with what each part assesses and a highlighted example. Write your questions over the placeholders, then delete the grey and highlighted lines.</p>' : ""}
   <p class="hint">The <code>.json</code> opens in the rubric marker from any computer. <code>rubric-data.js</code> is the same rubric wrapped to sit beside a unit page on this site, like <code>year7-science/space/rubric-data.js</code>.</p>
   ${d.attribution ? '<p class="hint">' + esc(d.attribution) + ' This line is saved with the rubric and shown on its Rubric reference tab.</p>' : ""}
   </div></div>`;
@@ -991,7 +996,9 @@ function onInput(e){
   else setPath(doc, f, v);
   /* a strand's criteria lose their band when the strand's ceiling drops */
   const m = f.match(/^strands\.(\d+)\.maxBand$/);
-  if(m){ const s = doc.strands[+m[1]]; doc.criteria.forEach(c => { if(c.strand === s.id && +c.band > +s.maxBand) c.band = +s.maxBand; }); }
+  if(m){ const s = doc.strands[+m[1]]; syncAutoParts(s); doc.criteria.forEach(c => { if(c.strand === s.id && +c.band > +s.maxBand) c.band = +s.maxBand; }); }
+  const em = f.match(/^criteria\.(\d+)\./);
+  if(em && doc.criteria[+em[1]]) delete doc.criteria[+em[1]]._auto;
   const cm = f.match(/^criteria\.(\d+)\.strand$/);
   if(cm){ const c = doc.criteria[+cm[1]], s = doc.strands.find(x => x.id === c.strand);
     if(!s) c.strand = null; else if(!(+c.band >= 1 && +c.band <= (+s.maxBand || 4))) c.band = 1; }
@@ -1037,6 +1044,35 @@ function addCriterion(c, at){
 function nextQ(){
   const ns = doc.criteria.map(c => parseFloat(String(c.q).replace(/^\D+/, ""))).filter(n => !isNaN(n));
   return "Q" + (ns.length ? Math.floor(Math.max(...ns)) + 1 : 1);
+}
+/* ---- a question for each new strand ----
+   Adding a strand (from a library, the curriculum or blank) adds the next
+   question number with one part per band, (a) for band 1 … (d) for band 4,
+   1 mark each, so the paper is laid out to match the rubric from the start.
+   Those rows carry _auto until the teacher edits one: while untouched they
+   follow the strand's top band and go when the strand is removed. A teacher
+   pasting questions from an existing paper turns this off (Strands tab). */
+const AUTOQ = "rubric-builder:autoq";
+let autoQ = store.get(AUTOQ) !== "off";
+const PART_LETTERS = "abcdefgh";
+function addStrandQuestion(s){
+  if(!autoQ) return 0;
+  const mb = +s.maxBand || 4, q = nextQ(), part = doc.parts[doc.parts.length - 1].id;
+  for(let b = 1; b <= mb; b++) addCriterion({q, sub: PART_LETTERS[b - 1], part, strand: s.id, band: b, max: 1, _auto: true});
+  return mb;
+}
+function syncAutoParts(s){
+  const auto = doc.criteria.filter(c => c._auto && c.strand === s.id);
+  if(!auto.length) return;
+  const mb = +s.maxBand || 4, q = auto[0].q, part = auto[0].part;
+  doc.criteria = doc.criteria.filter(c => !(c._auto && c.strand === s.id && +c.band > mb));
+  for(let b = 1; b <= mb; b++){
+    const mine = doc.criteria.filter(c => c._auto && c.strand === s.id);
+    if(mine.some(c => +c.band === b)) continue;
+    const before = mine.filter(c => +c.band < b).pop();
+    const at = before ? doc.criteria.indexOf(before) + 1 : (mine[0] ? doc.criteria.indexOf(mine[0]) : doc.criteria.length);
+    addCriterion({q, sub: PART_LETTERS[b - 1], part, strand: s.id, band: b, max: 1, _auto: true}, at);
+  }
 }
 const ROMAN = ["", "i","ii","iii","iv","v","vi","vii","viii","ix","x","xi","xii"];
 const romanVal = r => { const k = ROMAN.indexOf(String(r || "").toLowerCase()); return k < 0 ? 99 : k; };
@@ -1116,10 +1152,14 @@ function onBank(e){
 }
 
 const ACT = {
-  "s-add"(){ doc.strands.push(newStrand(doc.strands)); render(); scrollToLast(".bstrand"); },
+  "s-add"(){ const s = newStrand(doc.strands); doc.strands.push(s); const n = addStrandQuestion(s); render(); scrollToLast(".bstrand");
+    if(n) toast("Strand " + doc.strands.length + " added, with " + doc.criteria[doc.criteria.length - 1].q + " (a)–(" + PART_LETTERS[n - 1] + "), one part per band"); },
   "s-del"(i){
-    const s = doc.strands[i], n = doc.criteria.filter(c => c.strand === s.id).length;
-    if(!confirm("Remove strand " + (i + 1) + (s.name ? " (" + s.name.slice(0, 50) + ")" : "") + "?" + (n ? " Its " + n + " question" + (n === 1 ? "" : "s") + " will be left outside the rubric." : ""))) return;
+    const s = doc.strands[i], auto = doc.criteria.filter(c => c.strand === s.id && c._auto).length, n = doc.criteria.filter(c => c.strand === s.id && !c._auto).length;
+    if(!confirm("Remove strand " + (i + 1) + (s.name ? " (" + s.name.slice(0, 50) + ")" : "") + "?"
+      + (auto ? " Its " + auto + " untouched question part" + (auto === 1 ? "" : "s") + " will be removed too." : "")
+      + (n ? " Its " + n + " other question" + (n === 1 ? "" : "s") + " will be left outside the rubric." : ""))) return;
+    doc.criteria = doc.criteria.filter(c => !(c.strand === s.id && c._auto));
     doc.criteria.forEach(c => { if(c.strand === s.id) c.strand = null; });
     doc.strands.splice(i, 1); render();
   },
@@ -1134,7 +1174,7 @@ const ACT = {
   },
   "q-add"(){ const prev = doc.criteria[doc.criteria.length - 1];
     addCriterion({q: nextQ(), part: prev ? prev.part : doc.parts[0].id, strand: prev ? prev.strand : null}); render(); focusLast('[data-f$=".label"]'); },
-  "q-dup"(i){ const c = clone(doc.criteria[i]); delete c.id; c._new = true;
+  "q-dup"(i){ const c = clone(doc.criteria[i]); delete c.id; delete c._auto; delete doc.criteria[i]._auto; c._new = true;
     /* a row with a sub-part duplicates to the next sub-part: (b)(ii) → (b)(iii) */
     if(c.subpart && romanVal(c.subpart) < ROMAN.length - 1) c.subpart = ROMAN[romanVal(c.subpart) + 1];
     else {
@@ -1181,6 +1221,7 @@ const ACT = {
     const added = [];
     const add = cs.slice(1).map(t => { const n = newStrand(doc.strands.concat(added)); n.code = s.code; n.focus = [t]; added.push(n); return n; });
     doc.strands.splice(i + 1, 0, ...add);
+    add.forEach(addStrandQuestion);
     let filled = 0; for(let j = i; j <= i + add.length; j++) filled += fillDefaults(j);
     render(); toast(cs.length + " strands, one skill each" + (filled ? " — " + filled + " empty boxes drafted" : "") + ". Tag each strand’s questions on the Questions tab.");
   },
@@ -1213,6 +1254,13 @@ const ACT = {
   "dl-json"(){ const r = check(); download((r.d.fileStem || r.d.id) + "-rubric-definition.json", JSON.stringify(r.d, null, 2), "application/json");
     if(r.errors.length) toast("Downloaded — but it has " + r.errors.length + " problem" + (r.errors.length === 1 ? "" : "s") + " to fix before the marker will use it"); },
   "dl-js"(){ const r = check(); download("rubric-data.js", dataJS(r.d), "text/javascript"); },
+  "dl-docx"(){
+    const r = check();
+    if(!r.d.criteria.length){ toast("Add the questions first — the paper is laid out from them"); return; }
+    download(String(r.d.fileStem || r.d.id || "rubric").replace(/[^\w-]+/g, "-") + "-question-paper.docx",
+      window.RubricDocx.build(r.d, {libraries: LIBS}), "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
+    toast("Question paper downloaded" + (r.errors.length ? " — the rubric still has " + r.errors.length + " thing" + (r.errors.length === 1 ? "" : "s") + " to fix before the marker will use it" : ""));
+  },
   "copy"(){ const r = check(); try{ navigator.clipboard.writeText(JSON.stringify(r.d, null, 2)).then(() => toast("Copied")); }catch(e){ toast("Couldn’t copy"); } },
   "restore-prev"(){
     const p = store.get(PREVIOUS); if(p){ try{ doc = tidy(JSON.parse(p)); }catch(e){} }
@@ -1297,6 +1345,7 @@ function onPick(e){
     const s = newStrand(doc.strands); s.code = c.code;
     doc.strands.push(s);
     const filled = fillDefaults(doc.strands.length - 1);
+    addStrandQuestion(s);
     closePicker(); tab = "strands"; render(); scrollToLast(".bstrand");
     const nm = $$('[data-f$=".name"]').pop(); if(nm) nm.focus();
     toast(c.code + " linked, " + filled + " boxes drafted from the curriculum — now make each one fit the task." + (fillDefaults.gaps && fillDefaults.gaps.length ? " Left for you: " + fillDefaults.gaps.join(", ") + "." : ""));
@@ -1344,7 +1393,10 @@ function wire(){
       $("#bPasteN").textContent = paste.rows.length; $("#bPastePrev").innerHTML = pastePreview(); return; }
     onInput(e);
   });
-  app.addEventListener("change", e => { if(e.target.dataset && e.target.dataset.rerender) onInput(e); });
+  app.addEventListener("change", e => {
+    if(e.target.id === "bAutoQ"){ autoQ = e.target.checked; store.set(AUTOQ, autoQ ? "on" : "off");
+      toast(autoQ ? "New strands will each get a question, one part per band" : "New strands won’t add questions — paste or add them on the Questions tab"); return; }
+    if(e.target.dataset && e.target.dataset.rerender) onInput(e); });
   app.addEventListener("focusin", e => { if(e.target.dataset && e.target.dataset.text) lastText = e.target; });
   app.addEventListener("click", e => {
     const t = e.target.closest(".tab[data-tab]");

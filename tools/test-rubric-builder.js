@@ -120,7 +120,10 @@ const click = (w, el) => el.dispatchEvent(new w.MouseEvent('click', { bubbles: t
       type(w, $(`[data-f="strands.0.next.${b}"]`), 'practise thing ' + (b + 1));
     }
     type(w, $('[data-f="strands.0.start"]'), 'name the forces on an object');
-    /* strand 2, from the button */
+    /* strand 2, from the button — this paper's questions come from a booklet
+       paste, so the one-question-per-strand option is switched off first */
+    const auto = $('#bAutoQ'); auto.checked = false; auto.dispatchEvent(new w.Event('change', { bubbles: true }));
+    ok(w.localStorage.getItem('rubric-builder:autoq') === 'off', 'the "question for each new strand" option can be switched off, and is remembered');
     click(w, w.document.querySelector('[data-act="s-add"]'));
     ok(B.doc.strands.length === 2 && B.doc.strands[1].id === 's2', 'Add a strand gives a second strand (s2)');
     type(w, $('[data-f="strands.1.name"]'), 'Uses a lever to balance a load');
@@ -329,6 +332,8 @@ const click = (w, el) => el.dispatchEvent(new w.MouseEvent('click', { bubbles: t
     ok(s.next[0] === '' && s.next[1] === s.can[3] && /\{their\}/.test(s.next[3]),
        'a band’s next step is the next band up with something in it (band 2 → band 4, past empty band 3); the top band gets an extension step');
     ok(s.start === 'represent and explain the effects of forces acting on objects', 'band 0’s first step falls back to the At skill when Towards has nothing');
+    ok(B.doc.criteria.map(c => c.q + c.sub + ':' + c.band).join(' ') === 'Q1a:1 Q1b:2 Q1c:3 Q1d:4', 'a strand from the picker arrives with Q1 (a)–(d), one part per band');
+    B.doc.criteria.length = 0;
     B.doc.criteria.push({ id: 'Q1', q: 'Q1', part: 'A', strand: 's1', band: 2, max: 1 });
     let r = B.check();
     ok(r.errors.length === 0 && r.warnings.some(x => /bands 1, 3, 4 have no question, so they are greyed out/.test(x)),
@@ -536,6 +541,37 @@ const click = (w, el) => el.dispatchEvent(new w.MouseEvent('click', { bubbles: t
     ok(idx && idx.level === 'warn' && /7C’s marks stay saved under the old id/.test(idx.text), 'changing the id warns that 7C’s marks stay with the old id');
   }
 
+  console.log('\n=== a question for each new strand ===');
+  {
+    const { w, B, $, $$ } = await open();
+    w.confirm = () => true;
+    B.showTab('strands');
+    ok($('#bAutoQ') && $('#bAutoQ').checked, 'on by default');
+    click(w, $('[data-act="library"]'));
+    ['m8-n05-percentages', 'm8-a02-equations'].forEach(id => click(w, $('#lb-' + id)));
+    click(w, $('[data-lib="add"]'));
+    const lab = () => B.doc.criteria.map(c => c.q + c.sub + ':' + c.strand.replace(/^m8-/, '') + '/' + c.band).join(' ');
+    ok(lab() === 'Q1a:n05-percentages/1 Q1b:n05-percentages/2 Q1c:n05-percentages/3 Q1d:n05-percentages/4 Q2a:a02-equations/1 Q2b:a02-equations/2 Q2c:a02-equations/3 Q2d:a02-equations/4',
+       'two library strands give Q1 and Q2, parts (a)–(d) tagged to bands 1–4');
+    ok(B.doc.criteria.every(c => c.max === 1 && c.part === 'A'), '1 mark each, in the last section');
+    const ready = B.check().errors;
+    ok(ready.length === 1 && /title/i.test(ready[0]), 'and only the title is missing before the marker will take it (' + ready.join(' | ') + ')');
+    choose(w, $('[data-f="strands.0.maxBand"]'), '3');
+    ok(lab().startsWith('Q1a:n05-percentages/1 Q1b:n05-percentages/2 Q1c:n05-percentages/3 Q2a'), 'lowering a strand’s top band to 3 drops its untouched part (d)');
+    choose(w, $('[data-f="strands.0.maxBand"]'), '4');
+    ok(lab().startsWith('Q1a:n05-percentages/1 Q1b:n05-percentages/2 Q1c:n05-percentages/3 Q1d:n05-percentages/4 Q2a'), 'raising it again puts (d) back in place');
+    B.showTab('questions');
+    type(w, $('[data-f="criteria.0.max"]'), '2');
+    ok(!B.doc.criteria[0]._auto && B.doc.criteria[1]._auto, 'editing a part makes it the teacher’s own row');
+    B.showTab('strands');
+    click(w, $$('[data-act="s-del"]')[0]);
+    ok(B.doc.criteria.filter(c => c.q === 'Q1').length === 1 && B.doc.criteria.find(c => c.q === 'Q1').strand === null,
+       'removing the strand removes its untouched parts and keeps the edited one, outside the rubric');
+    click(w, $('[data-act="s-add"]'));
+    ok(B.doc.criteria.filter(c => c.q === 'Q3').length === 4, 'a blank strand gets the next question number, Q3, with four parts');
+    ok(!('_auto' in B.exportRubric().criteria[1]), 'the marker never sees the builder’s own flag');
+  }
+
   console.log('\n=== sub-parts (i, ii, iii …) ===');
   {
     const { w, B, $, $$ } = await open({ noCurriculum: true });
@@ -644,6 +680,59 @@ const click = (w, el) => el.dispatchEvent(new w.MouseEvent('click', { bubbles: t
     ok(out.strands.every(s => s.library && s.library.strand === s.id) && /VCAA/.test(out.attribution || ''), 'the exported rubric keeps the library links and VCAA’s attribution');
     B.adopt(out);
     ok(same(B.exportRubric(), out) && B.libEdited(0) === false, 'and opens again unchanged, still matching the library');
+  }
+
+  console.log('\n=== Word question paper (.docx) ===');
+  {
+    const { w, B, $, $$ } = await open();
+    w.confirm = () => true;
+    ok(typeof w.RubricDocx === 'object', 'the builder loads the Word export');
+    B.showTab('strands');
+    click(w, $('[data-act="library"]'));
+    ['m8-n05-percentages', 'm8-m06-pythagoras'].forEach(id => click(w, $('#lb-' + id)));
+    click(w, $('[data-lib="add"]'));
+    B.doc = Object.assign(B.doc, { title: 'Year 8 Test <draft> & notes' });
+    B.doc.criteria.push({ q: 'Q3', sub: 'a', subpart: 'ii', part: 'A', max: 2, strand: null, band: 1, label: 'Explain <why>', _new: true });
+    /* read the store-only ZIP back: every entry, its CRC, no folder entries */
+    const zlib = require('zlib');
+    const unzip = bytes => {
+      const b = Buffer.from(bytes), files = {}; let p = 0, bad = 0;
+      while (b.readUInt32LE(p) === 0x04034b50) {
+        const crc = b.readUInt32LE(p + 14), size = b.readUInt32LE(p + 18), nlen = b.readUInt16LE(p + 26), xlen = b.readUInt16LE(p + 28);
+        const name = b.slice(p + 30, p + 30 + nlen).toString('utf8'), data = b.slice(p + 30 + nlen + xlen, p + 30 + nlen + xlen + size);
+        if (zlib.crc32 && zlib.crc32(data) !== crc) bad++;
+        files[name] = data.toString('utf8'); p += 30 + nlen + xlen + size;
+      }
+      return { files, bad, central: b.readUInt32LE(p) === 0x02014b50 };
+    };
+    const z = unzip(w.RubricDocx.build(B.exportRubric(), { libraries: B.libraries }));
+    const names = Object.keys(z.files);
+    ok(['[Content_Types].xml', '_rels/.rels', 'word/document.xml', 'word/styles.xml', 'word/_rels/document.xml.rels', 'docProps/core.xml'].every(n => names.includes(n))
+       && !names.some(n => n.endsWith('/')) && z.central && z.bad === 0, 'a valid .docx package: six parts, correct CRCs, no folder entries');
+    const doc = z.files['word/document.xml'];
+    const paras = doc.split('<w:p>').slice(1);
+    const text = p => (p.match(/<w:t[^>]*>([^<]*)<\/w:t>/g) || []).map(x => x.replace(/<[^>]+>/g, '')).join('');
+    const heads = paras.filter(p => /Heading2/.test(p)).map(text);
+    ok(heads.join(' | ') === 'Question 14 marks | Question 24 marks | Question 32 marks', 'a heading for each question, with its marks: ' + heads.join(' | '));
+    const egs = paras.filter(p => /Example: /.test(text(p)));
+    ok(egs.length === 9 && egs.every(p => /<w:i\/>/.test(p) && /w:fill="FFF4C2"/.test(p)), 'every part has an example, in italics on a faint yellow shading (9 parts)');
+    const L = B.libraries.find(x => x.id === 'vc2-maths-8');
+    ok(text(egs[0]) === 'Example: ' + L.strands.find(e => e.id === 'm8-n05-percentages').bands[0].eg && text(egs[7]).includes(L.strands.find(e => e.id === 'm8-m06-pythagoras').bands[3].eg),
+       'examples come from the library, by strand and band: “' + text(egs[0]) + '”');
+    ok(/write a simple example here/.test(text(egs[8])), 'a part with no library strand gets a prompt to write its own example');
+    const ass = paras.filter(p => /Assesses: /.test(text(p))).map(text);
+    ok(ass.length === 8 && ass[1].startsWith('Assesses: Increases or decreases a quantity by a percentage. Band 2 · At the level (Level 8) — Solves problems with percentages (VC2M8N05)'),
+       'each part says what it assesses: the band descriptor, band, strand and code');
+    const ph = paras.map(text).filter(x => /\[Write the question here\]/.test(x) && !/^Draft/.test(x));
+    ok(ph.length === 9 && ph.slice(0, 4).map(x => x.slice(0, 3)).join() === '(a),(b),(c),(d)' && ph[8].startsWith('(a)(ii)'), 'a placeholder for every part, labelled (a) … (d) and (a)(ii): ' + ph.map(x => x.split('[')[0]).join(' '));
+    ok(/Year 8 Test &lt;draft&gt; &amp; notes/.test(doc) && /Explain &lt;why&gt;/.test(doc) && !/<draft>|<why>/.test(doc), 'rubric text is escaped, never markup');
+    ok(/Total: 10 marks/.test(doc.replace(/<[^>]+>/g, '')), 'the total matches the marks: 4 + 4 parts at 1 mark, and Q3 at 2');
+    ok(/w:leader="underscore"/.test(doc) && !/____/.test(doc), 'name, class and date lines are drawn tab leaders, not typed underscores');
+    /* the button hands a .docx blob to the download link */
+    B.showTab('check');
+    let blob = null; w.URL.createObjectURL = b => { blob = b; return 'blob:test'; }; w.URL.revokeObjectURL = () => {};
+    click(w, $('[data-act="dl-docx"]'));
+    ok(blob && /wordprocessingml/.test(blob.type) && blob.size > 4000, 'Download question paper (.docx) on the Check tab downloads it (' + (blob ? blob.size + ' bytes' : 'nothing') + ')');
   }
 
   console.log('\n' + (fail ? fail + ' CHECK(S) FAILED' : 'ALL CHECKS PASSED'));

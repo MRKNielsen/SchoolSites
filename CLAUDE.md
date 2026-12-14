@@ -1648,7 +1648,8 @@ right that are easy to lose:
   skill as the builder's `splitSkills()` reads it; bands run **Level 7, 8, 8,
   9** (band 1 the skill it builds on, band 3 the harder Level 8 case, band 4
   the Level 9 skill it leads to) and say so in `level`; a band entry keeps
-  `{level, d, can, next}` together; only `{their}` as a placeholder.
+  `{level, d, can, next, eg}` together (`eg`: one simple example question at
+  that band, for the Word export); only `{their}` as a placeholder.
   **Library ids never change** — a strand keeps its id in every rubric, which
   is what lets results compare across tasks; reword freely and bump
   `version`, but a different skill is a new id. A strand whose wording no
@@ -1659,6 +1660,32 @@ right that are easy to lose:
   per-strand curriculum picker and defaults stay for anything a library
   doesn't cover. Next libraries: Year 7 Science (from the Space, Forces and
   Ecosystems rubrics), then the other Maths levels.
+- **A question for each new strand** (Kodie's call, 14 Dec 2026). Adding a
+  strand — from a library, the curriculum picker, *Add a strand* or a split —
+  adds the next question number with one part per band ((a) band 1 … (d)
+  band 4, 1 mark each, last section), so a paper laid out from scratch
+  already matches the rubric. Those rows carry a builder-only `_auto` flag
+  (stripped on export): while untouched they follow the strand's top band
+  and are removed with the strand; editing any field of a row, or
+  duplicating it, makes it the teacher's own. A checkbox on the Strands tab
+  turns it off (remembered as `rubric-builder:autoq`) — do that when pasting
+  an existing paper's questions.
+- **Word question paper** (`assets/js/rubric-docx.js`, *Download question
+  paper (.docx)* on the Check tab). A `.docx` laid out from the rubric:
+  title, drawn name/class/date lines, a grey teacher note, a heading per
+  section (only when there are several, or one is named) and per question
+  with its marks, and for every part a "[Write the question here]"
+  placeholder with its marks, an "Assesses:" line (band descriptor, band
+  label, strand, code; "Asks for:" first when the row has one) and an
+  **example in italics on a faint yellow shading** (`FFF4C2`). Examples are
+  the library's per-band `eg`; a hand-written strand gets a highlighted
+  prompt to write one. Written in the browser with no library: the
+  WordprocessingML by hand and a store-only ZIP (CRC-32, no folder entries),
+  A4 with 2 cm margins, Calibri. All text is escaped. The builder tests read
+  the ZIP back (CRCs, parts, formatting, escaping); after changing the
+  module, also validate a sample with the docx skill's
+  `scripts/office/validate.py` and render it (LibreOffice) — the Dec 2026
+  build passed both.
 - **Sentence tagging.** Each standard is stored a sentence at a time with its
   strand and sub-strand. Mathematics' chart already splits the standard by
   strand. Science's doesn't, so `tag_standard()` places each paragraph by the
@@ -1785,6 +1812,40 @@ part that survived — so the second breaks **every validation rule on
 purpose** and requires each to fail. Both need jsdom, installed **outside**
 the repo root (e.g. `npm install --prefix ~/jsdeps jsdom`, then
 `NODE_PATH=~/jsdeps/node_modules`), since `node_modules` in the repo breaks git here.
+
+## Student tracker (bands across tasks and years)
+
+`tools/student-tracker.html` (`assets/js/tracker.js` + `assets/css/tracker.css`,
+a layer on rubric.css) follows students from task to task and year to year.
+It reads the class files the rubric marker saves (*Save file*), works out
+every band with **`classBands(save)` in rubric.js** — the marker's own band
+logic, loaded with `RUBRIC_NO_BOOT` — and keeps them in one **record file**
+(`"format": "student-record/1"`) per subject, all years, which the teacher
+keeps on school OneDrive. Tabs: Record, Add results, Student (a strand-by-task
+grid, notes, fix a wrong match), Class (latest band per strand, sortable),
+Cohort (a year level year on year), Handover (one printed page per student,
+a record file or CSV for the next teacher).
+
+- **The band logic lives once**, in `makeBands(R)` in rubric.js; the marker's
+  `strandResult`, `isDone` etc. are aliases of its instance `BE`.
+  `classBands()` mirrors the marker's import (migrations, range checks,
+  set-aside marks, overrides) and `tools/test-student-tracker.js` checks it
+  against the marker's own bands on 480 random students. Change one, run it.
+- **Strands compare by key**: `lib:<set>:<strand>` for a strand-library strand
+  (any rubric), else `rub:<rubric id>:<strand id>` (the same rubric reused).
+  This is why library ids must never change.
+- **Students match on school code, then name or alias.** The marker's class
+  roll takes an optional code (`Ava Chen, she, ABC0001`, saved as `code`). A
+  near name (Sam/Samuel, typo, swapped order) is only ever *offered*: Add is
+  disabled until the teacher picks, and the name becomes an alias. Same name
+  with a different code is a different student.
+- Adding the same rubric + class + school year again **replaces** that task.
+- **Student data**: the record is in the teacher's file and this browser's
+  localStorage (`student-tracker:record`) only. `.gitignore` blocks
+  `*student-record*.json`. Save writes back to the opened file where the
+  browser allows (File System Access), otherwise downloads.
+- A record file is a document someone emailed: `cleanRecord()` rebuilds it
+  field by field and every string is escaped on screen.
 
 ## Year 10 Algorithmics workbooks (generated marimo notebooks)
 

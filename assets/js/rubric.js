@@ -277,11 +277,12 @@ const MARK_COLS = (R && R.columnOrder === "question")
 const SAVE_VERSION = R ? R.save.version : 1;
 const MARKS_SINCE  = R ? R.save.marksSince : 1;
 const MIGRATIONS   = R ? R.save.migrations : {};
-/* rename every key in one pass, so swaps like A3i→A2i and A4i→A3i cannot collide */
-function migrateTicks(q, fromVersion){
+/* rename every key in one pass, so swaps like A3i→A2i and A4i→A3i cannot collide.
+   `save` is a normalised rubric's save block ({version, migrations}). */
+function migrateWith(q, fromVersion, save){
   let cur = q || {};
-  for(let v = Math.max(1, fromVersion || 1); v < SAVE_VERSION; v++){
-    const map = MIGRATIONS[v] || {};
+  for(let v = Math.max(1, fromVersion || 1); v < save.version; v++){
+    const map = (save.migrations || {})[v] || {};
     const next = {};
     Object.keys(cur).forEach(k => {
       const id = map[k] || k;
@@ -292,33 +293,81 @@ function migrateTicks(q, fromVersion){
   }
   return cur;
 }
+function migrateTicks(q, fromVersion){ return migrateWith(q, fromVersion, {version:SAVE_VERSION, migrations:MIGRATIONS}); }
 
-/* evidence index: EV[strandId][band] = [criterion ids], EVALL = every id in the strand */
-const EV = {}, EVALL = {};
-STRANDS.forEach(s => { EV[s.id] = {1:[],2:[],3:[],4:[]}; EVALL[s.id] = []; });
-CRITERIA.forEach(c => { if(c.strand){ EV[c.strand][c.band].push(c.id); EVALL[c.strand].push(c.id); } });
+/* The band logic, for any rubric. The marker builds one for its own rubric
+   (BE below); classBands() builds one per saved class, so the student
+   tracker (tools/student-tracker.html) reads a saved class's bands exactly
+   as the marker awards them. Everything that decides a band lives here, once.
 
-/* A mark is a number out of the criterion's `max` (from the paper), or blank.
+   A mark is a number out of the criterion's `max` (from the paper), or blank.
      number — attempted; 0 is attempted with nothing creditable
      blank  — not attempted, once the student has a mark somewhere AND
               someone in the class has a mark in that column; until then it
               is simply not marked yet
    A criterion counts as demonstrated for its rubric cell once it earns at
-   least PASS of its marks: 1/2 and 2/4 count, 1/3 does not. */
-const PASS = R ? R.pass : 0.5;
-const MAXOF = {}; CRITERIA.forEach(c => MAXOF[c.id] = c.max);
+   least `pass` of its marks: 1/2 and 2/4 count, 1/3 does not. */
+function makeBands(R){
+  const strands = R ? R.strands : [], criteria = R ? R.criteria : [];
+  const pass = R ? R.pass : 0.5;
+  const mb = s => s.maxBand || 4;
+  /* evidence index: EV[strandId][band] = [criterion ids], EVALL = every id in the strand */
+  const EV = {}, EVALL = {}, MAXOF = {};
+  strands.forEach(s => { EV[s.id] = {1:[],2:[],3:[],4:[]}; EVALL[s.id] = []; });
+  criteria.forEach(c => { MAXOF[c.id] = c.max; if(c.strand){ EV[c.strand][c.band].push(c.id); EVALL[c.strand].push(c.id); } });
+  const B = {EV, EVALL, MAXOF, pass, cols: new Set()};
+  B.hasMark = (st, id) => typeof st.q[id] === "number";
+  B.started = st => criteria.some(c => B.hasMark(st, c.id));
+  /* the columns anyone in the class has a mark in */
+  B.markClass = students => {
+    B.cols = new Set();
+    students.forEach(st => criteria.forEach(c => { if(B.hasMark(st, c.id)) B.cols.add(c.id); }));
+    return B.cols;
+  };
+  B.isDone   = (st, id) => B.hasMark(st, id) && st.q[id] > 0 && st.q[id] >= MAXOF[id] * pass;
+  B.isNotAtt = (st, id) => !B.hasMark(st, id) && B.cols.has(id) && B.started(st);
+  /* A rubric cell is met when every criterion behind it is done. */
+  B.cellMet = (st, s, b) => { const need = EV[s.id][b]; return need.length > 0 && need.every(id => B.isDone(st, id)); };
+  /* Highest cell met outright, ignoring whatever sits below it. 0 = none. */
+  B.topCell = (st, s) => { for(let b = mb(s); b >= 1; b--) if(B.cellMet(st, s, b)) return b; return 0; };
+  /* Developmental penalty: every question below the top cell that is not done
+     pulls the award down one band. Reaching band 4 while skipping the
+     groundwork therefore does not award band 4. */
+  B.missedBelow = (st, s, top) => {
+    let n = 0;
+    for(let b = 1; b < top; b++) EV[s.id][b].forEach(id => { if(!B.isDone(st, id)) n++; });
+    return n;
+  };
+  B.strandTouched = (st, s) => EVALL[s.id].some(id => B.hasMark(st, id))
+      || (B.started(st) && EVALL[s.id].some(id => B.cols.has(id)));
+  /* Everything known about one strand. band 0 = not demonstrated. */
+  B.strandResult = (st, s) => {
+    const top = B.topCell(st, s);
+    const missed = B.missedBelow(st, s, top);
+    /* step down `missed` bands that have questions, skipping empty ones —
+       identical to top - missed when no band is empty */
+    const ladder = [];
+    for(let b = top; b >= 1; b--) if(EV[s.id][b].length) ladder.push(b);
+    const derived = missed < ladder.length ? ladder[missed] : 0;
+    const o = st.override[s.id];
+    const overridden = Number.isInteger(o) && o >= 0 && o <= mb(s);
+    return {top, missed, derived, band: overridden ? o : derived, overridden,
+            assessed: B.strandTouched(st, s) || overridden};
+  };
+  return B;
+}
+const BE = makeBands(R);
+const EV = BE.EV, EVALL = BE.EVALL, MAXOF = BE.MAXOF;
+const PASS = BE.pass;
 const MAX_TOTAL = CRITERIA.reduce((n,c) => n + c.max, 0);
 const fmtMark = v => String(Math.round(v * 2) / 2);
-const hasMark = (st, id) => typeof st.q[id] === "number";
-const started = st => CRITERIA.some(c => hasMark(st, c.id));
-let COLS_MARKED = new Set();
+const hasMark = BE.hasMark, started = BE.started;
+let COLS_MARKED = BE.cols;
 function refreshClass(){
-  COLS_MARKED = new Set();
-  state.students.forEach(st => CRITERIA.forEach(c => { if(hasMark(st, c.id)) COLS_MARKED.add(c.id); }));
+  COLS_MARKED = BE.markClass(state.students);
   state.students.forEach(recompute);
 }
-const isDone   = (st, id) => hasMark(st, id) && st.q[id] > 0 && st.q[id] >= MAXOF[id] * PASS;
-const isNotAtt = (st, id) => !hasMark(st, id) && COLS_MARKED.has(id) && started(st);
+const isDone = BE.isDone, isNotAtt = BE.isNotAtt;
 /* A strand's curriculum code counts as met once the awarded band reaches
    at least PASS of that strand's top band — the same half-marks rule
    isDone() already uses for a single question, just applied to the band
@@ -339,45 +388,58 @@ function parseMark(raw, max){
   if(v < 0 || v > max || Math.abs(v * 2 - Math.round(v * 2)) > 1e-9) return NaN;
   return v;
 }
-
-/* A rubric cell is met when every criterion behind it is done. */
-function cellMet(st, s, b){
-  const need = EV[s.id][b];
-  return need.length > 0 && need.every(id => isDone(st, id));
-}
-/* Highest cell met outright, ignoring whatever sits below it. 0 = none. */
-function topCell(st, s){
-  for(let b = maxBandOf(s); b >= 1; b--) if(cellMet(st, s, b)) return b;
-  return 0;
-}
-/* Developmental penalty: every question below the top cell that is not done
-   pulls the award down one band. Reaching band 4 while skipping the
-   groundwork therefore does not award band 4. */
-function missedBelow(st, s, top){
-  let n = 0;
-  for(let b = 1; b < top; b++) EV[s.id][b].forEach(id => { if(!isDone(st, id)) n++; });
-  return n;
-}
-function strandTouched(st, s){
-  return EVALL[s.id].some(id => hasMark(st, id))
-      || (started(st) && EVALL[s.id].some(id => COLS_MARKED.has(id)));
-}
-
-/* Everything known about one strand. band 0 = not demonstrated. */
-function strandResult(st, s){
-  const top = topCell(st, s);
-  const missed = missedBelow(st, s, top);
-  /* step down `missed` bands that have questions, skipping empty ones —
-     identical to top - missed when no band is empty */
-  const ladder = [];
-  for(let b = top; b >= 1; b--) if(EV[s.id][b].length) ladder.push(b);
-  const derived = missed < ladder.length ? ladder[missed] : 0;
-  const o = st.override[s.id];
-  const overridden = Number.isInteger(o) && o >= 0 && o <= maxBandOf(s);
-  return {top, missed, derived, band: overridden ? o : derived, overridden,
-          assessed: strandTouched(st, s) || overridden};
-}
+const cellMet = BE.cellMet, topCell = BE.topCell, missedBelow = BE.missedBelow,
+      strandTouched = BE.strandTouched, strandResult = BE.strandResult;
 function deriveBand(st, s){ const r = strandResult(st, s); return r.assessed ? r.derived : null; }
+
+/* Bands for every student in a saved class, exactly as the marker awards
+   them after opening that file: marks migrated and range-checked the same
+   way, set-aside marks tried, band overrides kept.
+     classBands(save[, rubric]) -> {rubric: normalised, students:[{name, code, bands:{strandId: 0-4 | null}}]}
+   null = not assessed. The rubric defaults to the one the save carries.
+   Used by the student tracker; tools/test-student-tracker.js checks it
+   against the marker's own bands. */
+function classBands(save, rubricSrc){
+  rubricSrc = rubricSrc || (save && save.rubric);
+  if(!rubricSrc) throw new Error("This saved class does not carry its rubric — save it again from the rubric marker.");
+  const chk = validateRubric(rubricSrc);
+  if(chk.errors.length) throw new Error("The rubric in this file has a problem: " + chk.errors[0]);
+  const RR = normaliseRubric(rubricSrc);
+  const B = makeBands(RR);
+  const fileVersion = Number(save.version) || 1;
+  const studs = (Array.isArray(save.students) ? save.students : []).map(o => {
+    o = o || {};
+    const st = {name: String(o.name || "").trim(), code: o.code ? String(o.code).trim() : "", q:{}, override:{}};
+    const parked = Array.isArray(o.parked) ? o.parked : [];
+    const prev = {};
+    parked.forEach(p => { if(p && p.kind !== "override" && typeof p.id === "string") prev[p.id] = p.value; });
+    const mq = Object.assign({}, prev, migrateWith(o.q, fileVersion, RR.save));
+    Object.keys(mq).forEach(id => {
+      if(!(id in B.MAXOF)) return;
+      const v = mq[id];
+      if(typeof v === "number"){ if(!Number.isNaN(parseMark(String(v), B.MAXOF[id]))) st.q[id] = v; }
+      else if(v === true) st.q[id] = B.MAXOF[id];
+    });
+    if(fileVersion < RR.save.marksSince && Object.keys(mq).some(id => id in B.MAXOF))
+      RR.criteria.forEach(c => { if(mq[c.id] === undefined) st.q[c.id] = 0; });
+    const ovs = Object.assign({}, ...parked.filter(p => p && p.kind === "override").map(p => ({[p.strand]: p.value})), o.override || {});
+    RR.strands.forEach(s => {
+      const v = ovs[s.id];
+      if(Number.isInteger(v) && v >= 0 && v <= (s.maxBand || 4)) st.override[s.id] = v;
+    });
+    if(!o.q && o.marks) RR.strands.forEach(s => {
+      const v = o.marks[s.id];
+      if(Number.isInteger(v) && v >= 1 && v <= (s.maxBand || 4)) st.override[s.id] = v;
+    });
+    return st;
+  });
+  B.markClass(studs);
+  return {rubric: RR, students: studs.map(st => {
+    const bands = {};
+    RR.strands.forEach(s => { const r = B.strandResult(st, s); bands[s.id] = r.assessed ? r.band : null; });
+    return {name: st.name, code: st.code, bands};
+  })};
+}
 
 /* st.marks is the cache everything downstream reads. */
 function recompute(st){
@@ -630,7 +692,7 @@ function renderSetup(){
   });
   if(document.activeElement !== $("#f-roll")){
     $("#f-roll").value = state.students.map(s =>
-      [s.name, s.pron].filter(Boolean).join(", ")).join("\n");
+      [s.name, s.pron, s.code].filter(Boolean).join(", ")).join("\n");
   }
 }
 
@@ -639,6 +701,10 @@ function pronOf(v){
   const w = String(v || "").trim().toLowerCase().split(/[^a-z]+/)[0];
   return ["she","her","hers"].includes(w) ? "she" : ["he","him","his"].includes(w) ? "he" : "they";
 }
+/* A school student code in the roll ("Ava Chen, she, ABC0001"): letters then
+   at least three digits, or a bare number. Optional; the student tracker
+   matches on it before the name. */
+const STUDENT_CODE_RE = /^#?[A-Za-z]{0,4}\d{3,}[A-Za-z]?$/;
 function applyRoll(){
   const lines = $("#f-roll").value.split("\n").map(l => l.trim()).filter(Boolean);
   const old = new Map(state.students.map(s => [s.name.toLowerCase(), s]));
@@ -650,7 +716,11 @@ function applyRoll(){
     const prev = old.get(name.toLowerCase());
     const st = prev || newStudent(name);
     st.name = name;
-    if(parts[1]) st.pron = pronOf(parts[1]);
+    const rest = parts.slice(1).filter(Boolean);
+    const code = rest.find(p => STUDENT_CODE_RE.test(p));
+    const pron = rest.find(p => p !== code);
+    if(pron) st.pron = pronOf(pron);
+    st.code = code ? code.replace(/^#/, "") : "";
     recompute(st);
     next.push(st);
   });
@@ -1599,6 +1669,7 @@ function importJSON(text){
     });
     recompute(st);
     st.comment = o.comment || ""; st.edited = !!o.edited;
+    if(o.code) st.code = String(o.code);
     return st;
   });
   refreshClass(); state.students.forEach(s => { if(!s.comment) regenerate(s, true); });
@@ -1630,7 +1701,7 @@ let persistTimer = null;
 function saveData(){
   return {version:SAVE_VERSION, rubricId:R.id,
     meta:state.meta, band0:state.band0, bandLabels:state.bandLabels, opts:state.opts,
-    students: state.students.map(s => Object.assign({name:s.name, pron:s.pron,
+    students: state.students.map(s => Object.assign({name:s.name}, s.code ? {code:s.code} : {}, {pron:s.pron,
       q:s.q, override:s.override, comment:s.comment, edited:s.edited}, s.parked && s.parked.length ? {parked:s.parked} : {})),
     rubric: RUBRIC};
 }
@@ -1766,8 +1837,8 @@ function shellHTML(){
       <span class="iobar flush"><button class="btn ghost small" id="btnEmpty">Start an empty class</button><button class="btn" id="btnApplyRoll">Update class list</button></span>
     </div>
     <div class="card-body">
-      <label class="field"><span>Class roll</span><textarea id="f-roll" rows="9" placeholder="Ava Chen, she&#10;Ben Novak, he&#10;Charlie Doust"></textarea></label>
-      <p class="hint">Marks already entered are kept for any student whose name is unchanged. Removing a name removes that student's marks.</p>
+      <label class="field"><span>Class roll</span><textarea id="f-roll" rows="9" placeholder="Ava Chen, she&#10;Ben Novak, he, ABC0002&#10;Charlie Doust"></textarea></label>
+      <p class="hint">One student a line: name, then pronoun and school student code if you want them. Marks already entered are kept for any student whose name is unchanged. Removing a name removes that student's marks. The code lets the student tracker follow a student from task to task.</p>
     </div>
   </div>
 

@@ -45,16 +45,20 @@
     bands: [
       { level: "7", d: "Finds squares of numbers and square roots of perfect squares.",
         can: "find squares of numbers and square roots of perfect squares",
-        next: "check whether the number under a square root is a perfect square before deciding whether the root is rational" },
+        next: "check whether the number under a square root is a perfect square before deciding whether the root is rational",
+        eg: "Find √64 and 7²." },
       { level: "8", d: "Identifies whether a square root is rational or irrational.",
         can: "tell whether a square root is rational or irrational",
-        next: "explain irrational numbers as decimals that neither end nor repeat, so they can’t be written as a fraction" },
+        next: "explain irrational numbers as decimals that neither end nor repeat, so they can’t be written as a fraction",
+        eg: "Which of these are irrational: √16, √20, √49, √50?" },
       { level: "8", d: "Explains why numbers such as π and √2 are irrational, because they cannot be written as a fraction of integers.",
         can: "explain why numbers such as π and √2 are irrational",
-        next: "sort numbers into natural numbers, integers, rationals and irrationals, and show how the sets sit inside each other" },
+        next: "sort numbers into natural numbers, integers, rationals and irrationals, and show how the sets sit inside each other",
+        eg: "Explain why π is an irrational number." },
       { level: "9", d: "Classifies numbers as natural, integer, rational or irrational within the real number system.",
         can: "classify numbers within the real number system",
-        next: "solve problems with exact answers that keep surds and π, simplifying where possible" }
+        next: "solve problems with exact answers that keep surds and π, simplifying where possible",
+        eg: "Sort these into natural numbers, integers, rational and irrational numbers: −3, 0.75, √9, π, 5/8, √7." }
     ] },
 
   { id: "m8-n02-exponent-laws", group: "Number", code: "VC2M8N02",
@@ -63,16 +67,20 @@
     bands: [
       { level: "7", d: "Writes numbers in exponent notation, including as products of powers of primes.",
         can: "write numbers in exponent notation, including as products of prime powers",
-        next: "add the exponents when multiplying powers of the same base, and subtract them when dividing" },
+        next: "add the exponents when multiplying powers of the same base, and subtract them when dividing",
+        eg: "Write 72 as a product of powers of its prime factors." },
       { level: "8", d: "Applies the multiplication and division laws to powers with the same base.",
         can: "multiply and divide powers with the same base",
-        next: "practise the power of a power law and the zero exponent, then combine laws one step at a time" },
+        next: "practise the power of a power law and the zero exponent, then combine laws one step at a time",
+        eg: "Simplify 5⁴ × 5³, giving your answer as a power of 5." },
       { level: "8", d: "Simplifies numerical expressions that need several exponent laws, including zero and negative integer exponents.",
         can: "simplify numerical expressions using several exponent laws, including zero and negative exponents",
-        next: "use the same laws with variables, such as simplifying x³ × x⁴" },
+        next: "use the same laws with variables, such as simplifying x³ × x⁴",
+        eg: "Simplify (2³)⁴ × 2⁻⁵ ÷ 2⁰, giving your answer as a power of 2." },
       { level: "9", d: "Applies the exponent laws to algebraic terms with variable bases.",
         can: "apply the exponent laws to algebraic terms",
-        next: "simplify algebraic expressions with negative exponents, writing answers with positive exponents" }
+        next: "simplify algebraic expressions with negative exponents, writing answers with positive exponents",
+        eg: "Simplify 3x⁴ × 2x³." }
     ] },
 
   { id: "m8-n03-fractions-decimals", group: "Number", code: "VC2M8N03",
@@ -81,16 +89,20 @@
     bands: [
       { level: "7", d: "Finds equivalent fractions, decimals and percentages for common values.",
         can: "find equivalent fractions, decimals and percentages for common values",
-        next: "divide the numerator by the denominator to turn a fraction into a decimal, and use place value to turn a decimal back into a fraction" },
+        next: "divide the numerator by the denominator to turn a fraction into a decimal, and use place value to turn a decimal back into a fraction",
+        eg: "Write 3/4 as a decimal and as a percentage." },
       { level: "8", d: "Converts between fractions and terminating decimals.",
         can: "convert between fractions and terminating decimals",
-        next: "keep dividing until the digits repeat, and show the repeating block with a dot or bar" },
+        next: "keep dividing until the digits repeat, and show the repeating block with a dot or bar",
+        eg: "Write 0.35 as a fraction in simplest form." },
       { level: "8", d: "Converts between fractions and recurring decimals, using dot or bar notation.",
         can: "convert between fractions and recurring decimals",
-        next: "look at the prime factors of a denominator to predict whether its decimal will terminate or recur" },
+        next: "look at the prime factors of a denominator to predict whether its decimal will terminate or recur",
+        eg: "Write 5/11 as a recurring decimal, using dot notation." },
       { level: "9", d: "Explains why a fraction gives a terminating or a recurring decimal from the prime factors of its denominator.",
         can: "explain why a fraction’s decimal terminates or recurs",
-        next: "convert recurring decimals that start repeating later, such as 0.1666…, to fractions" }
+        next: "convert recurring decimals that start repeating later, such as 0.1666…, to fractions",
+        eg: "Without dividing, decide whether 7/40 gives a terminating or a recurring decimal, and explain why." }
     ] },
 
   { id: "m8-n04-integers", group: "Number", code: "VC2M8N04",
@@ -99,16 +111,20 @@
     bands: [
       { level: "7", d: "Adds and subtracts integers.",
         can: "add and subtract integers",
-        next: "learn the sign rules for multiplying and dividing: the same signs give a positive, different signs a negative" },
+        next: "learn the sign rules for multiplying and dividing: the same signs give a positive, different signs a negative",
+        eg: "Calculate −8 + 15 and −3 − 9." },
       { level: "8", d: "Multiplies and divides integers, applying the sign rules.",
         can: "multiply and divide integers",
-        next: "set out multi-step integer calculations one operation at a time, following the order of operations" },
+        next: "set out multi-step integer calculations one operation at a time, following the order of operations",
+        eg: "Calculate −6 × 7 and −48 ÷ −6." },
       { level: "8", d: "Evaluates integer expressions with several operations, using the order of operations.",
         can: "evaluate integer expressions with several operations",
-        next: "take care with powers of negative numbers, noticing the difference between (−3)² and −3²" },
+        next: "take care with powers of negative numbers, noticing the difference between (−3)² and −3²",
+        eg: "Evaluate −3 × (4 − 9) + 12 ÷ −4." },
       { level: "9", d: "Evaluates integer expressions with powers and brackets, including negative bases.",
         can: "evaluate integer expressions with powers and negative bases",
-        next: "substitute negative values into algebraic expressions, such as finding 2x² − 3x when x = −4" }
+        next: "substitute negative values into algebraic expressions, such as finding 2x² − 3x when x = −4",
+        eg: "Evaluate (−2)³ − (−3)²." }
     ] },
 
   { id: "m8-n04-rationals", group: "Number", code: "VC2M8N04",
@@ -117,16 +133,20 @@
     bands: [
       { level: "7", d: "Uses the four operations with positive fractions and decimals.",
         can: "use the four operations with positive fractions and decimals",
-        next: "apply the integer sign rules to fractions and decimals, such as −3/4 × 2/5" },
+        next: "apply the integer sign rules to fractions and decimals, such as −3/4 × 2/5",
+        eg: "Calculate 2/3 + 1/4 and 1.2 × 0.5." },
       { level: "8", d: "Uses the four operations with positive and negative fractions and decimals.",
         can: "calculate with positive and negative fractions and decimals",
-        next: "set out longer calculations one operation at a time, converting between fractions and decimals when it helps" },
+        next: "set out longer calculations one operation at a time, converting between fractions and decimals when it helps",
+        eg: "Calculate −3/4 × 2/5 and −1.5 ÷ 0.3." },
       { level: "8", d: "Evaluates expressions that combine fractions, decimals, negative numbers and brackets, using the order of operations.",
         can: "evaluate expressions that combine fractions, decimals and negative numbers",
-        next: "use rational numbers to solve worded problems, estimating first to check the answer" },
+        next: "use rational numbers to solve worded problems, estimating first to check the answer",
+        eg: "Evaluate −1/2 + 3/4 × (−2.4)." },
       { level: "9", d: "Solves multi-step problems with rational numbers in unfamiliar contexts, estimating to check that the answer is reasonable.",
         can: "solve multi-step problems with rational numbers, checking with an estimate",
-        next: "compare different strategies for a calculation and explain which is most efficient" }
+        next: "compare different strategies for a calculation and explain which is most efficient",
+        eg: "A 2.4 m plank is cut into pieces 3/8 m long. How many pieces can be cut, and how much is left over?" }
     ] },
 
   { id: "m8-n05-percentages", group: "Number", code: "VC2M8N05",
@@ -135,16 +155,20 @@
     bands: [
       { level: "7", d: "Finds a percentage of a quantity.",
         can: "find a percentage of a quantity",
-        next: "use a multiplier, such as 1.15 for a 15% increase, to increase or decrease an amount" },
+        next: "use a multiplier, such as 1.15 for a 15% increase, to increase or decrease an amount",
+        eg: "Find 15% of $80." },
       { level: "8", d: "Increases or decreases a quantity by a percentage.",
         can: "increase or decrease a quantity by a percentage",
-        next: "divide the change by the original amount and multiply by 100 to find a percentage change" },
+        next: "divide the change by the original amount and multiply by 100 to find a percentage change",
+        eg: "A $60 jacket is discounted by 25%. What is the sale price?" },
       { level: "8", d: "Calculates a percentage increase, decrease or error from two values.",
         can: "calculate a percentage increase, decrease or error",
-        next: "work backwards from a final amount, dividing by the multiplier to find the original amount" },
+        next: "work backwards from a final amount, dividing by the multiplier to find the original amount",
+        eg: "A plant grew from 40 cm to 52 cm. Find the percentage increase." },
       { level: "9", d: "Finds the original amount after a percentage increase or decrease.",
         can: "find the original amount after a percentage change",
-        next: "apply percentage changes one after another, such as two discounts in a row, and explain why they don’t simply add" }
+        next: "apply percentage changes one after another, such as two discounts in a row, and explain why they don’t simply add",
+        eg: "After a 20% discount a bike costs $360. What was the original price?" }
     ] },
 
   { id: "m8-n06-finance-modelling", group: "Number", code: "VC2M8N06",
@@ -153,16 +177,20 @@
     bands: [
       { level: "7", d: "Compares best buys using unit prices.",
         can: "compare best buys using unit prices",
-        next: "find profit by subtracting the cost price from the selling price, and say whether it is a profit or a loss" },
+        next: "find profit by subtracting the cost price from the selling price, and say whether it is a profit or a loss",
+        eg: "Which is the better buy: 500 g for $4.20 or 750 g for $6.00?" },
       { level: "8", d: "Calculates a profit or loss from the cost price and the selling price.",
         can: "calculate a profit or loss",
-        next: "divide the profit or loss by the cost price and multiply by 100" },
+        next: "divide the profit or loss by the cost price and multiply by 100",
+        eg: "A shop buys a lamp for $45 and sells it for $72. Find the profit." },
       { level: "8", d: "Calculates a profit or loss as a percentage of the cost price.",
         can: "express a profit or loss as a percentage of the cost price",
-        next: "state the assumptions behind {their} calculation and check whether they are realistic" },
+        next: "state the assumptions behind {their} calculation and check whether they are realistic",
+        eg: "A shop buys a lamp for $45 and sells it for $72. Find the profit as a percentage of the cost price." },
       { level: "9", d: "Evaluates a financial model, explaining its assumptions and the effect of changing them.",
         can: "evaluate a financial model and its assumptions",
-        next: "use a model to compare two financial options, such as two phone plans, and justify a recommendation" }
+        next: "use a model to compare two financial options, such as two phone plans, and justify a recommendation",
+        eg: "A café works out its weekly profit assuming it sells 200 coffees every day. Explain one problem with this assumption and how it would change the profit." }
     ] },
 
   /* ------------------------------- Algebra ------------------------------ */
@@ -172,16 +200,20 @@
     bands: [
       { level: "7", d: "Simplifies expressions by collecting like terms.",
         can: "simplify expressions by collecting like terms",
-        next: "multiply every term inside a bracket by the term outside it" },
+        next: "multiply every term inside a bracket by the term outside it",
+        eg: "Simplify 4a + 3b − a + 5b." },
       { level: "8", d: "Expands a bracket using the distributive law, such as 3(2x − 5).",
         can: "expand a bracket using the distributive law",
-        next: "take care with a negative outside a bracket, which changes every sign inside, then collect like terms" },
+        next: "take care with a negative outside a bracket, which changes every sign inside, then collect like terms",
+        eg: "Expand 3(2x − 5)." },
       { level: "8", d: "Expands and simplifies expressions with more than one bracket or a negative multiplier, such as 2(x + 4) − 3(x − 1).",
         can: "expand and simplify expressions with several brackets",
-        next: "multiply each term in the first bracket by each term in the second" },
+        next: "multiply each term in the first bracket by each term in the second",
+        eg: "Expand and simplify 2(x + 4) − 3(x − 1)." },
       { level: "9", d: "Expands binomial products, such as (x + 3)(x − 2).",
         can: "expand binomial products",
-        next: "expand perfect squares and the difference of two squares, and spot the patterns" }
+        next: "expand perfect squares and the difference of two squares, and spot the patterns",
+        eg: "Expand (x + 3)(x − 2)." }
     ] },
 
   { id: "m8-a01-factorise", group: "Algebra", code: "VC2M8A01",
@@ -190,16 +222,20 @@
     bands: [
       { level: "7", d: "Finds the highest common factor of two numbers or terms.",
         can: "find the highest common factor of two numbers or terms",
-        next: "write the highest common factor outside the bracket, then check by expanding" },
+        next: "write the highest common factor outside the bracket, then check by expanding",
+        eg: "Find the highest common factor of 12x and 18." },
       { level: "8", d: "Factorises a linear expression by taking out a numerical common factor, such as 6x + 9 = 3(2x + 3).",
         can: "factorise a linear expression by taking out a numerical common factor",
-        next: "take out a negative or a variable as part of the common factor" },
+        next: "take out a negative or a variable as part of the common factor",
+        eg: "Factorise 6x + 9." },
       { level: "8", d: "Factorises an expression with a negative or algebraic common factor, such as −4x − 8 or 3xy + 6x.",
         can: "factorise with a negative or algebraic common factor",
-        next: "look for two numbers that multiply to the constant term and add to the coefficient of x" },
+        next: "look for two numbers that multiply to the constant term and add to the coefficient of x",
+        eg: "Factorise −4x − 8." },
       { level: "9", d: "Factorises monic quadratic expressions, such as x² + 5x + 6.",
         can: "factorise monic quadratic expressions",
-        next: "factorise a difference of two squares and non-monic quadratics" }
+        next: "factorise a difference of two squares and non-monic quadratics",
+        eg: "Factorise x² + 5x + 6." }
     ] },
 
   { id: "m8-a02-graph", group: "Algebra", code: "VC2M8A02",
@@ -208,16 +244,20 @@
     bands: [
       { level: "7", d: "Plots points from a table of values generated by a rule.",
         can: "plot points from a table of values",
-        next: "substitute each x value into the rule to complete the table, then join the points with a ruled line" },
+        next: "substitute each x value into the rule to complete the table, then join the points with a ruled line",
+        eg: "Complete a table of values for y = 2x + 1 for x = −1, 0, 1 and 2, then plot the points." },
       { level: "8", d: "Graphs a linear relation from its rule, using a table of values.",
         can: "graph a linear relation from its rule",
-        next: "use the point where two graphs meet to solve an equation, and check the answer by substitution" },
+        next: "use the point where two graphs meet to solve an equation, and check the answer by substitution",
+        eg: "Draw the graph of y = 3 − x for −2 ≤ x ≤ 4." },
       { level: "8", d: "Solves a linear equation graphically by reading where two lines meet.",
         can: "solve a linear equation from a graph",
-        next: "describe how steep a line is using rise over run" },
+        next: "describe how steep a line is using rise over run",
+        eg: "Use the graphs of y = 2x − 1 and y = 5 to solve 2x − 1 = 5." },
       { level: "9", d: "Finds the gradient of a line from two points on its graph.",
         can: "find the gradient of a line from two points",
-        next: "write the rule of a line from its graph, using its gradient and y-intercept" }
+        next: "write the rule of a line from its graph, using its gradient and y-intercept",
+        eg: "Find the gradient of the line through (1, 3) and (4, 9)." }
     ] },
 
   { id: "m8-a02-equations", group: "Algebra", code: "VC2M8A02",
@@ -226,16 +266,20 @@
     bands: [
       { level: "7", d: "Solves one- and two-step linear equations with whole-number solutions.",
         can: "solve one- and two-step linear equations",
-        next: "undo each operation in reverse order, doing the same to both sides, and check by substituting the answer" },
+        next: "undo each operation in reverse order, doing the same to both sides, and check by substituting the answer",
+        eg: "Solve 3x + 4 = 19." },
       { level: "8", d: "Solves linear equations with fraction, decimal or negative solutions.",
         can: "solve linear equations with fraction, decimal or negative solutions",
-        next: "expand any brackets first, then gather the variable on one side" },
+        next: "expand any brackets first, then gather the variable on one side",
+        eg: "Solve 4x − 7 = 2." },
       { level: "8", d: "Solves linear equations with brackets or with the variable on both sides.",
         can: "solve linear equations with brackets or the variable on both sides",
-        next: "use the same steps as solving an equation to change the subject of a formula" },
+        next: "use the same steps as solving an equation to change the subject of a formula",
+        eg: "Solve 5(x − 2) = 3x + 6." },
       { level: "9", d: "Rearranges a formula to make a different variable the subject.",
         can: "rearrange a formula to change its subject",
-        next: "solve equations with the variable in a fraction, such as (2x + 1)/3 = x − 4" }
+        next: "solve equations with the variable in a fraction, such as (2x + 1)/3 = x − 4",
+        eg: "Make r the subject of C = 2πr." }
     ] },
 
   { id: "m8-a02-inequalities", group: "Algebra", code: "VC2M8A02",
@@ -244,16 +288,20 @@
     bands: [
       { level: "7", d: "Represents an inequality such as x ≥ 3 on a number line.",
         can: "show an inequality on a number line",
-        next: "solve an inequality the same way as an equation, then show the answer on a number line" },
+        next: "solve an inequality the same way as an equation, then show the answer on a number line",
+        eg: "Show x ≥ −2 on a number line." },
       { level: "8", d: "Solves one- and two-step linear inequalities.",
         can: "solve one- and two-step linear inequalities",
-        next: "reverse the inequality sign when multiplying or dividing both sides by a negative number" },
+        next: "reverse the inequality sign when multiplying or dividing both sides by a negative number",
+        eg: "Solve 3x + 5 < 17." },
       { level: "8", d: "Solves an inequality where multiplying or dividing by a negative number reverses the sign.",
         can: "solve inequalities that need the sign reversed",
-        next: "write an inequality from a worded situation, such as a budget limit, and interpret the answer" },
+        next: "write an inequality from a worded situation, such as a budget limit, and interpret the answer",
+        eg: "Solve 7 − 2x ≥ 13." },
       { level: "9", d: "Writes and solves an inequality to model a practical situation.",
         can: "write and solve an inequality for a practical situation",
-        next: "solve inequalities with the variable on both sides, testing a value from {their} solution to check it" }
+        next: "solve inequalities with the variable on both sides, testing a value from {their} solution to check it",
+        eg: "A taxi charges $4 plus $2.50 per km. Write and solve an inequality to find how far you can travel for at most $24." }
     ] },
 
   { id: "m8-a03-linear-modelling", group: "Algebra", code: "VC2M8A03",
@@ -262,16 +310,20 @@
     bands: [
       { level: "7", d: "Substitutes values into an everyday formula to find an unknown.",
         can: "substitute into an everyday formula",
-        next: "identify the fixed amount and the rate of change in a situation and write them as a rule" },
+        next: "identify the fixed amount and the rate of change in a situation and write them as a rule",
+        eg: "Use A = l × w to find the width of a rectangle with area 12 m² and length 4 m." },
       { level: "8", d: "Writes a linear rule for a practical situation, such as a fixed fee plus a cost per hour.",
         can: "write a linear rule for a practical situation",
-        next: "use {their} rule to answer the question, then say what the answer means in the situation" },
+        next: "use {their} rule to answer the question, then say what the answer means in the situation",
+        eg: "A plumber charges a $60 call-out fee plus $45 per hour. Write a rule for the cost C of a job lasting h hours." },
       { level: "8", d: "Interprets the solution of a linear model in terms of the context.",
         can: "interpret the solution of a linear model in context",
-        next: "test {their} model against the situation and say where it stops being realistic" },
+        next: "test {their} model against the situation and say where it stops being realistic",
+        eg: "Using C = 60 + 45h, a job cost $217.50. Find h and explain what your answer means." },
       { level: "9", d: "Evaluates a linear model, explaining where it fits the situation and where it breaks down.",
         can: "evaluate a linear model and its limits",
-        next: "compare a linear model with another kind of model and justify which fits the data better" }
+        next: "compare a linear model with another kind of model and justify which fits the data better",
+        eg: "Explain whether C = 60 + 45h is a good model for a job that runs for 40 hours across a week." }
     ] },
 
   { id: "m8-a04-error-algorithms", group: "Algebra", code: "VC2M8A04",
@@ -280,16 +332,20 @@
     bands: [
       { level: "7", d: "Follows the steps of an algorithm to produce a result.",
         can: "follow an algorithm step by step",
-        next: "work through a check-digit algorithm one step at a time, recording the result of each step" },
+        next: "work through a check-digit algorithm one step at a time, recording the result of each step",
+        eg: "Start with 6. Double it, subtract 4, then halve the result. What is the output?" },
       { level: "8", d: "Uses a check-digit algorithm to decide whether a code, such as an ISBN, is valid.",
         can: "use a check-digit algorithm to test whether a code is valid",
-        next: "when a check fails, test each digit or step in turn to find the error" },
+        next: "when a check fails, test each digit or step in turn to find the error",
+        eg: "An ISBN-10 is valid when 10 × the 1st digit + 9 × the 2nd digit + … + 1 × the 10th digit is a multiple of 11. Is 0-306-40615-2 valid?" },
       { level: "8", d: "Uses a testing procedure to locate and correct an error in a code or a calculation.",
         can: "locate and correct an error using a testing procedure",
-        next: "explain which errors {their} test can catch and which it misses" },
+        next: "explain which errors {their} test can catch and which it misses",
+        eg: "The ISBN 0-306-40651-2 fails the check because two neighbouring digits were swapped. Find them and correct the ISBN." },
       { level: "9", d: "Refines an algorithm after testing so that it catches more kinds of error.",
         can: "refine an algorithm so that it catches more errors",
-        next: "design {their} own error-checking algorithm and test it with deliberately wrong inputs" }
+        next: "design {their} own error-checking algorithm and test it with deliberately wrong inputs",
+        eg: "A check that only adds up the digits of a code misses swapped digits. Show this with an example, then change the check so that it catches them." }
     ] },
 
   { id: "m8-a05-conjectures", group: "Algebra", code: "VC2M8A05",
@@ -298,16 +354,20 @@
     bands: [
       { level: "7", d: "Describes the effect of changing one value in a formula, using a spreadsheet or graphing tool.",
         can: "describe the effect of changing one value in a formula",
-        next: "change one number in a linear rule at a time and record what happens to the graph" },
+        next: "change one number in a linear rule at a time and record what happens to the graph",
+        eg: "In a spreadsheet, P = 2l + 2w. Describe what happens to P when l increases by 1 and w stays the same." },
       { level: "8", d: "Makes a conjecture about how changing a number in a linear rule changes its graph.",
         can: "make a conjecture about how a linear rule shapes its graph",
-        next: "test {their} conjecture with new examples, including ones that might break it" },
+        next: "test {their} conjecture with new examples, including ones that might break it",
+        eg: "Graph y = x + 1, y = x + 3 and y = x − 2. Write a conjecture about what the number added to x does to the graph." },
       { level: "8", d: "Tests a conjecture about linear relations with further examples in a digital tool.",
         can: "test a conjecture about linear relations",
-        next: "write {their} finding as a general rule, using y = mx + c" },
+        next: "write {their} finding as a general rule, using y = mx + c",
+        eg: "Test the conjecture “a bigger number in front of x makes a steeper line” using y = 0.5x, y = 2x and y = −3x." },
       { level: "9", d: "Generalises the effect of changing the gradient and y-intercept on a family of linear graphs.",
         can: "generalise how the gradient and y-intercept change a linear graph",
-        next: "extend the investigation to non-linear relations, such as y = x² + c" }
+        next: "extend the investigation to non-linear relations, such as y = x² + c",
+        eg: "Describe how changing m and c moves the graph of y = mx + c, for any values of m and c." }
     ] },
 
   /* ----------------------------- Measurement ---------------------------- */
@@ -317,16 +377,20 @@
     bands: [
       { level: "7", d: "Uses formulas to find the area of rectangles, triangles and parallelograms.",
         can: "find the area of rectangles, triangles and parallelograms",
-        next: "work out any missing side lengths from the ones given before adding round the shape" },
+        next: "work out any missing side lengths from the ones given before adding round the shape",
+        eg: "Find the area of a triangle with base 8 cm and height 5 cm." },
       { level: "8", d: "Finds the perimeter of irregular and composite shapes, working out missing side lengths.",
         can: "find the perimeter of composite shapes",
-        next: "split a composite shape into rectangles and triangles, or subtract the missing piece, labelling each part" },
+        next: "split a composite shape into rectangles and triangles, or subtract the missing piece, labelling each part",
+        eg: "An L-shaped room is a 6 m by 4 m rectangle with a 2 m by 1 m corner cut out. Find its perimeter." },
       { level: "8", d: "Finds the area of composite shapes by adding or subtracting simpler shapes.",
         can: "find the area of composite shapes",
-        next: "draw the net of a prism and add the areas of its faces" },
+        next: "draw the net of a prism and add the areas of its faces",
+        eg: "Find the area of the same L-shaped room." },
       { level: "9", d: "Finds the surface area of a right prism.",
         can: "find the surface area of a right prism",
-        next: "find the surface area of cylinders and composite solids" }
+        next: "find the surface area of cylinders and composite solids",
+        eg: "Find the surface area of a triangular prism whose cross-section is a right-angled triangle with sides 3 cm, 4 cm and 5 cm, and whose length is 10 cm." }
     ] },
 
   { id: "m8-m02-volume", group: "Measurement", code: "VC2M8M02",
@@ -335,16 +399,20 @@
     bands: [
       { level: "7", d: "Finds the volume of rectangular and triangular prisms.",
         can: "find the volume of rectangular and triangular prisms",
-        next: "find the area of the cross-section first, then multiply by the length of the prism" },
+        next: "find the area of the cross-section first, then multiply by the length of the prism",
+        eg: "Find the volume of a rectangular prism 5 cm by 3 cm by 4 cm." },
       { level: "8", d: "Finds the volume of any right prism using V = Ah.",
         can: "find the volume of a right prism using V = Ah",
-        next: "use 1 cm³ = 1 mL and 1 m³ = 1000 L to give answers in the units asked for" },
+        next: "use 1 cm³ = 1 mL and 1 m³ = 1000 L to give answers in the units asked for",
+        eg: "A prism has a cross-section area of 18 cm² and a length of 7 cm. Find its volume." },
       { level: "8", d: "Converts between units of volume and capacity to solve problems.",
         can: "convert between units of volume and capacity",
-        next: "treat a cylinder as a prism with a circular cross-section" },
+        next: "treat a cylinder as a prism with a circular cross-section",
+        eg: "A fish tank is 50 cm by 30 cm by 40 cm. How many litres does it hold?" },
       { level: "9", d: "Finds the volume of cylinders and composite solids.",
         can: "find the volume of cylinders and composite solids",
-        next: "solve problems that combine volume with rates, such as how long a tank takes to fill" }
+        next: "solve problems that combine volume with rates, such as how long a tank takes to fill",
+        eg: "Find the volume of a cylinder with radius 3 cm and height 10 cm, to one decimal place." }
     ] },
 
   { id: "m8-m03-circles", group: "Measurement", code: "VC2M8M03",
@@ -353,16 +421,20 @@
     bands: [
       { level: "7", d: "Describes the relationship between the radius, diameter and circumference of a circle.",
         can: "describe how the radius, diameter and circumference are related",
-        next: "use C = πd, or C = 2πr when given the radius" },
+        next: "use C = πd, or C = 2πr when given the radius",
+        eg: "A circle has a radius of 6 cm. What is its diameter, and how does its circumference compare with the diameter?" },
       { level: "8", d: "Calculates the circumference of a circle from its radius or diameter.",
         can: "calculate the circumference of a circle",
-        next: "use A = πr², halving the diameter first if that is what is given" },
+        next: "use A = πr², halving the diameter first if that is what is given",
+        eg: "Find the circumference of a circle with diameter 10 cm, to one decimal place." },
       { level: "8", d: "Calculates the area of a circle from its radius or diameter.",
         can: "calculate the area of a circle",
-        next: "work out what fraction of a circle a sector is, then use it to find the sector’s area and arc length" },
+        next: "work out what fraction of a circle a sector is, then use it to find the sector’s area and arc length",
+        eg: "Find the area of a circle with diameter 10 cm, to one decimal place." },
       { level: "9", d: "Finds the perimeter and area of composite shapes that include sectors or semicircles.",
         can: "find the perimeter and area of shapes that include sectors",
-        next: "work backwards from a circumference or an area to find the radius" }
+        next: "work backwards from a circumference or an area to find the radius",
+        eg: "A shape is an 8 cm by 5 cm rectangle with a semicircle on one 8 cm side. Find its area, to one decimal place." }
     ] },
 
   { id: "m8-m04-time", group: "Measurement", code: "VC2M8M04",
@@ -371,16 +443,20 @@
     bands: [
       { level: "7", d: "Converts between 12-hour and 24-hour time.",
         can: "convert between 12-hour and 24-hour time",
-        next: "count on to the next hour, then in whole hours, then the remaining minutes, to find a duration" },
+        next: "count on to the next hour, then in whole hours, then the remaining minutes, to find a duration",
+        eg: "Write 7:45 pm in 24-hour time." },
       { level: "8", d: "Calculates the duration between two times, including across midnight.",
         can: "calculate a duration, including across midnight",
-        next: "add or subtract the time difference to change time zones, checking whether the date changes" },
+        next: "add or subtract the time difference to change time zones, checking whether the date changes",
+        eg: "A train leaves at 2250 and arrives at 0615 the next morning. How long is the trip?" },
       { level: "8", d: "Converts a time from one time zone to another using the time difference.",
         can: "convert a time between time zones",
-        next: "change departure and arrival times into one time zone before finding how long a flight takes" },
+        next: "change departure and arrival times into one time zone before finding how long a flight takes",
+        eg: "When it is 9:00 am in Melbourne (UTC+10), what time is it in London (UTC+0)?" },
       { level: "9", d: "Solves travel problems across several time zones, including flights that cross the date line.",
         can: "solve travel problems across several time zones",
-        next: "plan a multi-leg journey across time zones and present the times clearly" }
+        next: "plan a multi-leg journey across time zones and present the times clearly",
+        eg: "A flight leaves Melbourne (UTC+11) at 2200 on Monday and lands in Los Angeles (UTC−8) 14 hours later. What is the local time and day when it lands?" }
     ] },
 
   { id: "m8-m05-rates", group: "Measurement", code: "VC2M8M05",
@@ -389,16 +465,20 @@
     bands: [
       { level: "7", d: "Writes a ratio of two quantities in simplest form.",
         can: "write a ratio in simplest form",
-        next: "divide to find the amount per one unit, and write the units with a slash, such as km/h" },
+        next: "divide to find the amount per one unit, and write the units with a slash, such as km/h",
+        eg: "Write the ratio 40 cm : 2 m in simplest form." },
       { level: "8", d: "Writes a rate in simplest form with its units, such as 60 km/h.",
         can: "write a rate in simplest form with its units",
-        next: "convert rates to the same units, such as km/h to m/s, before comparing them" },
+        next: "convert rates to the same units, such as km/h to m/s, before comparing them",
+        eg: "A car travels 240 km in 3 hours. Write its speed as a rate in km/h." },
       { level: "8", d: "Compares two rates by converting them to the same units.",
         can: "compare two rates in the same units",
-        next: "use a rate to find an unknown quantity, such as the cost of 7 kg at $3.20/kg" },
+        next: "use a rate to find an unknown quantity, such as the cost of 7 kg at $3.20/kg",
+        eg: "Which is faster: 72 km/h or 18 m/s?" },
       { level: "9", d: "Solves problems involving direct proportion.",
         can: "solve problems involving direct proportion",
-        next: "find the constant of proportionality from a table or graph and use it to make predictions" }
+        next: "find the constant of proportionality from a table or graph and use it to make predictions",
+        eg: "4 kg of apples cost $14. Find the cost of 7 kg." }
     ] },
 
   { id: "m8-m06-pythagoras", group: "Measurement", code: "VC2M8M06",
@@ -407,16 +487,20 @@
     bands: [
       { level: "7", d: "Finds squares and square roots of numbers, using a calculator where needed.",
         can: "find squares and square roots",
-        next: "label the hypotenuse as the side opposite the right angle, then use c² = a² + b²" },
+        next: "label the hypotenuse as the side opposite the right angle, then use c² = a² + b²",
+        eg: "Find √144 and 13²." },
       { level: "8", d: "Finds the length of the hypotenuse using Pythagoras’ theorem.",
         can: "find the hypotenuse using Pythagoras’ theorem",
-        next: "rearrange to a² = c² − b² when the hypotenuse is given" },
+        next: "rearrange to a² = c² − b² when the hypotenuse is given",
+        eg: "A right-angled triangle has shorter sides of 6 cm and 8 cm. Find the hypotenuse." },
       { level: "8", d: "Finds the length of a shorter side using Pythagoras’ theorem.",
         can: "find a shorter side using Pythagoras’ theorem",
-        next: "draw a diagram for a worded problem and find the right-angled triangle in it" },
+        next: "draw a diagram for a worded problem and find the right-angled triangle in it",
+        eg: "A right-angled triangle has a hypotenuse of 13 cm and one side of 5 cm. Find the other side." },
       { level: "9", d: "Solves problems that use Pythagoras’ theorem more than once, such as in three-dimensional objects.",
         can: "solve problems that use Pythagoras’ theorem more than once",
-        next: "use the converse of Pythagoras’ theorem to test whether a triangle is right-angled" }
+        next: "use the converse of Pythagoras’ theorem to test whether a triangle is right-angled",
+        eg: "Find the length of the longest rod that fits inside a box 3 cm by 4 cm by 12 cm." }
     ] },
 
   { id: "m8-m07-ratio-rate-modelling", group: "Measurement", code: "VC2M8M07",
@@ -425,16 +509,20 @@
     bands: [
       { level: "7", d: "Uses a ratio to solve a practical problem, such as scaling a recipe.",
         can: "use a ratio to solve a practical problem",
-        next: "add the parts of the ratio, find the size of one part, then multiply" },
+        next: "add the parts of the ratio, find the size of one part, then multiply",
+        eg: "A recipe uses 2 cups of flour for 12 biscuits. How much flour is needed for 30 biscuits?" },
       { level: "8", d: "Divides a quantity in a given ratio.",
         can: "divide a quantity in a given ratio",
-        next: "use speed = distance ÷ time, rearranged for the quantity asked for" },
+        next: "use speed = distance ÷ time, rearranged for the quantity asked for",
+        eg: "Share $120 in the ratio 3 : 5." },
       { level: "8", d: "Solves distance–time problems for travel at a constant speed.",
         can: "solve distance–time problems at a constant speed",
-        next: "state what {their} model assumes, such as a constant speed, and judge whether it is realistic" },
+        next: "state what {their} model assumes, such as a constant speed, and judge whether it is realistic",
+        eg: "A cyclist rides at a constant 18 km/h. How long does it take to ride 45 km?" },
       { level: "9", d: "Evaluates a ratio or rate model, explaining its assumptions and the effect of changing them.",
         can: "evaluate a ratio or rate model and its assumptions",
-        next: "build a model that combines several rates, such as a trip with stops and changes of speed" }
+        next: "build a model that combines several rates, such as a trip with stops and changes of speed",
+        eg: "A trip planner assumes a constant 100 km/h for a 300 km drive. Explain why the real trip takes longer, and adjust the model." }
     ] },
 
   /* -------------------------------- Space ------------------------------- */
@@ -444,16 +532,20 @@
     bands: [
       { level: "7", d: "Describes a translation, reflection or rotation of a shape on the Cartesian plane.",
         can: "describe a translation, reflection or rotation",
-        next: "match corresponding sides and angles, then name the congruence test that applies" },
+        next: "match corresponding sides and angles, then name the congruence test that applies",
+        eg: "Triangle A has vertices (1, 1), (3, 1) and (1, 4). It is moved to (−1, 1), (−3, 1) and (−1, 4). Describe the transformation." },
       { level: "8", d: "Identifies congruent triangles using the SSS, SAS, ASA and RHS conditions.",
         can: "identify congruent triangles using the congruence tests",
-        next: "find the scale factor from a pair of matching sides and use it to find a missing side" },
+        next: "find the scale factor from a pair of matching sides and use it to find a missing side",
+        eg: "Triangles ABC and DEF have AB = DE, BC = EF and ∠B = ∠E. Which congruence test shows they are congruent?" },
       { level: "8", d: "Finds a missing side of similar triangles using the scale factor.",
         can: "find a missing side of similar triangles using the scale factor",
-        next: "explain why reflections keep a shape congruent while enlargements make it similar" },
+        next: "explain why reflections keep a shape congruent while enlargements make it similar",
+        eg: "Two similar triangles have matching sides of 4 cm and 10 cm. The smaller triangle has another side of 6 cm. Find the matching side." },
       { level: "9", d: "Explains which features of a shape stay the same and which change under an enlargement.",
         can: "explain what an enlargement keeps and what it changes",
-        next: "use similar triangles to solve practical problems, such as finding a tree’s height from its shadow" }
+        next: "use similar triangles to solve practical problems, such as finding a tree’s height from its shadow",
+        eg: "A triangle is enlarged by a scale factor of 3. Explain what happens to its angles, its side lengths and its area." }
     ] },
 
   { id: "m8-sp02-quadrilaterals", group: "Space", code: "VC2M8SP02",
@@ -462,16 +554,20 @@
     bands: [
       { level: "7", d: "Classifies quadrilaterals by their side and angle properties.",
         can: "classify quadrilaterals by their sides and angles",
-        next: "use parallel-line angle rules and the 360° angle sum to find unknown angles in quadrilaterals" },
+        next: "use parallel-line angle rules and the 360° angle sum to find unknown angles in quadrilaterals",
+        eg: "Name a quadrilateral with exactly one pair of parallel sides." },
       { level: "8", d: "Uses the properties of quadrilaterals to find unknown angles and sides.",
         can: "use quadrilateral properties to find unknown angles and sides",
-        next: "draw a diagonal to split a quadrilateral into two triangles and look for a congruent pair" },
+        next: "draw a diagonal to split a quadrilateral into two triangles and look for a congruent pair",
+        eg: "A parallelogram has one angle of 65°. Find its other three angles." },
       { level: "8", d: "Explains a property of a quadrilateral using congruent triangles, such as why the opposite angles of a parallelogram are equal.",
         can: "explain a quadrilateral property using congruent triangles",
-        next: "set out a geometric argument as numbered steps, each with a reason" },
+        next: "set out a geometric argument as numbered steps, each with a reason",
+        eg: "Draw diagonal AC in parallelogram ABCD. Use congruent triangles to explain why AB = CD." },
       { level: "9", d: "Writes a geometric proof of a quadrilateral property, giving a reason for each step.",
         can: "prove a quadrilateral property with reasons",
-        next: "prove properties of other shapes, such as the diagonals of a rhombus meeting at right angles" }
+        next: "prove properties of other shapes, such as the diagonals of a rhombus meeting at right angles",
+        eg: "Prove that the diagonals of a parallelogram bisect each other, giving a reason for each step." }
     ] },
 
   { id: "m8-sp03-3d-position", group: "Space", code: "VC2M8SP03",
@@ -480,16 +576,20 @@
     bands: [
       { level: "7", d: "Represents a three-dimensional object in two dimensions, such as with a net or an isometric drawing.",
         can: "represent a three-dimensional object in two dimensions",
-        next: "read three-dimensional coordinates in order: along, across, then up" },
+        next: "read three-dimensional coordinates in order: along, across, then up",
+        eg: "Draw the net of a rectangular prism." },
       { level: "8", d: "Locates and plots points using three-dimensional coordinates (x, y, z).",
         can: "locate and plot points with three-dimensional coordinates",
-        next: "describe the same position with coordinates and in words, and say which is clearer" },
+        next: "describe the same position with coordinates and in words, and say which is clearer",
+        eg: "Plot the point (2, 3, 4) on a three-dimensional coordinate grid." },
       { level: "8", d: "Describes the position of an object in three dimensions in more than one way.",
         can: "describe a position in three dimensions in more than one way",
-        next: "use Pythagoras’ theorem to find the distance between two points in three dimensions" },
+        next: "use Pythagoras’ theorem to find the distance between two points in three dimensions",
+        eg: "Describe the position of a light in the classroom using coordinates, and then in words using a corner of the room." },
       { level: "9", d: "Finds the distance between two points in three dimensions.",
         can: "find the distance between two points in three dimensions",
-        next: "model a real space, such as a classroom, with three-dimensional coordinates" }
+        next: "model a real space, such as a classroom, with three-dimensional coordinates",
+        eg: "Find the distance from (0, 0, 0) to (2, 3, 6)." }
     ] },
 
   { id: "m8-sp04-shape-algorithms", group: "Space", code: "VC2M8SP04",
@@ -498,16 +598,20 @@
     bands: [
       { level: "7", d: "Follows an algorithm that sorts shapes by their attributes.",
         can: "follow an algorithm that sorts shapes",
-        next: "write {their} steps as yes/no decisions, such as ‘Are all three pairs of sides equal?’" },
+        next: "write {their} steps as yes/no decisions, such as ‘Are all three pairs of sides equal?’",
+        eg: "Follow these steps to sort a square, a rectangle and a rhombus: Does it have four right angles? Are all its sides equal?" },
       { level: "8", d: "Designs an algorithm that decides whether two triangles are congruent.",
         can: "design an algorithm that tests triangles for congruence",
-        next: "test {their} algorithm with pairs of shapes that should pass and pairs that should not" },
+        next: "test {their} algorithm with pairs of shapes that should pass and pairs that should not",
+        eg: "Write a set of yes/no steps that decides whether two triangles are congruent, given their side lengths." },
       { level: "8", d: "Tests a congruence or similarity algorithm with examples, including cases designed to break it.",
         can: "test a congruence or similarity algorithm",
-        next: "fix any case {their} algorithm gets wrong and describe how the change works" },
+        next: "fix any case {their} algorithm gets wrong and describe how the change works",
+        eg: "Test your algorithm on two triangles with equal angles but different sizes. Does it give the right answer?" },
       { level: "9", d: "Refines a geometric algorithm after testing, explaining how the change improves it.",
         can: "refine a geometric algorithm after testing",
-        next: "extend {their} algorithm to test the similarity of other shapes" }
+        next: "extend {their} algorithm to test the similarity of other shapes",
+        eg: "An algorithm says two triangles with two equal sides and an equal angle that is not between them are congruent. Show why this can be wrong, and fix the algorithm." }
     ] },
 
   /* ------------------------------ Statistics ---------------------------- */
@@ -517,16 +621,20 @@
     bands: [
       { level: "7", d: "Identifies whether data comes from a primary or a secondary source.",
         can: "identify primary and secondary sources of data",
-        next: "decide whether data was collected from everyone in a group or from part of it" },
+        next: "decide whether data was collected from everyone in a group or from part of it",
+        eg: "Is weather data downloaded from the Bureau of Meteorology a primary or a secondary source for your class?" },
       { level: "8", d: "Distinguishes between a population and a sample.",
         can: "distinguish between a population and a sample",
-        next: "weigh up the cost, time and accuracy of a census, a sample, an experiment and an observation" },
+        next: "weigh up the cost, time and accuracy of a census, a sample, an experiment and an observation",
+        eg: "A school surveys 50 of its 900 students about the canteen. What is the population, and what is the sample?" },
       { level: "8", d: "Explains the practicalities of collecting data by a census, a sample, an experiment or an observation.",
         can: "explain the practicalities of different ways of collecting data",
-        next: "identify who is left out of a sample and how that could change the results" },
+        next: "identify who is left out of a sample and how that could change the results",
+        eg: "Explain why a census of every Year 8 student in Victoria would be hard to carry out." },
       { level: "9", d: "Explains how the choice of sampling method can bias the results of a survey.",
         can: "explain how a sampling method can bias results",
-        next: "critique the sampling behind a survey reported in the media" }
+        next: "critique the sampling behind a survey reported in the media",
+        eg: "A survey about sport is handed out only at a football match. Explain how this could bias the results." }
     ] },
 
   { id: "m8-st02-distributions", group: "Statistics", code: "VC2M8ST02",
@@ -535,16 +643,20 @@
     bands: [
       { level: "7", d: "Calculates the mean, median, mode and range of a data set.",
         can: "calculate the mean, median, mode and range",
-        next: "use a dot plot or stem-and-leaf plot to describe where the data clusters and how spread out it is" },
+        next: "use a dot plot or stem-and-leaf plot to describe where the data clusters and how spread out it is",
+        eg: "Find the mean, median, mode and range of 4, 7, 7, 9, 13." },
       { level: "8", d: "Describes the shape, centre and spread of a distribution from a data display.",
         can: "describe the shape, centre and spread of a distribution",
-        next: "back up each statement about the data with a statistic, written in the context of the question" },
+        next: "back up each statement about the data with a statistic, written in the context of the question",
+        eg: "The test scores 12, 14, 15, 15, 16, 17, 30 are shown on a dot plot. Describe the shape, centre and spread." },
       { level: "8", d: "Reports on a distribution in context, using summary statistics to support a conclusion.",
         can: "report on a distribution in context, backed by statistics",
-        next: "compare the mean and median when there are outliers, and explain which is more useful" },
+        next: "compare the mean and median when there are outliers, and explain which is more useful",
+        eg: "Use the median and range of your class’s sleep data to report whether Year 8 students sleep enough on school nights." },
       { level: "9", d: "Describes the effect of an outlier on the mean, median and range.",
         can: "describe the effect of an outlier on summary statistics",
-        next: "compare two distributions using back-to-back displays" }
+        next: "compare two distributions using back-to-back displays",
+        eg: "Remove the outlier 30 from 12, 14, 15, 15, 16, 17, 30. Describe how the mean, median and range change." }
     ] },
 
   { id: "m8-st03-sample-variation", group: "Statistics", code: "VC2M8ST03",
@@ -553,16 +665,20 @@
     bands: [
       { level: "7", d: "Compares the results of a small and a large number of trials of a chance experiment.",
         can: "compare results from a small and a large number of trials",
-        next: "take several random samples of the same size and record the mean or proportion of each" },
+        next: "take several random samples of the same size and record the mean or proportion of each",
+        eg: "Toss a coin 10 times and then 100 times. Compare the proportion of heads each time." },
       { level: "8", d: "Compares the distributions of random samples of the same size from one population.",
         can: "compare random samples of the same size",
-        next: "repeat with larger samples and compare how far apart the results are" },
+        next: "repeat with larger samples and compare how far apart the results are",
+        eg: "Three random samples of 20 students had mean heights of 158 cm, 162 cm and 155 cm. Describe the variation between the samples." },
       { level: "8", d: "Explains how a larger sample size reduces the variation between samples.",
         can: "explain how sample size affects the variation between samples",
-        next: "use sample results to estimate a value for the whole population" },
+        next: "use sample results to estimate a value for the whole population",
+        eg: "Explain why random samples of 100 students would give means closer together than samples of 20." },
       { level: "9", d: "Estimates a population mean or proportion from a sample, acknowledging the uncertainty.",
         can: "estimate a population value from a sample",
-        next: "describe how much an estimate could change with a different sample" }
+        next: "describe how much an estimate could change with a different sample",
+        eg: "A random sample of 80 students found that 30 walk to school. Estimate how many of the school’s 960 students walk, and say why the estimate is uncertain." }
     ] },
 
   { id: "m8-st04-investigation", group: "Statistics", code: "VC2M8ST04",
@@ -571,16 +687,20 @@
     bands: [
       { level: "7", d: "Poses a statistical question that can be answered with data.",
         can: "pose a statistical question",
-        next: "plan who will be in the sample and how it will be chosen fairly" },
+        next: "plan who will be in the sample and how it will be chosen fairly",
+        eg: "Write a statistical question about how Year 8 students use their phones." },
       { level: "8", d: "Collects data ethically from a fair sample of a population.",
         can: "collect data ethically from a fair sample",
-        next: "use the sample results to say what is likely to be true of the whole population, using words like ‘probably’" },
+        next: "use the sample results to say what is likely to be true of the whole population, using words like ‘probably’",
+        eg: "Choose a fair sample of 30 students and collect their answers, keeping the responses anonymous." },
       { level: "8", d: "Makes an inference about a population from sample data, acknowledging uncertainty.",
         can: "make an inference about a population, acknowledging uncertainty",
-        next: "say how strong the evidence is for {their} conclusion and what would make it stronger" },
+        next: "say how strong the evidence is for {their} conclusion and what would make it stronger",
+        eg: "Your sample’s median sleep time is 8.5 hours. What can you say about all the Year 8 students in your school?" },
       { level: "9", d: "Evaluates the strength of the evidence for a conclusion, discussing the limitations of the investigation.",
         can: "evaluate the evidence for a conclusion",
-        next: "compare {their} findings with published data and explain any differences" }
+        next: "compare {their} findings with published data and explain any differences",
+        eg: "Evaluate how strong the evidence from your sample of 30 students is, and describe one limitation." }
     ] },
 
   /* ------------------------------ Probability --------------------------- */
@@ -590,16 +710,20 @@
     bands: [
       { level: "7", d: "Assigns probabilities to the outcomes of a single-stage experiment.",
         can: "assign probabilities to outcomes",
-        next: "describe what ‘not’ the event means, so that an event and its complement cover every outcome" },
+        next: "describe what ‘not’ the event means, so that an event and its complement cover every outcome",
+        eg: "A spinner has four equal sections: red, blue, green and yellow. Find P(blue)." },
       { level: "8", d: "Identifies the complement of an event.",
         can: "identify the complement of an event",
-        next: "use P(not A) = 1 − P(A)" },
+        next: "use P(not A) = 1 − P(A)",
+        eg: "A die is rolled. What is the complement of “rolling a number less than 3”?" },
       { level: "8", d: "Calculates the probability of an event from the probability of its complement.",
         can: "find a probability from its complement",
-        next: "use the complement when it is quicker, as in ‘at least one’ problems" },
+        next: "use the complement when it is quicker, as in ‘at least one’ problems",
+        eg: "The probability of rain tomorrow is 0.35. What is the probability that it does not rain?" },
       { level: "9", d: "Uses complementary events to solve multi-step problems, such as the chance of at least one success.",
         can: "use complements to solve multi-step problems",
-        next: "combine complements with tree diagrams for two-step experiments" }
+        next: "combine complements with tree diagrams for two-step experiments",
+        eg: "A die is rolled twice. Find the probability of getting at least one six." }
     ] },
 
   { id: "m8-p02-two-events", group: "Probability", code: "VC2M8P02",
@@ -608,16 +732,20 @@
     bands: [
       { level: "7", d: "Identifies the sample space of a single-stage experiment.",
         can: "identify the sample space of a single-stage experiment",
-        next: "organise the outcomes of two events in a table or tree so none are missed" },
+        next: "organise the outcomes of two events in a table or tree so none are missed",
+        eg: "List the sample space for rolling a six-sided die." },
       { level: "8", d: "Lists all outcomes of two events using a two-way table, tree diagram or Venn diagram.",
         can: "list all outcomes of two events with a table or diagram",
-        next: "count the favourable outcomes and divide by the total number of outcomes" },
+        next: "count the favourable outcomes and divide by the total number of outcomes",
+        eg: "Draw a tree diagram for tossing a coin and spinning a spinner with three colours, and list all the outcomes." },
       { level: "8", d: "Uses a two-way table, tree diagram or Venn diagram to find the probability of an event.",
         can: "find a probability from a table or diagram",
-        next: "check whether the first event changes the second, as when drawing without replacement" },
+        next: "check whether the first event changes the second, as when drawing without replacement",
+        eg: "Use a two-way table of two dice to find the probability that the total is 7." },
       { level: "9", d: "Finds probabilities for two-step experiments without replacement.",
         can: "find probabilities without replacement",
-        next: "use a Venn diagram to find probabilities with ‘and’, ‘or’ and ‘not’" }
+        next: "use a Venn diagram to find probabilities with ‘and’, ‘or’ and ‘not’",
+        eg: "A bag has 3 red and 2 blue counters. Two are taken without replacement. Find the probability that both are red." }
     ] },
 
   { id: "m8-p03-simulations", group: "Probability", code: "VC2M8P03",
@@ -626,16 +754,20 @@
     bands: [
       { level: "7", d: "Compares the observed results of a repeated chance experiment with the predicted results.",
         can: "compare observed and predicted results",
-        next: "use a spreadsheet or random number generator to repeat an experiment many times" },
+        next: "use a spreadsheet or random number generator to repeat an experiment many times",
+        eg: "Roll a die 60 times. Compare the number of sixes you get with the number you expected." },
       { level: "8", d: "Runs a simulation of a compound event using a digital tool.",
         can: "run a simulation of a compound event",
-        next: "divide the number of times the event happened by the number of trials" },
+        next: "divide the number of times the event happened by the number of trials",
+        eg: "Use a spreadsheet to simulate tossing two coins 100 times." },
       { level: "8", d: "Estimates the probability of a compound event from the relative frequency in a simulation.",
         can: "estimate a probability from a simulation",
-        next: "plan {their} own simulation, deciding what each random number stands for" },
+        next: "plan {their} own simulation, deciding what each random number stands for",
+        eg: "From your simulation of tossing two coins 100 times, estimate the probability of getting two heads." },
       { level: "9", d: "Designs a simulation to estimate a probability that cannot be calculated exactly.",
         can: "design a simulation to estimate a probability",
-        next: "compare a simulation estimate with a calculated probability and explain any difference" }
+        next: "compare a simulation estimate with a calculated probability and explain any difference",
+        eg: "Design a simulation to estimate the chance that a collector gets all 6 toys in 10 cereal boxes." }
     ] }
   ]
 });

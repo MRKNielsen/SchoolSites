@@ -101,6 +101,23 @@ with the unit's 2027 decks where those decks are still to be written.
 - [ ] A Year 7 page listing every interactive once there are three or
       more (not before — no placeholder pages).
 
+### Landed — student tracker across tasks and years (14 Dec 2026)
+
+Kodie's call: track students across the whole year and over several years,
+with the record on OneDrive (no server), rubric bands by strand plus
+teacher notes/flags, matching by school code then confirmed name, and four
+views (student over time, class heatmap, cohort year on year, handover).
+`tools/student-tracker.html` — see "Student tracker" in CLAUDE.md. Engine:
+band logic factored into `makeBands()` / `classBands()` in rubric.js (no
+behaviour change; all marker, Space and builder tests pass), optional
+student code in the class roll. Tests: `tools/test-student-tracker.js` (72
+checks). This also covers "compare a student's band on the same library
+strand across tasks" from the strand-library entry below.
+
+Not yet: raw marks / emailed-test results as a source; Year 7 Science
+strand library (until then, Science compares only when the same rubric is
+reused); trying File System Access save-back on the school's managed Edge.
+
 ### Landed — strand libraries in the rubric builder: Year 8 Mathematics (14 Dec 2026)
 
 Kodie's call: rubrics start from a shared, reviewed set of curriculum strands
@@ -126,6 +143,15 @@ Same day: questions can have a third level (i, ii, iii …) — an optional
 `subpart` on a criterion, its own column in the builder, read from booklet
 pastes like "2b(ii) (1 mark)", labelled "Q2 (b)(ii)" in the marker. Existing
 rubrics are untouched (no `subpart`, export identical). Builder tests 164.
+
+Also same day: adding a strand adds a question with one part per band
+(untouched parts follow the strand and go with it; a Strands-tab checkbox
+turns it off), and the Check tab downloads a **Word question paper**
+(`assets/js/rubric-docx.js`, zero-dependency .docx): a placeholder per part
+with what it assesses and an italic, faint-yellow example from the library's
+new `eg` (132 examples, one per band). Builder tests 188; a paper downloaded
+from the page in Chromium passed the OOXML validator and rendered cleanly in
+LibreOffice.
 
 Not yet: Year 7 Science library (lift the Space, Forces and Ecosystems
 strands), other Mathematics levels, and the Analysis tab comparing a

@@ -4539,6 +4539,10 @@ window.SITEMAP = {
        "k": "science"
       },
       {
+       "t": "Student tracker — rubric bands across tasks and years",
+       "h": "tools/student-tracker.html"
+      },
+      {
        "t": "Test results checker",
        "h": "tools/test-check.html"
       },
