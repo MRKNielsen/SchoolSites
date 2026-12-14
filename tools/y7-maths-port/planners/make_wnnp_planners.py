@@ -235,15 +235,34 @@ def merge(title, keys, li=None, sc=None, extra_guided=None):
                 explicit=[x for l in ls for x in l['explicit']],
                 guided=[x for l in ls for x in l['guided'][:2]] + (extra_guided or []), review=[STD_REVIEW])
 
-def number(ls, weeks):
+# 2027 course outline: students start Week 2 (Mon 1 Feb); Whole Numbers Weeks 2-3,
+# Number Patterns Weeks 4-6, CAT 1 in Week 6; at most 4 lessons a week, so 20 lessons.
+WEEKS = {2: '2 · from 1 Feb', 3: '3 · from 8 Feb', 4: '4 · from 15 Feb', 5: '5 · from 22 Feb', 6: '6 · from 1 Mar'}
+WEEKLIST = [w for w in (2, 3, 4, 5, 6) for _ in range(4)]
+
+def number(ls):
+    assert len(ls) == len(WEEKLIST), (len(ls), 'lessons: the 2027 outline has room for', len(WEEKLIST))
     out = []
-    for i, (l, wk) in enumerate(zip(ls, weeks), 1):
-        l = dict(l); l['n'] = str(i); l['wk'] = str(wk); out.append(l)
+    for i, (l, wk) in enumerate(zip(ls, WEEKLIST), 1):
+        l = dict(l); l['n'] = str(i); l['wk'] = WEEKS[wk]; out.append(l)
     return out
 
-STD = number([L[k] for k in ['1C', '1D', '1E', '1F', '1G', '1H', '1I', '1I2', '1J', 'WNR',
-                             '2A', '2B', '2C', '2D', '2E', '2F', '2F2', '2G', '2HI', '2J', 'REV', 'CAT']],
-             [1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 6, 6, 6, 6])
+def combine(title, items, li, sc, above=False, extra_guided=None):
+    """one lesson from two decks (at-level or above-level), for the ACE class"""
+    codes = []
+    for l in items:
+        codes += [c for c in l['codes'] if c not in codes]
+    d = dict(title=title, codes=codes, li=li, sc=sc, explicit=[x for l in items for x in l['explicit']],
+             guided=[x for l in items for x in l['guided'][:2]] + (extra_guided or []),
+             review=[STD_REVIEW] + (['Booklet practice checked against the teacher copy'] if above else []))
+    if above: d['above'] = True
+    return d
+
+STD = number([L[k] for k in ['1C', '1D', '1E', '1F', '1G', '1H']]
+             + [dict(L['1I'], guided=L['1I']['guided'] + ['Cambridge BIDMAS extension questions; whole-number problem-solving questions'])]
+             + [dict(L['1J'], guided=L['1J']['guided'] + ['Homework: [Whole Numbers review](%s#page=41), workbook pp. 41–43' % WB])]
+             + [L[k] for k in ['2A', '2B', '2C', '2D', '2E', '2F', '2F2', '2G', '2HI', '2J']]
+             + [dict(L['REV'], guided=['[Whole Numbers review](%s#page=41) (anything left from the homework)' % WB] + L['REV']['guided']), L['CAT']])
 
 ACE_LIST = [
  merge('Adding & subtracting: mental strategies and algorithms', ['1C', '1D'],
@@ -261,18 +280,21 @@ ACE_LIST = [
  merge('Factors, multiples & divisibility tests', ['2A', '2C'],
        li=['Find all the **factors** and list **multiples** of a number.', 'Use **divisibility tests** for 2–10 to find factors quickly.'],
        sc=['I can list all the factors of 40 and tell 54 327 is divisible by 3.']),
- L['2B'],
- L['2D'],
+ merge('HCF & LCM, and prime numbers', ['2B', '2D'],
+       li=['Find the **HCF** and **LCM** of two numbers and choose which a problem needs.', 'Decide whether a number is **prime** or **composite** from its factors.'],
+       sc=['I can find HCF(36, 48) = 12 and LCM(6, 10) = 30, and say 17 is prime and 9 is composite.']),
  dict(L['2E'], guided=L['2E']['guided'] + [EXT(NP + 'AL1_Index_Laws_Slides.html', 'AL1 · Index laws', 51, 58)]),
  A['nAL3'],
- A['wAL4'],
- A['nAL4'],
+ combine('Scientific notation: very large and very small numbers', [A['wAL4'], A['nAL4']],
+       li=['Write very **large** and very **small** numbers in scientific notation, and back.', 'Evaluate **negative indices**, and multiply and divide in scientific notation with the index laws.'],
+       sc=['I can write 92 000 000 = 9.2 × 10⁷ and 0.0071 = 7.1 × 10⁻³, and evaluate 3⁻² = 1/9.'], above=True),
  merge('Prime decomposition, with HCF & LCM from prime factors', ['2F', '2F2'],
        li=['Write a number as a **product of primes** in index form.', 'Use prime factorisations to find the **HCF** and **LCM**.'],
        sc=['I can write 60 = 2² × 3 × 5 and find HCF and LCM of 72 and 60 from their prime factors.']),
  A['nAL6'],
- L['2G'],
- A['nAL5'],
+ combine('Squares, square roots & irrational numbers', [L['2G'], A['nAL5']],
+       li=['Square numbers and find the **square roots** of perfect squares (at level).', 'Estimate roots of non-perfect squares and sort numbers into **rational** and **irrational**.'],
+       sc=['I can find √64 = 8, say √40 ≈ 6.3, and explain why √7 is irrational but √49 is not.'], above=True),
  merge('Number patterns, spatial patterns, tables & rules', ['2HI', '2J'],
        li=['Describe patterns with a **common difference** or **ratio**; turn a **spatial pattern** into a number pattern.', 'Complete tables from a rule and find a rule from a table.'],
        sc=['I can predict the 20th term of a stick pattern and spot output = 3 × input + 1 from a table.'],
@@ -281,7 +303,7 @@ ACE_LIST = [
  dict(L['REV'], guided=L['REV']['guided'] + ['Above-level booklet: any unfinished Reasoning questions (13–15) from AL3–AL7']),
  dict(L['CAT'], guided=['Same CAT 1 as the other Year 7 classes: paper and marking key are staff-only and not on this site']),
 ]
-ACE = number(ACE_LIST, [1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 6, 6, 6, 6, 6])
+ACE = number(ACE_LIST)
 
 COMMON = dict(theme='theme-maths', accent='24576F', back='./', backLabel='Back to Whole Numbers', curricDots=True,
   achievement=[
@@ -299,24 +321,27 @@ COMMON = dict(theme='theme-maths', accent='24576F', back='./', backLabel='Back t
 )
 
 std = dict(COMMON, slug='whole-numbers', unit='Whole Numbers & Number Patterns',
-  length='Term 1, Weeks 1–6 · 22 lessons (about 4 a week) · CAT 1 in Week 6',
+  length='2027 · Term 1, Weeks 2–6 (students start Mon 1 Feb) · 20 lessons, 4 a week · Whole Numbers Weeks 2–3, Number Patterns Weeks 4–6 · CAT 1 in Week 6',
   description='Students build fluency with whole numbers — mental and written strategies for the four operations, rounding and estimating, and the order of operations — then study the structure of numbers: factors, multiples, divisibility, primes, indices, prime decomposition, squares and square roots, and number patterns with tables and rules. The plan follows the faculty’s Units 1–2 planner; every lesson has a slide deck and workbook pages, and both units finish with a shared CAT (CAT 1 — Numbers test).',
   descriptors=[dict(code=c, text=DESC[c]) for c in AT],
   extension=['The [ACE plan](planner-ace.html) weaves the Level 8–9 above-level decks into this unit for the above-level class.',
              'The above-level decks (AL1 onwards) and the [above-level workbook](%s) for individual students working beyond Year 7; Spicy textbook questions and Enrichment.' % AB],
   notes=['This is the **standard plan**, following George’s Units 1–2 planner. The [ACE plan](planner-ace.html) covers the same at-level content with the above-level material woven in.',
-         'Lesson 9 uses the site’s *Laws of arithmetic* deck; George’s 1J deck is in the HTML Lessons folder but not on the site yet.'],
+         'Lesson 8 uses the site’s *Laws of arithmetic* deck; George’s 1J deck is in the HTML Lessons folder but not on the site yet.',
+         'Dated to the **2027 course outline**: Week 1 is staff only; at most 4 lessons a week. The Whole Numbers review is homework after Lesson 8 and finished in Lesson 19.',
+         'Week 4 Thursday (18 Feb) is the swimming carnival. If your class loses that lesson, teach 2C (divisibility tests) inside Lesson 9 and set its textbook questions as homework.'],
   lessons=STD)
 
 ace = dict(COMMON, slug='whole-numbers-ace', unit='Whole Numbers & Number Patterns — ACE (above level)',
-  length='Term 1, Weeks 1–6 · 23 lessons (one more than the standard plan) · CAT 1 in Week 6',
+  length='2027 · Term 1, Weeks 2–6 (students start Mon 1 Feb) · 20 lessons, 4 a week, the same as the standard plan · CAT 1 in Week 6',
   description='The ACE class learns every at-level idea of Whole Numbers and Number Patterns, at a faster pace (several pairs of at-level lessons are taken together), with nine Level 8–9 lessons woven in straight after the at-level idea they extend: significant figures after rounding, algorithms after the order of operations, the index laws, scientific notation and negative indices after indices, Euclid’s algorithm after prime decomposition, irrational numbers after square roots, and linear rules after tables and rules. Students sit the same CAT 1 as every Year 7 class.',
   descriptors=[dict(code=c, text=DESC[c]) for c in AT] + [dict(code=c, text='Level %s, above level — %s' % (c[4], DESC[c]), above=True) for c in ABOVE],
   extension=['Reasoning questions 13–15 in every above-level booklet lesson; the Spicy textbook columns.',
-             'If time is short, drop Lesson 21 (linear patterns) — it is previewed again in Algebra.'],
+             'If time is short, set Lesson 18 (linear patterns) as booklet work — it is previewed again in Algebra.'],
   notes=['This is the **ACE plan**. Lessons tagged *Above level* use the Level 8–9 decks (AL3–AL7) and the [above-level workbook](%s); untagged lessons are the at-level decks and the student workbook, the same as the [standard plan](planner.html).' % AB,
-         'Merged lessons (1, 2, 9, 16 and 20) take two at-level decks in one lesson: teach the worked examples of both, and set the We Do and textbook questions at Medium/Spicy.',
-         'The older AL1–AL2 decks in each unit (Level 7 extension) are in the above-level workbook too; the plan sets them as homework or early-finisher work beside the lesson they support (Lessons 4, 7, 12 and 20).'],
+         'Combined lessons (1, 2, 9, 10, 13, 14, 16 and 17) take two decks in one lesson: teach the worked examples of both, and set the We Do and textbook or booklet questions at Medium/Spicy.',
+         'Dated to the **2027 course outline**: Week 1 is staff only; at most 4 lessons a week. If the Week 4 Thursday swimming carnival takes a lesson, set Lesson 12 (the index laws) as booklet work.',
+         'The older AL1–AL2 decks in each unit (Level 7 extension) are in the above-level workbook too; the plan sets them as homework or early-finisher work beside the lesson they support (Lessons 4, 7, 11 and 17).'],
   print=COMMON['print'] + [dict(text='Above-level workbook — Whole Numbers & Number Patterns (A4, 101 pp.)', href=AB)],
   lessons=ACE)
 

@@ -119,9 +119,9 @@ keeps L8's "To consolidate" table as it is (`bridge()`); port_unit unwraps
 ## Unit plans (Dec 2026)
 
 Whole Numbers + Number Patterns share two plans, in `year7-mathematics/whole-numbers/`:
-`planner-data.json` (standard, George's Units 1–2 planner, 22 lessons) and
+`planner-data.json` (standard, George’s Units 1–2 planner) and
 `planner-ace-data.json` (ACE class: the at-level lessons at pace with the Level 8–9
-decks woven in, 23 lessons). Both are written by
+decks woven in). Both have 20 lessons, dated to the 2027 course outline (Weeks 2–6, 4 a week; WEEKS in the script). Both are written by
 `tools/y7-maths-port/planners/make_wnnp_planners.py`; `node tools/build-planners.js
 whole-numbers` then writes `planner.html` and `planner-ace.html`. build-planners.js now
 knows the `year7-mathematics` course, writes any `planner-<name>-data.json` beside a unit's
