@@ -40,6 +40,11 @@ VC = {
  'VC2M8M05': (8, 'recognise and use rates to solve problems involving the comparison of 2 related quantities of different units of measure'),
  'VC2M8M07': (8, 'use mathematical modelling to solve practical problems involving ratios and rates, including distance-time problems for travel at a constant speed and financial contexts; formulate problems; interpret and communicate solutions in terms of the situation, reviewing the appropriateness of the model'),
  'VC2M9A06': (9, 'use mathematical modelling to solve applied problems involving change, including financial contexts involving simple interest; formulate problems, choosing to use either linear or quadratic functions or other simple variations; interpret solutions in terms of the context; evaluate the model and report methods and findings'),
+ 'VC2M10A05': (10, 'substitute values into formulas to determine an unknown and rearrange formulas to solve for a particular term'),
+ 'VC2M10A08': (10, 'solve linear inequalities and graph their solutions on a number line'),
+ 'VC2M8SP01': (8, 'identify the conditions for congruence and similarity of triangles and explain the conditions for other sets of common shapes to be congruent or similar, including those formed by transformations'),
+ 'VC2M8SP02': (8, 'establish properties of quadrilaterals using congruent triangles and angle properties, and solve related problems explaining reasoning'),
+ 'VC2M9SP02': (9, 'apply the enlargement transformation to shapes and objects using dynamic geometry software as appropriate; identify and explain, using language of similarity, ratio and scale, aspects that remain the same and those that change'),
  'VC2M10ST01': (10, 'compare data distributions for continuous numerical variables using quartiles and interquartile range and appropriate data displays including boxplots, histograms and dot plots; discuss the shapes of these distributions in terms of centre, spread, shape and outliers in the context of the data'),
  'VC2M9M04': (9, 'calculate and interpret absolute, relative and percentage errors in measurements'),
 }
@@ -261,9 +266,12 @@ def patch_existing(mod):
         f = glob.glob(os.path.join(ROOT, 'year7-mathematics', mod.UNIT['slug'], code + '_*_Slides.html'))[0]
         s = open(f, encoding='utf-8').read()
         s2 = re.sub(r'<section data-menu="Required textbook questions".*?</section>', lambda m: booklet_slide(code, P['label'], P), s, count=1, flags=re.S)
-        if s2 == s and 'Booklet practice' not in s and '<section data-menu="The whole idea on one page"' in s:
-            # older decks with no textbook slide (Directed Numbers AL1-AL2): add the booklet slide before the summary
-            s2 = s.replace('<section data-menu="The whole idea on one page"', booklet_slide(code, P['label'], P) + '\n\n<section data-menu="The whole idea on one page"', 1)
+        if s2 == s and 'Booklet practice' not in s and '<section data-menu="Exit ticket"' in s:
+            # older decks with no textbook slide (Directed Numbers AL1-AL2, Algebra, Measurement, Probability):
+            # add the booklet slide before the summary, i.e. the slide just before the exit ticket
+            e = s.index('<section data-menu="Exit ticket"')
+            i = s.rindex('<section', 0, e)
+            s2 = s[:i] + booklet_slide(code, P['label'], P) + '\n\n' + s[i:]
         if s2 != s:
             open(f, 'w', encoding='utf-8', newline='\n').write(s2); print('patched', f)
 

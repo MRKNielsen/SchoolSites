@@ -71,3 +71,20 @@ negatives (VC2M8N02, VC2M8A01), plus `EXTRA_PRACTICE` for the older AL1 (rationa
 and AL2 (surds and factorials). Those decks had no textbook slide, so `patch_existing` now adds the Booklet
 practice slide before their summary slide. Book: `Directed_Numbers_Above_Level_Yr7` (33 pp.), built with
 `--practice al_directed`.
+
+## Algebra & Equations, Geometry & Measurement, Probability (Dec 2026)
+
+- `al_algebra.py`: booklet questions (`EXTRA_PRACTICE`) for the existing Algebra AL1–AL11; their own
+  exercise slides stay. `al_equations.py`: new AL1 Equations with pronumerals on both sides, AL2 Linear
+  inequalities (with a `numline()` SVG), AL3 Rearranging formulas.
+- `al_geometry.py`: new AL1 Angle sums of polygons, AL2 Congruent triangles, AL3 Properties of
+  quadrilaterals, AL4 Enlargements and similar figures (SVG figures, site classes only).
+- `al_measurement.py` (AL1–AL5) and `al_probability.py` (AL1–AL3): booklet questions for the existing decks.
+- `patch_existing` now adds the Booklet practice slide before the summary of any older deck without a
+  textbook slide (the slide just before the exit ticket).
+- Books: `Algebra_and_Equations_Above_Level_Yr7` (94 pp., `--practice al_algebra,al_equations`),
+  `Geometry_and_Measurement_Above_Level_Yr7` (70 pp.), `Probability_Above_Level_Yr7` (26 pp.); figures in
+  `booklet/figs/al/`. Above-level figures are now named `<unit>-ALn-fk.png` (export_figs.py and
+  build_workbook.py), because a two-unit book has two AL1s.
+- build_workbook.py also accepts decks with the intentions under a lesson heading and no hinge
+  (Algebra AL6–AL11), a one-box summary, and prints ↔ ∠ ∥ in maths.

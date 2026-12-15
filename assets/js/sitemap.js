@@ -10,7 +10,7 @@
      p = PDF
    ============================================================ */
 window.SITEMAP = {
- "generated": "2026-12-14",
+ "generated": "2026-12-15",
  "tree": [
   {
    "t": "Home",
@@ -743,6 +743,16 @@ window.SITEMAP = {
          "g": 1,
          "c": [
           {
+           "t": "Unit Plan · Algebra and Equations — ACE (above level)",
+           "h": "year7-mathematics/algebra/planner-ace.html",
+           "k": "maths"
+          },
+          {
+           "t": "Unit Plan · Algebra and Equations",
+           "h": "year7-mathematics/algebra/planner.html",
+           "k": "maths"
+          },
+          {
            "t": "Algebra & Equations workbook",
            "h": "year7-mathematics/algebra/workbook.html",
            "k": "maths"
@@ -799,6 +809,21 @@ window.SITEMAP = {
           {
            "t": "9H — Using Equations to Solve Problems",
            "h": "year7-mathematics/equations/9H_Using_Equations_to_Solve_Problems_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "AL1 — Equations with Pronumerals on Both Sides",
+           "h": "year7-mathematics/equations/AL1_Equations_with_Pronumerals_on_Both_Sides_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "AL2 — Linear Inequalities",
+           "h": "year7-mathematics/equations/AL2_Linear_Inequalities_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "AL3 — Rearranging Formulas",
+           "h": "year7-mathematics/equations/AL3_Rearranging_Formulas_Slides.html",
            "k": "maths"
           }
          ]
@@ -864,6 +889,26 @@ window.SITEMAP = {
            "t": "7J — Translation",
            "h": "year7-mathematics/geometry/7J_Translation_Slides.html",
            "k": "maths"
+          },
+          {
+           "t": "AL1 — Angle Sums of Polygons",
+           "h": "year7-mathematics/geometry/AL1_Angle_Sums_of_Polygons_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "AL2 — Congruent Triangles",
+           "h": "year7-mathematics/geometry/AL2_Congruent_Triangles_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "AL3 — Properties of Quadrilaterals",
+           "h": "year7-mathematics/geometry/AL3_Properties_of_Quadrilaterals_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "AL4 — Enlargements and Similar Figures",
+           "h": "year7-mathematics/geometry/AL4_Enlargements_and_Similar_Figures_Slides.html",
+           "k": "maths"
           }
          ]
         },
@@ -871,6 +916,16 @@ window.SITEMAP = {
          "t": "Resources",
          "g": 1,
          "c": [
+          {
+           "t": "Unit Plan · Geometry and Measurement — ACE (above level)",
+           "h": "year7-mathematics/geometry/planner-ace.html",
+           "k": "maths"
+          },
+          {
+           "t": "Unit Plan · Geometry and Measurement",
+           "h": "year7-mathematics/geometry/planner.html",
+           "k": "maths"
+          },
           {
            "t": "Geometry & Measurement workbook",
            "h": "year7-mathematics/geometry/workbook.html",
@@ -1030,6 +1085,16 @@ window.SITEMAP = {
          "t": "Resources",
          "g": 1,
          "c": [
+          {
+           "t": "Unit Plan · Probability — ACE (above level)",
+           "h": "year7-mathematics/probability/planner-ace.html",
+           "k": "maths"
+          },
+          {
+           "t": "Unit Plan",
+           "h": "year7-mathematics/probability/planner.html",
+           "k": "maths"
+          },
           {
            "t": "Probability workbook",
            "h": "year7-mathematics/probability/workbook.html",
@@ -4750,6 +4815,10 @@ window.SITEMAP = {
     {
      "t": "Staff tools",
      "c": [
+      {
+       "t": "Unit plan &rarr; OneNote — Year 7 Mathematics",
+       "h": "tools/onenote-planner.html"
+      },
       {
        "t": "Page builder (slides & worksheets)",
        "h": "tools/page-builder.html"

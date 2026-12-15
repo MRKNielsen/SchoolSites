@@ -65,7 +65,7 @@ else:
     from cat_review import QUESTIONS as CATQ
 
 # ---------------------------------------------------------------- HTML -> LaTeX
-SPECIAL = {'√': r'\(\surd\)', '&': r'\&', '%': r'\%', '$': r'\$', '#': r'\#', '_': r'\_', '{': r'\{', '}': r'\}',
+SPECIAL = {'√': r'\(\surd\)', '↔': r'\(\leftrightarrow\)', '∠': r'\(\angle\)', '∥': r'\(\parallel\)', '&': r'\&', '%': r'\%', '$': r'\$', '#': r'\#', '_': r'\_', '{': r'\{', '}': r'\}',
            '~': r'\textasciitilde{}', '^': r'\textasciicircum{}', '\\': r'\textbackslash{}'}
 EMOJI = re.compile('[\U0001F300-\U0001FAFF\u2600-\u27BF\uFE0F]')
 
@@ -243,6 +243,8 @@ def role(s):
     if 'exit-slide' in s.get('class', []): return 'exit'
     if 'Quick-fire' in h: return 'num'
     if 'Learning intention' in h: return 'li'
+    if 'title-slide' not in s.get('class', []) and any(l.get_text(' ').strip().startswith('Learning intention') for l in s.select('.box > .lbl')):
+        return 'li'   # Year 9 algebra decks (Algebra AL6-AL11): the intentions sit under a lesson heading
     if 'Hinge question' in h: return 'hinge'
     if 'Required textbook' in h or 'Booklet practice' in h: return 'tb'
     if s.select_one('.box.try'): return 'yd'
@@ -296,9 +298,11 @@ def lesson(path, num, of, unit, figs_log):
     ANS = get('ans') or YD
     SUMM = S[R.index('exit') - 1]
     warm = max(R.index('li'), R.index('num') if NUM else 0) + 1
-    WARM, TEACH = S[warm], S[warm + 1:R.index('hinge')]
-    assert LI and HING and (YD or TB or EX) and EXITS, (path, R)
-    figs = Figs(code)
+    # the hinge closes the teaching slides; decks without one (Algebra AL6-AL11) stop at the first You Do slide
+    stop = R.index('hinge') if HING else min(R.index(r) for r in ('yd', 'tb', 'ex') if r in R)
+    WARM, TEACH = S[warm], S[warm + 1:stop]
+    assert LI and (YD or TB or EX) and EXITS, (path, R)
+    figs = Figs('%s-%s' % (slug, code) if code.startswith('AL') else code)   # above-level figures are named slug-ALn (two units per book)
     title = T(S[0].h1); sub = T(S[0].select_one('.subtitle'))
     L = []
     w = L.append
@@ -349,8 +353,12 @@ def lesson(path, num, of, unit, figs_log):
     w(wbpart('Key idea', T(SUMM.h2)))
     mark(SUMM)
     sb = SUMM.select('.cols .box')
-    w(r'\keyidea{%s}{%s}{%s}{%s}' % (lbl(sb[0]), body(sb[0]), lbl(sb[1]), body(sb[1])))
-    for tb in SUMM.find_all('div', class_='box', recursive=False):
+    if len(sb) >= 2:
+        w(r'\keyidea{%s}{%s}{%s}{%s}' % (lbl(sb[0]), body(sb[0]), lbl(sb[1]), body(sb[1])))
+    else:   # a one-box summary (Algebra AL6-AL11): the method box, without the "next lesson" note
+        for kb in SUMM.select('.box.key'):
+            w(r'\method{%s}{%s}' % (lbl(kb), body(kb)))
+    for tb in (SUMM.find_all('div', class_='box', recursive=False) if len(sb) >= 2 else []):
         w(r'\trap{%s}{%s}' % (lbl(tb), body(tb)))
 
     # I Do / We Do: every teaching slide
@@ -436,8 +444,8 @@ def lesson(path, num, of, unit, figs_log):
     ex = EXITS
     exq = [T(li) for li in ex.select('.exit-wrap > ol > li')]
     exa = split_numbered(ex.select_one('.a'), len(exq)) or [''] * len(exq)
-    hq = HING.select_one('.qcard')
-    hinge = dict(q=T(hq.select_one('.q')),
+    hq = HING.select_one('.qcard') if HING else None
+    hinge = None if hq is None else dict(q=T(hq.select_one('.q')),
                  opts=[(T(o.b), T(o, skip=()).replace(T(o.b), '', 1).strip(), 'ok' in o.get('class', []))
                        for o in hq.select('.hopt')],
                  a=T(hq.select_one('.a')))

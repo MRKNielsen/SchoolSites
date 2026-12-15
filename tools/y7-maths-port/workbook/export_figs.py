@@ -60,9 +60,13 @@ def roles(path):
     """teaching slides: after the warm-up, before the hinge (as build_workbook.py)"""
     secs = re.findall(r'<section[^>]*>.*?</section>', open(path, encoding='utf-8').read(), re.S)
     h2 = [re.sub(r'<[^>]+>', ' ', (re.search(r'<h2[^>]*>(.*?)</h2>', x, re.S) or [None, ''])[1]) for x in secs]
-    li = next(i for i, h in enumerate(h2) if 'Learning intention' in h)
+    lbl = lambda x: re.search(r'class="lbl"[^>]*>\s*Learning intention', x) is not None
+    li = next(i for i, (h, x) in enumerate(zip(h2, secs)) if 'Learning intention' in h or (i and lbl(x)))
     num = next((i for i, h in enumerate(h2) if 'Quick-fire' in h), 0)
-    hinge = next(i for i, h in enumerate(h2) if 'Hinge question' in h)
+    # the hinge closes the teaching slides; decks without one (Algebra AL6-AL11) stop at the first You Do slide
+    hinge = next((i for i, h in enumerate(h2) if 'Hinge question' in h), None)
+    if hinge is None:
+        hinge = next(i for i, x in enumerate(secs) if 'box try' in x or 'Booklet practice' in h2[i] or 'Required textbook' in h2[i])
     return range(max(li, num) + 2, hinge)
 
 def trim(f, pad=18):
@@ -82,6 +86,8 @@ async def main():
         total = 0
         for deck in DECKS:
             code = re.match(r'(\w+?)_', os.path.basename(deck)).group(1)
+            if code.startswith('AL'):   # above-level books hold two units, each with its own AL1, AL2, ...
+                code = '%s-%s' % (os.path.basename(os.path.dirname(os.path.abspath(deck))), code)
             await pg.goto('file://' + os.path.abspath(deck))
             await pg.add_style_tag(content=PRINT_CSS)
             await pg.wait_for_timeout(600)
