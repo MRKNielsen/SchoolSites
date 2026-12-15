@@ -55,18 +55,18 @@ window.RETRIEVAL_QUESTIONS = [
   { deck: 2, q: "A model that has been tested many times and explains a huge range of evidence is called a…", opts: ["guess", "theory", "observation", "method"], ans: 1 },
   { deck: 2, q: "Democritus called the tiny pieces that make up everything atomos. What does the word mean?", opts: ["Invisible", "Uncuttable", "Moving", "Small"], ans: 1 },
 
-  /* ── LESSON 3: Experiment 1 — Matter Has Mass and Takes Up Space ─────── */
+  /* ── LESSON 3: Experiment 1 — Properties of Matter ─────────────────────── */
   { deck: 3, q: "To tare a balance means to…", opts: ["clean the pan", "set it to zero with the empty container on it", "weigh something twice", "turn it off"], ans: 1 },
   { deck: 3, q: "An empty beaker is 52.40 g. With salt it is 67.15 g. What is the mass of the salt?", opts: ["14.75 g", "15.25 g", "119.55 g", "67.15 g"], ans: 0 },
   { deck: 3, q: "The curved surface of water in a measuring cylinder is called the…", opts: ["meniscus", "scale", "tare", "division"], ans: 0 },
   { deck: 3, q: "Where should your eye be when you read a measuring cylinder?", opts: ["Above the cylinder", "Level with the liquid surface", "Below the bench", "It doesn't matter"], ans: 1 },
   { deck: 3, q: "Which part of the meniscus do you read for water?", opts: ["The top of the curve", "The bottom of the curve", "The middle of the glass", "The highest mark"], ans: 1 },
   { deck: 3, q: "On a 100 mL cylinder with a small mark halfway between each 10 mL, one small division is worth…", opts: ["1 mL", "2 mL", "5 mL", "10 mL"], ans: 2 },
-  { deck: 3, q: "A ball gets heavier when more air is pumped into it. This shows that air…", opts: ["has mass", "has no mass", "is a liquid", "keeps its own shape"], ans: 0 },
-  { deck: 3, q: "An upside-down cup is pushed straight down into water, and the paper towel inside stays dry. Why?", opts: ["The towel is waterproof", "Trapped air takes up the space", "Water can't go into cups", "The water is too cold"], ans: 1 },
+  { deck: 3, q: "Air in a syringe can be pushed into a smaller space, but water cannot. This shows that a gas…", opts: ["can be compressed", "has no mass", "keeps its own shape", "is a solid"], ans: 0 },
+  { deck: 3, q: "Which sample keeps its own shape and does not flow?", opts: ["The water", "The air in the balloon", "The 50 g mass", "None of them"], ans: 2 },
   { deck: 3, q: "What an experiment is trying to find out is its…", opts: ["method", "aim", "result", "equipment"], ans: 1 },
   { deck: 3, q: "Why repeat a test three times?", opts: ["To make it take longer", "To check the results are reliable", "Because the first one is always wrong", "To use more equipment"], ans: 1 },
-  { deck: 3, q: "A ball goes from 410.50 g to 413.10 g after pumping. What mass of air was added?", opts: ["2.60 g", "3.60 g", "26.0 g", "823.60 g"], ans: 0 },
+  { deck: 3, q: "An empty beaker is 48.20 g. With water it is 97.85 g. What is the mass of the water?", opts: ["49.65 g", "50.35 g", "146.05 g", "97.85 g"], ans: 0 },
   { deck: 3, q: "Galileo's container got lighter when he let extra air out. This showed that…", opts: ["air has mass", "air has no mass", "containers lose mass over time", "air is a solid"], ans: 0 },
 
   /* ── LESSON 4: The Particle Model (with particle motion) ────────────────────────────────────── */

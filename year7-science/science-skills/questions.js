@@ -41,7 +41,7 @@ window.RETRIEVAL_QUESTIONS = [
   { deck: 2, q: "A scientific diagram is drawn…", opts: ["in pen, in 3D, coloured in", "in pencil, with a ruler, as a flat 2D outline", "freehand, with shading", "as a photo"], ans: 1 },
   { deck: 2, q: "In a scientific diagram, label lines should…", opts: ["cross over each other", "be ruled and touch the part they name", "be curly", "go inside the equipment"], ans: 1 },
   { deck: 2, q: "Which safety equipment would you use if someone's clothing caught fire?", opts: ["Eyewash station", "Spill kit", "Fire blanket", "Broken-glass bin"], ans: 2 },
-  { deck: 2, q: "A chemical splashes into someone's eye. Which safety equipment is used?", opts: ["Fire extinguisher", "Eyewash station", "First-aid kit plaster", "Safety shower only"], ans: 1 },
+  { deck: 2, q: "A chemical splashes into someone's eye. Which safety equipment is used?", opts: ["Fire extinguisher", "Eyewash station", "First-aid kit plaster", "Fire blanket"], ans: 1 },
   { deck: 2, q: "Which equipment is used to separate sand from water?", opts: ["Thermometer", "Filter funnel", "Measuring cylinder", "Test-tube holder"], ans: 1 },
   { deck: 2, q: "Where should broken glass go?", opts: ["The normal bin", "The sink", "The broken-glass bin", "The recycling bin"], ans: 2 },
 

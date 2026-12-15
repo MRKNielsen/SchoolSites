@@ -1,0 +1,328 @@
+% ══════════════════════════════════════════════════════════════════════════════
+%  New set-up diagrams for the lab sheets (labs whose booklet has none).
+%  Same drawing rules as the booklets: 2D, side-on (or plan view, said so),
+%  outline only, the shared eq / eqlab / eqtext styles and \eq… shapes, label
+%  lines that don't cross. Each macro is one or more whole tikzpictures.
+% ══════════════════════════════════════════════════════════════════════════════
+\tikzset{lsfill/.style={fill=black!10}, lsdim/.style={Ink, line width=0.5pt, {Stealth[length=4pt]}-{Stealth[length=4pt]}},
+         lsarrow/.style={Ink, line width=0.8pt, -{Stealth[length=6pt]}}, lspanel/.style={font=\headingfont\bfseries\small, text=Ink}}
+
+% ── S.S.S 1: the station circuit (plan view) ────────────────────────────────
+\newcommand{\lsStations}{%
+\begin{tikzpicture}[scale=0.9]
+  \draw[eq] (0,0) rectangle (11,5.4);
+  \foreach \x in {3.2,6.2}{\draw[eq] (\x,1.9) rectangle (\x+1.6,3.5);}
+  \node[eqtext] at (5.5,2.7) {benches};
+  \draw[Ink, line width=0.7pt, dash pattern=on 4pt off 3pt, -{Stealth[length=6pt]}]
+    (1.6,4.2) -- (9.4,4.2) -- (9.4,1.2) -- (1.6,1.2) -- (1.6,3.9);
+  \foreach \i/\x/\y in {1/1.0/4.7, 2/3.6/4.7, 3/6.2/4.7, 4/8.8/4.7, 5/10.2/3.6, 6/10.2/1.8, 7/8.8/0.6, 8/6.2/0.6, 9/3.6/0.6, 10/1.0/0.6}{
+    \draw[eq, fill=white] (\x,\y) circle (0.36);
+    \node[font=\headingfont\bfseries\small] at (\x,\y) {\i};}
+  \draw[eq, fill=white] (-0.05,2.2) rectangle (0.25,3.2);
+  \eqlabl{(0.1,2.7)}{(-0.6,2.7)}{door}
+  \eqlab{(9.15,4.8)}{(11.6,5.0)}{station (one piece of equipment}
+  \node[eqtext, anchor=west] at (11.6,4.62) {and an instruction card)};
+  \eqlab{(9.4,3.0)}{(11.6,3.0)}{move to the next number}
+  \node[eqtext, anchor=west] at (11.6,2.62) {when your teacher says};
+\end{tikzpicture}}
+
+% ── S.S.S 2: weighing on a balance, reading a measuring cylinder ───────────
+\newcommand{\lsBalance}[1]{% electronic balance at the origin; #1 = reading
+  \draw[eq, rounded corners=3pt] (0,0) rectangle (4.2,1.35);
+  \draw[eq] (1.9,1.35) -- (1.9,1.55) (2.3,1.35) -- (2.3,1.55);
+  \draw[eq, rounded corners=1pt] (0.5,1.55) rectangle (3.7,1.72);
+  \draw[eq] (0.35,0.35) rectangle (2.75,1.02);
+  \node[font=\headingfont\bfseries, anchor=east] at (2.65,0.68) {#1};
+  \draw[eq] (3.3,0.68) circle (0.2);
+  \node[font=\tiny\bfseries] at (3.3,0.3) {TARE};}
+\newcommand{\lsMassVolume}{%
+\begin{tikzpicture}
+  \node[lspanel, anchor=west] at (0,4.3) {Station A};
+  \lsBalance{5.62\,g}
+  \draw[eq, fill=black!12] (2.1,2.02) circle (0.3);
+  \eqlab{(2.38,2.1)}{(4.6,2.6)}{marble}
+  \eqlab{(3.6,1.64)}{(4.6,1.75)}{pan}
+  \eqlab{(3.5,0.68)}{(4.6,0.68)}{TARE button}
+  \eqlab{(4.2,0.25)}{(4.6,0.0)}{electronic balance}
+  \begin{scope}[xshift=9.4cm]
+  \node[lspanel, anchor=west] at (-1.6,4.3) {Station B};
+  \fill[black!12] (0,0.15) -- (0,2.35) .. controls (0.15,2.2) and (0.45,2.2) .. (0.6,2.35) -- (0.6,0.15) -- cycle;
+  \draw[Ink, line width=0.8pt] (0,2.35) .. controls (0.15,2.2) and (0.45,2.2) .. (0.6,2.35);
+  \eqCylinder
+  \draw[Ink, line width=0.6pt, dash pattern=on 3pt off 2pt] (-1.25,2.24) -- (0.3,2.24);
+  \draw[eq] (-1.55,2.24) .. controls (-1.4,2.42) and (-1.2,2.42) .. (-1.05,2.24) .. controls (-1.2,2.06) and (-1.4,2.06) .. (-1.55,2.24);
+  \fill[Ink] (-1.27,2.24) circle (0.06);
+  \eqlabl{(-1.3,2.1)}{(-1.6,1.3)}{eye level}
+  \eqlab{(0.3,2.24)}{(1.5,2.9)}{bottom of the meniscus}
+  \eqlab{(0.6,3.0)}{(1.5,3.6)}{measuring cylinder}
+  \eqlab{(0.5,1.0)}{(1.5,1.0)}{water}
+  \end{scope}
+\end{tikzpicture}}
+
+% ── Separation 2: three sizes of sugar ─────────────────────────────────────
+\newcommand{\lsSugar}{%
+\begin{tikzpicture}
+  \foreach \x in {0,3.6,7.2}{%
+    \fill[black!10] (\x,0) rectangle (\x+1.8,1.9);
+    \draw[Ink, line width=0.6pt] (\x,1.9) -- (\x+1.8,1.9);
+    \begin{scope}[xshift=\x cm]\eqBeaker\end{scope}}
+  \draw[eq, fill=white] (0.6,0.05) rectangle (1.1,0.55);
+  \foreach \px/\py in {3.9/0.1,4.1/0.15,4.3/0.08,4.5/0.12,4.7/0.07,4.9/0.14,5.1/0.1,4.0/0.25,4.4/0.24,4.8/0.26,4.2/0.33,4.6/0.31}
+    {\fill[Ink] (\px,\py) circle (0.045);}
+  \foreach \px in {7.4,7.5,...,8.8}{\fill[Ink] (\px,0.08) circle (0.025); \fill[Ink] (\px+0.05,0.16) circle (0.025);}
+  \draw[eq] (4.9,0.3) -- (5.6,3.1) (5.0,0.28) -- (5.7,3.08);
+  \eqlab{(1.1,0.4)}{(0.2,-0.6)}{sugar cube}
+  \node[eqtext] at (1.5,-1.0) {(largest pieces)};
+  \eqlab{(4.5,0.2)}{(3.8,-0.6)}{granulated sugar}
+  \eqlab{(8.2,0.12)}{(7.4,-0.6)}{caster sugar}
+  \node[eqtext] at (8.75,-1.0) {(smallest pieces)};
+  \eqlab{(5.62,2.8)}{(6.4,3.5)}{stirring rod}
+  \eqlab{(1.8,2.3)}{(2.2,3.2)}{250\,mL beaker}
+  \eqlab{(8.6,1.2)}{(9.6,1.2)}{100\,mL water}
+\end{tikzpicture}}
+
+% ── Separation 4: weighing at the start and the end ────────────────────────
+\newcommand{\lsEvapWeigh}{%
+\begin{tikzpicture}
+  \lsBalance{63.4\,g}
+  \fill[black!10] (1.0,1.75) rectangle (3.2,1.95);
+  \draw[eq] (0.95,2.2) -- (0.95,1.72) -- (3.25,1.72) -- (3.25,2.2);
+  \eqlab{(3.25,2.05)}{(4.5,2.5)}{container of water}
+  \eqlab{(4.2,0.3)}{(4.5,0.0)}{electronic balance (0.1\,g)}
+  \begin{scope}[xshift=9.2cm]
+    \node[lspanel, anchor=west] at (-0.2,3.6) {Possible containers};
+    \fill[black!10] (0,0.05) rectangle (1.6,0.3);
+    \draw[eq] (0,0.45) -- (0,0) -- (1.6,0) -- (1.6,0.45);
+    \node[eqtext] at (0.8,-0.35) {Petri dish};
+    \fill[black!10] (2.2,0) rectangle (3.6,0.9);
+    \draw[eq] (2.05,2.0) -- (2.2,1.9) -- (2.2,0) -- (3.6,0) -- (3.6,1.95);
+    \node[eqtext] at (2.9,-0.35) {beaker};
+    \fill[black!10] (4.25,0.3) arc[start angle=180,end angle=360,radius=0.25] -- (4.75,1.4) -- (4.25,1.4) -- cycle;
+    \draw[eq] (4.2,2.4) -- (4.25,2.3) -- (4.25,0.3) arc[start angle=180,end angle=360,radius=0.25] -- (4.75,2.3) -- (4.8,2.4);
+    \node[eqtext] at (4.5,-0.35) {test tube};
+  \end{scope}
+\end{tikzpicture}}
+
+% ── Separation 7: filtering the two mixtures ───────────────────────────────
+% The filter paper is a cone just inside the funnel walls (parallel to them,
+% 0.08 in), tip at the top of the stem; the liquid fills that paper cone.
+% Paper line: x = 0.11 + (4.55 - y)·0.625 on the left, mirrored about x = 0.955.
+\newcommand{\lsFilterSet}[1]{% funnel with filter paper in a conical flask; #1 = filtrate fill
+  \fill[#1] (0.05,0.05) -- (1.85,0.05) -- (1.48,1.1) -- (0.42,1.1) -- cycle;
+  \draw[Ink, line width=0.6pt] (0.42,1.1) -- (1.48,1.1);
+  \eqFlask
+  \begin{scope}[shift={(0.03,2.35)}]\eqFunnel\end{scope}}
+\newcommand{\lsPaper}{\draw[Ink, line width=0.7pt, line join=round] (0.1725,4.45) -- (0.955,3.2) -- (1.7375,4.45);}
+\newcommand{\lsFiltration}{%
+\begin{tikzpicture}
+  \lsFilterSet{white}
+  \fill[black!8] (0.454,4.0) -- (1.456,4.0) -- (1.175,3.55) -- (0.735,3.55) -- cycle;
+  \fill[black!45] (0.735,3.55) -- (1.175,3.55) -- (0.955,3.2) -- cycle;
+  \draw[Ink, line width=0.5pt] (0.454,4.0) -- (1.456,4.0);
+  \lsPaper
+  \begin{scope}[xshift=6.2cm]
+    \lsFilterSet{black!22}
+    \fill[black!22] (0.454,4.0) -- (1.456,4.0) -- (0.955,3.2) -- cycle;
+    \draw[Ink, line width=0.5pt] (0.454,4.0) -- (1.456,4.0);
+    \lsPaper
+  \end{scope}
+  \node[lspanel] at (0.95,5.2) {Chalk and water};
+  \node[lspanel] at (7.15,5.2) {Copper sulfate solution};
+  \eqlabl{(0.405,3.95)}{(-0.4,3.95)}{filter funnel}
+  \eqlabl{(0.18,4.45)}{(-0.4,4.75)}{filter paper}
+  \eqlab{(1.0,3.42)}{(2.5,3.5)}{residue (chalk)}
+  \eqlabl{(0.3,1.0)}{(-0.4,1.6)}{conical flask}
+  \eqlab{(1.3,0.6)}{(2.5,0.6)}{filtrate}
+  \eqlab{(7.93,4.45)}{(8.6,4.75)}{filter paper}
+  \eqlab{(7.4,3.8)}{(8.6,3.8)}{copper sulfate solution}
+  \eqlab{(7.8,0.6)}{(8.6,0.6)}{filtrate}
+\end{tikzpicture}}
+
+% ── Ecosystems 2: eight leaves on a tray (plan view) ───────────────────────
+\newcommand{\lsLeafNum}[3]{\node[font=\headingfont\bfseries\small] at (#1,#2) {#3};}
+\newcommand{\lsLeaves}{%
+\begin{tikzpicture}
+  \draw[eq, rounded corners=4pt] (0,0) rectangle (12,4.6);
+  % 1 oval
+  \draw[eq] (1.0,2.6) .. controls (0.4,3.3) and (0.6,4.0) .. (1.0,4.2) .. controls (1.4,4.0) and (1.6,3.3) .. (1.0,2.6);
+  \draw[Ink, line width=0.5pt] (1.0,2.3) -- (1.0,4.0);
+  % 2 long thin (eucalypt)
+  \draw[eq] (2.4,2.5) .. controls (2.1,3.2) and (2.3,3.9) .. (2.9,4.3) .. controls (2.6,3.7) and (2.6,3.1) .. (2.4,2.5);
+  % 3 lobed
+  \draw[eq] (4.5,2.5) -- (4.5,2.8) -- (3.9,3.0) -- (4.15,3.3) -- (3.8,3.7) -- (4.25,3.75) -- (4.5,4.3) -- (4.75,3.75) -- (5.2,3.7) -- (4.85,3.3) -- (5.1,3.0) -- (4.5,2.8);
+  % 4 heart
+  \draw[eq] (6.5,2.6) .. controls (5.8,3.2) and (5.9,4.0) .. (6.25,4.0) .. controls (6.4,4.0) and (6.5,3.85) .. (6.5,3.75) .. controls (6.5,3.85) and (6.6,4.0) .. (6.75,4.0) .. controls (7.1,4.0) and (7.2,3.2) .. (6.5,2.6);
+  % 5 compound
+  \draw[Ink, line width=0.6pt] (8.5,2.4) -- (8.5,4.3);
+  \foreach \y in {2.9,3.4,3.9}{\draw[eq] (8.5,\y) .. controls (8.2,\y+0.05) and (8.05,\y+0.25) .. (8.0,\y+0.3) .. controls (8.25,\y+0.32) and (8.45,\y+0.2) .. (8.5,\y)
+      (8.5,\y) .. controls (8.8,\y+0.05) and (8.95,\y+0.25) .. (9.0,\y+0.3) .. controls (8.75,\y+0.32) and (8.55,\y+0.2) .. (8.5,\y);}
+  \draw[eq] (8.5,4.3) .. controls (8.35,4.4) and (8.4,4.5) .. (8.5,4.55) .. controls (8.6,4.5) and (8.65,4.4) .. (8.5,4.3);
+  % 6 needles
+  \foreach \a in {60,75,90,105,120}{\draw[eq] (10.6,2.5) -- ++(\a:1.6);}
+  % 7 toothed
+  \draw[eq] (2.0,0.5) -- (1.75,0.75) -- (1.85,0.8) -- (1.6,1.05) -- (1.75,1.1) -- (1.55,1.4) -- (1.75,1.45) -- (2.0,1.9) -- (2.25,1.45) -- (2.45,1.4) -- (2.25,1.1) -- (2.4,1.05) -- (2.15,0.8) -- (2.25,0.75) -- cycle;
+  % 8 round
+  \draw[eq] (4.4,1.15) circle (0.5);\draw[Ink, line width=0.5pt] (4.4,0.4) -- (4.4,0.65);
+  \foreach \n/\x/\y in {1/1.0/2.15,2/2.3/2.15,3/4.5/2.15,4/6.5/2.15,5/8.5/2.05,6/10.6/2.15,7/2.0/0.25,8/4.4/0.2}{\lsLeafNum{\x}{\y}{\n}}
+  % hand lens and ruler
+  \draw[eq] (6.6,1.15) circle (0.5); \draw[eq] (7.0,0.85) -- (7.9,0.25) (7.05,0.95) -- (7.95,0.35);
+  \draw[eq] (8.6,0.5) rectangle (11.6,0.95);
+  \foreach \x in {8.8,9.1,...,11.5}{\draw[Ink, line width=0.4pt] (\x,0.95) -- (\x,0.78);}
+  \eqlab{(12,4.0)}{(12.5,4.0)}{tray}
+  \eqlab{(11.6,0.7)}{(12.5,0.7)}{ruler}
+  \eqlab{(6.6,0.65)}{(6.9,-0.45)}{hand lens}
+\end{tikzpicture}}
+
+% ── Ecosystems 3: tossing a quadrat (side view) ────────────────────────────
+\newcommand{\lsQuadrat}{%
+\begin{tikzpicture}
+  \draw[Ink, line width=0.9pt] (-0.5,0) -- (11,0);
+  % student, back to the area
+  \draw[eq] (0.9,3.3) circle (0.32);
+  \draw[eq] (0.9,2.98) -- (0.9,1.5) (0.9,1.5) -- (0.6,0) (0.9,1.5) -- (1.2,0) (0.9,2.7) -- (1.25,3.4);
+  \draw[eq] (0.9,2.7) -- (0.55,2.0);
+  \draw[lsarrow, dash pattern=on 4pt off 3pt] (1.35,3.6) .. controls (2.8,5.0) and (4.6,4.2) .. (5.2,0.6);
+  % quadrat on the ground, seen from the side, and a plan view of it
+  \draw[eq] (4.4,0.0) rectangle (7.4,0.12);
+  \foreach \x/\h in {4.7/0.45,5.1/0.3,5.5/0.6,6.0/0.35,6.4/0.5,6.9/0.4,7.9/0.5,8.4/0.3,3.6/0.45}{\draw[Ink, line width=0.7pt] (\x,0) -- (\x-0.08,\h) (\x,0) -- (\x+0.1,\h*0.85);}
+  \begin{scope}[shift={(7.9,1.4)}]
+    \draw[eq] (0,0) rectangle (2.6,2.6);
+    \draw[Ink, line width=0.4pt, dash pattern=on 2pt off 2pt] (1.3,0) -- (1.3,2.6) (0,1.3) -- (2.6,1.3);
+    \foreach \px/\py in {0.4/0.5,0.8/1.9,1.7/0.7,2.1/2.1,1.0/1.0,2.2/1.0}{\draw[Ink, line width=0.6pt] (\px,\py) -- ++(-0.1,0.2) (\px,\py) -- ++(0.1,0.2) (\px,\py) -- ++(0,0.24);}
+    \fill[Ink] (1.6,1.75) circle (0.06) (1.68,1.83) circle (0.05);
+    \draw[lsdim] (0,-0.3) -- (2.6,-0.3); \node[eqtext, fill=white] at (1.3,-0.3) {1\,m};
+    \draw[lsdim] (2.9,0) -- (2.9,2.6); \node[eqtext, fill=white, rotate=90] at (2.9,1.3) {1\,m};
+    \node[lspanel] at (1.3,3.0) {Plan view};
+  \end{scope}
+  \eqlab{(0.55,2.0)}{(-0.6,1.9)}{}\node[eqtext, anchor=east] at (-0.6,1.9) {back to the area};
+  \node[eqtext] at (3.4,4.75) {toss gently over your shoulder};
+  \eqlab{(5.9,0.12)}{(5.6,1.6)}{quadrat}
+\end{tikzpicture}}
+
+% ── Ecosystems 5: the rabbit and fox model ─────────────────────────────────
+\newcommand{\lsRabbitFox}{%
+\begin{tikzpicture}
+  \node[lspanel, anchor=west] at (0,4.55) {Plan view: the field};
+  \draw[eq] (0,0) rectangle (6.0,4.2);
+  \foreach \px/\py in {0.5/0.6,1.3/1.9,2.2/0.9,0.8/3.3,3.1/2.6,3.8/0.7,4.6/3.4,5.2/1.5,2.6/3.6,1.7/2.9,4.1/1.9,5.4/2.9,0.6/1.5,3.3/1.4,4.9/0.6}{\draw[eq, fill=white] (\px-0.12,\py-0.12) rectangle (\px+0.12,\py+0.12);}
+  \draw[Ink, line width=1.1pt, dash pattern=on 4pt off 2pt] (2.7,1.9) rectangle (4.0,3.2);
+  \eqlab{(5.32,1.5)}{(6.5,1.0)}{rabbit (2\,cm paper square)}
+  \eqlab{(4.0,3.0)}{(6.5,3.6)}{where the fox card landed (6\,cm)}
+  \eqlab{(6.0,2.2)}{(6.5,2.3)}{A3 sheet}
+  \begin{scope}[xshift=1.0cm, yshift=-3.6cm]
+  \node[lspanel, anchor=west] at (-1.0,3.2) {Side view};
+  \draw[eq] (0,0) rectangle (4.2,0.08);
+  \draw[eq] (1.6,2.4) rectangle (2.6,2.48);
+  \draw[lsarrow, dash pattern=on 3pt off 2pt] (2.1,2.3) -- (2.1,0.25);
+  \draw[lsdim] (3.4,0.08) -- (3.4,2.4); \node[eqtext, fill=white] at (3.4,1.25) {30\,cm};
+  \eqlab{(2.6,2.44)}{(4.6,2.7)}{fox card, held flat}
+  \eqlab{(4.2,0.04)}{(4.6,0.2)}{field on the desk}
+  \end{scope}
+\end{tikzpicture}}
+
+% ── Forces 1: the five workstations ────────────────────────────────────────
+\newcommand{\lsWorkstations}{%
+\begin{tikzpicture}
+  \foreach \i/\t in {0/A Pushing,1/B Gravity,2/C Electrostatic,3/D Magnetic,4/E Buoyancy}{
+    \draw[eq, rounded corners=3pt] (\i*3.3,0) rectangle (\i*3.3+3.0,3.2);
+    \node[lspanel] at (\i*3.3+1.5,2.85) {\t};}
+  % A: ball and straw
+  \draw[eq] (0.9,0.9) circle (0.3); \draw[Ink, line width=0.4pt] (-0,0.6) -- (3.0,0.6);
+  \draw[eq] (2.6,1.2) -- (1.4,1.0) (2.6,1.32) -- (1.4,1.12);
+  \draw[lsarrow] (1.6,1.9) -- (1.1,1.9); \node[eqtext] at (2.3,1.9) {blow};
+  % B: coin and paper falling
+  \draw[eq] (4.1,2.1) rectangle (4.7,2.2); \draw[eq] (5.4,2.15) ellipse (0.3 and 0.07);
+  \draw[lsarrow] (4.4,1.95) -- (4.4,0.9); \draw[lsarrow] (5.4,1.95) -- (5.4,0.9);
+  \node[eqtext] at (4.4,0.55) {paper}; \node[eqtext] at (5.4,0.55) {coin};
+  % C: charged rod above bits of paper
+  \draw[eq] (7.0,2.25) -- (8.9,1.55) (7.05,2.4) -- (8.95,1.7);
+  \foreach \px/\py in {7.4/0.6,7.8/0.75,8.2/0.55,8.5/0.8,8.0/1.05}{\draw[eq] (\px,\py) rectangle (\px+0.16,\py+0.12);}
+  \draw[Ink, line width=0.5pt] (6.6,0.5) -- (9.6,0.5);
+  \node[eqtext] at (7.6,1.6) {rod};
+  % D: two bar magnets
+  \draw[eq] (10.1,1.1) rectangle (11.0,1.5); \draw[eq] (11.4,1.1) rectangle (12.3,1.5);
+  \draw[Ink, line width=0.5pt] (10.55,1.1) -- (10.55,1.5) (11.85,1.1) -- (11.85,1.5);
+  \node[font=\tiny\bfseries] at (10.33,1.3) {N}; \node[font=\tiny\bfseries] at (10.78,1.3) {S};
+  \node[font=\tiny\bfseries] at (11.63,1.3) {N}; \node[font=\tiny\bfseries] at (12.08,1.3) {S};
+  % E: tub of water with a ball pushed under
+  \fill[black!10] (13.6,0.3) rectangle (15.6,1.6);
+  \draw[Ink, line width=0.6pt] (13.6,1.6) -- (15.6,1.6);
+  \draw[eq] (13.5,2.2) -- (13.6,2.1) -- (13.6,0.3) -- (15.6,0.3) -- (15.6,2.1) -- (15.7,2.2);
+  \draw[eq, fill=white] (14.6,0.75) circle (0.25);
+  \draw[lsarrow] (14.6,1.05) -- (14.6,1.95);
+\end{tikzpicture}}
+
+% ── Space 2: dropping a marble into flour (side view) ──────────────────────
+\newcommand{\lsCraterDrop}{%
+\begin{tikzpicture}
+  % tray of flour with a cocoa layer and a crater
+  \fill[black!8] (0,0.1) -- (0,0.9) -- (1.7,0.9) .. controls (1.85,0.98) and (1.95,0.6) .. (2.25,0.6) .. controls (2.55,0.6) and (2.65,0.98) .. (2.8,0.9) -- (5.2,0.9) -- (5.2,0.1) -- cycle;
+  \draw[Ink, line width=1.6pt] (0.05,0.9) -- (1.7,0.9) (2.8,0.9) -- (5.15,0.9);
+  \draw[Ink, line width=0.7pt] (1.7,0.9) .. controls (1.85,0.98) and (1.95,0.6) .. (2.25,0.6) .. controls (2.55,0.6) and (2.65,0.98) .. (2.8,0.9);
+  \draw[eq] (-0.1,1.1) -- (0,1.0) -- (0,0) -- (5.2,0) -- (5.2,1.0) -- (5.3,1.1);
+  % metre ruler, upright
+  % held upright with its 0 at the flour; 1.5 units = 25 cm
+  \draw[eq] (5.7,0.9) rectangle (6.1,6.9);
+  \foreach \y in {1.2,1.5,...,6.7}{\draw[Ink, line width=0.4pt] (5.7,\y) -- (5.88,\y);}
+  \foreach \y/\l in {0.9/0,2.4/25,3.9/50,5.4/75,6.9/100}{\draw[Ink, line width=0.8pt] (5.7,\y) -- (6.1,\y); \node[eqtext, anchor=west] at (6.15,\y) {\l};}
+  % marble held at 50 cm and its drop
+  \draw[eq, fill=white] (3.6,2.65) circle (0.22);
+  \draw[lsarrow, dash pattern=on 3pt off 2pt] (3.6,2.35) -- (3.6,1.1);
+  \draw[Ink, line width=0.5pt, dash pattern=on 2pt off 2pt] (3.6,2.43) -- (5.7,2.43);
+  \draw[lsdim] (4.6,0.9) -- (4.6,2.43); \node[eqtext, fill=black!8, fill=white] at (4.6,1.65) {height};
+  \draw[lsdim] (1.7,1.25) -- (2.8,1.25);
+  \eqlabl{(2.25,1.3)}{(0.9,2.1)}{crater diameter (rim to rim)}
+  \eqlabl{(3.38,2.65)}{(2.6,3.2)}{marble}
+  \eqlab{(6.1,4.6)}{(7.0,4.6)}{metre ruler (cm), 0 at the flour}
+  \eqlab{(4.6,0.92)}{(7.0,1.15)}{thin layer of cocoa}
+  \eqlab{(4.0,0.45)}{(7.0,0.45)}{flour, at least 3\,cm deep}
+  \eqlabl{(0,0.4)}{(-0.4,0.4)}{deep tray}
+\end{tikzpicture}}
+
+% ── Water and Resources 2: where the power rating is ───────────────────────
+\newcommand{\lsRatingPlate}{%
+\begin{tikzpicture}
+  % a kettle, side on
+  \draw[eq] (0,0) -- (2.4,0) -- (2.1,2.6) -- (0.3,2.6) -- cycle;
+  \draw[eq] (0.6,2.6) -- (0.6,2.8) -- (1.8,2.8) -- (1.8,2.6);
+  \draw[eq] (2.25,2.2) .. controls (3.1,2.1) and (3.1,0.7) .. (2.3,0.6);
+  \draw[eq] (0.3,1.9) -- (-0.4,2.5);
+  % its rating plate, enlarged
+  \draw[eq] (0.7,0.4) rectangle (1.7,0.9);
+  \draw[Ink, line width=0.4pt, dash pattern=on 2pt off 2pt] (1.7,0.9) -- (4.0,2.6) (1.7,0.4) -- (4.0,0.0);
+  \draw[eq, rounded corners=2pt] (4.0,0.0) rectangle (7.2,2.6);
+  \node[font=\headingfont\bfseries\small, anchor=west] at (4.2,2.15) {Model KT-2200};
+  \node[font=\small, anchor=west] at (4.2,1.6) {240\,V\,$\sim$\ \ 50\,Hz};
+  \node[font=\headingfont\bfseries\large, anchor=west] at (4.2,0.95) {2200\,W};
+  \node[font=\scriptsize, anchor=west] at (4.2,0.35) {Made in Australia};
+  \eqlab{(6.1,0.95)}{(7.6,0.95)}{power rating}
+  \eqlab{(7.2,2.3)}{(7.6,2.3)}{rating plate}
+\end{tikzpicture}}
+
+% ── Separation 1: what to look for after stirring ──────────────────────────
+% Redrawn for the lab sheet: in the booklet's figure the right tube sat on the
+% rack's post and the labels touched the base. Tubes are now evenly spaced
+% (centres 1.5, 4.5, 7.5 in a 9-wide rack) with a clear gap above the labels.
+\newcommand{\lsTubeFill}[1]{\fill[#1] (0.02,0.3) arc[start angle=180,end angle=360,radius=0.28] -- (0.58,1.6) -- (0.02,1.6) -- cycle;}
+\newcommand{\lsSolubilityRack}{%
+\begin{tikzpicture}[scale=0.8]
+  \draw[eq] (0,0) rectangle (9,0.15);
+  \draw[eq] (0,0.15) rectangle (0.15,1.95) (8.85,0.15) rectangle (9,1.95);
+  \begin{scope}[shift={(1.2,0.15)}]
+    \lsTubeFill{black!6}\draw[Ink, line width=0.7pt] (0.02,1.6) -- (0.58,1.6); \eqTestTube
+  \end{scope}
+  \begin{scope}[shift={(4.2,0.15)}]
+    \lsTubeFill{black!22}
+    \foreach \p in {(0.15,0.4),(0.4,0.25),(0.3,0.6),(0.12,0.85),(0.45,0.8),(0.25,1.05),(0.42,1.3),(0.15,1.4)}{\fill[black!60] \p circle (0.035);}
+    \draw[Ink, line width=0.7pt] (0.02,1.6) -- (0.58,1.6); \eqTestTube
+  \end{scope}
+  \begin{scope}[shift={(7.2,0.15)}]
+    \lsTubeFill{black!4}
+    \fill[black!60] (0.02,0.3) arc[start angle=180,end angle=360,radius=0.28] -- (0.58,0.42)
+          .. controls (0.42,0.5) and (0.2,0.36) .. (0.02,0.46) -- cycle;
+    \draw[Ink, line width=0.7pt] (0.02,1.6) -- (0.58,1.6); \eqTestTube
+  \end{scope}
+  \draw[eq, fill=white] (0,1.95) rectangle (9,2.15);
+  \foreach \x/\a/\b in {1.5/clear/soluble, 4.5/cloudy/suspension, 7.5/solid settled/insoluble}
+    {\node[eqtext, align=center, anchor=north] at (\x,-0.35) {\textbf{\a}\\\b};}
+\end{tikzpicture}}

@@ -302,6 +302,23 @@ booklet's lesson set matches the plan's theory lessons one for one.
   booklet's Safety box, else its risk table with prevention from
   `solutions-exp.py`. Separation Exp 4 shows the factor choices and the
   method checklist, not steps. Not linked from the site yet.
+- **Prac changes, 15 Dec 2026 (Kodie), now in the booklets and the sheets.**
+  S.S.S: no safety shower (Exp 1); the thermometer is held by a retort stand
+  and clamp (Exp 3). Particle Model: the viscosity race uses PVA glue on a
+  Perspex sheet or glazed tile (its diagram redrawn so the tile clears the
+  books); Exp 1 is now **Properties of Matter** (balloon, 50 g mass, syringe,
+  beaker of water, after the Stile "Properties of states of matter" activity;
+  dry ice demo kept); the cooling curve uses a test tube with the beaker on
+  the stand's foot; density objects are about the same size and the rock
+  hangs on its thread. Water: the energy audit is a classroom lesson (own
+  devices, hours, ratings looked up online). Separation Exp 5: water baths
+  at fixed temperatures, no thermometer. Booklets and Solutions rebuilt;
+  Particle Model `exp-pages/` re-rendered (49 pp). Website pass done the
+  same day: Particle decks 1, 3 (rewritten as Properties of Matter), 6 and 9,
+  S.S.S decks 2 and 6, Separation deck 13 and Water deck 6, with their
+  PowerPoints, Particle worksheet 3, both quizzes' questions, both unit pages
+  and planners; booklet-view page numbers re-checked against the PDFs
+  (Particle deck 6 moved one page, Water deck 6 re-pointed).
 - Builds: experiment booklet `python3 assemble.py`, xelatex ×3, then
   `python3 fill.py <job>`; A5 `python3 make_a5.py`, then
   `python3 fill_a5.py <job>` per book. The committed `.abx` files came from

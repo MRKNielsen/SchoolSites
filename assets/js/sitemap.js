@@ -1573,7 +1573,7 @@ window.SITEMAP = {
            "k": "science"
           },
           {
-           "t": "Lesson 3 — Experiment 1: Matter Has Mass and Takes Up Space",
+           "t": "Lesson 3 — Experiment 1: Properties of Matter",
            "h": "year7-science/particle-model/deck3.html",
            "k": "science"
           },
@@ -1624,7 +1624,7 @@ window.SITEMAP = {
            "k": "science"
           },
           {
-           "t": "Worksheet 3 · Matter Has Mass and Takes Up Space",
+           "t": "Worksheet 3 · Properties of Matter",
            "h": "year7-science/particle-model/worksheet3.html",
            "k": "science"
           },
