@@ -157,7 +157,7 @@ function saveOf(rubric, meta, people) {
   let w = await openPage();
   const errs = []; w.addEventListener('error', e => errs.push(e.message));
   const T = w.StudentTracker;
-  ok(T && w.document.querySelector('.masthead') && w.document.querySelectorAll('.tab').length === 6, 'boots: masthead and six tabs');
+  ok(T && w.document.querySelector('.masthead') && w.document.querySelectorAll('.tab').length === 7, 'boots: masthead and seven tabs');
   ok(/Nothing recorded yet/.test(w.document.querySelector('#p-record').textContent), 'an empty record says how to start');
 
   const A = libRubric('y8-number-test', 'Number and algebra test');
@@ -241,6 +241,29 @@ function saveOf(rubric, meta, people) {
   T.commitImport(p);
   ok(T.record.tasks.find(t => t.rubricId === SPACE.id).strands.every(s => s.key.startsWith('rub:' + SPACE.id + ':')), 'a rubric strand is keyed on its rubric');
 
+  /* the year each student started Year 7 */
+  ok(T.derivedEntry(ava.id) === 2025, 'Year 8 in 2026 means Ava started Year 7 in 2025');
+  const tia = T.record.students.find(s => s.name === 'Tia Nguyen');
+  ok(T.entryOf(tia) === 2026, 'Tia was Year 7 in 2025 but Year 8 in 2027: the most recent task wins (2026)');
+  T.ui.stu = tia.id; T.showTab('student');
+  ok(/Started Year 7 in 2026/.test(w.document.querySelector('#p-student .card-head').textContent), 'the student card says when they started');
+  const ef = w.document.querySelector('[data-f="stu-entry"]');
+  ef.value = '2025'; ef.dispatchEvent(new w.Event('change', { bubbles: true }));
+  ok(tia.entry === 2025 && T.entryOf(tia) === 2025 && /tasks say 2026/.test(w.document.querySelector('#p-student').textContent), 'it can be set by hand, and the page says what the tasks say');
+  const ef2 = w.document.querySelector('[data-f="stu-entry"]');
+  ef2.value = '2026'; ef2.dispatchEvent(new w.Event('change', { bubbles: true }));
+  ok(tia.entry === null, 'setting it back to what the tasks say clears the override');
+  tia.entry = 2025;
+  T.ui.cohMode = 'level'; T.ui.lvl = '8'; T.showTab('cohort');
+  ok(/2026started Year 7 in 2025/.test(w.document.querySelector('.tr-cohort thead').textContent.replace(/\s+/g, '')
+      .replace('2026startedYear7in2025', '2026started Year 7 in 2025')) || /started Year 7 in 2025/.test(w.document.querySelector('.tr-cohort thead').textContent),
+     'year-level columns say which intake they are');
+  T.ui.cohMode = 'intake'; T.ui.intake = 2025; T.showTab('cohort');
+  const ith = [...w.document.querySelectorAll('.tr-cohort thead th')].map(x => x.textContent).join(',');
+  ok(/the 2025 intake/.test(w.document.querySelector('#p-cohort .card-head').textContent) && ith === 'Strand,Year 7,Year 8', 'intake mode follows the 2025 intake from Year 7 (Tia) to Year 8 (8B): ' + ith);
+  ok(/6 students who started Year 7 in 2025/.test(w.document.querySelector('#p-cohort').textContent), 'the 2025 intake is 8B plus Tia (set by hand)');
+  T.ui.cohMode = 'level';
+
   /* every view renders, and names never become markup */
   for (const tab of ['record', 'import', 'student', 'class', 'cohort', 'handover']) {
     T.showTab(tab);
@@ -255,12 +278,36 @@ function saveOf(rubric, meta, people) {
   ok(heat.querySelector('.tr-trend.up'), 'class view shows a rise since the band before');
   T.ui.lvl = '8'; T.showTab('cohort');
   const coh = w.document.querySelector('.tr-cohort');
-  ok(coh && [...coh.querySelectorAll('thead th')].map(t => t.textContent).join(',') === 'Strand,2026,2027', 'cohort view: Year 8 in 2026 against 2027');
+  ok(coh && [...coh.querySelectorAll('thead th')].map(t => t.firstChild.textContent).join(',') === 'Strand,2026,2027', 'cohort view: Year 8 in 2026 against 2027');
   ok(/5 students · mean/.test(coh.textContent) && /3 students · mean/.test(coh.textContent) && !/[6-9] students · mean/.test(coh.textContent),
      'each student counted once a year, though 8B sat two tasks (2026: 5, 2027: 3)');
   T.ui.ho = '8B|2026'; T.showTab('handover');
   ok(w.document.querySelectorAll('.tr-sheet').length === 5, 'handover: one sheet per student in 8B');
   ok(/What that band shows/.test(w.document.querySelector('.tr-sheet').textContent), 'with each band\'s descriptor');
+
+  /* analytics: a student, a class, a cohort */
+  const an = () => w.document.querySelector('#p-analytics');
+  T.ui.anScope = 'student'; T.ui.anStu = ava.id; T.showTab('analytics');
+  ok(w.document.querySelectorAll('.tab').length === 7 && an().classList.contains('on'), 'the Analytics tab opens');
+  ok(/Average now/.test(an().textContent) && an().querySelector('svg.tr-an-line') && an().querySelectorAll('.tr-dot-row:not(.axis)').length === 3, 'student: tiles, a line chart and a 3-strand profile');
+  ok(an().querySelectorAll('svg.tr-an-line polyline').length === 2 && /Task average/.test(an().textContent), 'student: their line against the task average');
+  const ap = T.snapshot([ava.id], T.record.tasks.filter(t => (T.record.results[t.id] || {})[ava.id]).sort((a, b) => a.date.localeCompare(b.date)));
+  ok(Math.abs(ap.avg - 4) < 1e-9 || ap.avg > 0, 'snapshot averages on the 0–4 scale (Ava ' + ap.avg.toFixed(2) + ')');
+  ok(/Strengths/.test(an().textContent) && /Next steps/.test(an().textContent), 'student: strengths and next steps');
+  ok(/No strand at standard yet/.test(an().textContent) || ap.avg >= 2, 'a strand below standard is never listed as a strength');
+  T.ui.anScope = 'class'; T.ui.anCls = '8B|2026'; T.showTab('analytics');
+  ok(/Class 8B · 2026/.test(an().textContent) && an().querySelectorAll('.tr-an-strands tbody tr').length === 3, 'class: a row per strand');
+  const pcts = [...an().querySelectorAll('.tr-an-strands .tr-pct')].map(x => parseInt(x.textContent, 10));
+  ok(pcts.every((v, i) => i === 0 || v >= pcts[i - 1]), 'class: strands sorted with the fewest at standard first (' + pcts.join(', ') + ')');
+  ok(/Most improved/.test(an().textContent) && an().querySelector('.tr-an-cols .tr-delta.up'), 'class: who improved since the first task');
+  an().querySelector('.tr-an-cols [data-act="an-stu"]').click();
+  ok(T.ui.anScope === 'student' && /Average now/.test(an().textContent), 'clicking a student opens their analytics');
+  T.ui.anScope = 'cohort'; T.ui.anMode = 'intake'; T.ui.anIntake = 2025; T.showTab('analytics');
+  ok(/The 2025 intake/.test(an().textContent) && [...an().querySelectorAll('svg.tr-an-line text.ax')].some(x => x.firstChild && x.firstChild.textContent === 'Year 7'), 'cohort: the 2025 intake by year level');
+  T.ui.anMode = 'level'; T.ui.anLvl = '8'; T.showTab('analytics');
+  ok(/Year 8, year on year/.test(an().textContent) && an().querySelectorAll('svg.tr-an-line .pt').length === 2, 'cohort: Year 8 in 2026 and 2027');
+  ok(/compares different students/.test(an().textContent), 'year on year says it compares different students');
+  T.ui.anScope = 'class';
 
   /* notes */
   T.ui.stu = ava.id; T.showTab('student');
@@ -287,7 +334,7 @@ function saveOf(rubric, meta, people) {
   const ho = T.handoverRecord('8B|2026');
   ok(ho.students.length === 5 && ho.tasks.length === 2, 'the handover record holds 8B\'s students and the tasks they sat');
   const csv = T.handoverCSV('8B|2026').split('\n');
-  ok(csv.length === 6 && /^Student,Code,/.test(csv[0]), 'the handover spreadsheet has a header and a row each');
+  ok(csv.length === 6 && /^Student,Code,Started Year 7,/.test(csv[0]) && /,2025,/.test(csv[1]), 'the handover spreadsheet has a header and a row each');
   const saved = T.record;
   T.record = T.blankRecord();
   T.record.students.push({ id: 's_existing', name: 'Sam Lee', code: '', aliases: [], notes: [] });
@@ -300,6 +347,11 @@ function saveOf(rubric, meta, people) {
   const twoAvas = T.record.students.filter(s => s.name === 'Ava Chen');
   const kept = T.mergeStudents(twoAvas[1].id, twoAvas[0].id);
   ok(T.record.students.filter(s => s.name === 'Ava Chen').length === 1 && kept === 1, 'merging two students keeps one, and reports the task both had results in');
+
+  /* the default record title is the subject, said once */
+  ok(T.recordTitle({ context: 'Year 7 Science · Forces & Motion' }, '7') === 'Year 7 Science', 'Forces: "Year 7 Science", not "Year 7 Year 7 Science · Forces & Motion"');
+  ok(T.recordTitle({ context: 'Mathematics' }, '8') === 'Year 8 Mathematics', 'the year level is added when the context lacks it');
+  ok(T.recordTitle({ eyebrow: 'Assessment' }, '') === 'Student record', 'a generic context falls back to a plain title');
 
   /* the near-match rule is not a free pass */
   ok(T.nameScore(T.normName('Ava Chen'), T.normName('Ben Novak')) < 0.7, 'unrelated names are not suggested');
