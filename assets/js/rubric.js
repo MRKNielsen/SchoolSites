@@ -44,6 +44,38 @@ const ID_RE = /^[A-Za-z0-9_-]{1,40}$/;
 function critLabel(c){
   return String(c.q || "") + (c.sub ? " (" + c.sub + ")" : "") + (c.subpart ? (c.sub ? "" : " ") + "(" + c.subpart + ")" : "");
 }
+/* ---- curriculum values ----
+   A band is also read as a Victorian Curriculum level, in half-level steps
+   around the level the task is pitched at (Kodie's call, Dec 2026):
+     band 0 not demonstrated  L − 1.5
+     band 1 towards           L − 1     (the level below)
+     band 2 at                L
+     band 3 at, harder case   L + 0.5
+     band 4 above             L + 1     (the level above)
+   so a Level 8 task reads 6.5, 7, 8, 8.5, 9. Every rubric on the site
+   already pitches its bands this way (band 1 the level below, band 4 the
+   level above). L comes from the rubric's `level` if it has one, else a
+   strand library's level ("vc2-maths-8"), else the band labels ("At the
+   level (Level 7)"), else "Year 7" in the title, context or eyebrow. A
+   rubric none of these gives a level to shows plain bands, as before.
+   The student tracker (tools/student-tracker.html) reads the same values. */
+const CUR_STEP = [-1.5, -1, 0, 0.5, 1];
+function curriculumLevel(R){
+  if(!R) return null;
+  const num = v => { const m = String(v == null ? "" : v).match(/^\s*(\d{1,2})/); const x = m ? +m[1] : NaN; return x >= 1 && x <= 12 ? x : null; };
+  if(R.level != null && R.level !== "") return num(R.level);
+  for(const s of (Array.isArray(R.strands) ? R.strands : [])){
+    const m = s && s.library && String(s.library.set || "").match(/-(\d{1,2})[a-z]?$/i);
+    if(m && num(m[1])) return num(m[1]);
+  }
+  const at = String((Array.isArray(R.bands) ? R.bands[1] : "") || "").match(/\bLevels?\s*(\d{1,2})\b/i);
+  if(at && num(at[1])) return num(at[1]);
+  const y = [R.title, R.context, R.eyebrow].map(v => String(v || "")).join(" ").match(/\bYear\s*(\d{1,2})\b/i);
+  return y ? num(y[1]) : null;
+}
+function curValue(band, L){ return Number.isInteger(band) && band >= 0 && band <= 4 && L ? L + CUR_STEP[band] : null; }
+function fmtLevel(v){ return v == null ? "—" : (Math.round(v * 10) / 10).toFixed(1); }
+
 function validateRubric(R){
   const errors = [], warnings = [];
   const E = m => errors.push(m), W = m => warnings.push(m);
@@ -51,6 +83,8 @@ function validateRubric(R){
   if(R.format !== RUBRIC_FORMAT) E("format must be \"" + RUBRIC_FORMAT + "\" (found " + JSON.stringify(R.format) + ").");
   if(typeof R.id !== "string" || !ID_RE.test(R.id)) E("id must be 1–40 letters, digits, - or _ (found " + JSON.stringify(R.id) + ").");
   if(typeof R.title !== "string" || !R.title.trim()) E("title is missing.");
+  if(R.level != null && R.level !== "" && !/^\s*([1-9]|1[0-2])(\.0)?A?\s*$/i.test(String(R.level)))
+    E("level must be a curriculum level from 1 to 12, such as 8 or \"10A\" (found " + JSON.stringify(R.level) + ").");
   if(R.theme != null && !/^[a-z0-9-]{1,30}$/.test(String(R.theme))) E("theme must be a plain theme name such as \"space\".");
   if(R.storageKey != null && (typeof R.storageKey !== "string" || !R.storageKey)) E("storageKey must be a non-empty string.");
   if(R.columnOrder != null && !["listed","question"].includes(R.columnOrder)) E("columnOrder must be \"listed\" or \"question\".");
@@ -163,6 +197,7 @@ function normaliseRubric(src){
   R.gloss = R.gloss || ["not yet demonstrating the expected standard","working towards the expected standard",
                         "at the expected standard","working securely at the expected standard","working above the expected standard"];
   R.pass = R.pass || 0.5;
+  R.curLevel = curriculumLevel(R);
   R.columnOrder = R.columnOrder || "listed";
   R.storageKey = R.storageKey || ("rubric-marker:" + R.id);
   R.fileStem = String(R.fileStem || R.id).toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-+|-+$/g, "") || "rubric";
@@ -528,6 +563,18 @@ function pctOf(st){
   });
   return max === 0 ? null : got / max;
 }
+/* the overall curriculum value: each strand's value weighted as pctOf()
+   weights it, an unassessed strand counting as band 0 the same way */
+const CUR = R ? R.curLevel : null;
+function curOf(st){
+  if(!CUR || !assessed(st).length) return null;
+  let got = 0, w = 0;
+  STRANDS.forEach(s => {
+    const k = s.weight || 1, b = Number.isInteger(st.marks[s.id]) ? st.marks[s.id] : 0;
+    got += curValue(b, CUR) * k; w += k;
+  });
+  return w ? got / w : null;
+}
 function plain(t){ return String(t||"").replace(/\{their\}/g,"their"); }
 function joinList(items){
   if(items.length <= 1) return items[0] || "";
@@ -748,7 +795,7 @@ function headRowHTML(){
     h += "<th class='q "+partCls(c.part)+(first?" pstart":"")+"' colspan='"+n+"'>"+esc(c.q)+"</th>";
     i += n;
   }
-  h += "<th class='totcol' rowspan='2'>Mark</th><th class='bandcol' rowspan='2'>Bands</th><th class='lvlcol' rowspan='2'>Level</th></tr>";
+  h += "<th class='totcol' rowspan='2'>Mark</th><th class='bandcol' rowspan='2'>"+(CUR?"Strand levels":"Bands")+"</th><th class='lvlcol' rowspan='2'>"+(CUR?"Curriculum level":"Level")+"</th></tr>";
   // row 2: the sub-part, for the questions the rubric splits across bands
   h += "<tr class='srow'><th class='stu'></th>";
   MARK_COLS.forEach((ci,k) => {
@@ -787,17 +834,18 @@ function bandsHTML(st){
   return STRANDS.map(s => {
     const m = st.marks[s.id], r = st.res[s.id] || {};
     const ov = r.overridden;
-    const tip = s.name + " — band " + (m===null ? 0 : m)
+    const tip = s.name + " — band " + (m===null ? 0 : m) + (CUR && m !== null ? ", Level " + fmtLevel(curValue(m, CUR)) : "")
       + (r.missed ? " (top cell " + r.top + ", " + r.missed + " developing question" + (r.missed===1?"":"s") + " missing)" : "")
       + (ov ? " — overridden" : "");
-    return "<span class='bnum b"+(m===null?"nil":m)+(ov?" ov":"")+(r.missed?" pen":"")+"' title='"+esc(tip)+"'>"
-           +(m===null?"·":m)+"</span>";
+    return "<span class='bnum b"+(m===null?"nil":m)+(ov?" ov":"")+(r.missed?" pen":"")+(CUR?" cur":"")+"' title='"+esc(tip)+"'>"
+           +(m===null?"·":CUR?fmtLevel(curValue(m, CUR)):m)+"</span>";
   }).join("");
 }
 function lvlHTML(st){
   const pct = pctOf(st), lv = overallLevel(pct);
-  return "<span class='chip b"+lv.key+"' title='"+esc(lv.name)+"'>"
-       + (pct===null?"—":lv.mean.toFixed(1)) + "</span>";
+  const cv = curOf(st);
+  return "<span class='chip b"+lv.key+"' title='"+esc(lv.name + (cv !== null ? " — mean band " + lv.mean.toFixed(1) + " of 4" : ""))+"'>"
+       + (pct===null?"—":cv !== null ? fmtLevel(cv) : lv.mean.toFixed(1)) + "</span>";
 }
 /* update everything in the grid that a mark can change, without touching the
    inputs themselves (so focus and the caret survive) */
@@ -1152,7 +1200,8 @@ function sheetHTML(st, withComment, scale){
   h += '<div class="overallbar">'
      + '<span class="olab">Overall</span>'
      + '<span class="olvl b'+(lv.key < 0 ? "nil" : lv.key)+'">'+esc(lv.name)+'</span>'
-     + (pct===null ? '' : '<span class="omean">mean band '+lv.mean.toFixed(1)+' of 4</span>')
+     + (pct===null ? '' : curOf(st) !== null ? '<span class="omean">curriculum level <b>'+fmtLevel(curOf(st))+'</b></span>'
+        : '<span class="omean">mean band '+lv.mean.toFixed(1)+' of 4</span>')
      + '<span class="omean">'+fmtMark(tl.score)+' / '+tl.outOf+' marks'
      + (tl.notAtt ? ' &middot; '+tl.notAtt+' not attempted' : '')+'</span>'
      + '<span class="ofoot">'+esc([m.cls, m.teacher].filter(Boolean).join(" · "))+'</span>'
@@ -1327,6 +1376,8 @@ function renderAnalysis(){
      + anTile("Median", fmtMark(median(vals)), "half the class at or above this")
      + anTile("Range", fmtMark(Math.min(...vals)) + "–" + fmtMark(Math.max(...vals)), "lowest to highest total")
      + anTile("Not attempted", pct(naCells, naOf) + "%", naCells + " part" + (naCells===1?"":"s") + " left blank across the class")
+     + (CUR ? (() => { const cv = marked.map(curOf).filter(v => v !== null);
+         return cv.length ? anTile("Curriculum level", fmtLevel(cv.reduce((a, b) => a + b, 0) / cv.length), "class mean · task pitched at Level " + CUR) : ""; })() : "")
      + '</div>';
 
   h += '<div class="an-sec"><h3>Spread of total marks</h3>'
@@ -1344,8 +1395,9 @@ function renderAnalysis(){
     let sum = 0, n = 0;
     marked.forEach(st => { const m = st.marks[s.id]; if(Number.isInteger(m)){ counts[m]++; names[m].push(st.name); sum += m; n++; } });
     const meanB = n ? round1(sum / n) : null;
+    const meanL = CUR && n ? fmtLevel(STRANDS.length && marked.reduce((t, st) => Number.isInteger(st.marks[s.id]) ? t + curValue(st.marks[s.id], CUR) : t, 0) / n) : null;
     h += stackRow(s.name, s.sub + " · " + s.weight + " marks", counts, names, maxBandOf(s),
-                  meanB === null ? "—" : "<b>" + meanB + "</b> / " + maxBandOf(s));
+                  meanB === null ? "—" : meanL !== null ? "Level <b>" + meanL + "</b>" : "<b>" + meanB + "</b> / " + maxBandOf(s));
     tableRows.push([s.name, counts, maxBandOf(s), meanB]);
   });
   /* overall level, on the same 0–4 scale */

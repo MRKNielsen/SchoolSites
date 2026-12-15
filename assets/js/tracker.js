@@ -142,7 +142,8 @@ function cleanRecord(d){
       start: str(s.start)}));
     out.tasks.push({id: t.id, key: str(t.key), title: str(t.title), rubricId: str(t.rubricId), rubricTitle: str(t.rubricTitle),
       version: Number(t.version) || 1, date: /^\d{4}-\d\d-\d\d$/.test(str(t.date)) ? t.date : "",
-      when: str(t.when), year: Number(t.year) || null, level: str(t.level), cls: str(t.cls), teacher: str(t.teacher),
+      when: str(t.when), year: Number(t.year) || null, level: str(t.level),
+      curLevel: Number.isInteger(t.curLevel) && t.curLevel >= 1 && t.curLevel <= 12 ? t.curLevel : null, cls: str(t.cls), teacher: str(t.teacher),
       source: str(t.source), band0: str(t.band0) || "Not demonstrated",
       bandLabels: Array.from({length: 4}, (_, i) => str((t.bandLabels || [])[i])), strands});
   });
@@ -203,17 +204,28 @@ function latest(sid, key, tasks){
   return h.length ? Object.assign({prev: h.length > 1 ? h[h.length - 2] : null, n: h.length}, h[h.length - 1]) : null;
 }
 const bandLabel = (t, b) => b === 0 ? (t.band0 || "Not demonstrated") : (t.bandLabels[b - 1] || "Band " + b);
-function chip(b, title){
-  return Number.isInteger(b)
-    ? '<span class="chip b' + b + '"' + (title ? ' title="' + esc(title) + '"' : '') + '>' + b + '</span>'
-    : '<span class="chip bnil" title="Not assessed">–</span>';
+/* Bands read as curriculum levels with the marker's own rule (curValue() in
+   rubric.js): a Level 8 task's bands 0–4 are 6.5, 7, 8, 8.5, 9. A task's
+   level is the one its rubric is pitched at (stored as curLevel when the
+   class is added), else its year level. */
+const taskLevel = t => t ? (t.curLevel || levelNum(t.level)) : null;
+const valOf = l => l ? window.curValue(l.band, taskLevel(l.task)) : null;
+const fmtL = v => window.fmtLevel(v);
+function chip(b, title, L){
+  if(!Number.isInteger(b)) return '<span class="chip bnil" title="Not assessed">–</span>';
+  const v = L ? window.curValue(b, L) : null;
+  const tip = [title, v != null ? "band " + b + ", Level " + fmtL(v) : ""].filter(Boolean).join(" — ");
+  return '<span class="chip b' + b + (v != null ? ' lvl' : '') + '"' + (tip ? ' title="' + esc(tip) + '"' : '') + '>' + (v != null ? fmtL(v) : b) + '</span>';
 }
+const chipOf = (l, title) => l ? chip(l.band, title, taskLevel(l.task)) : chip(null);
 function trend(l){
   if(!l || !l.prev) return "";
-  const d = l.band - l.prev.band;
-  const t = "Was " + l.prev.band + " in " + l.prev.task.title + (l.prev.task.date ? " (" + l.prev.task.date + ")" : "");
-  return d > 0 ? '<span class="tr-trend up" title="' + esc(t) + '">▲' + d + '</span>'
-       : d < 0 ? '<span class="tr-trend down" title="' + esc(t) + '">▼' + (-d) + '</span>'
+  const a = valOf(l), b = valOf(l.prev), lv = a != null && b != null;
+  const d = lv ? a - b : l.band - l.prev.band;
+  const t = "Was " + (lv ? "Level " + fmtL(b) : "band " + l.prev.band) + " in " + l.prev.task.title + (l.prev.task.date ? " (" + l.prev.task.date + ")" : "");
+  const n = lv ? fmtL(Math.abs(d)).replace(/\.0$/, "") : Math.abs(d);
+  return d > 0.01 ? '<span class="tr-trend up" title="' + esc(t) + '">▲' + n + '</span>'
+       : d < -0.01 ? '<span class="tr-trend down" title="' + esc(t) + '">▼' + n + '</span>'
        : '<span class="tr-trend same" title="' + esc(t) + '">=</span>';
 }
 function classesOf(){
@@ -351,7 +363,7 @@ function commitImport(p){
   const replacing = !!t;
   if(!t){ t = {id: newId("t")}; rec.tasks.push(t); }
   Object.assign(t, {key, title: f.title, rubricId: R.id, rubricTitle: R.title, version: Number(R.version) || 1,
-    date: f.date, when: f.when, year: Number(f.year) || null, level: str(f.level), cls: f.cls, teacher: f.teacher,
+    date: f.date, when: f.when, year: Number(f.year) || null, level: str(f.level), curLevel: R.curLevel || levelNum(f.level) || null, cls: f.cls, teacher: f.teacher,
     source: p.file, band0: p.band0, bandLabels: p.bandLabels,
     strands: R.strands.map(s => ({id: s.id, key: strandKey(R, s), name: s.name, code: str(s.code),
       maxBand: s.maxBand || 4, bands: s.bands.map(b => str(b.d)), next: (s.next || []).map(str), start: str(s.start)}))});
@@ -608,7 +620,7 @@ function renderImport(){
         <label class="field"><span>Teacher</span><input data-f="pf" data-p="${esc(p.id)}" data-k="teacher" value="${esc(f.teacher)}"></label>
       </div>`;
     const rows = p.students.map((s, i) => '<tr' + (s.choice === "" ? ' class="tr-need"' : '') + '><td class="lab">' + esc(s.name || "(no name)") + '</td><td>' + esc(s.code) + '</td><td>' + matchCell(p, s, i) + '</td><td class="tr-chips">'
-      + p.rubric.strands.map(sd => chip(s.bands[sd.id], sd.name)).join("") + '</td></tr>').join("");
+      + p.rubric.strands.map(sd => chip(s.bands[sd.id], sd.name, p.rubric.curLevel || levelNum(p.fields.level))).join("") + '</td></tr>').join("");
     const sum = [counts.code && counts.code + " by code", counts.name && counts.name + " by name",
       (counts.near + counts.ambiguous) && (counts.near + counts.ambiguous) + " to check", counts["new"] && counts["new"] + " new",
       counts.empty && counts.empty + " with nothing marked"].filter(Boolean).join(" · ");
@@ -650,9 +662,9 @@ function studentHTML(s){
                 const sd = t.strands.find(x => x.key === r.key);
                 if(!sd) return '<td class="n tr-off"></td>';
                 const b = (rec.results[t.id][s.id] || {})[sd.id];
-                return '<td class="n">' + chip(b, Number.isInteger(b) ? bandLabel(t, b) + " of " + sd.maxBand : "") + '</td>';
+                return '<td class="n">' + chip(b, Number.isInteger(b) ? bandLabel(t, b) : "", taskLevel(t)) + '</td>';
               }).join("")
-            + '<td class="n tr-latest">' + (l ? chip(l.band, bandLabel(l.task, l.band)) + trend(l) : "") + '</td></tr>';
+            + '<td class="n tr-latest">' + (l ? chipOf(l, bandLabel(l.task, l.band)) + trend(l) : "") + '</td></tr>';
         }).join("") + '</tbody></table></div>'
       + '<p class="hint">Rows are strands. A library strand is the same skill in the same words whatever the task, so its row runs across every task that used it.</p>';
   }
@@ -733,24 +745,25 @@ function renderClass(){
             const l = lat[s.id][r.key];
             if(!l) return '<td class="n tr-off"></td>';
             const old = !ts.includes(l.task);
-            return '<td class="n' + (old ? ' tr-old' : '') + '">' + chip(l.band, bandLabel(l.task, l.band) + " — " + l.task.title + (l.task.cls ? " · " + l.task.cls : "") + (l.task.date ? " · " + l.task.date : "")) + trend(l) + '</td>';
+            return '<td class="n' + (old ? ' tr-old' : '') + '">' + chipOf(l, bandLabel(l.task, l.band) + " — " + l.task.title + (l.task.cls ? " · " + l.task.cls : "") + (l.task.date ? " · " + l.task.date : "")) + trend(l) + '</td>';
           }).join("") + '</tr>').join("")
     + '</tbody><tfoot><tr><td class="lab">Class spread</td>' + rows.map(r => '<td>' + colStack(r) + '</td>').join("") + '</tr></tfoot></table></div>';
   const t0 = ts[ts.length - 1];
-  const key = '<div class="an-legend">' + [0, 1, 2, 3, 4].map(b => '<span>' + chip(b) + esc(bandLabel(t0, b)) + '</span>').join("")
+  const key = '<div class="an-legend">' + [0, 1, 2, 3, 4].map(b => '<span>' + chip(b, "", taskLevel(t0)) + esc(bandLabel(t0, b)) + '</span>').join("")
     + '<span><span class="tr-old-key"></span>from an earlier task than this class\'s</span><span><span class="tr-flag support">S</span>support note</span><span><span class="tr-flag extension">E</span>extension note</span></div>';
   const ents = Array.from(new Set(studs.map(entryOf).filter(Boolean))).sort();
-  $("#p-class").innerHTML = card("Class · latest band on each strand", plural(studs.length, "student") + (ents.length ? " · started Year 7 in " + esc(ents.join(", ")) : "") + " · " + plural(ts.length, "task") + ": " + esc(ts.map(t => t.title).join(", ")),
+  $("#p-class").innerHTML = card("Class · latest level on each strand", plural(studs.length, "student") + (ents.length ? " · started Year 7 in " + esc(ents.join(", ")) : "") + " · " + plural(ts.length, "task") + ": " + esc(ts.map(t => t.title).join(", ")),
     '<div class="tr-row">' + pick + '</div>' + key + table
-    + '<p class="hint">Each cell is the student\'s most recent band on that strand, from any task in the record. Click a strand to sort by it; ▲▼ compare with the band before.</p>');
+    + '<p class="hint">Each cell is the student\'s most recent band on that strand, from any task in the record, as a curriculum level (a Level 8 task: band 0 → 6.5, 1 → 7, 2 → 8, 3 → 8.5, 4 → 9). Click a strand to sort by it; ▲▼ compare with the level before.</p>');
 }
 
 /* ------------------------------------------------------------- Cohort */
 function cohortCell(ids, key, tasks, maxBand){
   const n = [0, 0, 0, 0, 0]; let tot = 0, sum = 0;
-  ids.forEach(id => { const l = latest(id, key, tasks); if(l){ n[l.band]++; tot++; sum += l.band; } });
+  let lv = 0, lsum = 0;
+  ids.forEach(id => { const l = latest(id, key, tasks); if(l){ n[l.band]++; tot++; sum += l.band; const v = valOf(l); if(v != null){ lv++; lsum += v; } } });
   return '<td>' + (tot ? '<div class="an-stack">' + n.map((c, b) => c ? '<span class="seg c' + b + '" style="flex:' + c + '" title="' + c + ' of ' + tot + ' at band ' + b + '">' + c + '</span>' : '').join("") + '</div>'
-    + '<small class="tr-mean">' + tot + ' students · mean ' + (sum / tot).toFixed(1) + ' / ' + maxBand + ' · ' + plural(tasks.length, "task") + '</small>' : '<span class="hint">Not assessed</span>') + '</td>';
+    + '<small class="tr-mean">' + tot + ' students · ' + (lv ? 'average level ' + fmtL(lsum / lv) : 'mean band ' + (sum / tot).toFixed(1) + ' / ' + maxBand) + ' · ' + plural(tasks.length, "task") + '</small>' : '<span class="hint">Not assessed</span>') + '</td>';
 }
 function renderCohort(){
   const levels = Array.from(new Set(rec.tasks.map(t => t.level).filter(Boolean))).sort((a, b) => (parseFloat(a) || 0) - (parseFloat(b) || 0));
@@ -799,15 +812,15 @@ function renderCohort(){
 
 /* ------------------------------------------------------------ Analytics
    One tab, three scopes: a student, a class, a cohort. Everything is read
-   from the record; nothing is stored. Bands are put on one 0–4 scale
-   (band ÷ the strand's top band × 4) so a strand that stops at band 3
-   averages fairly with the rest, and "at standard" is the marker's own
+   from the record; nothing is stored. Bands are read as curriculum
+   levels (curValue() in rubric.js: a Level 8 task's bands 0–4 are 6.5, 7,
+   8, 8.5, 9), so tasks at different levels and years line up, and "at standard" is the marker's own
    rule: band at least half the strand's top band.
-   Charts: one 0–4 axis, at most two lines (the subject and a comparison,
+   Charts: one curriculum-level axis, at most two lines (the subject and a comparison,
    the comparison dashed), a <title> tooltip on every point, direct labels
    at the line ends and a table view under each chart. Band colours are the
    marker's --c-chart-band ramp. */
-const on4 = l => l.band / (l.strand.maxBand || 4) * 4;
+const on4 = l => valOf(l);   /* curriculum level; null when a task has no level */
 const atStd = l => l.band > 0 && l.band / (l.strand.maxBand || 4) >= 0.5;
 const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
 const f1 = v => v == null ? "–" : v.toFixed(1);
@@ -826,22 +839,31 @@ function snapshot(ids, tasks){
   });
   const all = [].concat.apply([], Array.from(per.values()));
   return {tasks, keys, per, strands, n: per.size,
-    avg: mean(all.map(on4)), std: all.length ? all.filter(atStd).length / all.length : null,
-    stuAvg: id => per.has(id) ? mean(per.get(id).map(on4)) : null};
+    avg: mean(all.map(on4).filter(v => v != null)), std: all.length ? all.filter(atStd).length / all.length : null,
+    stuAvg: id => per.has(id) ? mean(per.get(id).map(on4).filter(v => v != null)) : null};
 }
 const idsIn = tasks => { const s = new Set(); tasks.forEach(t => Object.keys(rec.results[t.id] || {}).forEach(id => s.add(id))); return Array.from(s); };
 
 function tiles(list){
   return '<div class="an-tiles tr-an-tiles">' + list.map(([k, v, s]) => '<div class="an-tile"><div class="k">' + esc(k) + '</div><div class="v">' + v + '</div>' + (s ? '<div class="s">' + s + '</div>' : '') + '</div>').join("") + '</div>';
 }
+/* whole levels either side of the values, at least two levels tall */
+function levelDomain(vals){
+  const v = vals.filter(x => x != null);
+  if(!v.length) return [6, 9];
+  let lo = Math.floor(Math.min.apply(null, v) - 0.25), hi = Math.ceil(Math.max.apply(null, v) + 0.25);
+  while(hi - lo < 2){ if(lo > 1) lo--; else hi++; }
+  return [lo, hi];
+}
 /* steps: [{label, sub}], series: [{name, dash, vals:[number|null], tips:[string]}] */
 function lineChart(steps, series, caption){
   const W = 720, H = 250, L = 46, R = 130, T = 14, B = 48;
   const n = steps.length, pw = W - L - R, ph = H - T - B;
-  const x = i => L + (n === 1 ? pw / 2 : i * pw / (n - 1)), y = v => T + ph - v / 4 * ph;
+  const [lo, hi] = levelDomain([].concat.apply([], series.map(s => s.vals)));
+  const x = i => L + (n === 1 ? pw / 2 : i * pw / (n - 1)), y = v => T + ph - (v - lo) / (hi - lo) * ph;
   let g = '';
-  for(let b = 0; b <= 4; b++) g += '<line class="grid" x1="' + L + '" x2="' + (L + pw) + '" y1="' + y(b) + '" y2="' + y(b) + '"/><text class="ax" x="' + (L - 8) + '" y="' + (y(b) + 4) + '" text-anchor="end">' + b + '</text>';
-  g += '<text class="ax" transform="translate(12 ' + (T + ph / 2) + ') rotate(-90)" text-anchor="middle">Band (0–4)</text>';
+  for(let b = lo; b <= hi; b++) g += '<line class="grid" x1="' + L + '" x2="' + (L + pw) + '" y1="' + y(b) + '" y2="' + y(b) + '"/><text class="ax" x="' + (L - 8) + '" y="' + (y(b) + 4) + '" text-anchor="end">' + b + '</text>';
+  g += '<text class="ax" transform="translate(12 ' + (T + ph / 2) + ') rotate(-90)" text-anchor="middle">Curriculum level</text>';
   steps.forEach((s, i) => {
     g += '<text class="ax" x="' + x(i) + '" y="' + (T + ph + 18) + '" text-anchor="middle">' + esc(s.label.length > 18 ? s.label.slice(0, 17) + "…" : s.label) + '<title>' + esc(s.label) + '</title></text>'
       + (s.sub ? '<text class="ax sub" x="' + x(i) + '" y="' + (T + ph + 33) + '" text-anchor="middle">' + esc(s.sub) + '</text>' : '');
@@ -856,10 +878,10 @@ function lineChart(steps, series, caption){
     segs.forEach(sg => { if(sg.length > 1) g += '<polyline class="ln s' + si + (sr.dash ? ' dash' : '') + '" points="' + sg.map(p => p.join(",")).join(" ") + '"/>'; });
     pts.forEach(([px, py, v, i]) => {
       g += '<g class="pt"><circle class="hit" cx="' + px + '" cy="' + py + '" r="11"/><circle class="dot s' + si + '" cx="' + px + '" cy="' + py + '" r="4.5"/><title>'
-        + esc(sr.name + " — " + steps[i].label + (steps[i].sub ? " (" + steps[i].sub + ")" : "") + ": " + f1(v) + (sr.tips && sr.tips[i] ? " · " + sr.tips[i] : "")) + '</title></g>';
+        + esc(sr.name + " — " + steps[i].label + (steps[i].sub ? " (" + steps[i].sub + ")" : "") + ": Level " + fmtL(v) + (sr.tips && sr.tips[i] ? " · " + sr.tips[i] : "")) + '</title></g>';
     });
     const last = pts[pts.length - 1];
-    ends.push({y: last[1], txt: sr.name + " " + f1(last[2]), x: last[0]});
+    ends.push({y: last[1], txt: sr.name + " " + fmtL(last[2]), x: last[0]});
   });
   /* direct labels at the line ends, pushed apart so they never overprint */
   ends.sort((a, b) => a.y - b.y);
@@ -867,8 +889,8 @@ function lineChart(steps, series, caption){
   ends.forEach(e => { g += '<text class="end" x="' + (e.x + 10) + '" y="' + (e.y + 4) + '">' + esc(e.txt.length > 22 ? e.txt.slice(0, 21) + "…" : e.txt) + '</text>'; });
   const legend = series.length > 1 ? '<div class="tr-an-legend">' + series.map((s, i) => '<span><i class="s' + i + (s.dash ? ' dash' : '') + '"></i>' + esc(s.name) + '</span>').join("") + '</div>' : '';
   const table = '<details class="an-table"><summary>Show as a table</summary><table class="an-t"><thead><tr><th></th>' + steps.map(s => '<th class="n">' + esc(s.label) + (s.sub ? '<small>' + esc(s.sub) + '</small>' : '') + '</th>').join("") + '</tr></thead><tbody>'
-    + series.map(sr => '<tr><td class="lab">' + esc(sr.name) + '</td>' + sr.vals.map(v => '<td class="n">' + f1(v) + '</td>').join("") + '</tr>').join("") + '</tbody></table></details>';
-  return legend + '<svg class="tr-an-line" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(caption || "Average band over time") + '">' + g + '</svg>' + table;
+    + series.map(sr => '<tr><td class="lab">' + esc(sr.name) + '</td>' + sr.vals.map(v => '<td class="n">' + fmtL(v) + '</td>').join("") + '</tr>').join("") + '</tbody></table></details>';
+  return legend + '<svg class="tr-an-line" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(caption || "Average curriculum level over time") + '">' + g + '</svg>' + table;
 }
 function distBar(ls){
   const n = [0, 0, 0, 0, 0]; ls.forEach(l => n[l.band]++);
@@ -878,18 +900,18 @@ function distBar(ls){
    an earlier snapshot. Sorted so the strands most in need come first. */
 function strandTable(now, prev, prevLabel){
   const rows = Array.from(now.strands.values()).filter(x => x.ls.length).map(x => {
-    const avg = mean(x.ls.map(on4)), std = x.ls.filter(atStd).length / x.ls.length;
+    const avg = mean(x.ls.map(on4).filter(v => v != null)), std = x.ls.filter(atStd).length / x.ls.length;
     const p = prev && prev.strands.get(x.r.key);
-    const pavg = p && p.ls.length ? mean(p.ls.map(on4)) : null;
+    const pavg = p && p.ls.length ? mean(p.ls.map(on4).filter(v => v != null)) : null;
     return {x, avg, std, d: pavg == null ? null : avg - pavg};
   }).sort((a, b) => a.std - b.std || a.avg - b.avg);
   if(!rows.length) return '<p class="hint">No strands assessed.</p>';
-  return '<div class="tr-wrap"><table class="an-t tr-an-strands"><thead><tr><th>Strand</th><th>Spread of bands</th><th class="n">Average</th><th class="n">At standard</th>'
+  return '<div class="tr-wrap"><table class="an-t tr-an-strands"><thead><tr><th>Strand</th><th>Spread of bands</th><th class="n">Average level</th><th class="n">At standard</th>'
     + (prev ? '<th class="n">Change' + (prevLabel ? '<small>since ' + esc(prevLabel) + '</small>' : '') + '</th>' : '') + '</tr></thead><tbody>'
     + rows.map(r => '<tr><td class="lab">' + esc(r.x.r.name) + (r.x.r.code ? '<small>' + esc(r.x.r.code) + '</small>' : '') + '</td><td>' + distBar(r.x.ls) + '<small class="tr-mean">' + plural(r.x.ls.length, "student") + '</small></td>'
-      + '<td class="n">' + f1(r.avg) + '</td><td class="n"><span class="tr-pct" style="--p:' + Math.round(r.std * 100) + '%">' + pct(r.std) + '</span></td>'
+      + '<td class="n">' + fmtL(r.avg) + '</td><td class="n"><span class="tr-pct" style="--p:' + Math.round(r.std * 100) + '%">' + pct(r.std) + '</span></td>'
       + (prev ? '<td class="n"><span class="tr-delta' + dCls(r.d) + '">' + (r.d == null ? "–" : signed(r.d)) + '</span></td>' : '') + '</tr>').join("")
-    + '</tbody></table></div><p class="hint">Sorted so the strands with the fewest students at standard come first: a list of teaching priorities. Average is on a 0–4 scale; at standard means a band at least half the strand\'s top band, the marker\'s rule.</p>';
+    + '</tbody></table></div><p class="hint">Sorted so the strands with the fewest students at standard come first: a list of teaching priorities. Levels read each band against the level its task is pitched at (band 0 → L−1.5, 1 → L−1, 2 → L, 3 → L+0.5, 4 → L+1); at standard means band 2 or better, the marker\'s rule.</p>';
 }
 function stuLine(id, val, extra){
   const s = stuById(id);
@@ -904,9 +926,9 @@ function movers(first, now, firstLabel){
   const up = ch.filter(c => c.d > 0.05).sort((a, b) => b.d - a.d).slice(0, 5), down = ch.filter(c => c.d < -0.05).sort((a, b) => a.d - b.d).slice(0, 5);
   const col = (h, items, none) => '<div class="tr-an-col"><h4>' + h + '</h4>' + (items.length ? '<ul class="tr-an-list">' + items.join("") + '</ul>' : '<p class="hint">' + none + '</p>') + '</div>';
   return '<div class="tr-an-cols">'
-    + col("Most improved", up.map(c => stuLine(c.id, '<span class="tr-delta up">' + signed(c.d) + '</span>', "now " + f1(c.b))), ch.length ? "Nobody's average has risen." : "Only one set of results so far.")
-    + col("Gone backwards", down.map(c => stuLine(c.id, '<span class="tr-delta down">' + signed(c.d) + '</span>', "now " + f1(c.b))), ch.length ? "Nobody's average has fallen." : "Only one set of results so far.")
-    + col("Lowest averages now", low.map(c => stuLine(c.id, f1(c.v), c.n0 ? plural(c.n0, "strand") + " at band 0" : "")), "No results.")
+    + col("Most improved", up.map(c => stuLine(c.id, '<span class="tr-delta up">' + signed(c.d) + '</span>', "now Level " + fmtL(c.b))), ch.length ? "Nobody's average has risen." : "Only one set of results so far.")
+    + col("Gone backwards", down.map(c => stuLine(c.id, '<span class="tr-delta down">' + signed(c.d) + '</span>', "now Level " + fmtL(c.b))), ch.length ? "Nobody's average has fallen." : "Only one set of results so far.")
+    + col("Lowest levels now", low.map(c => stuLine(c.id, fmtL(c.v), c.n0 ? plural(c.n0, "strand") + " at band 0" : "")), "No results.")
     + '</div>' + (ch.length && firstLabel ? '<p class="hint">Change is each student\'s average now against their average in ' + esc(firstLabel) + '.</p>' : '');
 }
 
@@ -936,34 +958,38 @@ function renderAnalytics(){
       const peers = snapshot(idsIn(peerTasks), peerTasks);
       const prof = ls.map(l => {
         const p = peers.strands.get(l.strand.key);
-        const pm = p && p.ls.length ? mean(p.ls.map(on4)) : null;
+        const pm = p && p.ls.length ? mean(p.ls.map(on4).filter(v => v != null)) : null;
         const hist = history(s.id, l.strand.key, ts);
-        return {l, v: on4(l), pm, d: pm == null ? null : on4(l) - pm, first: hist.length > 1 ? on4(hist[0]) : null,
+        const v = on4(l);
+        return {l, v, pm, d: pm == null || v == null ? null : v - pm, first: hist.length > 1 ? on4(hist[0]) : null,
                 nextTxt: fillTheir(l.band === 0 ? l.strand.start : (l.strand.next[l.band - 1] || ""))};
       });
-      const dot = (v, cls) => '<span class="' + cls + '" style="left:' + (v / 4 * 100) + '%"></span>';
+      const [plo, phi] = levelDomain([].concat.apply([], prof.map(p => [p.v, p.pm])));
+      const pos = v => (v - plo) / (phi - plo) * 100;
+      const dot = (v, cls) => v == null ? '' : '<span class="' + cls + '" style="left:' + pos(v) + '%"></span>';
+      const ticks = []; for(let b = plo; b <= phi; b++) ticks.push(b);
       const profile = '<div class="tr-dots">' + prof.slice().sort((a, b) => (b.d || 0) - (a.d || 0)).map(p =>
           '<div class="tr-dot-row"><div class="lab">' + esc(p.l.strand.name) + (p.l.strand.code ? '<small>' + esc(p.l.strand.code) + '</small>' : '') + '</div>'
-          + '<div class="tr-track" title="' + esc(s.name + " " + f1(p.v) + (p.pm != null ? " · class average " + f1(p.pm) : "")) + '">' + [1, 2, 3].map(b => '<i style="left:' + b * 25 + '%"></i>').join("")
+          + '<div class="tr-track" title="' + esc(s.name + " Level " + fmtL(p.v) + (p.pm != null ? " · class average " + fmtL(p.pm) : "")) + '">' + ticks.slice(1, -1).map(b => '<i style="left:' + pos(b) + '%"></i>').join("")
           + (p.pm != null ? dot(p.pm, "cm") : "") + dot(p.v, "me") + '</div>'
-          + '<div class="tr-an-v">' + chip(p.l.band) + (p.d != null ? ' <span class="tr-delta' + dCls(p.d) + '">' + signed(p.d) + '</span>' : '') + '</div></div>').join("")
-        + '<div class="tr-dot-row axis"><div></div><div class="tr-track-ax">' + [0, 1, 2, 3, 4].map(b => '<span style="left:' + b * 25 + '%">' + b + '</span>').join("") + '</div><div></div></div></div>'
+          + '<div class="tr-an-v">' + chipOf(p.l) + (p.d != null ? ' <span class="tr-delta' + dCls(p.d) + '">' + signed(p.d) + '</span>' : '') + '</div></div>').join("")
+        + '<div class="tr-dot-row axis"><div></div><div class="tr-track-ax">' + ticks.map(b => '<span style="left:' + pos(b) + '%">' + b + '</span>').join("") + '</div><div></div></div></div>'
         + '<div class="tr-an-legend"><span><i class="me"></i>' + esc(s.name) + '</span>' + (lastCls ? '<span><i class="cm"></i>' + esc(lastCls.cls) + ' average</span>' : '') + '</div>';
       /* a strength is a strand at standard; a next step is one below the top band */
       const strongest = prof.filter(p => atStd(p.l)).sort((a, b) => b.v - a.v || (b.d || 0) - (a.d || 0)).slice(0, 3);
       const weakest = prof.filter(p => p.l.band < (p.l.strand.maxBand || 4)).sort((a, b) => a.v - b.v || (a.d || 0) - (b.d || 0)).slice(0, 3);
-      const li = (p, extra) => '<li>' + chip(p.l.band) + ' <strong>' + esc(p.l.strand.name) + '</strong>' + (extra ? '<br><small>' + esc(extra) + '</small>' : '') + '</li>';
+      const li = (p, extra) => '<li>' + chipOf(p.l) + ' <strong>' + esc(p.l.strand.name) + '</strong>' + (extra ? '<br><small>' + esc(extra) + '</small>' : '') + '</li>';
       const gain = ts.length > 1 && mine.avg != null && first.avg != null ? mine.avg - first.avg : null;
       body = tiles([
-          ["Average now", f1(mine.avg), "on a 0–4 scale"],
+          ["Level now", fmtL(mine.avg), "average across strands"],
           ["Since first task", gain != null ? '<span class="tr-delta' + dCls(gain) + '">' + signed(gain) + '</span>' : "–", ts.length > 1 ? esc(ts[0].title) : "one task so far"],
           ["At standard", ls.filter(atStd).length + " / " + ls.length, "strands"],
           ["Tasks", ts.length, esc(ts[0].date.slice(0, 4) + (ts.length > 1 && ts[ts.length - 1].date.slice(0, 4) !== ts[0].date.slice(0, 4) ? "–" + ts[ts.length - 1].date.slice(0, 4) : ""))],
           ["Notes", s.notes.length, esc(flagsOf(s).map(k => KINDS[k]).join(", "))]])
-        + '<div class="tr-an-sec"><h3>Over time</h3><p class="an-sub">Average band on each task, against the average of everyone who sat it.</p>'
+        + '<div class="tr-an-sec"><h3>Over time</h3><p class="an-sub">Average curriculum level on each task, against the average of everyone who sat it.</p>'
         + lineChart(ts.map(t => ({label: t.title, sub: (t.cls ? t.cls + " · " : "") + (t.date || "")})), [{name: s.name, vals: own}, {name: "Task average", dash: true, vals: avgs}], "Average band per task") + '</div>'
         + '<div class="tr-an-sec"><h3>Strand profile</h3><p class="an-sub">Latest band on each strand' + (lastCls ? ', against the ' + esc(lastCls.cls) + ' average' : '') + ', strongest relative to the class first.</p>' + profile + '</div>'
-        + '<div class="tr-an-sec"><div class="tr-an-cols two"><div class="tr-an-col"><h4>Strengths</h4>' + (strongest.length ? '<ul class="tr-an-list">' + strongest.map(p => li(p, p.first != null && p.v > p.first ? "Up from " + f1(p.first) + " on the 0–4 scale" : "")).join("") + '</ul>' : '<p class="hint">No strand at standard yet.</p>') + '</div>'
+        + '<div class="tr-an-sec"><div class="tr-an-cols two"><div class="tr-an-col"><h4>Strengths</h4>' + (strongest.length ? '<ul class="tr-an-list">' + strongest.map(p => li(p, p.first != null && p.v > p.first ? "Up from Level " + fmtL(p.first) : "")).join("") + '</ul>' : '<p class="hint">No strand at standard yet.</p>') + '</div>'
         + '<div class="tr-an-col"><h4>Next steps</h4>' + (weakest.length ? '<ul class="tr-an-list">' + weakest.map(p => li(p, p.nextTxt ? "Next: " + p.nextTxt : "")).join("") + '</ul>' : '<p class="hint">At the top band on every strand.</p>') + '</div></div></div>';
     }
   }
@@ -985,7 +1011,7 @@ function renderAnalytics(){
     const sup = studs.filter(s => flagsOf(s).includes("support")).length, ext = studs.filter(s => flagsOf(s).includes("extension")).length;
     const since = ts.length > 1 && now.avg != null && first.avg != null ? now.avg - first.avg : null;
     body = tiles([
-        ["Class average", f1(now.avg), "latest band, 0–4 scale"],
+        ["Class level", fmtL(now.avg), "average, latest band on each strand"],
         ["At standard", pct(now.std), "of student-strand results"],
         ["Since first task", since != null ? '<span class="tr-delta' + dCls(since) + '">' + signed(since) + '</span>' : "–", ts.length > 1 ? esc(ts[0].title) : "one task so far"],
         ["Students", studs.length, plural(ts.length, "task")],
@@ -1038,10 +1064,10 @@ function renderAnalytics(){
       const ch = prev && now.avg != null && prev.avg != null ? now.avg - prev.avg : null;
       body = tiles([
           ["Students", now.n, "in " + esc(steps[steps.length - 1].label)],
-          ["Average", f1(now.avg), "latest band, 0–4 scale"],
+          ["Level", fmtL(now.avg), "average, latest band on each strand"],
           ["At standard", pct(now.std), "of student-strand results"],
           ["Change", ch != null ? '<span class="tr-delta' + dCls(ch) + '">' + signed(ch) + '</span>' : "–", prev ? "since " + esc(steps[steps.length - 2].label) : "only one " + comp + " so far"]])
-        + '<div class="tr-an-sec"><h3>' + (ui.anMode === "intake" ? "As they move up" : "Year on year") + '</h3><p class="an-sub">Average band in each ' + comp + '; hover a point for the share at standard.</p>'
+        + '<div class="tr-an-sec"><h3>' + (ui.anMode === "intake" ? "As they move up" : "Year on year") + '</h3><p class="an-sub">Average curriculum level in each ' + comp + '; hover a point for the share at standard.</p>'
         + lineChart(steps, [{name: ui.anMode === "intake" ? ui.anIntake + " intake" : "Year " + ui.anLvl, vals: snaps.map(x => x.avg), tips: snaps.map(x => pct(x.std) + " at standard, " + plural(x.n, "student"))}], "Average band by " + comp) + '</div>'
         + '<div class="tr-an-sec"><h3>Strands in ' + esc(steps[steps.length - 1].label) + '</h3>' + strandTable(now, prev, prev ? steps[steps.length - 2].label : "") + '</div>'
         + (ui.anMode === "intake" ? '<div class="tr-an-sec"><h3>Students</h3>' + movers(snaps[0], now, steps[0].label) + '</div>'
@@ -1066,13 +1092,13 @@ function renderHandover(){
     const notes = ui.hoNotes ? s.notes.slice().sort((a, b) => (a.date || "").localeCompare(b.date || "")) : [];
     return '<article class="tr-sheet"><header class="tr-sheet-h"><div><div class="t-eyebrow">Handover · ' + esc(rec.title || "student record") + '</div><h2>' + esc(s.name) + '</h2></div>'
       + '<div class="who">' + (s.code ? esc(s.code) + '<br>' : '') + (entryOf(s) ? esc(entryText(s)) + '<br>' : '') + esc(stuClasses(s.id).join(" → ")) + '</div></header>'
-      + (rows.length ? '<table class="tr-ho"><thead><tr><th>Strand</th><th>Latest band</th><th>What that band shows</th><th>Next step</th><th>From</th></tr></thead><tbody>'
+      + (rows.length ? '<table class="tr-ho"><thead><tr><th>Strand</th><th>Latest level</th><th>What that band shows</th><th>Next step</th><th>From</th></tr></thead><tbody>'
         + rows.map(({r, l}) => {
             const sd = l.strand;
             const d = l.band > 0 ? sd.bands[l.band - 1] : "";
             const nx = l.band === 0 ? sd.start : (l.band <= sd.next.length ? sd.next[l.band - 1] : "");
             return '<tr><td class="lab">' + esc(r.name) + (r.code ? '<small>' + esc(r.code) + '</small>' : '') + '</td>'
-              + '<td class="tr-b">' + chip(l.band) + ' <span>' + esc(bandLabel(l.task, l.band)) + '</span>' + trend(l) + '</td>'
+              + '<td class="tr-b">' + chipOf(l) + ' <span>' + esc(bandLabel(l.task, l.band)) + '</span>' + trend(l) + '</td>'
               + '<td>' + (d ? esc(d) : '<span class="hint">—</span>') + '</td><td>' + esc(fillTheir(nx)) + '</td>'
               + '<td class="tr-from">' + esc(l.task.title) + '<small>' + esc((l.task.cls ? l.task.cls + " · " : "") + (l.task.date || "")) + '</small></td></tr>';
           }).join("") + '</tbody></table>' : '<p class="hint">No results recorded.</p>')
@@ -1106,7 +1132,7 @@ function handoverCSV(key){
   const rows = strandRows(rec.tasks.filter(t => studs.some(s => (rec.results[t.id] || {})[s.id])));
   const cell = v => { const s = str(v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
   const lines = [["Student", "Code", "Started Year 7"].concat(rows.map(r => (r.code ? r.code + " " : "") + r.name)).concat(["Notes"]).map(cell).join(",")];
-  studs.forEach(s => lines.push([s.name, s.code, entryOf(s) || ""].concat(rows.map(r => { const l = latest(s.id, r.key); return l ? l.band : ""; }))
+  studs.forEach(s => lines.push([s.name, s.code, entryOf(s) || ""].concat(rows.map(r => { const l = latest(s.id, r.key); return l ? (valOf(l) != null ? fmtL(valOf(l)) : l.band) : ""; }))
     .concat([s.notes.map(n => KINDS[n.kind] + (n.text ? ": " + n.text : "")).join("; ")]).map(cell).join(",")));
   return lines.join("\n");
 }

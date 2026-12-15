@@ -127,6 +127,32 @@ function saveOf(rubric, meta, people) {
     ok(differs, 'the comparison notices a band rule that differs (pass mark 0.9 against 0.5)');
   }
 
+  console.log('\n=== bands read as curriculum levels ===');
+  {
+    const w = await marker(SPACE);
+    const cl = w.curriculumLevel;
+    ok(w.eval('CUR') === 7, 'Space is pitched at Level 7 (from "Year 7" in its context)');
+    ok([0, 1, 2, 3, 4].map(b => w.curValue(b, 8)).join() === '6.5,7,8,8.5,9', 'a Level 8 task: bands 0–4 read 6.5, 7, 8, 8.5, 9');
+    ok(w.curValue(null, 8) === null && w.curValue(2, null) === null, 'no band or no level: no value');
+    ok(cl({ level: 9, bands: ['', 'At the level (Level 7)'], title: 'Year 7' }) === 9, 'a rubric\'s own level wins');
+    ok(cl({ level: '10A' }) === 10, '"10A" reads as Level 10');
+    ok(cl({ strands: [{ library: { set: 'vc2-maths-8' } }], title: 'Year 7' }) === 8, 'then a strand library\'s level');
+    ok(cl({ bands: ['Towards (Levels 5–6)', 'At the level (Level 7)'] }) === 7, 'then the "At" band label');
+    ok(cl({ title: 'Investigation', context: 'Science' }) === null, 'no clue: no level');
+    ok(w.validateRubric(Object.assign(clone(SPACE), { level: 'eight' })).errors.some(e => /level must be/.test(e)), 'a level that is not a level is refused');
+    ok(w.validateRubric(Object.assign(clone(SPACE), { level: 8 })).errors.length === 0, 'level: 8 is accepted');
+    w.eval('state.students.forEach(st => { st.q = {}; CRITERIA.forEach(c => st.q[c.id] = c.max); }); refreshClass(); renderAll()');
+    const bn = w.document.querySelector('#markTable .bnum');
+    ok(bn && bn.classList.contains('cur') && /^\d+\.\d$/.test(bn.textContent), 'the marking grid shows strand levels (' + (bn && bn.textContent) + ')');
+    const lv = w.document.querySelector('#markTable td.lvlcol .chip').textContent;
+    const ss = w.eval('STRANDS'), want = ss.reduce((a, s) => a + w.curValue(s.maxBand || 4, 7) * s.weight, 0) / ss.reduce((a, s) => a + s.weight, 0);
+    ok(lv === w.fmtLevel(want) && want > 7.5 && want <= 8, 'full marks on a Level 7 task: each strand at its top band (Level 8, or 7.5 where the top band is 3), weighted by marks = ' + lv);
+    ok(/Curriculum level/.test(w.document.querySelector('#markTable').textContent), 'the column is headed Curriculum level');
+    const st = clone(STARTER);
+    const w2 = await marker(st);
+    ok(w2.eval('CUR') === null && !w2.document.querySelector('#markTable .bnum.cur'), 'a rubric with no level keeps plain bands');
+  }
+
   console.log('\n=== the class roll takes a school code ===');
   {
     const w = await marker(STARTER);
@@ -177,6 +203,7 @@ function saveOf(rubric, meta, people) {
   let rec = T.record;
   ok(rec.students.length === 3 && rec.tasks.length === 1 && r.added === 3, 'adds three students and one task; the unmarked student is not recorded');
   ok(rec.tasks[0].strands.every(s => s.key.startsWith('lib:vc2-maths-8:')), 'library strands are keyed on the library, not the rubric');
+  ok(rec.tasks[0].curLevel === 8, 'the task keeps the level its rubric is pitched at (8)');
   const ava = rec.students.find(s => s.name === 'Ava Chen');
   ok(ava.code === 'ABC0001', 'the code is kept');
   ok(rec.results[rec.tasks[0].id][ava.id].plan === 1, 'band read through classBands (Ava band 1 on the first strand)');
@@ -275,11 +302,13 @@ function saveOf(rubric, meta, people) {
   T.ui.cls = '8B|2026'; T.showTab('class');
   const heat = w.document.querySelector('.tr-heat');
   ok(heat && heat.querySelectorAll('tbody tr').length === 5 && heat.querySelectorAll('thead th').length === 4, 'class view: 5 students × 3 strands');
-  ok(heat.querySelector('.tr-trend.up'), 'class view shows a rise since the band before');
+  ok(heat.querySelector('.tr-trend.up'), 'class view shows a rise since the level before');
+  ok([...heat.querySelectorAll('tbody .chip.lvl')].every(c => /^\d+\.\d$/.test(c.textContent)) && heat.querySelector('tbody .chip.lvl'), 'class view cells are curriculum levels');
+  ok(/▲1\.5/.test(heat.textContent) || /▲2/.test(heat.textContent), 'Ava band 1 → 4 on a Level 8 strand reads as a rise of 2 levels');
   T.ui.lvl = '8'; T.showTab('cohort');
   const coh = w.document.querySelector('.tr-cohort');
   ok(coh && [...coh.querySelectorAll('thead th')].map(t => t.firstChild.textContent).join(',') === 'Strand,2026,2027', 'cohort view: Year 8 in 2026 against 2027');
-  ok(/5 students · mean/.test(coh.textContent) && /3 students · mean/.test(coh.textContent) && !/[6-9] students · mean/.test(coh.textContent),
+  ok(/5 students · average level/.test(coh.textContent) && /3 students · average level/.test(coh.textContent) && !/[6-9] students · average/.test(coh.textContent),
      'each student counted once a year, though 8B sat two tasks (2026: 5, 2027: 3)');
   T.ui.ho = '8B|2026'; T.showTab('handover');
   ok(w.document.querySelectorAll('.tr-sheet').length === 5, 'handover: one sheet per student in 8B');
@@ -289,7 +318,7 @@ function saveOf(rubric, meta, people) {
   const an = () => w.document.querySelector('#p-analytics');
   T.ui.anScope = 'student'; T.ui.anStu = ava.id; T.showTab('analytics');
   ok(w.document.querySelectorAll('.tab').length === 7 && an().classList.contains('on'), 'the Analytics tab opens');
-  ok(/Average now/.test(an().textContent) && an().querySelector('svg.tr-an-line') && an().querySelectorAll('.tr-dot-row:not(.axis)').length === 3, 'student: tiles, a line chart and a 3-strand profile');
+  ok(/Level now/.test(an().textContent) && an().querySelector('svg.tr-an-line') && an().querySelectorAll('.tr-dot-row:not(.axis)').length === 3, 'student: tiles, a line chart and a 3-strand profile');
   ok(an().querySelectorAll('svg.tr-an-line polyline').length === 2 && /Task average/.test(an().textContent), 'student: their line against the task average');
   const ap = T.snapshot([ava.id], T.record.tasks.filter(t => (T.record.results[t.id] || {})[ava.id]).sort((a, b) => a.date.localeCompare(b.date)));
   ok(Math.abs(ap.avg - 4) < 1e-9 || ap.avg > 0, 'snapshot averages on the 0–4 scale (Ava ' + ap.avg.toFixed(2) + ')');
@@ -301,7 +330,7 @@ function saveOf(rubric, meta, people) {
   ok(pcts.every((v, i) => i === 0 || v >= pcts[i - 1]), 'class: strands sorted with the fewest at standard first (' + pcts.join(', ') + ')');
   ok(/Most improved/.test(an().textContent) && an().querySelector('.tr-an-cols .tr-delta.up'), 'class: who improved since the first task');
   an().querySelector('.tr-an-cols [data-act="an-stu"]').click();
-  ok(T.ui.anScope === 'student' && /Average now/.test(an().textContent), 'clicking a student opens their analytics');
+  ok(T.ui.anScope === 'student' && /Level now/.test(an().textContent), 'clicking a student opens their analytics');
   T.ui.anScope = 'cohort'; T.ui.anMode = 'intake'; T.ui.anIntake = 2025; T.showTab('analytics');
   ok(/The 2025 intake/.test(an().textContent) && [...an().querySelectorAll('svg.tr-an-line text.ax')].some(x => x.firstChild && x.firstChild.textContent === 'Year 7'), 'cohort: the 2025 intake by year level');
   T.ui.anMode = 'level'; T.ui.anLvl = '8'; T.showTab('analytics');
