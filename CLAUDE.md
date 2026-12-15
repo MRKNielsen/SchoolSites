@@ -1112,8 +1112,9 @@ Three components exist for index pages specifically:
   `index.html`, reads whatever tabs are present, and mirrors the
   selection into a `#year-N` hash.
   **Subjects with nothing published are commented out, not deleted** —
-  nine of them as of Aug 2026, which also empties the Year 8 and Year 9
-  tabs, so those tab buttons and panels are commented out too. Uncomment
+  nine of them as of Aug 2026, which also emptied the Year 8 and Year 9
+  tabs, so those tab buttons and panels were commented out too (Year 9
+  came back in Dec 2026 with `year9-mathematics/linear-equations`). Uncomment
   a card (and its tab/panel if the whole year is hidden) when the
   subject gets content. A header comment at the top of the tab strip
   lists what's currently hidden; keep it in step. The folders and their

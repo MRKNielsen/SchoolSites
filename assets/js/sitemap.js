@@ -2342,7 +2342,92 @@ window.SITEMAP = {
    "c": [
     {
      "t": "Mathematics",
-     "c": [],
+     "c": [
+      {
+       "t": "Linear Equations",
+       "h": "year9-mathematics/linear-equations/index.html",
+       "u": 1,
+       "c": [
+        {
+         "t": "Lessons",
+         "g": 1,
+         "c": [
+          {
+           "t": "Lesson 1 · Introduction to the Unit",
+           "h": "year9-mathematics/linear-equations/L01_Introduction_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "Lesson 2 · 2A Algebraic Expressions",
+           "h": "year9-mathematics/linear-equations/L02_2A_Algebraic_Expressions_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "Lesson 3 · 2B Simplifying Algebraic Expressions",
+           "h": "year9-mathematics/linear-equations/L03_2B_Simplifying_Expressions_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "Lesson 4 · 2B Simplifying: Continued Practice",
+           "h": "year9-mathematics/linear-equations/L04_2B_Simplifying_Practice_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "Lesson 5 · 2C Expanding Algebraic Expressions",
+           "h": "year9-mathematics/linear-equations/L05_2C_Expanding_Expressions_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "Lesson 6 · Solving Linear Equations",
+           "h": "year9-mathematics/linear-equations/L06_Solving_Linear_Equations_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "Lesson 7 · Solving Linear Equations: Recap",
+           "h": "year9-mathematics/linear-equations/L07_Solving_Equations_Recap_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "Lesson 8 · 2E Brackets and Pronumerals on Both Sides",
+           "h": "year9-mathematics/linear-equations/L08_2E_Brackets_and_Both_Sides_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "Lesson 9 · 2F Solving Word Problems",
+           "h": "year9-mathematics/linear-equations/L09_2F_Word_Problems_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "Lesson 10 · Practice, then Quiz",
+           "h": "year9-mathematics/linear-equations/L10_Practice_then_Quiz_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "Lesson 11 · More Practice with Harder Equations",
+           "h": "year9-mathematics/linear-equations/L11_Harder_Equations_Practice_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "Lesson 12 · 2G Solving Inequalities",
+           "h": "year9-mathematics/linear-equations/L12_2G_Inequalities_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "Lesson 13 · 2H Using Formulas",
+           "h": "year9-mathematics/linear-equations/L13_2H_Using_Formulas_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "Lesson 14 · Revision",
+           "h": "year9-mathematics/linear-equations/L14_Revision_Slides.html",
+           "k": "maths"
+          }
+         ]
+        }
+       ],
+       "k": "maths"
+      }
+     ],
      "h": "year9-mathematics/index.html",
      "k": "maths"
     }

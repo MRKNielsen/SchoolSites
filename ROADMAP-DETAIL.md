@@ -31,7 +31,7 @@ Fourteen subject folders exist. Five carry content; nine are identical
 | year11-applied-computing | **In build** | Subject landing, Unit 1 + Unit 2 hubs, Unit 1 + Unit 2 outlines, PSM reference, the Unit 1 AOS 1 dataset, and **all 16 AOS 1 decks** (154 slides), **8 marimo workbooks** + check banks, **8 revision worksheets**, and the Unit 1 lesson booklet (topics 1–4 of 16). No assessments yet |
 | year7-mathematics | **In build** | `whole-numbers` (9 decks: 1C–1I + 2 above-level; 1A and 1B taken down 8 Dec 2026 at George’s request) · `number-patterns` (12 decks: 2A–2J + 2 above-level; 2K left out) |
 | year8-mathematics | Stub | — |
-| year9-mathematics | Stub | — |
+| year9-mathematics | **In build** | `linear-equations` (Chapter 2, 14 decks) |
 | year10-algorithmics | **In build** — 6 unit plans, all 6 A5 lesson booklets, Units 1–6 complete (64 decks) | Intro to Algorithms & CS (2027), Kodie |
 | year11-algorithmics | Stub | — |
 | year11-specialist | Stub | — |
@@ -100,6 +100,40 @@ with the unit's 2027 decks where those decks are still to be written.
       In Forces decks 12 and 14 and `forces/projectile-lab.html`.
 - [ ] A Year 7 page listing every interactive once there are three or
       more (not before — no placeholder pages).
+
+### Landed — Year 9 Linear Equations (15 Dec 2026)
+
+First Year 9 unit: `year9-mathematics/linear-equations/`, 14 decks (94
+slides) ported from Mr Macindoe's 97-page Beamer deck, one deck per lesson
+(`\subsection`) in his order. Files are `L01_…` to `L14_…` so the nav keeps
+teaching order, because Lessons 4, 7, 10, 11 and 14 have no exercise of
+their own. Theme `theme-maths workbook wb-maths`; MathJax throughout;
+`answers-blind`, as in Year 7 Maths. Question and answer pages became one
+slide with reveals. Year 9 is switched on in the root year picker.
+
+Fixed in the port (**his `.tex` still has these**):
+- Lesson 2: smallest coefficient is −2/3 (said −23); the fourth term is
+  −x/4 (gave only its coefficient); `2(1)2` is 2(1)²; the sample trinomial
+  2x² + 3x − 4 has one variable, now 2x² + 3y − 4.
+- Lesson 5: the first line of 4(x + 2y) − (x + 3y) had lost its 4.
+- Lesson 11: 7x − 5 = 3(x + 3) gives 7/2 (said 7); the simultaneous pair
+  needs 2x + 5y = 19 (said 15) for its answer x = 2, y = 3.
+
+Left out, under the copyright guardrail: the dragon cartoon, the Google
+logo picture, and two extension puzzles that look like published
+worksheets. The puzzles are replaced with original ones (Lesson 4's
+expression web, checked to have exactly one solution; Lesson 6's triangle
+challenge). The al-Jabr title page is public domain (Wikimedia Commons).
+
+Answers written for questions his slides leave blank: Lesson 2's
+fill-the-gaps and matching, Lesson 3's warm-up, Lesson 12's three
+inequalities and the savings problem, Lesson 13's match-up, substitution
+and transposing examples.
+
+- [ ] Textbook start pages for Exercises 2A–2H on the practice slides, as
+      Year 7 Maths has (needs the Year 9 textbook). **S**
+- [ ] Simultaneous equations: his plan teaches them live in Lessons 7 and
+      11 and a catch-up lesson after Lesson 12, with no slides. **S**
 
 ### Landed — student tracker across tasks and years (14 Dec 2026)
 
@@ -2046,6 +2080,27 @@ label on its own.
 
 ### Tier 1 — Small fixes (under a session each)
 
+- [x] **Typeset answers printed blank on `answers-blind` decks.** The
+      print rule in deck.css was out-specified by the rules that hide an
+      unrevealed answer's SVG, so MathJax and diagram answers stayed hidden
+      on about 170 decks (Years 7 and 9 Maths, Year 11 Methods). The print
+      rule now repeats those same selectors: **add a selector to one, add it
+      to the other**. Checked on 7 decks across the three years: every
+      answer prints, and nothing changes on screen. *(found and done 2026-12-15)*
+
+- [ ] **Year 11 Methods 6F, slides 6 and 7: graphs fill the whole slide.**
+      The rows of graphs sit in a plain `<div>`, so they stack full width
+      (slide 6 is 4261px tall at 1366 wide; the deck prints on 37 pages for
+      21 slides). Give the wrappers a grid class, e.g. `.two` or `.three`.
+      No other Methods deck has this markup. **S** *(found 2026-12-15)*
+
+- [ ] **`.box.key` text is 14px and the box shrinks to fit.** deck.css's
+      keycap rules (`.key`, `.slide .key`) also match `.box.key`, so on
+      every deck its text is smaller than in other boxes (16.5px) and,
+      outside a flex slide, the box is only as wide as its words. Scope the
+      keycap rules to `.key:not(.box)`, then re-check slide heights: about
+      500 pages use it. Year 9 uses `.box.defn` instead. **S** *(found 2026-12-15)*
+
 - [ ] **Per-lesson booklet solutions as a button under every lesson. M**
       Each lesson card on a unit landing page should carry a button that
       opens the booklet answers for *that lesson*, beside the existing
@@ -2422,6 +2477,9 @@ re-earn it.
       junior maths programs is the largest single commitment in this
       file — treat each as its own project, and probably don't start one
       until Tiers 0–3 are clear.
+  - [x] **Year 9 Mathematics: Linear Equations** (Chapter 2) →
+        `year9-mathematics/linear-equations/`, from Mr Macindoe's Beamer
+        slides. *(done 2026-12-15 — see "Landed — Year 9 Linear Equations")*
 - [ ] **year12-methods, year11-specialist, year11-foundation,
       year12-foundation. L each** Nothing exists.
 - [ ] **year10-algorithmics: Intro to Algorithms & Computer Science
