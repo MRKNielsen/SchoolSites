@@ -600,6 +600,16 @@ window.SITEMAP = {
            "t": "AL2 — Surds and Factorials",
            "h": "year7-mathematics/directed-numbers/AL2_Surds_and_Factorials_Slides.html",
            "k": "maths"
+          },
+          {
+           "t": "AL3 — Negative Fractions and Decimals",
+           "h": "year7-mathematics/directed-numbers/AL3_Negative_Fractions_and_Decimals_Slides.html",
+           "k": "maths"
+          },
+          {
+           "t": "AL4 — Powers, Roots and Substitution with Negatives",
+           "h": "year7-mathematics/directed-numbers/AL4_Powers_Roots_and_Substitution_with_Negatives_Slides.html",
+           "k": "maths"
           }
          ]
         },
@@ -607,6 +617,16 @@ window.SITEMAP = {
          "t": "Resources",
          "g": 1,
          "c": [
+          {
+           "t": "Unit Plan · Directed Numbers — ACE (above level)",
+           "h": "year7-mathematics/directed-numbers/planner-ace.html",
+           "k": "maths"
+          },
+          {
+           "t": "Unit Plan",
+           "h": "year7-mathematics/directed-numbers/planner.html",
+           "k": "maths"
+          },
           {
            "t": "Directed Numbers workbook",
            "h": "year7-mathematics/directed-numbers/workbook.html",

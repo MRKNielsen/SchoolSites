@@ -361,5 +361,6 @@ d_ace = dict(DCOMMON, slug='decimals-ace', unit='Decimals and Percentages — AC
   print=DCOMMON['print'] + [dict(text='Above-level workbook — Decimals and Percentages (A4, 42 pp.)', href=D_AB)],
   lessons=D_ACE)
 
-write('fractions', f_std, f_ace)
-write('decimals', d_std, d_ace)
+if __name__ == '__main__':
+    write('fractions', f_std, f_ace)
+    write('decimals', d_std, d_ace)

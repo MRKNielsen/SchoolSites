@@ -261,6 +261,9 @@ def patch_existing(mod):
         f = glob.glob(os.path.join(ROOT, 'year7-mathematics', mod.UNIT['slug'], code + '_*_Slides.html'))[0]
         s = open(f, encoding='utf-8').read()
         s2 = re.sub(r'<section data-menu="Required textbook questions".*?</section>', lambda m: booklet_slide(code, P['label'], P), s, count=1, flags=re.S)
+        if s2 == s and 'Booklet practice' not in s and '<section data-menu="The whole idea on one page"' in s:
+            # older decks with no textbook slide (Directed Numbers AL1-AL2): add the booklet slide before the summary
+            s2 = s.replace('<section data-menu="The whole idea on one page"', booklet_slide(code, P['label'], P) + '\n\n<section data-menu="The whole idea on one page"', 1)
         if s2 != s:
             open(f, 'w', encoding='utf-8', newline='\n').write(s2); print('patched', f)
 

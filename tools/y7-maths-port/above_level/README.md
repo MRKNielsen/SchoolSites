@@ -63,3 +63,11 @@ after Directed Numbers (Term 3).
 `unit_page.py SITE_ROOT unit …` puts the above-level workbook card in the unit page's **Workbooks** section,
 above the lesson slides (the old "Above-level workbook" section at the bottom is removed); its helpers build
 the Unit plans and Above level sections for new units.
+
+## Directed Numbers (Dec 2026)
+
+`al_directed.py`: AL3 Negative fractions and decimals (VC2M8N04), AL4 Powers, roots and substitution with
+negatives (VC2M8N02, VC2M8A01), plus `EXTRA_PRACTICE` for the older AL1 (rational and irrational numbers)
+and AL2 (surds and factorials). Those decks had no textbook slide, so `patch_existing` now adds the Booklet
+practice slide before their summary slide. Book: `Directed_Numbers_Above_Level_Yr7` (33 pp.), built with
+`--practice al_directed`.
