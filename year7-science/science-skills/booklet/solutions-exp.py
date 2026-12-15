@@ -44,7 +44,6 @@ ROWS = [
     # ── Experiment 1 · Results Part 2: safety equipment hunt ─────────────────
     (r'& Fire extinguisher &', [r'e.g.\ beside the exit door', r'Fire: puts out a fire too big for the fire blanket']),
     (r'& Eyewash station &', [r'e.g.\ at the sink', r'Chemicals or dust in the eye: rinses them out for at least 10 minutes']),
-    (r'& Safety shower &', [r'e.g.\ near the exit door', r'Chemicals on the body or clothing: washes them off']),
     (r'& First-aid kit &', [r"e.g.\ on the teacher's bench", r'Small cuts and burns: dressings and cold packs']),
     (r'& Emergency gas shut-off &', [r'e.g.\ red button by the door', r'Gas leaks and fires: turns off the gas to every bench at once']),
     (r'& Safety glasses &', [r'e.g.\ cabinet by the door', r'Splashes and flying glass: protect the eyes']),
@@ -74,7 +73,7 @@ ROWS = [
     (r'& Gas escapes from the tap &',
      [r'Check the tube for cracks and push it on firmly; turn the tap off when finished', r'Turn the gas off, no flames, tell the teacher']),
     (r'& The glass thermometer breaks &',
-     [r"Don't stir with it; lay it where it can't roll off", r"Don't touch the glass; tell the teacher; broken-glass bin"]),
+     [r"Keep it held in the clamp; don't stir with it", r"Don't touch the glass; tell the teacher; broken-glass bin"]),
 
     # ── Experiment 3 · Results (the deck's example results) ───────────────────
     (r'  & 0 & & \\', [r'e.g.\ 17', r'Water still and clear']),
@@ -259,11 +258,11 @@ DRAWS = [
   \node[text=AnsRed, font=\scriptsize] at (4.8,1.5) {bench};
   \draw[AnsRed, line width=0.6pt] (8.2,0.6) rectangle (9.3,1.6);
   \node[text=AnsRed, font=\scriptsize, align=center] at (8.75,1.1) {sink};
-  \foreach \x/\y/\t in {2.6/0.3/FB, 4.9/0.3/FE, 1.0/0.5/SS, 8.75/2.0/EW, 9.1/4.9/K, 0.5/4.8/G, 1.2/2.6/SG, 7.9/0.35/BG, 8.6/0.25/SP}
+  \foreach \x/\y/\t in {2.6/0.3/FB, 4.9/0.3/FE, 8.75/2.0/EW, 9.1/4.9/K, 0.5/4.8/G, 1.2/2.6/SG, 7.9/0.35/BG, 8.6/0.25/SP}
     {\node[text=AnsRed, font=\scriptsize\bfseries, draw=AnsRed, circle, inner sep=0.8pt] at (\x,\y) {\t};}
 \end{scope}
 \node[anchor=north west, text=AnsRed, font=\scriptsize, align=left] at (10.9,{\AH-1.4}) {%
-  \textbf{Key}\\ FB\ \ fire blanket\\ FE\ \ fire extinguisher\\ EW\ \ eyewash station\\ SS\ \ safety shower\\ K\ \ \ first-aid kit\\
+  \textbf{Key}\\ FB\ \ fire blanket\\ FE\ \ fire extinguisher\\ EW\ \ eyewash station\\ K\ \ \ first-aid kit\\
   G\ \ \ gas shut-off\\ SG\ \ safety glasses\\ BG\ \ broken-glass bin\\ SP\ \ spill kit};'''),
 ]
 DRAWS = [d for d in DRAWS if d[1] is not None]

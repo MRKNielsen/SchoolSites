@@ -5,8 +5,8 @@
      <div class="particlesim"></div>
 
    Optional attributes:
-     data-substance="water"        water | lauric | wax (first one shown)
-     data-substances="water,lauric,wax"   the substance buttons offered
+     data-substance="water"        water | lauric | coconut | wax (first one shown)
+     data-substances="water,lauric,coconut,wax"   the substance buttons offered
      data-start="-20"              starting temperature in °C
      data-mode="heat"              heat | cool (which button starts lit)
      data-layout="lab"             lab (box, thermometer, graph, readings)
@@ -45,9 +45,13 @@
      dH/dt = (P·[heating] − k·m^(2/3)·(T − T_surroundings)) / m
    Water uses real ratios (ice 0.5, steam 0.5, Lf 80, Lv 540) and the
    heating rate of Experiment 2's Task 2.1 data (18 → 97 °C in 10 min).
-   Lauric acid's cooling matches the booklet's example class data
-   (≈ 65 °C, a plateau at 44 °C of about 5 minutes, then ≈ 37 °C at
-   12 minutes); its latent heat is set for that classroom timescale.
+   Lauric acid cools on the bench (≈ 65 °C, a plateau at 44 °C of about
+   5 minutes, then ≈ 37 °C at 12 minutes); its latent heat is set for that
+   classroom timescale. Coconut oil (Experiment 2) is a mixture of fats:
+   it cools in an ice-water bath at 0 °C (S.bath) and freezes over a range
+   from 25 °C (solid below about 25 °C) to 20 °C, so its plateau slopes
+   gently: ≈ 40 °C, flattening at about 24–20 °C from 3 to 8 minutes, then
+   ≈ 7 °C at 12 minutes. Its latent heat is set for that timescale.
    Doubling the amount doubles m and multiplies the surface by 2^(2/3):
    the same freezing point, a longer plateau, slower cooling.
    ============================================================ */
@@ -68,6 +72,12 @@
       mp: 44, bp: null, lo: 20, hi: 80, major: 10, minor: 2,
       cs: 0.78, cl: 1, Lf: 22, P: 9.4, k: 0.17,
       start: 65, mode: 'cool'
+    },
+    coconut: {
+      name: 'Coconut oil', states: ['solid', 'liquid', 'gas'],
+      mixture: true, ts: 20, tl: 25, lo: 0, hi: 50, major: 10, minor: 2,
+      cs: 0.78, cl: 1, Lf: 25, P: 9.4, k: 0.22,
+      start: 40, mode: 'cool', bath: 0
     },
     wax: {
       name: 'Candle wax', states: ['solid', 'liquid', 'gas'],
@@ -167,7 +177,7 @@
 
   function build(host) {
     var d = host.dataset;
-    var offered = (d.substances || 'water,lauric,wax').split(',').map(function (x) { return x.trim(); })
+    var offered = (d.substances || 'water,lauric,coconut,wax').split(',').map(function (x) { return x.trim(); })
       .filter(function (x) { return SUBST[x]; });
     if (!offered.length) offered = ['water'];
     var layout = d.layout === 'scene' ? 'scene' : 'lab';
@@ -473,7 +483,7 @@
     }
 
     /* ---------- simulation ---------- */
-    function surroundings() { return freezer && S.freezer ? FREEZER : ROOM; }
+    function surroundings() { return S.bath != null ? S.bath : freezer && S.freezer ? FREEZER : ROOM; }
     function rate(T) {
       var m = amount;
       return ((mode === 'heat' ? S.P : 0) - S.k * Math.pow(m, 2 / 3) * (T - surroundings())) / m;
@@ -572,7 +582,8 @@
       return btn(m === 1 ? '×1' : '×2', '', function () { amount = m; });
     });
     var placeBtns = [btn('Room 20 °C', '', function () { freezer = false; }),
-                     btn('Freezer −20 °C', '', function () { freezer = true; })];
+                     btn('Freezer −20 °C', '', function () { freezer = true; }),
+                     btn('Ice water 0 °C', '', function () {})];
 
     var row1 = h('div', 'ps-row');
     row1.append(group('', [heatBtn, coolBtn, runBtn, resetBtn]), group('Speed', speedBtns));
@@ -596,8 +607,10 @@
       press(stopBtn, stopEach); press(numBtn, showNumbers); press(graphBtn, showGraph); press(markBtn, showMarks);
       markBtn.textContent = S.mixture ? 'Mark the melting range' : S.bp != null ? 'Mark melting & boiling points' : 'Mark the melting point';
       amtBtns.forEach(function (b, i) { press(b, amount === i + 1); });
-      placeGroup.hidden = !S.freezer;
-      press(placeBtns[0], !freezer); press(placeBtns[1], freezer);
+      var bath = S.bath != null;
+      placeGroup.hidden = !S.freezer && !bath;
+      placeBtns[0].hidden = placeBtns[1].hidden = bath; placeBtns[2].hidden = !bath;
+      press(placeBtns[0], !freezer); press(placeBtns[1], freezer); press(placeBtns[2], bath);
       graphWrap.hidden = !showGraph;
       host.classList.toggle('ps-nograph', !showGraph);
       TRead.hidden = !showNumbers;

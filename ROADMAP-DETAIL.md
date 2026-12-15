@@ -290,6 +290,18 @@ booklet's lesson set matches the plan's theory lessons one for one.
   new slots (`N.concl`, `N.sc`, `N.t1-rK`, `3.wd1`, `8.v6`, `13.v6`) need
   answers added. The A4 lesson booklet still carries the experiments too.
   The unit plan's five practicals now link to the new pages.
+- **Lab sheets (15 Dec 2026, Kodie).** One A4 page per experiment (all 30,
+  non-bench activities included) for lab write-ups: title, apparatus, safety
+  notes, set-up diagram, method. Generated from each unit's `exp*.tex` by
+  `python3 tools/lab-sheets/build.py` (per-lab choices in `config.py`, new
+  drawings in `diagrams.tex`) into `<unit>/booklet/<Stem>_Lab_Sheets_Yr7.tex`;
+  the PDFs are in `year7-science/lab-sheets/`, one per unit
+  (`N_<Stem>_Lab_Sheets_Yr7.pdf`, N = teaching order) plus all 30 in
+  `Year7_Science_Lab_Sheets.pdf`.
+  Rebuild after editing an experiment booklet. Safety notes come from the
+  booklet's Safety box, else its risk table with prevention from
+  `solutions-exp.py`. Separation Exp 4 shows the factor choices and the
+  method checklist, not steps. Not linked from the site yet.
 - Builds: experiment booklet `python3 assemble.py`, xelatex ×3, then
   `python3 fill.py <job>`; A5 `python3 make_a5.py`, then
   `python3 fill_a5.py <job>` per book. The committed `.abx` files came from

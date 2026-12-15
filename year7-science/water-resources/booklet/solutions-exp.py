@@ -45,7 +45,7 @@ ROWS += [
     (r'& LED light globe & 10 & 5 & & \\', [r'$0.01 \times 5 = 0.05$', r'$0.05 \times 30 = 1.5$']),
     (r'& Electric heater & 2000 & 3 & & \\', [r'$2 \times 3 = 6$', r'$6 \times 30 = 180$']),
     (r'& Phone charger & 5 & 3 & & \\', [r'$0.005 \times 3 = 0.015$', r'$0.015 \times 30 = 0.45$']),
-    # Table 2.3: building design checklist (the answer to the yes / no column is the household's own)
+    # Table 2.2: building design checklist (the answer to the yes / no column is the household's own)
     (r'& Ceiling insulation & & \\', [r'own', r'Keeps heat in during winter and out in summer, so less heating and cooling.']),
     (r'& Draught seals on doors & & \\', [r'own', r'Stop warm air leaking out in winter, so less heating is needed.']),
     (r'& Double-glazed windows & & \\', [r'own', r'Two layers of glass slow heat loss, so less heating and cooling.']),
@@ -54,23 +54,15 @@ ROWS += [
     (r'& Solar panels on the roof & & \\', [r'own', r'Make electricity from sunlight, so less is bought from the grid.']),
 ]
 
-BLANK_ROWS = [
-    # Table 2.1: the classroom (typical ratings from the booklet's own table; counts and hours are the class's)
-    (r'\thead{Appliance} & \thead{Number} & \thead{Power of each (W)}', 1, None, [
-        [r'e.g.\ air conditioner', r'own', r'2500', r'own', r'$n \times 2.5 \times h$'],
-        [r'e.g.\ desktop computer', r'own', r'100', r'own', r'$n \times 0.1 \times h$'],
-        [r'e.g.\ laptop', r'own', r'40', r'own', r'$n \times 0.04 \times h$'],
-        [r'e.g.\ fridge', r'own', r'150', r'24', r'$n \times 0.15 \times 24$'],
-    ]),
-]
+BLANK_ROWS = []
 
 SUBS = [
-    # Table 2.2 is each student's own home: a note on the heading, adding no height
-    (r'\subsubsection*{Table 2.2 --- My home}',
-     r'\subsubsection*{Table 2.2 --- My home \hfill\raisebox{0pt}[0pt][0pt]{\textcolor{AnsRed}{\normalfont\small own home: ten appliances; kWh per day $=$ W $\div$ 1000 $\times$ hours}}}'),
+    # Table 2.1 is each student's own home: a note on the heading, adding no height
+    (r'\subsubsection*{Table 2.1 --- Devices I use at home \skr{PA1}}',
+     r'\subsubsection*{Table 2.1 --- Devices I use at home \hfill\raisebox{0pt}[0pt][0pt]{\textcolor{AnsRed}{\normalfont\small own devices, ratings from the web; kWh per day $=$ W $\div$ 1000 $\times$ hours}}}'),
 ]
-# Table 2.2 rows are the student's own home audit
-ALLOW_BLANK = [r'& & & & & & \\']
+# Table 2.1 rows are the student's own home audit
+ALLOW_BLANK = [r'& & & & & & & \\']
 
 BOXES = [
     # ── Experiment 1: Model of the Water Cycle ─────────────────────────────────
@@ -105,14 +97,14 @@ BOXES = [
     (r'A friend says that leaving the TV on standby uses no electricity at all.',
      r'Trust the government website. The friend gives no evidence, but the website has nothing to sell and its figure comes from measuring appliances.'),
     (r'\task Which three appliances in your home use the most energy in winter?',
-     r'Three appliances from Table 2.2, each with its kWh per day. Typical reasons: a heater, air conditioner, dryer or oven has a high power; a fridge runs all day, so its hours are long.'),
+     r'Three devices from Table 2.1, each with its kWh per day. Typical reasons: a heater, air conditioner, dryer or oven has a high power; a fridge runs all day, so its hours are long.'),
     (r'\pt{a}Total energy per day in winter and in summer:',
      r'Add up each kWh-per-day column. Two totals, each with the unit kWh. e.g.\ winter is higher because of heating.'),
     (r'\pt{b}Energy use goes up as the weather gets colder.',
      r'No. The cold does not use energy: heaters, dryers and lights on long dark evenings do. People turn them on because it is cold, so energy use goes up with the cold, but the appliances are the cause.'),
     (r'\task Melbourne has cold winters and hot summers.',
      r'It would need almost no heating, but much more cooling: air conditioners and fans, all year round. Its energy use would not drop in summer the way a Melbourne home\textquotesingle s does.'),
-    (r'\task Choose two features from Table 2.3.',
+    (r'\task Choose two features from Table 2.2.',
      r'Any two. Ceiling insulation keeps heat in during winter and out in summer, so heaters and air conditioners run less. North-facing windows let in winter sunshine, which warms the living area for free. Draught seals stop warm air leaking out, so less heating is needed.'),
     (r'\pt{a}How much energy would Fridge B save in a year?',
      r'$450 - 300 = 150$\,kWh a year'),
@@ -192,7 +184,7 @@ GRAPH = r'''\draw[AnsRed, line width=0.8pt, ->] (2,1.2) -- ({\AW-0.5},1.2);
 \node[text=AnsRed, fill=white, inner sep=1pt, font=\small\bfseries] at ({\AW/2+1},{\AH-0.5}) {Winter energy use per day: six biggest users};
 \draw[AnsRed, line width=0.8pt, fill=white] (3,1.2) rectangle (4.6,{1.2+0.6*8});
 \node[text=AnsRed, font=\scriptsize] at (3.8,{1.2+0.6*8+0.3}) {heater};
-\node[anchor=north west, text=AnsRed, fill=white, inner sep=2pt, font=\small, align=left, text width=9cm] at (6.2,{\AH-1.5}) {Own data from Table 2.2: one column for each of the six biggest users, tallest first. e.g.\ the example heater, 8\,kWh a day, is the column shown. Even widths, even scale, both axes labelled, and a title.};'''
+\node[anchor=north west, text=AnsRed, fill=white, inner sep=2pt, font=\small, align=left, text width=9cm] at (6.2,{\AH-1.5}) {Own data from Table 2.1: one column for each of the six biggest users, tallest first. e.g.\ the example heater, 8\,kWh a day, is the column shown. Even widths, even scale, both axes labelled, and a title.};'''
 
 DRAWS = [
     (r'\task Figure~E1.1 shows the equipment in 3D.', diagram2d()),
