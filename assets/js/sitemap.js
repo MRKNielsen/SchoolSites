@@ -10,7 +10,7 @@
      p = PDF
    ============================================================ */
 window.SITEMAP = {
- "generated": "2026-12-15",
+ "generated": "2026-12-16",
  "tree": [
   {
    "t": "Home",
@@ -3082,6 +3082,156 @@ window.SITEMAP = {
     {
      "t": "Mathematics",
      "c": [
+      {
+       "t": "10 Methods 2027",
+       "h": "year10-mathematics/10methods-2027/index.html",
+       "u": 1,
+       "c": [
+        {
+         "t": "Lessons",
+         "g": 1,
+         "c": [
+          {
+           "t": "Chapter 1 — Linear Relations",
+           "h": "year10-mathematics/10methods-2027/Ch1_LinearRelations_Slides.html",
+           "k": "primer"
+          },
+          {
+           "t": "Indices & Surds — Chapters 3A–3E and 4A–4D",
+           "h": "year10-mathematics/10methods-2027/Ch3A-E_4A-D_IndicesSurds_Slides.html",
+           "k": "primer"
+          },
+          {
+           "t": "Chapter 3F–3L — Exponentials & Logarithms",
+           "h": "year10-mathematics/10methods-2027/Ch3FL_ExponentialsLogs_Slides.html",
+           "k": "primer"
+          },
+          {
+           "t": "Measurement & Geometry — Chapters 4 and 2",
+           "h": "year10-mathematics/10methods-2027/Ch4_2_MeasurementGeometry_Slides.html",
+           "k": "primer"
+          },
+          {
+           "t": "Quadratic Algebra — Chapter 5 and 10B–10D",
+           "h": "year10-mathematics/10methods-2027/Ch5_10BD_QuadraticAlgebra_Slides.html",
+           "k": "primer"
+          },
+          {
+           "t": "Chapter 6 — Trigonometry",
+           "h": "year10-mathematics/10methods-2027/Ch6_Trigonometry_Slides.html",
+           "k": "primer"
+          },
+          {
+           "t": "Chapter 7 — Quadratic Functions",
+           "h": "year10-mathematics/10methods-2027/Ch7_QuadraticFunctions_Slides.html",
+           "k": "primer"
+          },
+          {
+           "t": "Chapter 8 — Probability",
+           "h": "year10-mathematics/10methods-2027/Ch8_Probability_Slides.html",
+           "k": "primer"
+          },
+          {
+           "t": "Exam Revision, CAT 3 & Wrap-up",
+           "h": "year10-mathematics/10methods-2027/Term4_RevisionExam_Slides.html",
+           "k": "primer"
+          }
+         ]
+        },
+        {
+         "t": "Resources",
+         "g": 1,
+         "c": [
+          {
+           "t": "Unit 1 Linear Relations — Lesson Booklet",
+           "h": "year10-mathematics/10methods-2027/booklet-unit1.html",
+           "k": "primer"
+          },
+          {
+           "t": "Unit 2 Indices & Surds — Lesson Booklet",
+           "h": "year10-mathematics/10methods-2027/booklet-unit2.html",
+           "k": "primer"
+          },
+          {
+           "t": "Unit 3 Quadratic Algebra — Lesson Booklet",
+           "h": "year10-mathematics/10methods-2027/booklet-unit3.html",
+           "k": "primer"
+          },
+          {
+           "t": "Unit 4 Measurement & Geometry — Lesson Booklet",
+           "h": "year10-mathematics/10methods-2027/booklet-unit4.html",
+           "k": "primer"
+          },
+          {
+           "t": "Unit 5 Trigonometry — Lesson Booklet",
+           "h": "year10-mathematics/10methods-2027/booklet-unit5.html",
+           "k": "primer"
+          },
+          {
+           "t": "Unit 6 Quadratic Functions — Lesson Booklet",
+           "h": "year10-mathematics/10methods-2027/booklet-unit6.html",
+           "k": "primer"
+          },
+          {
+           "t": "Unit 7 Exponentials & Logarithms — Lesson Booklet",
+           "h": "year10-mathematics/10methods-2027/booklet-unit7.html",
+           "k": "primer"
+          },
+          {
+           "t": "Unit 8 Probability — Lesson Booklet",
+           "h": "year10-mathematics/10methods-2027/booklet-unit8.html",
+           "k": "primer"
+          },
+          {
+           "t": "Unit 1 · Linear Relations — Lessons",
+           "h": "year10-mathematics/10methods-2027/unit1-linear-relations.html",
+           "k": "primer"
+          },
+          {
+           "t": "Unit 2 · Indices & Surds — Lessons",
+           "h": "year10-mathematics/10methods-2027/unit2-indices-surds.html",
+           "k": "primer"
+          },
+          {
+           "t": "Unit 3 · Quadratic Algebra — Lessons",
+           "h": "year10-mathematics/10methods-2027/unit3-quadratic-algebra.html",
+           "k": "primer"
+          },
+          {
+           "t": "Unit 4 · Measurement & Geometry — Lessons",
+           "h": "year10-mathematics/10methods-2027/unit4-measurement-geometry.html",
+           "k": "primer"
+          },
+          {
+           "t": "Unit 5 · Trigonometry — Lessons",
+           "h": "year10-mathematics/10methods-2027/unit5-trigonometry.html",
+           "k": "primer"
+          },
+          {
+           "t": "Unit 6 · Quadratic Functions — Lessons",
+           "h": "year10-mathematics/10methods-2027/unit6-quadratic-functions.html",
+           "k": "primer"
+          },
+          {
+           "t": "Unit 7 · Exponentials & Logarithms — Lessons",
+           "h": "year10-mathematics/10methods-2027/unit7-exponentials-logs.html",
+           "k": "primer"
+          },
+          {
+           "t": "Unit 8 · Probability — Lessons",
+           "h": "year10-mathematics/10methods-2027/unit8-probability.html",
+           "k": "primer"
+          },
+          {
+           "t": "Wrap-up · Revision & CAT 3 — Lessons",
+           "h": "year10-mathematics/10methods-2027/wrapup-revision-cat3.html",
+           "k": "primer"
+          }
+         ]
+        }
+       ],
+       "k": "primer"
+      },
       {
        "t": "10 Methods Primer",
        "h": "year10-mathematics/10methods-primer/index.html",

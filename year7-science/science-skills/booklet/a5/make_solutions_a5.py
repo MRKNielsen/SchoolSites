@@ -216,6 +216,13 @@ LESSON_ROWS = [
 ]
 
 LESSON_BLANK_ROWS = [
+    # We do 5.3 risk assessment for Experiment 3 (burns is the worked scaffold row);
+    # answers match Experiment 3's own risk table (solutions-exp.py, Task 3.5)
+    (r'In Experiment 3 you will heat', 1, ['ans', 'ans', 'ans'], [
+        [r'Hair or clothing catches the Bunsen flame', r'Tie hair back, tuck in sleeves; use the safety flame when not heating', r'Stop, drop and roll, or use the fire blanket; tell the teacher'],
+        [r'Gas escapes from the tap', r'Check the tube for cracks and push it on firmly; turn the tap off when finished', r'Turn the gas off, no flames, tell the teacher'],
+        [r'The glass thermometer breaks', r"Keep it held in the clamp; don't stir with it", r"Don't touch the glass; tell the teacher; broken-glass bin"],
+    ]),
     # Task 5.1 spot the hazards (the bag is the worked scaffold row)
     (r'\task Spot the hazards.', 1, ['ans', 'ans'], [
         [r'Long hair hanging loose', r'Tie it back so it cannot catch in the flame.'],

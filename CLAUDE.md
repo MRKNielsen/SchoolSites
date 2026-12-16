@@ -1065,6 +1065,14 @@ path and not a stack of overlapping objects.
 - Chrome (nav buttons, counter, hints) is sized in viewport units on
   purpose (constant size under zoom) — don't convert those to px.
 
+**10 Methods 2027** (`year10-mathematics/10methods-2027/`, Dec 2026) is all
+generated: decks by `tools/y10m-2027/port_decks.py` (from the 2026 ESL primer,
+which stays as it is), the course home, topic and booklet pages by
+`tools/y10m-2027/build_hub.py` (`--check` exits 1 if stale), and the eight A4
+lesson booklets by `tools/y10m-2027/booklets/build.py N` + `fill.py` (resumable:
+run until it prints DONE). Never hand-edit the outputs. The booklet sources
+(`booklets/src/`) are gitignored because they hold the answers.
+
 ## Landing/index pages
 
 **Every index page is a course-page now** — the root landing page, all
