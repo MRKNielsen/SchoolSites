@@ -44,6 +44,36 @@ python3 tools/deck-to-pptx/build.py /tmp/pptx-cap/space/deck2 \
 `capture.py` takes any number of decks. Rebuild a deck's PowerPoint whenever
 the deck changes — nothing checks for staleness.
 
+## Year 7 Maths (added 16 Dec 2026)
+
+The same tool makes `year7-mathematics/<unit>/pptx/<deck>.pptx` for all 153
+Year 7 maths decks (at level and above level), linked as **PowerPoint**
+under each lesson card on the unit pages. For a maths deck (its path starts
+`year7-mathematics/`) `build.py` also:
+
+- keeps **all body text at 15 pt or more** (superscripts 11 pt). A slide that
+  won't fit is split onto "(continued)" slides; an I Do | We Do pair splits
+  into the I Do, then the We Do; a long box, list or table splits in half.
+  (George's choice: split dense slides rather than shrink them.)
+- puts the **workbook page** in the footer ("📖 Workbook p. 5", from
+  `assets/js/wbpages.js`, the same map as the deck's chip) and the slide's
+  **teacher notes** in the speaker notes.
+- shows the **I Do / We Do** column labels as coloured words.
+- draws **staged figures and column working** (numfig.js `data-steps-for`,
+  `.colcalc`) as a picture that completes on the first working-step click.
+
+Science decks are built exactly as before.
+
+```bash
+# every maths deck (about 20 min to capture, 13 min to build)
+for u in whole-numbers number-patterns directed-numbers fractions decimals algebra equations geometry measurement statistics probability; do
+  python3 tools/deck-to-pptx/capture.py . /tmp/cap year7-mathematics/$u/*_Slides.html
+done
+for d in /tmp/cap/*/*_Slides; do u=$(basename $(dirname $d)); b=$(basename $d _Slides)
+  python3 tools/deck-to-pptx/build.py $d year7-mathematics/$u/pptx/$b.pptx https://mrknielsen.github.io/SchoolSites; done
+python3 tools/deck-to-pptx/link_maths.py .    # the PowerPoint links (safe to rerun)
+```
+
 ## Files
 
 - `extract.js` — runs in the page: reveals each slide in the deck's own
@@ -52,3 +82,5 @@ the deck changes — nothing checks for staleness.
 - `capture.py` — drives headless Chromium, writes `slides.json` + pictures.
 - `build.py` — lays the tree out at projector size and writes the `.pptx`
   (shapes, click animations, footer, notes).
+- `link_maths.py` — adds the PowerPoint link under each Year 7 maths lesson
+  card.

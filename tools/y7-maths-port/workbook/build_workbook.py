@@ -45,6 +45,8 @@ COVERSUB = opt('--cover-sub', None)
 COVERBLURB = opt('--cover-blurb', None)
 WEDO = float(opt('--wedo-space', '1'))   # scale the We Do working space (Whole Numbers & Number Patterns: 0.5)
 PSSP = float(opt('--ps-space', '1'))     # and the problem-solving space (3.6 cm; Whole Numbers & Number Patterns: 0.5)
+BW = '--bw' in args                      # black and white, condensed (workbook_preamble_bw.tex): dotted section boxes, We Do three across
+if BW: args.remove('--bw')
 OUT, FIGDIR, SPECS = args[0], args[1], args[2:]
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 PRACTICE = {}
@@ -309,6 +311,8 @@ def lesson(path, num, of, unit, figs_log):
     part = [0]
     def wbpart(t, lead):
         part[0] += 1
+        if BW:   # each section in its own dotted box (closed by the next section, or the end of the lesson)
+            return (r'\end{wbsec}' + '\n' if part[0] > 1 else '') + r'\begin{wbsec}{%d}{%s}{%s}' % (part[0], t, lead)
         return r'\wbpart{%d}{%s}{%s}' % (part[0], t, lead)
     w('\n%% ======================== %s ========================' % code)
     w(r'\lessonopener{%d}{%d}{%s}{%s}{%s}{%s}' % (num, of, code, title, sub, unit))
@@ -381,7 +385,14 @@ def lesson(path, num, of, unit, figs_log):
             mark(s)
             walk_ido(s, figs, w, qs, code)
             w(r'\end{ido}')
-        if qs:
+        if qs and BW:   # three across, the question at the top of its box
+            w(r'\begin{wedorow}[%d]' % (2 if len(qs) in (2, 4) else min(3, len(qs))))
+            for q in qs:
+                a = q.select_one('.a')
+                h = round((5.6 if has_figure(a) else 3.1) * WEDO, 2)
+                w(r'\wedocell{%s}{%s}{%gcm}' % (T(q.select_one('.q')), answer_tex(a, figs, '%gcm' % round(min(4.4, h - 0.3), 2)), h))
+            w(r'\end{wedorow}')
+        elif qs:
             w(r'\begin{wedo}')
             for q in qs:
                 a = q.select_one('.a')
@@ -440,6 +451,8 @@ def lesson(path, num, of, unit, figs_log):
         w(wbpart('You Do', T(EX.select_one('p.lede'))))
         mark(EX)
 
+    if BW and part[0]:
+        w(r'\end{wbsec}')
     # for the reviews
     ex = EXITS
     exq = [T(li) for li in ex.select('.exit-wrap > ol > li')]
@@ -449,7 +462,10 @@ def lesson(path, num, of, unit, figs_log):
                  opts=[(T(o.b), T(o, skip=()).replace(T(o.b), '', 1).strip(), 'ok' in o.get('class', []))
                        for o in hq.select('.hopt')],
                  a=T(hq.select_one('.a')))
-    return '\n'.join(L), dict(code=code, title=title, exit=list(zip(exq, exa)), hinge=hinge,
+    tex = '\n'.join(L)
+    if BW:   # a section's \Needspace belongs before its box, not at the end of the one before
+        tex = re.sub(r'(\\Needspace\{[^\n]*\})\n(\\end\{wbsec\})', r'\2\n\1', tex)
+    return tex, dict(code=code, title=title, exit=list(zip(exq, exa)), hinge=hinge,
                               youdo=ydq, youdo_a=yda, youdo_all=ydall,
                               deck=path, nslides=len(S), marks=marks, none=[R.index('exit')]), figs.k
 
@@ -522,6 +538,8 @@ if PRACTICE:   # the above-level book: cover wording, and the practice-question 
   \begin{tcolorbox}[colback=Space, colframe=Line, boxrule=0.5pt, arc=2pt, height=#4, left=6pt, right=6pt, top=4pt, bottom=4pt, before skip=2pt, after skip=6pt]
     \small\ans{#3}\end{tcolorbox}}
 '''
+if BW:
+    pre = pre.replace('\\begin{document}', '') + '\n' + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'workbook_preamble_bw.tex'), encoding='utf-8').read().replace('%%PSH%%', '%gcm' % round(3.6 * PSSP, 2))
 if PSSP != 1:
     assert pre.count('3.6cm') == 2
     pre = pre.replace('3.6cm', '%gcm' % round(3.6 * PSSP, 2))

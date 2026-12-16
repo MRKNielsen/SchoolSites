@@ -5,9 +5,14 @@
   const SIMS = ".chromsim, .forcesim, .leversim, .orbitsim, .particlesim, .projsim, .seasonsim, " +
     ".solsim, .foodweb, .wcbag, .quadsim, .cipherwheel, .hashdemo, .bitcards, .adtsim, .markovsim, .sortsim, .graphsim, .binomsim";
   const DROP = ".reveal-btn, .start-hint, .timer, .quiz-container, .quiz-tally, .menubtn, .slidemenu, " +
-    "button:not(.bookview), script, style, noscript, template, .bookview, " + SIMS;
+    "button:not(.bookview), script, style, noscript, template, .bookview, " +
+    "[class^='tt-'], [class*=' tt-'], details.teacher, .wbpage, " + SIMS;   // the teaching tools (pen canvas, panels)
   const HIDDEN = ".steps > li:not(.shown), .frag:not(.on), [data-answer-for]:not(.shown)";
-  const FIG = "svg:not(mjx-container svg), img, canvas, .graph-card, figure, .photogrid";
+  // Year 7 maths: diagrams drawn in HTML (algebra tiles, balances, function machines, area models,
+  // written algorithms, number chips) are pictures, like an SVG
+  const DRAW = ".colcalc, .tiles, .balance-card, .fmachine, .flow, .rectfig, .area-card, .algo-split, .intchips, .ladder, .hcfbox, .factorbox";
+  const MATHS = /year7-mathematics\//.test(decodeURIComponent(location.pathname));
+  const FIG = "svg:not(mjx-container svg), img, canvas, .graph-card, figure, .photogrid, " + DRAW;
 
   const slides = () => Array.from(document.querySelectorAll("main.deck > section.slide"));
 
@@ -125,8 +130,12 @@
     const r = el.getBoundingClientRect();
     if (r.width < 8 || r.height < 8) return null;
     el.dataset.pptId = ++uid;
-    const svg = el.tagName.toLowerCase() === "svg" ? el : el.querySelector("svg");
+    const svg = el.dataset.pptPre ? el : el.tagName.toLowerCase() === "svg" ? el : el.querySelector("svg, [data-ppt-pre]");
     const clicks = Array.from(el.querySelectorAll("[data-ppt-click]")).map(e => +e.dataset.pptClick);
+    // a maths figure that builds with a step list (numfig.js data-steps-for): complete from that list's first step
+    const sf = el.matches("[data-steps-for]") ? el : el.querySelector("[data-steps-for]");
+    const sl = sf && document.querySelector(sf.getAttribute("data-steps-for"));
+    if (sl) sl.querySelectorAll("[data-ppt-click]").forEach(e => clicks.push(+e.dataset.pptClick));
     return { t: "fig", id: uid, w: r.width, h: r.height, click: clickOf(el),
              pre: svg && svg.dataset.pptPre ? svg.dataset.pptPre : null,
              fragClick: clicks.length ? Math.min(...clicks) : 0 };
@@ -169,10 +178,16 @@
       seg = [];
     };
     container.childNodes.forEach(n => {
-      if (n.nodeType === 3) { if (n.textContent.trim()) seg.push(n); return; }
+      if (n.nodeType === 3) { if (n.textContent.trim() || seg.length) seg.push(n); return; }   // keep a space between two inline pieces
       if (n.nodeType !== 1) return;
       if (n.matches(DROP) || !shown(n)) return;
       if (n.matches(".lbl, .lbl-a, .ch-tag") && n.parentElement === container) return;
+      if (n.matches(".phase-tag")) {   // a maths I Do / We Do column label: a chip in the web deck, coloured words here
+        flush();
+        out.push({ t: "para", runs: [{ text: n.textContent.trim().toUpperCase(), rel: 1, bold: true, italic: false,
+                   color: bgOf(n) || "1e4d78", upper: true, va: "" }], click: clickOf(n), cls: "phase" });
+        return;
+      }
       if (!isBlock(n) && !n.matches(FIG)) { seg.push(n); return; }
       flush();
       const node = convert(n);
@@ -210,6 +225,16 @@
       return figure(n);
     }
     if (tag === "TABLE") return table(n);
+    if (n.matches(".work")) {   // maths working: a CSS grid, but one line (or one line per .wl/.wr row)
+      const runs = [];
+      Array.from(n.children).filter(c => shown(c) && !c.matches(DROP)).forEach(c => {
+        const r = c.matches(".wl, .wr") ? runsOf(c) : null;
+        if (c.matches(".wl")) { if (runs.length) runs.push({ br: true }); if (r) runs.push(...r, Object.assign({}, r[r.length - 1], { text: " " })); }
+        else if (c.matches(".wr")) { if (r) runs.push(...r); }
+      });
+      const all = runs.length ? runs : runsOf(n);
+      return all && all.some(r => r.text && r.text.trim()) ? { t: "para", runs: all, cls: "math", click: clickOf(n) } : null;
+    }
     if (n.matches("ol.steps")) {
       const items = Array.from(n.children).filter(li => li.tagName === "LI" && shown(li)).map(li => {
         const no = li.querySelector(":scope > .stepno");
@@ -244,6 +269,32 @@
     }
     const bg = bgOf(n);
     const cs = getComputedStyle(n);
+    if (MATHS && /flex|grid/.test(cs.display) && !n.matches(".box, .qcard, .opt, .defn, .q, .hopt, .hopts, .steps, .exit-wrap")) {
+      const kids = Array.from(n.children).filter(c => shown(c) && !c.matches(DROP));
+      const INL = /^(SPAN|B|I|EM|STRONG|SUP|SUB|MJX-CONTAINER|A|SMALL|U)$/;
+      if (kids.length >= 2 && kids.every(c => INL.test(c.tagName) && !c.querySelector("div, p, ul, ol, table, svg, img"))) {
+        // a row (or grid) of inline pieces: one line per visual row
+        const rows = [];
+        kids.forEach(c => { const t = Math.round(c.getBoundingClientRect().top / 6);
+          let r = rows.find(x => Math.abs(x.top - t) <= 2); if (!r) rows.push(r = { top: t, items: [] }); r.items.push(c); });
+        const runs = [];
+        rows.forEach((r, ri) => { if (ri) runs.push({ br: true });
+          r.items.forEach((c, ci) => { const x = runsOf(c); if (x) { if (ci) runs.push(Object.assign({}, x[0], { text: " " })); runs.push(...x); } }); });
+        return runs.some(r => r.text && r.text.trim()) ? { t: "para", runs, cls: "math", click: clickOf(n) } : null;
+      }
+      const tops = kids.map(c => Math.round(c.getBoundingClientRect().top / 8));
+      if (!bg && kids.length >= 2 && new Set(tops).size < kids.length) {
+        // items side by side: columns, a row at a time (as .cols)
+        const r = n.getBoundingClientRect(), rows = [];
+        kids.forEach((c, i) => { let row = rows.find(x => Math.abs(x.top - tops[i]) <= 2); if (!row) rows.push(row = { top: tops[i], items: [] }); row.items.push(c); });
+        const out = rows.map(row => row.items.length === 1
+          ? (() => { const x = convert(row.items[0]); return Array.isArray(x) ? x : x ? [x] : []; })()
+          : [{ t: "cols", weights: row.items.map(c => Math.max(0.12, c.getBoundingClientRect().width / r.width)),
+               cols: row.items.map(c => { const x = isBlock(c) || c.matches(FIG) ? convert(c) : (runsOf(c) ? { t: "para", runs: runsOf(c), cls: "" } : null); return Array.isArray(x) ? x : x ? [x] : []; }),
+               click: clickOf(n) }]).flat();
+        return out.length === 1 ? out[0] : out;
+      }
+    }
     const bw = parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderTopWidth);
     if (tag === "DIV" && (n.matches(".box, .qcard, .opt, .defn") || bg || bw > 1)) {
       const kids = blocks(n);
@@ -270,7 +321,7 @@
       ss.forEach((s, j) => s.classList.toggle("active", j === i));
       const s = ss[i];
       let n = 0;
-      s.querySelectorAll("svg").forEach(v => { if (v.querySelector(".frag, .gated, .vanish")) v.dataset.pptPre = ++n; });
+      s.querySelectorAll("svg, " + DRAW).forEach(v => { if (v.querySelector(".frag, .gated, .vanish, .gstage, [data-answer-for]")) v.dataset.pptPre = ++n; });
       return n;
     },
     prepare(i) {
@@ -287,6 +338,11 @@
         else { el.classList.add("shown"); const c = el.closest(".qcard"); if (c) c.classList.add("revealed"); }
       }
       s.querySelectorAll(".steps > li").forEach(li => { li.style.display = ""; li.style.transform = "none"; });
+      // staged maths figures and written working (numfig.js) follow their step list's data-shown
+      s.querySelectorAll("[data-steps-for]").forEach(f => {
+        const l = document.querySelector(f.getAttribute("data-steps-for"));
+        if (l) l.setAttribute("data-shown", String(l.querySelectorAll(":scope > li").length));
+      });
       s.querySelectorAll("*").forEach(e => { e.style.animation = "none"; e.style.transition = "none"; });
       return k;
     },
@@ -305,6 +361,17 @@
         if (pt) head.tag = { text: pt.textContent.trim().toUpperCase(), bg: bgOf(pt), color: (col(getComputedStyle(pt).color) || { hex: "ffffff" }).hex };
       }
       const book = Array.from(s.querySelectorAll(".bv-cap")).map(c => c.textContent.replace(/\s+/g, " ").trim());
+      // Year 7 maths: the workbook page of this slide (assets/js/wbpages.js, the same map as the deck's chip)
+      const M = window.WB_PAGES, path = decodeURIComponent(location.pathname), at = path.indexOf("year7-mathematics/");
+      const wd = M && at >= 0 && M.decks[path.slice(at)];
+      if (wd && wd.p[i]) book.push((/Above_Level/.test(M.books[wd.b].pdf) ? "Above-level workbook" : "Workbook") + " p. " + wd.p[i][0]);
+      // teacher notes (collapsed on the web slide) go to the speaker notes
+      const teacher = Array.from(s.querySelectorAll("details.teacher")).map(d => {
+        const sm = d.querySelector("summary"), head = sm ? sm.textContent.replace(/\s+/g, " ").trim() : "Teacher notes";
+        const items = Array.from(d.querySelectorAll("li, p")).filter(x => !x.closest("summary") && !x.querySelector("li, p"))
+          .map(x => x.textContent.replace(/\s+/g, " ").trim()).filter(Boolean);
+        return [head].concat(items.map(t => "• " + t)).join("\n");
+      });
       // content: everything except the heading parts
       const body = [];
       Array.from(s.children).forEach(c => {
@@ -315,7 +382,7 @@
         if (Array.isArray(x)) body.push(...x); else if (x) body.push(x);
       });
       const sbg = bgOf(s);
-      return { kind, skip, head, body, book, menu: s.dataset.menu || "", slideBg: sbg, paper: PAPER,
+      return { kind, skip, head, body, book, teacher, menu: s.dataset.menu || "", slideBg: sbg, paper: PAPER,
                accent: (col(getComputedStyle(s).getPropertyValue("--accent")) || {}).hex || null };
     }
   };

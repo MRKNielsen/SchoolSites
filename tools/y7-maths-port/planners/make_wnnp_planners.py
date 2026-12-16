@@ -57,43 +57,43 @@ lesson('1C', title='Adding & subtracting with mental strategies', codes=['VC2M7N
   li=['Add and subtract using **partitioning**.', 'Use **compensating** (round, then adjust).', 'Use **doubling & halving** and near-doubles, and pick the best strategy.'],
   sc=['I can do 132 + 156 by partitioning, 25 + 19 as 25 + 20 − 1, and 35 + 36 as a near-double.'],
   explicit=[deck('1C_Adding_and_Subtracting_Positive_Integers_Slides.html', '1C · Adding & subtracting positive integers')],
-  guided=[wb(4, 8), tb('1C', 17), 'Missing digits and missing operations puzzles', 'Mathspace 1.01 Addition and subtraction'],
+  guided=[wb(4, 7), tb('1C', 17), 'Missing digits and missing operations puzzles', 'Mathspace 1.01 Addition and subtraction'],
   review=[STD_REVIEW])
 lesson('1D', title='Algorithms for adding & subtracting', codes=['VC2M7N08'],
   li=['Add with the **vertical algorithm**, carrying correctly.', 'Subtract with the algorithm, **renaming** when needed.', 'Line up place values and check with an **estimate**.'],
   sc=['I can line up digits, carry a ten, rename a ten as ten ones, and get 743 − 472 = 271.'],
   explicit=[deck('1D_Algorithms_for_Adding_and_Subtracting_Slides.html', '1D · Algorithms for adding & subtracting')],
-  guided=[wb(9, 13), tb('1D', 22), 'Addition cryptarithms worksheet; Cambridge addition extension question', 'Mathspace 1.01 Addition and subtraction'],
+  guided=[wb(8, 12), tb('1D', 22), 'Addition cryptarithms worksheet; Cambridge addition extension question', 'Mathspace 1.01 Addition and subtraction'],
   review=[STD_REVIEW])
 lesson('1E', title='Multiplying small positive integers', codes=['VC2M7N08', 'VC2M7A02'],
   li=['Recall **times tables** to 10 × 10.', 'Use the **distributive law**, doubling/halving and factors to multiply mentally.', 'Use the **short multiplication algorithm**.'],
   sc=['I know 7 × 6 = 42 instantly, do 3 × 13 = 30 + 9, and set out 31 × 4 vertically.'],
   explicit=[deck('1E_Multiplying_Small_Positive_Integers_Slides.html', '1E · Multiplying small positive integers')],
-  guided=[wb(14, 18), tb('1E', 28), 'Math Antics — Multi-Digit Multiplication Pt 1', 'Mathspace 1.02 Multiplying'],
+  guided=[wb(13, 17), tb('1E', 28), 'Math Antics — Multi-Digit Multiplication Pt 1', 'Mathspace 1.02 Multiplying'],
   review=[STD_REVIEW])
 lesson('1F', title='Multiplying large positive integers', codes=['VC2M7N08'],
   li=['Multiply by **10, 100, 1000** and by multiples of ten.', 'Use the **long multiplication** algorithm (with the placeholder zero).', 'Estimate to **check** a large product.'],
   sc=['I can do 37 × 100 = 3 700, 45 × 70 = 45 × 7 × 10, and set out 614 × 14 correctly.'],
   explicit=[deck('1F_Multiplying_Large_Positive_Integers_Slides.html', '1F · Multiplying large positive integers')],
-  guided=[wb(19, 24), tb('1F', 33), 'Cambridge multiplication extension questions; Math Antics — Multi-Digit Multiplication Pt 2', 'Mathspace 1.02 Multiplying'],
+  guided=[wb(18, 22), tb('1F', 33), 'Cambridge multiplication extension questions; Math Antics — Multi-Digit Multiplication Pt 2', 'Mathspace 1.02 Multiplying'],
   review=[STD_REVIEW, 'Progress quiz (1C–1F)'])
 lesson('1G', title='Dividing positive integers', codes=['VC2M7N08', 'VC2M7A02'],
   li=['Divide mentally using **tables** and the **distributive law**.', 'Use **short division** to find a quotient.', 'Express a **remainder** and decide what to do with it in context.'],
   sc=['I can do 84 ÷ 7 = 12, 93 ÷ 3 = 31 by splitting, and show 195 ÷ 7 = 27 r 6.'],
   explicit=[deck('1G_Dividing_Positive_Integers_Slides.html', '1G · Dividing positive integers')],
-  guided=[wb(25, 30), tb('1G', 38), 'Cambridge division extension questions; Math Antics — Basic Division (extension: Long Division with 2-Digit Divisors)', 'Mathspace 1.03 Division'],
+  guided=[wb(23, 27), tb('1G', 38), 'Cambridge division extension questions; Math Antics — Basic Division (extension: Long Division with 2-Digit Divisors)', 'Mathspace 1.03 Division'],
   review=[STD_REVIEW])
 lesson('1H', title='Estimating & rounding positive integers', codes=['VC2M7N04'],
   li=['**Round** a number to a given place value.', 'Use the **leading digit** to estimate a calculation.', 'Decide whether an answer is **reasonable**.'],
   sc=['I can round 86 to the nearest 10 (90) and estimate 42 × 7 ≈ 40 × 7 = 280.'],
   explicit=[deck('1H_Estimating_and_Rounding_Positive_Integers_Slides.html', '1H · Estimating & rounding positive integers')],
-  guided=[wb(31, 35), tb('1H', 45), 'Rounding code breaker; Cambridge estimating and rounding extension questions', 'Mathspace 1.05 Check reasonableness of calculations'],
+  guided=[wb(28, 31), tb('1H', 45), 'Rounding code breaker; Cambridge estimating and rounding extension questions', 'Mathspace 1.05 Check reasonableness of calculations'],
   review=[STD_REVIEW])
 lesson('1I', title='Order of operations', codes=['VC2M7N08', 'VC2M7A02'],
   li=['Apply the **order of operations** (BIDMAS): brackets first, then × ÷, then + − left to right.', 'Turn **worded** problems into expressions.'],
   sc=['I can evaluate 18 − 2 × (4 + 6) ÷ 5 = 14 and write “double the sum of 4 and 3” as 2 × (4 + 3).'],
   explicit=[deck('1I_Order_of_Operations_with_Positive_Integers_Slides.html', '1I · Order of operations with positive integers')],
-  guided=[wb(36, 40), tb('1I', 49), 'BIDMAS worksheet', 'Mathspace 1.04 Order of operation with whole numbers; (Y8) Four operations with integers'],
+  guided=[wb(32, 36), tb('1I', 49), 'BIDMAS worksheet', 'Mathspace 1.04 Order of operation with whole numbers; (Y8) Four operations with integers'],
   review=[STD_REVIEW])
 lesson('1I2', title='Order of operations: harder expressions & problem solving', codes=['VC2M7N08', 'VC2M7A02'],
   li=['Evaluate expressions with **powers, nested brackets and fraction bars** using BIDMAS.', 'Solve worded **whole-number problems** in steps.'],
@@ -111,43 +111,43 @@ lesson('WNR', title='Whole Numbers review', codes=['VC2M7N08', 'VC2M7N04', 'VC2M
   li=['Review every Whole Numbers lesson: mental and written strategies, rounding and estimating, order of operations.'],
   sc=['I can answer the Whole Numbers review questions and fix my own errors from the answers.'],
   explicit=['Short reteach of the most-missed hinge questions'],
-  guided=['[Whole Numbers review](%s#page=41), workbook pp. 41–43: new exit-ticket and hinge questions on every lesson' % WB],
+  guided=['[Whole Numbers review](%s#page=37), workbook pp. 37–39: new exit-ticket and hinge questions on every lesson' % WB],
   review=['Self-check against the teacher copy; note gaps for CAT 1'])
 lesson('2A', title='Factors & multiples', codes=['VC2M7N02'],
   li=['Say what **factors** and **multiples** are.', 'Find the complete set of factors of a number and list its multiples.'],
   sc=['I can list all the factors of 40 and write the first six multiples of 11.'],
   explicit=[deck(NP + '2A_Factors_and_Multiples_Slides.html', '2A · Factors & multiples')],
-  guided=[wb(44, 49), tb('2A', 66), 'Diagnostic test; Factor Frenzy; Gabriel’s factor problem; multiples inquiry; Connect-4 with multiples', 'Mathspace 2.06 Factors and multiples'],
+  guided=[wb(40, 45), tb('2A', 66), 'Diagnostic test; Factor Frenzy; Gabriel’s factor problem; multiples inquiry; Connect-4 with multiples', 'Mathspace 2.06 Factors and multiples'],
   review=[STD_REVIEW])
 lesson('2B', title='Highest common factor & lowest common multiple', codes=['VC2M7N02'],
   li=['Find the **HCF** and **LCM** of two numbers.', 'Use LCM = product ÷ HCF, and choose HCF or LCM in a problem.'],
   sc=['I can find HCF(36, 48) = 12 and LCM(6, 10) = 30, and know when to use each.'],
   explicit=[deck(NP + '2B_HCF_and_LCM_Slides.html', '2B · HCF & LCM')],
-  guided=[wb(50, 54), tb('2B', 72), 'HCF arithmagons (starter or plenary)', 'Mathspace Topic 04 · Factors and Multiples (homework)'],
+  guided=[wb(46, 50), tb('2B', 72), 'HCF arithmagons (starter or plenary)', 'Mathspace Topic 04 · Factors and Multiples (homework)'],
   review=[STD_REVIEW])
 lesson('2C', title='Divisibility tests', codes=['VC2M7N02'],
   li=['Test divisibility by **2, 5, 10** (last digit), **3 and 9** (digit sum), and **4, 6, 8**.', 'Combine tests to check calculations quickly.'],
   sc=['I can tell 54 327 is divisible by 3 (digit sum 21) and combine tests (6 = 2 and 3).'],
   explicit=[deck(NP + '2C_Divisibility_Tests_Slides.html', '2C · Divisibility tests')],
-  guided=[wb(55, 59), tb('2C', 76)],
+  guided=[wb(51, 55), tb('2C', 76)],
   review=[STD_REVIEW])
 lesson('2D', title='Prime numbers', codes=['VC2M7N02'],
   li=['Say what **prime** and **composite** numbers are, and decide if a number is prime by its factors.', 'Find the prime factors of a number.'],
   sc=['I can say 17 is prime and 9 is composite, list the prime factors of 30, and know 2 is the only even prime.'],
   explicit=[deck(NP + '2D_Prime_Numbers_Slides.html', '2D · Prime numbers')],
-  guided=[wb(60, 64), tb('2D', 81), 'Sieve of Eratosthenes: all the primes under 200', 'Mathspace Topic 04 · Primes'],
+  guided=[wb(56, 60), tb('2D', 81), 'Sieve of Eratosthenes: all the primes under 200', 'Mathspace Topic 04 · Primes'],
   review=[STD_REVIEW])
 lesson('2E', title='Indices & powers of ten', codes=['VC2M7N02', 'VC2M7N01'],
   li=['Write repeated multiplication in **index form**; name the **base** and **index**.', 'Expand and evaluate a power, including **powers of ten**.', 'Evaluate expressions with powers using BIDMAS.'],
   sc=['I can write 5 × 5 × 5 × 5 × 5 × 5 = 5⁶, evaluate 2⁴ = 16, and write 2 × 10³ = 2 000.'],
   explicit=[deck(NP + '2E_Using_Indices_Slides.html', '2E · Using indices')],
-  guided=[wb(65, 69), tb('2E', 85), 'Desmos lesson on indices; Desmos indices card sort; factors, primes and multiples quiz', 'Mathspace 2.04 Powers of whole numbers; 2.05 Powers of 10'],
+  guided=[wb(61, 64), tb('2E', 85), 'Desmos lesson on indices; Desmos indices card sort; factors, primes and multiples quiz', 'Mathspace 2.04 Powers of whole numbers; 2.05 Powers of 10'],
   review=[STD_REVIEW])
 lesson('2F', title='Prime decomposition', codes=['VC2M7N02'],
   li=['Build a **factor tree** and write a number as a **product of primes**.', 'Use index form for repeated prime factors.'],
   sc=['I can write 60 = 2² × 3 × 5, splitting until every branch is prime.'],
   explicit=[deck(NP + '2F_Prime_Decomposition_Slides.html', '2F · Prime decomposition')],
-  guided=[wb(70, 75), tb('2F', 90), 'Prime factorisation practice', 'Mathspace 2.07 Prime decomposition'],
+  guided=[wb(65, 69), tb('2F', 90), 'Prime factorisation practice', 'Mathspace 2.07 Prime decomposition'],
   review=[STD_REVIEW])
 lesson('2F2', title='HCF & LCM using prime factors', codes=['VC2M7N02'],
   li=['Use prime factorisations to find the **HCF** (shared primes) and **LCM** (all primes).'],
@@ -159,25 +159,25 @@ lesson('2G', title='Squares & square roots', codes=['VC2M7N01'],
   li=['Square a number and find the **square root** of a perfect square.', 'Recognise perfect squares; estimate roots between whole numbers.', 'Evaluate expressions with powers and roots using BIDMAS.'],
   sc=['I can find 6² = 36 and √64 = 8, and know √43 is between 6 and 7.'],
   explicit=[deck(NP + '2G_Squares_and_Square_Roots_Slides.html', '2G · Squares & square roots')],
-  guided=[wb(76, 80), tb('2G', 96), 'Consecutive chains (homework)', 'Mathspace 2.02 Square numbers; 2.03 Square roots'],
+  guided=[wb(70, 74), tb('2G', 96), 'Consecutive chains (homework)', 'Mathspace 2.02 Square numbers; 2.03 Square roots'],
   review=[STD_REVIEW])
 lesson('2HI', title='Number patterns & spatial patterns', codes=['VC2M7A05'],
   li=['Describe a pattern with a **common difference** or a **common ratio**, and continue it.', 'Turn a growing **spatial pattern** into a number pattern and predict a far term.'],
   sc=['I can continue 6, 18, 30, 42 and 2, 6, 18, 54, and predict the 20th term of a stick pattern.'],
   explicit=[deck(NP + '2H_Number_Patterns_Slides.html', '2H · Number patterns') + ' (intro only)', deck(NP + '2I_Spatial_Patterns_Slides.html', '2I · Spatial patterns') + ' (main lesson)'],
-  guided=[wb(81, 90), tb('2H', 102) + '; **Exercise 2I** from p. 111'],
+  guided=[wb(75, 84), tb('2H', 102) + '; **Exercise 2I** from p. 111'],
   review=[STD_REVIEW])
 lesson('2J', title='Tables & rules', codes=['VC2M7A05', 'VC2M7A01'],
   li=['Use a rule to complete an **input–output table**, including two-step rules.', 'Find a rule of the form output = ? × input + ? from a table.'],
   sc=['I can apply output = 3 × input + 1 and spot output = input × 7 from a table.'],
   explicit=[deck(NP + '2J_Tables_and_Rules_Slides.html', '2J · Tables & rules')],
-  guided=[wb(91, 95), tb('2J', 118)],
+  guided=[wb(85, 89), tb('2J', 118)],
   review=[STD_REVIEW])
 lesson('REV', title='Revision for CAT 1', codes=['VC2M7N08', 'VC2M7N04', 'VC2M7A02', 'VC2M7N02', 'VC2M7N01', 'VC2M7A05'],
   li=['Revise every lesson of both units and practise CAT-style problem solving.'],
   sc=['I can answer the Number Patterns review and the CAT review, and know which lessons to revisit.'],
   explicit=['Reteach the two or three most-missed ideas from the reviews'],
-  guided=['[Number Patterns review](%s#page=96), workbook pp. 96–97' % WB, '[CAT review](%s#page=98), workbook pp. 98–108: new problem-solving questions on every lesson in both units' % WB],
+  guided=['[Number Patterns review](%s#page=90), workbook pp. 90–91' % WB, '[CAT review](%s#page=92), workbook pp. 92–102: new problem-solving questions on every lesson in both units' % WB],
   review=['Self-check against the teacher copy; CAT checklist'])
 lesson('CAT', title='CAT 1 — Numbers test (Whole Numbers & Number Patterns)', cat=True, codes=['VC2M7N08', 'VC2M7N04', 'VC2M7A02', 'VC2M7N02', 'VC2M7N01', 'VC2M7A05'],
   li=['Show what I know across Whole Numbers and Number Patterns.'], sc=['I can show my working and check answers with an estimate.'],
@@ -260,9 +260,9 @@ def combine(title, items, li, sc, above=False, extra_guided=None):
 
 STD = number([L[k] for k in ['1C', '1D', '1E', '1F', '1G', '1H']]
              + [dict(L['1I'], guided=L['1I']['guided'] + ['Cambridge BIDMAS extension questions; whole-number problem-solving questions'])]
-             + [dict(L['1J'], guided=L['1J']['guided'] + ['Homework: [Whole Numbers review](%s#page=41), workbook pp. 41–43' % WB])]
+             + [dict(L['1J'], guided=L['1J']['guided'] + ['Homework: [Whole Numbers review](%s#page=37), workbook pp. 37–39' % WB])]
              + [L[k] for k in ['2A', '2B', '2C', '2D', '2E', '2F', '2F2', '2G', '2HI', '2J']]
-             + [dict(L['REV'], guided=['[Whole Numbers review](%s#page=41) (anything left from the homework)' % WB] + L['REV']['guided']), L['CAT']])
+             + [dict(L['REV'], guided=['[Whole Numbers review](%s#page=37) (anything left from the homework)' % WB] + L['REV']['guided']), L['CAT']])
 
 ACE_LIST = [
  merge('Adding & subtracting: mental strategies and algorithms', ['1C', '1D'],
@@ -312,11 +312,11 @@ COMMON = dict(theme='theme-maths', accent='24576F', back='./', backLabel='Back t
   prepare=['A diagnostic test opens Number Patterns (the factors & multiples lesson), as in George’s planner.',
            'Every deck opens with a five-question warm-up on the lesson before; daily numeracy quick-fire on the 1C–1I decks.'],
   review=['Hinge question in every deck before independent work; exit ticket at the end of every lesson.',
-          '[Whole Numbers review](%s#page=41), [Number Patterns review](%s#page=96) and the [CAT review](%s#page=98) in the workbook.' % (WB, WB, WB)],
+          '[Whole Numbers review](%s#page=37), [Number Patterns review](%s#page=90) and the [CAT review](%s#page=92) in the workbook.' % (WB, WB, WB)],
   diff=['Every worked example is revealed one step at a time; the workbook repeats each I Do with We Do working space.',
         'Textbook levels Mild / Medium / Spicy on each You Do slide: start at Mild and push up.',
         'Mental-strategy lessons accept any correct strategy; the written algorithm is always available as the fallback.'],
-  print=[dict(text='Student workbook — Whole Numbers & Number Patterns (A4, 108 pp.)', href=WB),
+  print=[dict(text='Student workbook — Whole Numbers & Number Patterns (A4, 102 pp., black and white)', href=WB),
          dict(text='Workbook page with every lesson’s pages', href='../workbook.html')],
 )
 

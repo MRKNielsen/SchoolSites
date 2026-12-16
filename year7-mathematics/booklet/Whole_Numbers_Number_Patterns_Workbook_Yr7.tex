@@ -247,6 +247,138 @@
 \renewcommand{\contentsname}{Contents}
 \setcounter{tocdepth}{2}
 
+% ---------------------------------------------------------------------------
+% Black-and-white, condensed overrides: build_workbook.py --bw appends this
+% after workbook_preamble.tex (Whole Numbers & Number Patterns, George, Dec 2026).
+%   * no colour and no filled boxes: every colour is black, grey or white
+%   * each numbered section of a lesson sits in one dotted box (wbsec)
+%   * working-out spaces have a heavier solid black rule
+%   * We Do questions run three across (wedorow / wedocell)
+% Teacher answers stay red (teacher copy only; the student copy has no colour).
+% ---------------------------------------------------------------------------
+\definecolor{Navy}{gray}{0}
+\definecolor{NavyLight}{gray}{1}
+\definecolor{Mustard}{gray}{0}
+\definecolor{MustardLight}{gray}{1}
+\definecolor{Green}{gray}{0}
+\definecolor{GreenLight}{gray}{1}
+\definecolor{Flag}{gray}{0}
+\definecolor{FlagLight}{gray}{1}
+\definecolor{Ink}{gray}{0}
+\definecolor{Muted}{gray}{0.3}
+\definecolor{Line}{gray}{0.55}
+\definecolor{Space}{gray}{1}
+\definecolor{Work}{gray}{0}
+\newcommand{\workrule}{1.2pt}
+
+% ---- openers: outlined, not filled
+\renewcommand{\unitdivider}[3]{%
+  \clearpage\thispagestyle{empty}
+  \addcontentsline{toc}{section}{#1 (#2)}
+  \begin{tcolorbox}[enhanced, colback=white, colframe=black, boxrule=1.5pt, arc=0pt, height=0.5\textheight, valign=center, left=1.2cm]
+    \headfont {\large #2}\par\vspace{0.3cm}
+    {\fontsize{30}{36}\selectfont\bfseries #1}\par\vspace{0.4cm}
+    {\large #3 lessons, then a unit review}
+  \end{tcolorbox}
+  \clearpage}
+\renewcommand{\lessonopener}[6]{%
+  \clearpage
+  \renewcommand{\curlesson}{#6 \textperiodcentered\ Lesson #1 \textperiodcentered\ #3}%
+  \addcontentsline{toc}{subsection}{Lesson #1 \textperiodcentered\ #3 \ #4}
+  \begin{tcolorbox}[enhanced, colback=white, colframe=black, boxrule=1.5pt, arc=2pt, left=10pt, right=10pt, top=6pt, bottom=6pt, after skip=6pt]
+    \headfont
+    {\small LESSON #1 OF #2 \textperiodcentered\ #3}\par
+    {\LARGE\bfseries #4}\par\vspace{1pt}
+    {\normalsize #5}
+  \end{tcolorbox}}
+\renewcommand{\reviewopener}[3]{%
+  \clearpage
+  \renewcommand{\curlesson}{#1}%
+  \addcontentsline{toc}{subsection}{#1}
+  \begin{tcolorbox}[enhanced, colback=white, colframe=black, boxrule=1.5pt, arc=2pt, left=10pt, top=7pt, bottom=7pt]
+    \headfont{\small\MakeUppercase{#2}}\par{\LARGE\bfseries #1}\par{\small #3}
+  \end{tcolorbox}}
+
+% ---- a lesson section: one dotted box, its number and title along the top
+% \begin{wbsec}{n}{title}{lead-in}
+\newtcolorbox{wbsec}[3]{enhanced, breakable, colback=white, frame hidden, arc=3pt,
+  left=7pt, right=7pt, top=5pt, bottom=6pt, before skip=7pt, after skip=3pt,
+  borderline={0.9pt}{0pt}{black, dash pattern=on 1.2pt off 2.2pt, line cap=round},
+  before upper={{\headfont\large\bfseries #1\ \textperiodcentered\ #2}\par
+    \if\relax\detokenize{#3}\relax\else{\small\color{Muted}#3}\par\fi\nobreak\vspace{3pt}\nobreak}}
+\renewcommand{\wbpart}[3]{\begin{wbsec}{#1}{#2}{#3}}   % not used by --bw builds; kept for safety
+
+% ---- content boxes: a black rule down the left, no fill (the dotted section box does the grouping)
+\renewcommand{\twobox}[5]{%
+  \begin{tcbraster}[raster columns=2, raster equal height, raster column skip=8pt]
+  \begin{tcolorbox}[colback=white, colframe=black, boxrule=0pt, leftrule=1.6pt, arc=0pt, left=7pt, top=2pt, bottom=2pt]
+     {\headfont\small\bfseries #2}\par\small #3\end{tcolorbox}
+  \begin{tcolorbox}[colback=white, colframe=black, boxrule=0pt, leftrule=1.6pt, arc=0pt, left=7pt, top=2pt, bottom=2pt]
+     {\headfont\small\bfseries #4}\par\small #5\end{tcolorbox}
+  \end{tcbraster}}
+\renewcommand{\labelledbox}[3]{%
+  \begin{tcolorbox}[colback=white, colframe=black, boxrule=0pt, leftrule=1.6pt, arc=0pt, left=7pt, top=2pt, bottom=2pt]
+    \if\relax\detokenize{#2}\relax\else{\headfont\small\bfseries #2}\par\fi\small #3\end{tcolorbox}}
+\renewcommand{\example}[2]{%
+  \begin{tcolorbox}[colback=white, colframe=black, boxrule=0pt, leftrule=1.6pt, arc=0pt, left=7pt, top=2pt, bottom=2pt]
+    {\headfont\small\bfseries #1}\par #2\end{tcolorbox}}
+\renewcommand{\step}[2]{\def\tmpa{#1}\def\tmpb{=}%
+  \ifx\tmpa\tmpb\item[{\headfont\footnotesize\bfseries\fbox{\,=\,}}] #2%
+  \else\item[{\headfont\footnotesize\bfseries\fbox{\,#1\,}}] #2\fi}
+\renewcommand{\pairhead}[2]{%
+  \vspace{4pt}
+  {\small\headfont\color{Muted}\MakeUppercase{#1}}\par\nobreak
+  {\headfont\large\bfseries #2}\par\nobreak\vspace{2pt}\nobreak}
+\renewenvironment{ido}[1][]{%
+  \begin{tcolorbox}[enhanced, colback=white, colframe=black, boxrule=0.6pt, arc=2pt,
+     left=7pt, right=7pt, top=4pt, bottom=4pt,
+     title={\headfont\small\bfseries\if\relax\detokenize{#1}\relax I DO \textmd{— worked example}\else #1\fi}, colbacktitle=white, coltitle=black,
+     titlerule=0.4pt, toptitle=1pt, bottomtitle=1pt]}{\end{tcolorbox}}
+
+% ---- working-out spaces: heavier solid black rule, white inside
+\renewcommand{\quick}[2]{%
+  \begin{tcolorbox}[colback=white, colframe=Work, boxrule=\workrule, arc=2pt, left=5pt, right=5pt, top=3pt, bottom=3pt, height=2.2cm]
+    {\small\bfseries #1}\par\vspace{2pt}{\small\ans{#2}}
+  \end{tcolorbox}}
+% We Do: the questions three across, each question at the top of its own working box
+\newenvironment{wedorow}[1][3]{%
+  \vspace{3pt}{\headfont\small\bfseries\fbox{\,WE DO\,}}\ {\small\color{Muted}Try these in the boxes.}\par\nobreak\vspace{3pt}\nobreak
+  \begin{tcbraster}[raster columns=#1, raster equal height, raster column skip=6pt, raster row skip=6pt]}{\end{tcbraster}\par\vspace{2pt}}
+% \wedocell{question}{answer}{space height}
+\newcommand{\wedocell}[3]{%
+  \begin{tcolorbox}[colback=white, colframe=Work, boxrule=\workrule, arc=2pt, left=5pt, right=5pt, top=4pt, bottom=4pt]
+    {\raggedright\small\bfseries #1\par}\par\vspace{2pt}
+    \begin{minipage}[t][#3][t]{\linewidth}\small\ans{#2}\end{minipage}\end{tcolorbox}}
+% problem solving and CAT questions: the question inside its box, so the two never part
+\renewcommand{\psq}[3]{%
+  \begin{tcolorbox}[colback=white, colframe=Work, boxrule=\workrule, arc=2pt, left=6pt, right=6pt, top=4pt, bottom=4pt, before skip=3pt, after skip=5pt]
+    {\bfseries #1.}\ #2\par\vspace{2pt}
+    \begin{minipage}[t][1.8cm][t]{\linewidth}\small\ans{#3}\end{minipage}\end{tcolorbox}}
+\renewcommand{\catq}[3]{%
+  \begin{tcolorbox}[colback=white, colframe=Work, boxrule=\workrule, arc=2pt, left=6pt, right=6pt, top=4pt, bottom=4pt, before skip=2pt, after skip=5pt]
+    {#1.\ #2}\par\vspace{2pt}
+    \begin{minipage}[t][2.9cm][t]{\linewidth}\small\ans{#3}\end{minipage}\end{tcolorbox}}
+\renewcommand{\exitq}[3]{%
+  \begin{minipage}{\linewidth}
+  {\small #1.\ #2}\par\vspace{1pt}
+  \begin{tcolorbox}[colback=white, colframe=Work, boxrule=\workrule, arc=1pt, height=1.05cm, left=4pt, top=2pt, bottom=2pt, before skip=0pt, after skip=0pt]
+    \footnotesize\ans{#3}\end{tcolorbox}
+  \end{minipage}\par\vspace{4pt}}
+\renewcommand{\hinge}[4]{%
+  \begin{tcolorbox}[colback=white, colframe=black, boxrule=0.5pt, arc=2pt, left=5pt, right=5pt, top=3pt, bottom=3pt, before skip=2pt, after skip=4pt]
+    {\footnotesize\headfont\bfseries #1}\ \small\bfseries #2\par\vspace{1pt}\mdseries\small #3
+    \ifteacher\par{\footnotesize\ans{#4}}\fi
+  \end{tcolorbox}}
+\renewcommand{\textbooktable}[3]{%
+  \begin{tcolorbox}[colback=white, colframe=black, boxrule=0.6pt, arc=2pt, left=6pt, right=6pt,
+     title={\headfont\small\bfseries #1}, colbacktitle=white, coltitle=black, titlerule=0.4pt, toptitle=2pt, bottomtitle=2pt]
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X *{3}{>{\centering\arraybackslash}p{3.1cm}}}
+      & {\headfont\bfseries Mild} & {\headfont\bfseries Medium} & {\headfont\bfseries Spicy} \\ \midrule
+      #2 \\
+    \end{tabularx}\par\vspace{3pt}{\footnotesize\color{Muted}#3}
+  \end{tcolorbox}}
+
 \begin{document}
 \coverpage
 \tableofcontents
@@ -255,7 +387,7 @@
 % ======================== 1C ========================
 \lessonopener{1}{7}{1C}{Adding \& subtracting positive integers}{Smart \textbf{mental strategies}: partitioning, compensating, doubling.}{Whole Numbers}
 \wbmark{1C}{0}
-\wbpart{1}{Numeracy practice}{Two minutes of thinking, then we check all 8 together. Answers on your board — hold up on “three”.}
+\begin{wbsec}{1}{Numeracy practice}{Two minutes of thinking, then we check all 8 together. Answers on your board — hold up on “three”.}
 \wbmark{1C}{1}
 \numhead{Today's focus · mental addition}
 \begin{quickrow}[4]
@@ -271,7 +403,8 @@
 \quick{81 ÷ 9}{\textbf{9}.}
 \quick{Halve 48}{\textbf{24}.}
 \end{quickrow}
-\wbpart{2}{Warm-up}{Write each answer, hold up on “three”, then we check together.}
+\end{wbsec}
+\begin{wbsec}{2}{Warm-up}{Write each answer, hold up on “three”, then we check together.}
 \wbmark{1C}{3}
 \begin{quickrow}[5]
 \quick{7 + 8}{\textbf{15}.}
@@ -280,14 +413,17 @@
 \quick{Double 12}{\textbf{24}.}
 \quick{What adds to 30: 18 + ?}{\textbf{12}.}
 \end{quickrow}
-\wbpart{3}{Lesson intentions}{}
+\end{wbsec}
+\begin{wbsec}{3}{Lesson intentions}{}
 \wbmark{1C}{2}
 \intentions{By the end you can…}{\begin{itemize} \item Add and subtract using \textbf{partitioning}. \item Use \textbf{compensating} (round, then adjust). \item Use \textbf{doubling \& halving} and near-doubles. \item Pick the \textbf{best} strategy for a given question. \end{itemize}}{Success criteria}{\begin{itemize} \item I can do 132 + 156 by partitioning. \item I can do 25 + 19 as 25 + 20 − 1. \item I can do 35 + 36 as a near-double. \end{itemize}}
-\wbpart{4}{Key idea}{The whole idea on one page}
+\end{wbsec}
+\begin{wbsec}{4}{Key idea}{The whole idea on one page}
 \wbmark{1C}{11}
 \keyidea{Mental strategies}{\begin{itemize} \item \textbf{Partition} into place values. \item \textbf{Compensate} — round then adjust. \item \textbf{Double} for close numbers. \end{itemize}}{Pick wisely}{\begin{itemize} \item Close numbers → doubling. \item Near a round number → compensating. \item Otherwise → partitioning. \end{itemize}}
 \trap{The \#1 trap}{Compensating the wrong way. If you rounded \textbf{up} to make the sum, you must \textbf{subtract} the extra back afterwards.}
-\wbpart{5}{I Do, then We Do}{}
+\end{wbsec}
+\begin{wbsec}{5}{I Do, then We Do}{}
 \pairhead{01 · Partitioning}{Break numbers into place values}
 \begin{ido}
 \wbmark{1C}{4}
@@ -300,11 +436,11 @@
 \end{steplist}
 
 \end{ido}
-\begin{wedo}
-\wedoq{a. 241 + 128 by partitioning.}{300 + 60 + 9 = \textbf{369}.}{1.55cm}
-\wedoq{b. 350 + 420.}{700 + 70 = \textbf{770}.}{1.55cm}
-\wedoq{c. 263 + 215.}{400 + 70 + 8 = \textbf{478}.}{1.55cm}
-\end{wedo}
+\begin{wedorow}[3]
+\wedocell{a. 241 + 128 by partitioning.}{300 + 60 + 9 = \textbf{369}.}{2.17cm}
+\wedocell{b. 350 + 420.}{700 + 70 = \textbf{770}.}{2.17cm}
+\wedocell{c. 263 + 215.}{400 + 70 + 8 = \textbf{478}.}{2.17cm}
+\end{wedorow}
 \pairhead{02 · Compensating}{Round to a nice number, then adjust}
 \begin{ido}
 \wbmark{1C}{5}
@@ -317,11 +453,11 @@
 \end{steplist}
 
 \end{ido}
-\begin{wedo}
-\wedoq{a. 47 + 29.}{47 + 30 − 1 = \textbf{76}.}{1.55cm}
-\wedoq{b. 83 − 19.}{83 − 20 + 1 = \textbf{64}.}{1.55cm}
-\wedoq{c. 128 + 99.}{128 + 100 − 1 = \textbf{227}.}{1.55cm}
-\end{wedo}
+\begin{wedorow}[3]
+\wedocell{a. 47 + 29.}{47 + 30 − 1 = \textbf{76}.}{2.17cm}
+\wedocell{b. 83 − 19.}{83 − 20 + 1 = \textbf{64}.}{2.17cm}
+\wedocell{c. 128 + 99.}{128 + 100 − 1 = \textbf{227}.}{2.17cm}
+\end{wedorow}
 \pairhead{03 · Doubling \& near-doubles}{Use doubles you already know}
 \begin{ido}
 \wbmark{1C}{6}
@@ -334,11 +470,11 @@
 \end{steplist}
 
 \end{ido}
-\begin{wedo}
-\wedoq{a. 40 + 41.}{80 + 1 = \textbf{81}.}{1.55cm}
-\wedoq{b. 25 + 26.}{50 + 1 = \textbf{51}.}{1.55cm}
-\wedoq{c. 60 + 58.}{120 − 2 = \textbf{118}.}{1.55cm}
-\end{wedo}
+\begin{wedorow}[3]
+\wedocell{a. 40 + 41.}{80 + 1 = \textbf{81}.}{2.17cm}
+\wedocell{b. 25 + 26.}{50 + 1 = \textbf{51}.}{2.17cm}
+\wedocell{c. 60 + 58.}{120 − 2 = \textbf{118}.}{2.17cm}
+\end{wedorow}
 \pairhead{04 · Choosing a strategy}{Which method is quickest?}
 \begin{ido}
 \wbmark{1C}{7}
@@ -351,27 +487,30 @@
 \end{steplist}
 
 \end{ido}
-\begin{wedo}
-\wedoq{a. Best method for 70 + 69?}{Doubling: 140 − 1 = \textbf{139}.}{1.55cm}
-\wedoq{b. Best method for 64 + 99?}{Compensate: 64 + 100 − 1 = \textbf{163}.}{1.55cm}
-\wedoq{c. Best method for 320 + 150?}{Partition: \textbf{470}.}{1.55cm}
-\end{wedo}
+\begin{wedorow}[3]
+\wedocell{a. Best method for 70 + 69?}{Doubling: 140 − 1 = \textbf{139}.}{2.17cm}
+\wedocell{b. Best method for 64 + 99?}{Compensate: 64 + 100 − 1 = \textbf{163}.}{2.17cm}
+\wedocell{c. Best method for 320 + 150?}{Partition: \textbf{470}.}{2.17cm}
+\end{wedorow}
 \tip{No single right method}{Any correct strategy is fine — choose the one that makes \textbf{these} numbers easiest.}
+\end{wbsec}
 \Needspace{15\baselineskip}
-\wbpart{6}{Problem solving}{Show your working.}
+\begin{wbsec}{6}{Problem solving}{Show your working.}
 \psq{1}{A shop sells 148 drinks on Friday and 176 on Saturday. How many in total? (Use any strategy.)}{148 + 176 = \textbf{324} (e.g. 148 + 176 = 148 + 180 − 4 = 324).}
 \wbmark{1C}{9}
 \psq{2}{A tank holds 500 L. If 237 L is used, how much is left?}{500 − 237 = \textbf{263}.}
 \psq{3}{Choose the smartest strategy for \textbf{399 + 256} and explain why.}{\textbf{Compensating}: 399 is near 400, so 400 + 256 − 1 = \textbf{655}.}
+\end{wbsec}
 \Needspace{16\baselineskip}
-\wbpart{7}{You Do}{Exercise 1C starts on \textbf{page 17}. Work through it at your level — start on Mild, then push up.}
+\begin{wbsec}{7}{You Do}{Exercise 1C starts on \textbf{page 17}. Work through it at your level — start on Mild, then push up.}
 \wbmark{1C}{10}
 \textbooktable{Cambridge textbook — Exercise 1C · page 17}{\textbf{Fluency} 1–7 & 1–5(½), 6 & 1–5(½), 7 & 2–5(½), 7(½) \\ \textbf{Problem-solving} 8–13 & 8–10 & 9–12 & 11–13 \\ \textbf{Reasoning} 14–16 & 14 & 14, 15 & 15, 16 \\ \textbf{Enrichment} 17–18 & — & — & 17, 18}{Start at your level, then push up. (½) do every 2nd question · — = extension only.}
+\end{wbsec}
 
 % ======================== 1D ========================
 \lessonopener{2}{7}{1D}{Algorithms for adding \& subtracting}{The \textbf{vertical written method}: carrying and renaming.}{Whole Numbers}
 \wbmark{1D}{0}
-\wbpart{1}{Numeracy practice}{Two minutes of thinking, then we check all 8 together. Answers on your board — hold up on “three”.}
+\begin{wbsec}{1}{Numeracy practice}{Two minutes of thinking, then we check all 8 together. Answers on your board — hold up on “three”.}
 \wbmark{1D}{1}
 \numhead{Today's focus · column arithmetic}
 \begin{quickrow}[4]
@@ -387,7 +526,8 @@
 \quick{72 ÷ 8}{\textbf{9}.}
 \quick{Double 60}{\textbf{120}.}
 \end{quickrow}
-\wbpart{2}{Warm-up}{Write each answer, hold up on “three”, then we check together.}
+\end{wbsec}
+\begin{wbsec}{2}{Warm-up}{Write each answer, hold up on “three”, then we check together.}
 \wbmark{1D}{3}
 \begin{quickrow}[5]
 \quick{26 + 66}{\textbf{92}.}
@@ -396,18 +536,21 @@
 \quick{10 − 1}{\textbf{9}.}
 \quick{Round 48 to nearest 10}{\textbf{50}.}
 \end{quickrow}
-\wbpart{3}{Lesson intentions}{}
+\end{wbsec}
+\begin{wbsec}{3}{Lesson intentions}{}
 \wbmark{1D}{2}
 \intentions{By the end you can…}{\begin{itemize} \item Add numbers using the \textbf{vertical algorithm}, carrying correctly. \item Subtract using the algorithm, \textbf{renaming} (borrowing) when needed. \item Line up \textbf{place values} accurately. \item Check answers with an \textbf{estimate}. \end{itemize}}{Success criteria}{\begin{itemize} \item I can line up digits and \textbf{carry} a ten. \item I can \textbf{rename} a ten as ten ones to subtract. \item I get 743 − 472 = 271 without errors. \end{itemize}}
-\wbpart{4}{Key idea}{The whole idea on one page}
+\end{wbsec}
+\begin{wbsec}{4}{Key idea}{The whole idea on one page}
 \wbmark{1D}{11}
 \keyidea{Addition}{\begin{itemize} \item Line up place values. \item Add each column. \item \textbf{Carry} when a column ≥ 10. \end{itemize}}{Subtraction}{\begin{itemize} \item \textbf{Rename} when the top digit is too small. \item Rename across zeros carefully. \item \textbf{Estimate} to check. \end{itemize}}
 \trap{The \#1 trap}{Place-value misalignment and forgotten carries/renames. Keep columns straight and track every carry.}
-\wbpart{5}{I Do, then We Do}{}
+\end{wbsec}
+\begin{wbsec}{5}{I Do, then We Do}{}
 \pairhead{01 · Addition algorithm}{Carrying a ten}
 \begin{ido}
 \wbmark{1D}{4}
-\fig{figs/1D-f1.png}{2.11cm}
+\fig{figs/bw/1D-f1.png}{2.11cm}
 \method{Example 6}{Add each column. If it reaches \textbf{10 or more}, carry the ten to the next column. \emph{Reveal the steps to build the answer.}}
 \begin{steplist}
 \step{1}{Ones: 6 + 6 = 12 → write 2, \textbf{carry 1}.}
@@ -416,15 +559,15 @@
 \end{steplist}
 
 \end{ido}
-\begin{wedo}
-\wedoq{a. 48 + 27.}{\textbf{75} (8+7=15, carry 1).}{1.55cm}
-\wedoq{b. 156 + 76.}{\textbf{232}.}{1.55cm}
-\wedoq{c. 439 + 172.}{\textbf{611}.}{1.55cm}
-\end{wedo}
+\begin{wedorow}[3]
+\wedocell{a. 48 + 27.}{\textbf{75} (8+7=15, carry 1).}{2.17cm}
+\wedocell{b. 156 + 76.}{\textbf{232}.}{2.17cm}
+\wedocell{c. 439 + 172.}{\textbf{611}.}{2.17cm}
+\end{wedorow}
 \pairhead{02 · Subtraction algorithm}{Renaming (borrowing)}
 \begin{ido}
 \wbmark{1D}{5}
-\fig{figs/1D-f2.png}{2.11cm}
+\fig{figs/bw/1D-f2.png}{2.11cm}
 \method{Example 7}{If the top digit is too small, \textbf{rename} 1 from the next column as 10. \emph{Reveal the steps to build the answer.}}
 \begin{steplist}
 \step{1}{Ones: 4 − 5 can't → rename 1 ten: 14 − 5 = 9.}
@@ -433,11 +576,11 @@
 \end{steplist}
 
 \end{ido}
-\begin{wedo}
-\wedoq{a. 82 − 47.}{\textbf{35}.}{1.55cm}
-\wedoq{b. 304 − 158.}{\textbf{146}.}{1.55cm}
-\wedoq{c. 3240 − 2721.}{\textbf{519}.}{1.55cm}
-\end{wedo}
+\begin{wedorow}[3]
+\wedocell{a. 82 − 47.}{\textbf{35}.}{2.17cm}
+\wedocell{b. 304 − 158.}{\textbf{146}.}{2.17cm}
+\wedocell{c. 3240 − 2721.}{\textbf{519}.}{2.17cm}
+\end{wedorow}
 \pairhead{03 · Zeros when renaming}{Renaming across a zero}
 \begin{ido}
 \wbmark{1D}{6}
@@ -450,11 +593,11 @@
 \end{steplist}
 
 \end{ido}
-\begin{wedo}
-\wedoq{a. 400 − 176.}{\textbf{224}.}{1.55cm}
-\wedoq{b. 1000 − 648.}{\textbf{352}.}{1.55cm}
-\wedoq{c. 503 − 285.}{\textbf{218}.}{1.55cm}
-\end{wedo}
+\begin{wedorow}[3]
+\wedocell{a. 400 − 176.}{\textbf{224}.}{2.17cm}
+\wedocell{b. 1000 − 648.}{\textbf{352}.}{2.17cm}
+\wedocell{c. 503 − 285.}{\textbf{218}.}{2.17cm}
+\end{wedorow}
 \pairhead{04 · Check with an estimate}{Is the answer reasonable?}
 \begin{ido}
 \wbmark{1D}{7}
@@ -467,27 +610,30 @@
 \end{steplist}
 
 \end{ido}
-\begin{wedo}
-\wedoq{a. Estimate then find 295 + 402.}{≈ 700; exact \textbf{697}.}{1.55cm}
-\wedoq{b. Estimate then find 812 − 389.}{≈ 400; exact \textbf{423}.}{1.55cm}
-\wedoq{c. Estimate 6050 + 2990.}{≈ \textbf{9000} (exact 9040).}{1.55cm}
-\end{wedo}
+\begin{wedorow}[3]
+\wedocell{a. Estimate then find 295 + 402.}{≈ 700; exact \textbf{697}.}{2.17cm}
+\wedocell{b. Estimate then find 812 − 389.}{≈ 400; exact \textbf{423}.}{2.17cm}
+\wedocell{c. Estimate 6050 + 2990.}{≈ \textbf{9000} (exact 9040).}{2.17cm}
+\end{wedorow}
 \tip{Estimate = safety net}{A quick estimate catches place-value slips before they become marks lost.}
+\end{wbsec}
 \Needspace{15\baselineskip}
-\wbpart{6}{Problem solving}{Show your working.}
+\begin{wbsec}{6}{Problem solving}{Show your working.}
 \psq{1}{A school raised \$1 285 on day one and \$946 on day two. How much altogether?}{1285 + 946 = \textbf{\$2 231}.}
 \wbmark{1D}{9}
 \psq{2}{A plane journey is 3 400 km. After 1 870 km, how far is left?}{3400 − 1870 = \textbf{1 530 km}.}
 \psq{3}{Find the missing digit: 3\_ + 46 = 83.}{37 + 46 = 83, so the missing digit is \textbf{7}.}
+\end{wbsec}
 \Needspace{16\baselineskip}
-\wbpart{7}{You Do}{Exercise 1D starts on \textbf{page 22}. Work through it at your level — start on Mild, then push up.}
+\begin{wbsec}{7}{You Do}{Exercise 1D starts on \textbf{page 22}. Work through it at your level — start on Mild, then push up.}
 \wbmark{1D}{10}
 \textbooktable{Cambridge textbook — Exercise 1D · page 22}{\textbf{Fluency} 1–6 & 1, 2–5(½) & 2–6(½) & 3–6(½) \\ \textbf{Problem-solving} 7–11 & 7, 8 & 8–10 & 9–11 \\ \textbf{Reasoning} 12–13 & 12 & 12, 13 & 12, 13 \\ \textbf{Enrichment} 14–16 & — & — & 14–16}{Start at your level, then push up. (½) do every 2nd question · — = extension only.}
+\end{wbsec}
 
 % ======================== 1E ========================
 \lessonopener{3}{7}{1E}{Multiplying small positive integers}{Tables, the \textbf{distributive law}, and the short multiplication algorithm.}{Whole Numbers}
 \wbmark{1E}{0}
-\wbpart{1}{Numeracy practice}{Two minutes of thinking, then we check all 8 together. Answers on your board — hold up on “three”.}
+\begin{wbsec}{1}{Numeracy practice}{Two minutes of thinking, then we check all 8 together. Answers on your board — hold up on “three”.}
 \wbmark{1E}{1}
 \numhead{Today's focus · times tables}
 \begin{quickrow}[4]
@@ -503,7 +649,8 @@
 \quick{63 ÷ 7}{\textbf{9}.}
 \quick{Halve 70}{\textbf{35}.}
 \end{quickrow}
-\wbpart{2}{Warm-up}{Write each answer, hold up on “three”, then we check together.}
+\end{wbsec}
+\begin{wbsec}{2}{Warm-up}{Write each answer, hold up on “three”, then we check together.}
 \wbmark{1E}{3}
 \begin{quickrow}[5]
 \quick{6 × 7}{\textbf{42}.}
@@ -512,14 +659,17 @@
 \quick{12 × 3}{\textbf{36}.}
 \quick{Double 24}{\textbf{48}.}
 \end{quickrow}
-\wbpart{3}{Lesson intentions}{}
+\end{wbsec}
+\begin{wbsec}{3}{Lesson intentions}{}
 \wbmark{1E}{2}
 \intentions{By the end you can…}{\begin{itemize} \item Recall \textbf{times tables} to 10×10. \item Use the \textbf{distributive law} to multiply mentally. \item Use \textbf{doubling/halving} and factors. \item Use the \textbf{short multiplication algorithm}. \end{itemize}}{Success criteria}{\begin{itemize} \item I know 7×6 = 42 instantly. \item I can do 3×13 = 30 + 9 = 39. \item I can set out 31 × 4 vertically. \end{itemize}}
-\wbpart{4}{Key idea}{The whole idea on one page}
+\end{wbsec}
+\begin{wbsec}{4}{Key idea}{The whole idea on one page}
 \wbmark{1E}{11}
 \keyidea{Mental multiplication}{\begin{itemize} \item Know your \textbf{tables}. \item \textbf{Distributive law}: split \& multiply each part. \item \textbf{Double/halve} and use \textbf{factors}. \end{itemize}}{The algorithm}{\begin{itemize} \item Multiply ones, then tens… \item \textbf{Carry} as you go. \item Equal groups → multiply. \end{itemize}}
 \trap{The \#1 trap}{Only multiplying the ones digit, or forgetting the carry. Multiply \textbf{every} digit and add the carries.}
-\wbpart{5}{I Do, then We Do}{}
+\end{wbsec}
+\begin{wbsec}{5}{I Do, then We Do}{}
 \pairhead{01 · Tables \& the distributive law}{Split a number to multiply}
 \begin{ido}
 \wbmark{1E}{4}
@@ -531,11 +681,11 @@
 \end{steplist}
 
 \end{ido}
-\begin{wedo}
-\wedoq{a. 5 × 14.}{(5×10)+(5×4) = \textbf{70}.}{1.55cm}
-\wedoq{b. 6 × 21.}{(6×20)+(6×1) = \textbf{126}.}{1.55cm}
-\wedoq{c. 7 × 19.}{(7×20)−(7×1) = \textbf{133}.}{1.55cm}
-\end{wedo}
+\begin{wedorow}[3]
+\wedocell{a. 5 × 14.}{(5×10)+(5×4) = \textbf{70}.}{2.17cm}
+\wedocell{b. 6 × 21.}{(6×20)+(6×1) = \textbf{126}.}{2.17cm}
+\wedocell{c. 7 × 19.}{(7×20)−(7×1) = \textbf{133}.}{2.17cm}
+\end{wedorow}
 \pairhead{02 · Doubling, halving \& factors}{Rearrange to make it easier}
 \begin{ido}
 \wbmark{1E}{5}
@@ -547,16 +697,16 @@
 \end{steplist}
 
 \end{ido}
-\begin{wedo}
-\wedoq{a. 5 × 16 (double/halve).}{10×8 = \textbf{80}.}{1.55cm}
-\wedoq{b. 4 × 25.}{100 (4×25) = \textbf{100}.}{1.55cm}
-\wedoq{c. 6 × 15.}{3×30 = \textbf{90}.}{1.55cm}
-\end{wedo}
+\begin{wedorow}[3]
+\wedocell{a. 5 × 16 (double/halve).}{10×8 = \textbf{80}.}{2.17cm}
+\wedocell{b. 4 × 25.}{100 (4×25) = \textbf{100}.}{2.17cm}
+\wedocell{c. 6 × 15.}{3×30 = \textbf{90}.}{2.17cm}
+\end{wedorow}
 \pairhead{03 · Short algorithm}{Multiplying with carrying}
 \begin{ido}
 \wbmark{1E}{6}
 \method{Example 9}{Multiply each digit, starting with the \textbf{ones}. If a product is 10 or more, write its ones digit and \textbf{carry} the tens digit — small, above the next column — then add it on.}
-\algosplit{\fig{figs/1E-f1.png}{3.62cm}}{\begin{steplist}
+\algosplit{\fig{figs/bw/1E-f1.png}{3.62cm}}{\begin{steplist}
 \step{1}{6 × 7 = 42. Write \textbf{2}, carry \textbf{4} into the tens column.}
 \step{2}{6 × 4 = 24, plus the carried 4 makes 28. Write \textbf{8}, carry \textbf{2} into the hundreds column.}
 \step{3}{6 × 2 = 12, plus the carried 2 makes 14. Write \textbf{14}.}
@@ -564,11 +714,11 @@
 \end{steplist}
 }
 \end{ido}
-\begin{wedo}
-\wedoq{a. 23 × 3.}{\fig[1.9cm]{figs/1E-f2.png}{2.26cm}\par \textbf{69}.}{2.8cm}
-\wedoq{b. 46 × 5.}{\fig[1.9cm]{figs/1E-f3.png}{2.26cm}\par \textbf{230} (carry the 3).}{2.8cm}
-\wedoq{c. 197 × 7.}{\fig[1.9cm]{figs/1E-f4.png}{2.76cm}\par \textbf{1379}.}{2.8cm}
-\end{wedo}
+\begin{wedorow}[3]
+\wedocell{a. 23 × 3.}{\fig[3.62cm]{figs/bw/1E-f2.png}{2.26cm}\par \textbf{69}.}{3.92cm}
+\wedocell{b. 46 × 5.}{\fig[3.62cm]{figs/bw/1E-f3.png}{2.26cm}\par \textbf{230} (carry the 3).}{3.92cm}
+\wedocell{c. 197 × 7.}{\fig[3.62cm]{figs/bw/1E-f4.png}{2.76cm}\par \textbf{1379}.}{3.92cm}
+\end{wedorow}
 \pairhead{04 · Multiplying in problems}{Choosing multiplication}
 \begin{ido}
 \wbmark{1E}{7}
@@ -581,27 +731,30 @@
 \end{steplist}
 
 \end{ido}
-\begin{wedo}
-\wedoq{a. 9 boxes of 7 pens. How many pens?}{9×7 = \textbf{63}.}{1.55cm}
-\wedoq{b. 8 rows of 15 chairs.}{8×15 = \textbf{120}.}{1.55cm}
-\wedoq{c. 4 packs of 23 cards.}{4×23 = \textbf{92}.}{1.55cm}
-\end{wedo}
+\begin{wedorow}[3]
+\wedocell{a. 9 boxes of 7 pens. How many pens?}{9×7 = \textbf{63}.}{2.17cm}
+\wedocell{b. 8 rows of 15 chairs.}{8×15 = \textbf{120}.}{2.17cm}
+\wedocell{c. 4 packs of 23 cards.}{4×23 = \textbf{92}.}{2.17cm}
+\end{wedorow}
 \tip{Name the law}{Point out when you're using the \textbf{distributive law} — it returns in algebra as expanding brackets.}
+\end{wbsec}
 \Needspace{15\baselineskip}
-\wbpart{6}{Problem solving}{Show your working.}
+\begin{wbsec}{6}{Problem solving}{Show your working.}
 \psq{1}{A cinema has 24 rows of 8 seats. How many seats in total?}{24×8 = \textbf{192 seats}.}
 \wbmark{1E}{9}
 \psq{2}{Chair packs cost \$7 each. How much for 15 packs? (Use the distributive law.)}{15×7 = (10×7)+(5×7) = 70 + 35 = \textbf{\$105}.}
 \psq{3}{Explain how 5 × 48 can be done as 10 × 24.}{\textbf{Halve} 48 to 24 and \textbf{double} 5 to 10: 5×48 = 10×24 = \textbf{240}.}
+\end{wbsec}
 \Needspace{16\baselineskip}
-\wbpart{7}{You Do}{Exercise 1E starts on \textbf{page 28}. Work through it at your level — start on Mild, then push up.}
+\begin{wbsec}{7}{You Do}{Exercise 1E starts on \textbf{page 28}. Work through it at your level — start on Mild, then push up.}
 \wbmark{1E}{10}
 \textbooktable{Cambridge textbook — Exercise 1E · page 28}{\textbf{Fluency} 1–6 & 1, 2–5(½) & 2–6(½) & 3–6(½) \\ \textbf{Problem-solving} 7–11 & 7, 8 & 8–10 & 9–11 \\ \textbf{Reasoning} 12–14 & 12 & 12, 13 & 13, 14 \\ \textbf{Enrichment} 15–16 & — & — & 15, 16}{Start at your level, then push up. (½) do every 2nd question · — = extension only.}
+\end{wbsec}
 
 % ======================== 1F ========================
 \lessonopener{4}{7}{1F}{Multiplying large positive integers}{Multiplying by \textbf{powers of ten} and the \textbf{long multiplication} algorithm.}{Whole Numbers}
 \wbmark{1F}{0}
-\wbpart{1}{Numeracy practice}{Two minutes of thinking, then we check all 8 together. Answers on your board — hold up on “three”.}
+\begin{wbsec}{1}{Numeracy practice}{Two minutes of thinking, then we check all 8 together. Answers on your board — hold up on “three”.}
 \wbmark{1F}{1}
 \numhead{Today's focus · × by powers of ten}
 \begin{quickrow}[4]
@@ -617,7 +770,8 @@
 \quick{54 ÷ 6}{\textbf{9}.}
 \quick{Double 120}{\textbf{240}.}
 \end{quickrow}
-\wbpart{2}{Warm-up}{Write each answer, hold up on “three”, then we check together.}
+\end{wbsec}
+\begin{wbsec}{2}{Warm-up}{Write each answer, hold up on “three”, then we check together.}
 \wbmark{1F}{3}
 \begin{quickrow}[5]
 \quick{8 × 10}{\textbf{80}.}
@@ -626,14 +780,17 @@
 \quick{12 × 20}{\textbf{240}.}
 \quick{40 × 50}{\textbf{2000}.}
 \end{quickrow}
-\wbpart{3}{Lesson intentions}{}
+\end{wbsec}
+\begin{wbsec}{3}{Lesson intentions}{}
 \wbmark{1F}{2}
 \intentions{By the end you can…}{\begin{itemize} \item Multiply a number by \textbf{10, 100, 1000}. \item Multiply by \textbf{multiples} of ten (e.g. ×70). \item Use the \textbf{long multiplication} algorithm. \item Estimate to \textbf{check} a large product. \end{itemize}}{Success criteria}{\begin{itemize} \item I can do 37 × 100 = 3700. \item I can do 45 × 70 = 45×7×10. \item I can set out 614 × 14 correctly. \end{itemize}}
-\wbpart{4}{Key idea}{The whole idea on one page}
+\end{wbsec}
+\begin{wbsec}{4}{Key idea}{The whole idea on one page}
 \wbmark{1F}{11}
 \keyidea{Scaling up}{\begin{itemize} \item ×10, 100, 1000 → shift left, add zeros. \item × multiples of ten → split off the ten. \end{itemize}}{Long multiplication}{\begin{itemize} \item × ones, then × tens (start with 0). \item Add the partial products. \item \textbf{Estimate} to check. \end{itemize}}
 \trap{The \#1 trap}{Dropping the placeholder zero on the tens row — it shifts every digit into the wrong column and ruins the answer.}
-\wbpart{5}{I Do, then We Do}{}
+\end{wbsec}
+\begin{wbsec}{5}{I Do, then We Do}{}
 \pairhead{01 · By powers of ten}{Multiplying by 10, 100, 1000}
 \begin{ido}
 \wbmark{1F}{4}
@@ -645,17 +802,17 @@
 \end{steplist}
 
 \end{ido}
-\begin{wedo}
-\wedoq{a. 52 × 10.}{\textbf{520}.}{1.55cm}
-\wedoq{b. 8 × 1000.}{\textbf{8000}.}{1.55cm}
-\wedoq{c. 306 × 100.}{\textbf{30 600}.}{1.55cm}
-\end{wedo}
+\begin{wedorow}[3]
+\wedocell{a. 52 × 10.}{\textbf{520}.}{2.17cm}
+\wedocell{b. 8 × 1000.}{\textbf{8000}.}{2.17cm}
+\wedocell{c. 306 × 100.}{\textbf{30 600}.}{2.17cm}
+\end{wedorow}
 \pairhead{02 · By multiples of ten}{Multiplying by 20, 70, 300…}
 \begin{ido}
 \wbmark{1F}{5}
 \method{Split off the ten}{Multiply by the \textbf{single digit} first, then by the \textbf{ten}.}
 \example{Example 10b}{\textbf{45 × 70}}
-\fig{figs/1F-f1.png}{2.95cm}
+\fig{figs/bw/1F-f1.png}{2.95cm}
 \begin{steplist}
 \step{1}{45 × 70 = 45 × 7 × 10.}
 \step{2}{45 × 7 = 315.}
@@ -663,16 +820,16 @@
 \end{steplist}
 
 \end{ido}
-\begin{wedo}
-\wedoq{a. 23 × 30.}{23×3×10 = \textbf{690}.}{1.55cm}
-\wedoq{b. 60 × 40.}{\textbf{2400}.}{1.55cm}
-\wedoq{c. 14 × 300.}{14×3×100 = \textbf{4200}.}{1.55cm}
-\end{wedo}
+\begin{wedorow}[3]
+\wedocell{a. 23 × 30.}{23×3×10 = \textbf{690}.}{2.17cm}
+\wedocell{b. 60 × 40.}{\textbf{2400}.}{2.17cm}
+\wedocell{c. 14 × 300.}{14×3×100 = \textbf{4200}.}{2.17cm}
+\end{wedorow}
 \pairhead{03 · Long multiplication}{Two-digit multipliers}
 \begin{ido}
 \wbmark{1F}{6}
 \method{Example 10c}{Multiply by the \textbf{ones} digit, then by the \textbf{tens} digit (start that row with a placeholder \textbf{0}), then add the two rows.}
-\algosplit{\fig{figs/1F-f2.png}{3.62cm}}{\begin{steplist}
+\algosplit{\fig{figs/bw/1F-f2.png}{3.62cm}}{\begin{steplist}
 \step{1}{\textbf{Ones row} (× 4): 4 × 4 = 16. Write \textbf{6}, carry \textbf{1} into the tens column.}
 \step{2}{4 × 1 = 4, plus the carried 1 makes 5. Write \textbf{5}.}
 \step{3}{4 × 6 = 24. Write \textbf{24}.}
@@ -684,11 +841,11 @@
 \end{steplist}
 }
 \end{ido}
-\begin{wedo}
-\wedoq{a. 23 × 15.}{\fig[1.9cm]{figs/1F-f3.png}{2.26cm}\par \textbf{345}.}{2.8cm}
-\wedoq{b. 142 × 13.}{\fig[1.9cm]{figs/1F-f4.png}{2.76cm}\par \textbf{1846}.}{2.8cm}
-\wedoq{c. 318 × 24.}{\fig[1.9cm]{figs/1F-f5.png}{2.76cm}\par \textbf{7632}.}{2.8cm}
-\end{wedo}
+\begin{wedorow}[3]
+\wedocell{a. 23 × 15.}{\fig[3.62cm]{figs/bw/1F-f3.png}{2.26cm}\par \textbf{345}.}{3.92cm}
+\wedocell{b. 142 × 13.}{\fig[3.62cm]{figs/bw/1F-f4.png}{2.76cm}\par \textbf{1846}.}{3.92cm}
+\wedocell{c. 318 × 24.}{\fig[3.62cm]{figs/bw/1F-f5.png}{2.76cm}\par \textbf{7632}.}{3.92cm}
+\end{wedorow}
 \pairhead{04 · Estimate \& check}{Is the product reasonable?}
 \begin{ido}
 \wbmark{1F}{7}
@@ -701,27 +858,30 @@
 \end{steplist}
 
 \end{ido}
-\begin{wedo}
-\wedoq{a. Estimate 39 × 21.}{≈ 40×20 = \textbf{800} (exact 819).}{1.55cm}
-\wedoq{b. Estimate 486 × 9.}{≈ 500×9 = \textbf{4500} (exact 4374).}{1.55cm}
-\wedoq{c. Estimate 198 × 52.}{≈ 200×50 = \textbf{10 000}.}{1.55cm}
-\end{wedo}
+\begin{wedorow}[3]
+\wedocell{a. Estimate 39 × 21.}{≈ 40×20 = \textbf{800} (exact 819).}{2.17cm}
+\wedocell{b. Estimate 486 × 9.}{≈ 500×9 = \textbf{4500} (exact 4374).}{2.17cm}
+\wedocell{c. Estimate 198 × 52.}{≈ 200×50 = \textbf{10 000}.}{2.17cm}
+\end{wedorow}
 \tip{The placeholder zero}{On the tens row of long multiplication, always start with a \textbf{0} — it keeps the digits in the right columns.}
+\end{wbsec}
 \Needspace{15\baselineskip}
-\wbpart{6}{Problem solving}{Show your working.}
+\begin{wbsec}{6}{Problem solving}{Show your working.}
 \psq{1}{A hall has 48 rows of 26 seats. How many seats?}{48 × 26 = \textbf{1248 seats}.}
 \wbmark{1F}{9}
 \psq{2}{A factory makes 325 toys a day. How many in 14 days?}{325 × 14 = \textbf{4550 toys}.}
 \psq{3}{Estimate, then calculate, 207 × 19.}{Estimate 200×20 = 4000; exact 207 × 19 = \textbf{3933}.}
+\end{wbsec}
 \Needspace{16\baselineskip}
-\wbpart{7}{You Do}{Exercise 1F starts on \textbf{page 33}. Work through it at your level — start on Mild, then push up.}
+\begin{wbsec}{7}{You Do}{Exercise 1F starts on \textbf{page 33}. Work through it at your level — start on Mild, then push up.}
 \wbmark{1F}{10}
 \textbooktable{Cambridge textbook — Exercise 1F · page 33}{\textbf{Fluency} 1–5 & 1, 2–3(½), 4 & 1–3(½), 4 & 2–3(½), 4, 5 \\ \textbf{Problem-solving} 6–10 & 6, 7 & 7–9 & 8–10 \\ \textbf{Reasoning} 11–13 & 11 & 11, 12(½) & 12(½), 13 \\ \textbf{Enrichment} 14–15 & — & — & 14, 15}{Start at your level, then push up. (½) do every 2nd question · — = extension only.}
+\end{wbsec}
 
 % ======================== 1G ========================
 \lessonopener{5}{7}{1G}{Dividing positive integers}{Mental division and the \textbf{short division} algorithm, with remainders.}{Whole Numbers}
 \wbmark{1G}{0}
-\wbpart{1}{Numeracy practice}{Two minutes of thinking, then we check all 8 together. Answers on your board — hold up on “three”.}
+\begin{wbsec}{1}{Numeracy practice}{Two minutes of thinking, then we check all 8 together. Answers on your board — hold up on “three”.}
 \wbmark{1G}{1}
 \numhead{Today's focus · division facts}
 \begin{quickrow}[4]
@@ -737,7 +897,8 @@
 \quick{96 ÷ 8}{\textbf{12}.}
 \quick{Halve 150}{\textbf{75}.}
 \end{quickrow}
-\wbpart{2}{Warm-up}{Write each answer, hold up on “three”, then we check together.}
+\end{wbsec}
+\begin{wbsec}{2}{Warm-up}{Write each answer, hold up on “three”, then we check together.}
 \wbmark{1G}{3}
 \begin{quickrow}[5]
 \quick{24 ÷ 6}{\textbf{4}.}
@@ -746,14 +907,17 @@
 \quick{100 ÷ 10}{\textbf{10}.}
 \quick{19 ÷ 4}{\textbf{4 r 3}.}
 \end{quickrow}
-\wbpart{3}{Lesson intentions}{}
+\end{wbsec}
+\begin{wbsec}{3}{Lesson intentions}{}
 \wbmark{1G}{2}
 \intentions{By the end you can…}{\begin{itemize} \item Divide mentally using \textbf{tables} and the \textbf{distributive law}. \item Use \textbf{short division} to find a quotient. \item Express and interpret a \textbf{remainder}. \item Decide what to do with a remainder in \textbf{context}. \end{itemize}}{Success criteria}{\begin{itemize} \item I can do 84 ÷ 7 = 12 from tables. \item I can do 93 ÷ 3 = 31 by splitting. \item I can show 195 ÷ 7 = 27 r 6. \end{itemize}}
-\wbpart{4}{Key idea}{The whole idea on one page}
+\end{wbsec}
+\begin{wbsec}{4}{Key idea}{The whole idea on one page}
 \wbmark{1G}{11}
 \keyidea{Dividing}{\begin{itemize} \item Tables backwards \& \textbf{splitting} for mental division. \item \textbf{Short division}: left to right, carry remainders. \item dividend ÷ divisor = quotient (r remainder). \end{itemize}}{Remainders}{\begin{itemize} \item Full groups → round \textbf{down}. \item Groups needed → round \textbf{up}. \item Check: quotient×divisor + remainder. \end{itemize}}
 \trap{The \#1 trap}{Ignoring the context of a remainder — a “6 remainder 2” often means you actually need 7.}
-\wbpart{5}{I Do, then We Do}{}
+\end{wbsec}
+\begin{wbsec}{5}{I Do, then We Do}{}
 \pairhead{01 · Mental division}{Tables \& splitting}
 \begin{ido}
 \wbmark{1G}{4}
@@ -766,32 +930,32 @@
 \end{steplist}
 
 \end{ido}
-\begin{wedo}
-\wedoq{a. 96 ÷ 8.}{\textbf{12}.}{1.55cm}
-\wedoq{b. 66 ÷ 3.}{(60÷3)+(6÷3) = \textbf{22}.}{1.55cm}
-\wedoq{c. 160 ÷ 8.}{80÷4 = \textbf{20}.}{1.55cm}
-\end{wedo}
+\begin{wedorow}[3]
+\wedocell{a. 96 ÷ 8.}{\textbf{12}.}{2.17cm}
+\wedocell{b. 66 ÷ 3.}{(60÷3)+(6÷3) = \textbf{22}.}{2.17cm}
+\wedocell{c. 160 ÷ 8.}{80÷4 = \textbf{20}.}{2.17cm}
+\end{wedorow}
 \pairhead{02 · Short division}{The written algorithm}
 \begin{ido}
 \wbmark{1G}{5}
 \method{Example 12a · 37 ÷ 3}{Write the divisor outside the bracket and the number inside. Divide digit by digit from the \textbf{left}, writing each answer \textbf{above} and carrying any remainder, small, to the next digit.}
-\algosplit{\fig{figs/1G-f1.png}{3.16cm}}{\begin{steplist}
+\algosplit{\fig{figs/bw/1G-f1.png}{3.16cm}}{\begin{steplist}
 \step{1}{3 ÷ 3 = \textbf{1} (1 × 3 = 3). Write \textbf{1} above.}
 \step{2}{7 ÷ 3 = \textbf{2} remainder \textbf{1} (2 × 3 = 6). Write \textbf{2} above.}
 \step{=}{No digits left, so \textbf{1} is the remainder: 37 ÷ 3 = \textbf{12 remainder 1}.}
 \end{steplist}
 }
 \end{ido}
-\begin{wedo}
-\wedoq{a. 72 ÷ 3.}{\fig[1.9cm]{figs/1G-f2.png}{1.96cm}\par \textbf{24}.}{2.8cm}
-\wedoq{b. 139 ÷ 2.}{\fig[1.9cm]{figs/1G-f3.png}{2.94cm}\par \textbf{69 r 1}.}{2.8cm}
-\wedoq{c. 247 ÷ 6.}{\fig[1.9cm]{figs/1G-f4.png}{2.93cm}\par \textbf{41 r 1}.}{2.8cm}
-\end{wedo}
+\begin{wedorow}[3]
+\wedocell{a. 72 ÷ 3.}{\fig[3.62cm]{figs/bw/1G-f2.png}{1.96cm}\par \textbf{24}.}{3.92cm}
+\wedocell{b. 139 ÷ 2.}{\fig[3.62cm]{figs/bw/1G-f3.png}{2.94cm}\par \textbf{69 r 1}.}{3.92cm}
+\wedocell{c. 247 ÷ 6.}{\fig[3.62cm]{figs/bw/1G-f4.png}{2.93cm}\par \textbf{41 r 1}.}{3.92cm}
+\end{wedorow}
 \pairhead{03 · Bigger numbers \& remainders}{Short division with carrying}
 \begin{ido}
 \wbmark{1G}{6}
 \method{Example 12b · 195 ÷ 7}{Keep going across all digits; the last remainder is the overall remainder.}
-\algosplit{\fig{figs/1G-f5.png}{3.84cm}}{\begin{steplist}
+\algosplit{\fig{figs/bw/1G-f5.png}{3.84cm}}{\begin{steplist}
 \step{1}{1 ÷ 7: 7 doesn’t go into 1, so leave the space above empty and carry the \textbf{1} to the next digit.}
 \step{2}{With the carried 1, the number is \textbf{19}. 19 ÷ 7 = \textbf{2} remainder \textbf{5} (2 × 7 = 14). Write \textbf{2} above and carry the \textbf{5} to the next digit.}
 \step{3}{With the carried 5, the number is \textbf{55}. 55 ÷ 7 = \textbf{7} remainder \textbf{6} (7 × 7 = 49). Write \textbf{7} above.}
@@ -799,17 +963,17 @@
 \end{steplist}
 }
 \end{ido}
-\begin{wedo}
-\wedoq{a. 525 ÷ 4.}{\fig[1.9cm]{figs/1G-f6.png}{2.95cm}\par \textbf{131 r 1}.}{2.8cm}
-\wedoq{b. 1691 ÷ 7.}{\fig[1.9cm]{figs/1G-f7.png}{3.44cm}\par \textbf{241 r 4}.}{2.8cm}
-\wedoq{c. 2345 ÷ 6.}{\fig[1.9cm]{figs/1G-f8.png}{3.43cm}\par \textbf{390 r 5}.}{2.8cm}
-\end{wedo}
+\begin{wedorow}[3]
+\wedocell{a. 525 ÷ 4.}{\fig[3.62cm]{figs/bw/1G-f6.png}{2.95cm}\par \textbf{131 r 1}.}{3.92cm}
+\wedocell{b. 1691 ÷ 7.}{\fig[3.62cm]{figs/bw/1G-f7.png}{3.44cm}\par \textbf{241 r 4}.}{3.92cm}
+\wedocell{c. 2345 ÷ 6.}{\fig[3.62cm]{figs/bw/1G-f8.png}{3.43cm}\par \textbf{390 r 5}.}{3.92cm}
+\end{wedorow}
 \pairhead{04 · Remainders in context}{Round up, round down, or share}
 \begin{ido}
 \wbmark{1G}{7}
 \method{What does the remainder mean?}{\begin{itemize} \item “How many \textbf{full} groups?” → round \textbf{down}. \item “How many \textbf{needed}?” → round \textbf{up}. \end{itemize}}
 \example{In context}{\textbf{642 bottles in packs of 6 — how many packs?}}
-\fig{figs/1G-f9.png}{3.24cm}
+\fig{figs/bw/1G-f9.png}{3.24cm}
 \begin{steplist}
 \step{1}{642 bottles in packs of 6: 642 ÷ 6 = 107.}
 \step{2}{No remainder → exactly 107 packs.}
@@ -817,27 +981,30 @@
 \end{steplist}
 
 \end{ido}
-\begin{wedo}
-\wedoq{a. 36 packs shared among 9 families?}{36÷9 = \textbf{4 each}.}{1.55cm}
-\wedoq{b. 50 students, 8 per car. Cars needed?}{50÷8 = 6 r 2 → \textbf{7 cars}.}{1.55cm}
-\wedoq{c. \$1215 over 5 days, equal pay?}{1215÷5 = \textbf{\$243/day}.}{1.55cm}
-\end{wedo}
+\begin{wedorow}[3]
+\wedocell{a. 36 packs shared among 9 families?}{36÷9 = \textbf{4 each}.}{2.17cm}
+\wedocell{b. 50 students, 8 per car. Cars needed?}{50÷8 = 6 r 2 → \textbf{7 cars}.}{2.17cm}
+\wedocell{c. \$1215 over 5 days, equal pay?}{1215÷5 = \textbf{\$243/day}.}{2.17cm}
+\end{wedorow}
 \tip{Check by multiplying}{quotient × divisor + remainder should return the original number.}
+\end{wbsec}
 \Needspace{15\baselineskip}
-\wbpart{6}{Problem solving}{Show your working.}
+\begin{wbsec}{6}{Problem solving}{Show your working.}
 \psq{1}{642 bottles are packed 6 to a box. How many boxes?}{642 ÷ 6 = \textbf{107 boxes}.}
 \wbmark{1G}{9}
 \psq{2}{A bricklayer earns \$1215 for a 5-day week. How much per day? And per hour over 9-hour days?}{1215 ÷ 5 = \textbf{\$243/day}; 243 ÷ 9 = \textbf{\$27/hour}.}
 \psq{3}{264 m of fence has posts every 4 m, plus both ends. How many posts?}{264 ÷ 4 = 66 gaps, so \textbf{67 posts} (gaps + 1).}
+\end{wbsec}
 \Needspace{16\baselineskip}
-\wbpart{7}{You Do}{Exercise 1G starts on \textbf{page 38}. Work through it at your level — start on Mild, then push up.}
+\begin{wbsec}{7}{You Do}{Exercise 1G starts on \textbf{page 38}. Work through it at your level — start on Mild, then push up.}
 \wbmark{1G}{10}
 \textbooktable{Cambridge textbook — Exercise 1G · page 38}{\textbf{Fluency} 1–7 & 1–3(½), 4, 6(½) & 1–3(½), 4, 5–7(½) & 4, 5, 6–7(½) \\ \textbf{Problem-solving} 8–14 & 8, 9 & 9–12 & 12–14 \\ \textbf{Reasoning} 15–20 & 15, 16 & 15–17 & 18, 19, 20(½) \\ \textbf{Enrichment} 21–22 & — & — & 21, 22(½)}{Start at your level, then push up. (½) do every 2nd question · — = extension only.}
+\end{wbsec}
 
 % ======================== 1H ========================
 \lessonopener{6}{7}{1H}{Estimating \& rounding positive integers}{Rounding to a place value and using \textbf{leading-digit} estimates.}{Whole Numbers}
 \wbmark{1H}{0}
-\wbpart{1}{Numeracy practice}{Two minutes of thinking, then we check all 8 together. Answers on your board — hold up on “three”.}
+\begin{wbsec}{1}{Numeracy practice}{Two minutes of thinking, then we check all 8 together. Answers on your board — hold up on “three”.}
 \wbmark{1H}{1}
 \numhead{Today's focus · rounding}
 \begin{quickrow}[4]
@@ -853,7 +1020,8 @@
 \quick{49 ÷ 7}{\textbf{7}.}
 \quick{100 − 37}{\textbf{63}.}
 \end{quickrow}
-\wbpart{2}{Warm-up}{Write each answer, hold up on “three”, then we check together.}
+\end{wbsec}
+\begin{wbsec}{2}{Warm-up}{Write each answer, hold up on “three”, then we check together.}
 \wbmark{1H}{3}
 \begin{quickrow}[5]
 \quick{Nearest 10 to 47}{\textbf{50}.}
@@ -862,14 +1030,17 @@
 \quick{Nearest 100 to 849}{\textbf{800}.}
 \quick{Nearest 10 to 95}{\textbf{100}.}
 \end{quickrow}
-\wbpart{3}{Lesson intentions}{}
+\end{wbsec}
+\begin{wbsec}{3}{Lesson intentions}{}
 \wbmark{1H}{2}
 \intentions{By the end you can…}{\begin{itemize} \item \textbf{Round} a number to a given place value. \item Use the \textbf{leading digit} to estimate. \item \textbf{Estimate} the result of a calculation. \item Decide if an answer is \textbf{reasonable}. \end{itemize}}{Success criteria}{\begin{itemize} \item I can round 86 to the nearest 10 (90). \item I can estimate 42 × 7 ≈ 40 × 7 = 280. \item I can check a big answer with an estimate. \end{itemize}}
-\wbpart{4}{Key idea}{The whole idea on one page}
+\end{wbsec}
+\begin{wbsec}{4}{Key idea}{The whole idea on one page}
 \wbmark{1H}{11}
 \keyidea{Rounding}{\begin{itemize} \item Find the rounding place. \item Digit to its right: \textbf{≥5 up}, \textbf{<5 stay}. \item Replace the rest with zeros. \end{itemize}}{Estimating}{\begin{itemize} \item Round to the \textbf{leading digit}. \item Round \textbf{both} numbers, then calculate. \item Use it to \textbf{check} reasonableness. \end{itemize}}
 \trap{The \#1 trap}{Rounding to the wrong place, or rounding a 4 up. Always look at the single digit immediately to the right.}
-\wbpart{5}{I Do, then We Do}{}
+\end{wbsec}
+\begin{wbsec}{5}{I Do, then We Do}{}
 \pairhead{01 · Rounding}{Rounding to a place value}
 \begin{ido}
 \wbmark{1H}{4}
@@ -882,11 +1053,11 @@
 \end{steplist}
 
 \end{ido}
-\begin{wedo}
-\wedoq{a. Round 73 to the nearest 10.}{\textbf{70}.}{1.55cm}
-\wedoq{b. Round 648 to the nearest 100.}{\textbf{600}.}{1.55cm}
-\wedoq{c. Round 2 950 to the nearest 100.}{\textbf{3000}.}{1.55cm}
-\end{wedo}
+\begin{wedorow}[3]
+\wedocell{a. Round 73 to the nearest 10.}{\textbf{70}.}{2.17cm}
+\wedocell{b. Round 648 to the nearest 100.}{\textbf{600}.}{2.17cm}
+\wedocell{c. Round 2 950 to the nearest 100.}{\textbf{3000}.}{2.17cm}
+\end{wedorow}
 \pairhead{02 · Leading-digit estimates}{Round to the first digit}
 \begin{ido}
 \wbmark{1H}{5}
@@ -898,11 +1069,11 @@
 \end{steplist}
 
 \end{ido}
-\begin{wedo}
-\wedoq{a. Estimate 58 × 6.}{60×6 = \textbf{360}.}{1.55cm}
-\wedoq{b. Estimate 31 × 88.}{30×90 = \textbf{2700}.}{1.55cm}
-\wedoq{c. Estimate 612 × 4.}{600×4 = \textbf{2400}.}{1.55cm}
-\end{wedo}
+\begin{wedorow}[3]
+\wedocell{a. Estimate 58 × 6.}{60×6 = \textbf{360}.}{2.17cm}
+\wedocell{b. Estimate 31 × 88.}{30×90 = \textbf{2700}.}{2.17cm}
+\wedocell{c. Estimate 612 × 4.}{600×4 = \textbf{2400}.}{2.17cm}
+\end{wedorow}
 \pairhead{03 · Estimating operations}{Rounding both numbers}
 \begin{ido}
 \wbmark{1H}{6}
@@ -915,11 +1086,11 @@
 \end{steplist}
 
 \end{ido}
-\begin{wedo}
-\wedoq{a. 207 + 389 (nearest 100).}{200 + 400 = \textbf{600}.}{1.55cm}
-\wedoq{b. 813 − 296 (nearest 100).}{800 − 300 = \textbf{500}.}{1.55cm}
-\wedoq{c. 3980 ÷ 20 (nearest 10).}{3980÷20 ≈ \textbf{199}.}{1.55cm}
-\end{wedo}
+\begin{wedorow}[3]
+\wedocell{a. 207 + 389 (nearest 100).}{200 + 400 = \textbf{600}.}{2.17cm}
+\wedocell{b. 813 − 296 (nearest 100).}{800 − 300 = \textbf{500}.}{2.17cm}
+\wedocell{c. 3980 ÷ 20 (nearest 10).}{3980÷20 ≈ \textbf{199}.}{2.17cm}
+\end{wedorow}
 \pairhead{04 · Is it reasonable?}{Using estimates to check}
 \begin{ido}
 \wbmark{1H}{7}
@@ -932,27 +1103,30 @@
 \end{steplist}
 
 \end{ido}
-\begin{wedo}
-\wedoq{a. Estimate to check 39 × 52 = 2028.}{≈ 40×50 = 2000 — \textbf{reasonable}.}{1.55cm}
-\wedoq{b. Is 602 − 198 = 800 sensible?}{≈ 600−200 = 400 — \textbf{no}, 404.}{1.55cm}
-\wedoq{c. Estimate 1234 + 5678.}{≈ \textbf{7000} (exact 6912).}{1.55cm}
-\end{wedo}
+\begin{wedorow}[3]
+\wedocell{a. Estimate to check 39 × 52 = 2028.}{≈ 40×50 = 2000 — \textbf{reasonable}.}{2.17cm}
+\wedocell{b. Is 602 − 198 = 800 sensible?}{≈ 600−200 = 400 — \textbf{no}, 404.}{2.17cm}
+\wedocell{c. Estimate 1234 + 5678.}{≈ \textbf{7000} (exact 6912).}{2.17cm}
+\end{wedorow}
 \tip{Estimate before you compute}{A quick leading-digit estimate first makes errors obvious the moment the exact answer appears.}
+\end{wbsec}
 \Needspace{15\baselineskip}
-\wbpart{6}{Problem solving}{Show your working.}
+\begin{wbsec}{6}{Problem solving}{Show your working.}
 \psq{1}{A concert sold 4 812 tickets on Friday and 5 190 on Saturday. Estimate the total to the nearest 1000.}{5000 + 5000 = \textbf{≈ 10 000} (exact 10 002).}
 \wbmark{1H}{9}
 \psq{2}{Estimate 29 × 41 using leading-digit rounding, then find the exact answer.}{30 × 40 = \textbf{1200}; exact 29 × 41 = \textbf{1189}.}
 \psq{3}{A phone costs \$1 149. Estimate the cost of 6 phones to the nearest \$100.}{6 × \$1100 = \textbf{≈ \$6600} (exact \$6894).}
+\end{wbsec}
 \Needspace{16\baselineskip}
-\wbpart{7}{You Do}{Exercise 1H starts on \textbf{page 45}. Work through it at your level — start on Mild, then push up.}
+\begin{wbsec}{7}{You Do}{Exercise 1H starts on \textbf{page 45}. Work through it at your level — start on Mild, then push up.}
 \wbmark{1H}{10}
 \textbooktable{Cambridge textbook — Exercise 1H · page 45}{\textbf{Fluency} 1–6 & 1, 2–6(½) & 2–6(½) & 3–6(½) \\ \textbf{Problem-solving} 7–11 & 7, 8 & 8–10 & 8–11 \\ \textbf{Reasoning} 12 & 12(½) & 12 & 12 \\ \textbf{Enrichment} 13 & — & — & 13}{Start at your level, then push up. (½) do every 2nd question · — = extension only.}
+\end{wbsec}
 
 % ======================== 1I ========================
 \lessonopener{7}{7}{1I}{Order of operations with positive integers}{\textbf{BIDMAS}: brackets, then ×÷, then +− — left to right.}{Whole Numbers}
 \wbmark{1I}{0}
-\wbpart{1}{Numeracy practice}{Two minutes of thinking, then we check all 8 together. Answers on your board — hold up on “three”.}
+\begin{wbsec}{1}{Numeracy practice}{Two minutes of thinking, then we check all 8 together. Answers on your board — hold up on “three”.}
 \wbmark{1I}{1}
 \numhead{Today's focus · order of operations}
 \begin{quickrow}[4]
@@ -968,7 +1142,8 @@
 \quick{64 ÷ 8}{\textbf{8}.}
 \quick{100 − 37}{\textbf{63}.}
 \end{quickrow}
-\wbpart{2}{Warm-up}{Write each answer, hold up on “three”, then we check together.}
+\end{wbsec}
+\begin{wbsec}{2}{Warm-up}{Write each answer, hold up on “three”, then we check together.}
 \wbmark{1I}{3}
 \begin{quickrow}[5]
 \quick{4 × 5}{\textbf{20}.}
@@ -977,14 +1152,17 @@
 \quick{2 × (3 + 1)}{\textbf{8}.}
 \quick{10 − 2 × 3}{\textbf{4}.}
 \end{quickrow}
-\wbpart{3}{Lesson intentions}{}
+\end{wbsec}
+\begin{wbsec}{3}{Lesson intentions}{}
 \wbmark{1I}{2}
 \intentions{By the end you can…}{\begin{itemize} \item Apply \textbf{order of operations} (BIDMAS). \item Deal with \textbf{brackets} first. \item Work \textbf{left to right} within the same level. \item Turn \textbf{worded} problems into expressions. \end{itemize}}{Success criteria}{\begin{itemize} \item I know × and ÷ come before + and −. \item I can evaluate 18 − 2×(4+6)÷5 = 14. \item I can write ‘double the sum of 4 and 3’ as 2×(4+3). \end{itemize}}
-\wbpart{4}{Key idea}{The whole idea on one page}
+\end{wbsec}
+\begin{wbsec}{4}{Key idea}{The whole idea on one page}
 \wbmark{1I}{11}
 \keyidea{BIDMAS}{\begin{itemize} \item \textbf{B}rackets, then \textbf{I}ndices. \item Then \textbf{× ÷} (left to right). \item Then \textbf{+ −} (left to right). \end{itemize}}{Worded problems}{\begin{itemize} \item Translate words into symbols. \item Use \textbf{brackets} for ‘first’ steps. \item Then evaluate with BIDMAS. \end{itemize}}
 \trap{The \#1 trap}{Going purely left to right. × and ÷ always outrank + and − unless brackets say otherwise.}
-\wbpart{5}{I Do, then We Do}{}
+\end{wbsec}
+\begin{wbsec}{5}{I Do, then We Do}{}
 \pairhead{01 · The rule}{BIDMAS — what comes first}
 \begin{ido}
 \wbmark{1I}{4}
@@ -996,11 +1174,11 @@
 \end{steplist}
 
 \end{ido}
-\begin{wedo}
-\wedoq{a. 3 + 4 × 2.}{3 + 8 = \textbf{11}.}{1.55cm}
-\wedoq{b. 20 − 6 ÷ 2.}{20 − 3 = \textbf{17}.}{1.55cm}
-\wedoq{c. 7 × 2 + 5.}{14 + 5 = \textbf{19}.}{1.55cm}
-\end{wedo}
+\begin{wedorow}[3]
+\wedocell{a. 3 + 4 × 2.}{3 + 8 = \textbf{11}.}{2.17cm}
+\wedocell{b. 20 − 6 ÷ 2.}{20 − 3 = \textbf{17}.}{2.17cm}
+\wedocell{c. 7 × 2 + 5.}{14 + 5 = \textbf{19}.}{2.17cm}
+\end{wedorow}
 \pairhead{02 · Brackets first}{Multi-step expressions}
 \begin{ido}
 \wbmark{1I}{5}
@@ -1014,11 +1192,11 @@
 \end{steplist}
 
 \end{ido}
-\begin{wedo}
-\wedoq{a. (8 + 4) ÷ 3.}{12 ÷ 3 = \textbf{4}.}{1.55cm}
-\wedoq{b. 5 × (6 − 2).}{5 × 4 = \textbf{20}.}{1.55cm}
-\wedoq{c. 24 ÷ (2 + 4) + 1.}{4 + 1 = \textbf{5}.}{1.55cm}
-\end{wedo}
+\begin{wedorow}[3]
+\wedocell{a. (8 + 4) ÷ 3.}{12 ÷ 3 = \textbf{4}.}{2.17cm}
+\wedocell{b. 5 × (6 − 2).}{5 × 4 = \textbf{20}.}{2.17cm}
+\wedocell{c. 24 ÷ (2 + 4) + 1.}{4 + 1 = \textbf{5}.}{2.17cm}
+\end{wedorow}
 \pairhead{03 · Same-level, left to right}{When operations are equal rank}
 \begin{ido}
 \wbmark{1I}{6}
@@ -1031,11 +1209,11 @@
 \end{steplist}
 
 \end{ido}
-\begin{wedo}
-\wedoq{a. 36 ÷ 6 × 2.}{6 × 2 = \textbf{12}.}{1.55cm}
-\wedoq{b. 10 − 4 + 2.}{6 + 2 = \textbf{8}.}{1.55cm}
-\wedoq{c. 48 ÷ 8 ÷ 2.}{6 ÷ 2 = \textbf{3}.}{1.55cm}
-\end{wedo}
+\begin{wedorow}[3]
+\wedocell{a. 36 ÷ 6 × 2.}{6 × 2 = \textbf{12}.}{2.17cm}
+\wedocell{b. 10 − 4 + 2.}{6 + 2 = \textbf{8}.}{2.17cm}
+\wedocell{c. 48 ÷ 8 ÷ 2.}{6 ÷ 2 = \textbf{3}.}{2.17cm}
+\end{wedorow}
 \pairhead{04 · Words into symbols}{Writing \& evaluating expressions}
 \begin{ido}
 \wbmark{1I}{7}
@@ -1048,22 +1226,25 @@
 \end{steplist}
 
 \end{ido}
-\begin{wedo}
-\wedoq{a. Write ‘5 more than the product of 3 and 4’.}{3×4 + 5 = \textbf{17}.}{1.55cm}
-\wedoq{b. Write ‘the sum of 6 and 2, divided by 4’.}{(6+2) ÷ 4 = \textbf{2}.}{1.55cm}
-\wedoq{c. Evaluate 2 × (10 − 3) + 1.}{2×7 + 1 = \textbf{15}.}{1.55cm}
-\end{wedo}
+\begin{wedorow}[3]
+\wedocell{a. Write ‘5 more than the product of 3 and 4’.}{3×4 + 5 = \textbf{17}.}{2.17cm}
+\wedocell{b. Write ‘the sum of 6 and 2, divided by 4’.}{(6+2) ÷ 4 = \textbf{2}.}{2.17cm}
+\wedocell{c. Evaluate 2 × (10 − 3) + 1.}{2×7 + 1 = \textbf{15}.}{2.17cm}
+\end{wedorow}
 \tip{×÷ before +−}{The commonest slip is going purely left to right. 3 + 4×2 is \textbf{11}, not 14.}
+\end{wbsec}
 \Needspace{15\baselineskip}
-\wbpart{6}{Problem solving}{Show your working.}
+\begin{wbsec}{6}{Problem solving}{Show your working.}
 \psq{1}{Evaluate 6 + 12 ÷ (5 − 2).}{6 + 12 ÷ 3 = 6 + 4 = \textbf{10}.}
 \wbmark{1I}{9}
 \psq{2}{Write and evaluate: ‘double the sum of 9 and 6’.}{2 × (9 + 6) = 2 × 15 = \textbf{30}.}
 \psq{3}{Place brackets in 8 − 2 × 3 to make the answer 18.}{\textbf{(8 − 2) × 3} = 6 × 3 = 18.}
+\end{wbsec}
 \Needspace{16\baselineskip}
-\wbpart{7}{You Do}{Exercise 1I starts on \textbf{page 49}. Work through it at your level — start on Mild, then push up.}
+\begin{wbsec}{7}{You Do}{Exercise 1I starts on \textbf{page 49}. Work through it at your level — start on Mild, then push up.}
 \wbmark{1I}{10}
 \textbooktable{Cambridge textbook — Exercise 1I · page 49}{\textbf{Fluency} 1–8 & 1–4, 7 & 1–5(½), 7 & 5–8(½) \\ \textbf{Problem-solving} 9–12 & 9, 10, 11(½) & 10, 11(½) & 11, 12 \\ \textbf{Reasoning} 13–15 & 13(½) & 13(½), 14 & 13(½), 14, 15 \\ \textbf{Enrichment} 16 & — & — & 16}{Start at your level, then push up. (½) do every 2nd question · — = extension only.}
+\end{wbsec}
 \reviewopener{Whole Numbers review}{Chapter 1}{New exit-ticket and hinge questions on every lesson in the unit.}
 \reviewpart{A}{Exit-ticket questions}
 \begin{exitgrid}
@@ -1111,7 +1292,7 @@
 % ======================== 2A ========================
 \lessonopener{1}{10}{2A}{Factors \& multiples}{The building blocks of number theory: what divides a number, and what it divides into.}{Number Patterns}
 \wbmark{2A}{0}
-\wbpart{1}{Numeracy practice}{Two minutes of thinking, then we check all 8 together. Answers on your board — hold up on “three”.}
+\begin{wbsec}{1}{Numeracy practice}{Two minutes of thinking, then we check all 8 together. Answers on your board — hold up on “three”.}
 \wbmark{2A}{1}
 \numhead{Today's focus · factors \& multiples}
 \begin{quickrow}[4]
@@ -1127,7 +1308,8 @@
 \quick{56 ÷ 8}{\textbf{7}.}
 \quick{Double 40}{\textbf{80}.}
 \end{quickrow}
-\wbpart{2}{Warm-up}{Write each answer, hold up on “three”, then we check together.}
+\end{wbsec}
+\begin{wbsec}{2}{Warm-up}{Write each answer, hold up on “three”, then we check together.}
 \wbmark{2A}{3}
 \begin{quickrow}[5]
 \quick{6 × 8}{\textbf{48}.}
@@ -1136,19 +1318,22 @@
 \quick{7 × 7}{\textbf{49}.}
 \quick{Write two multiples of 10.}{e.g. 10 and 20.}
 \end{quickrow}
-\wbpart{3}{Lesson intentions}{}
+\end{wbsec}
+\begin{wbsec}{3}{Lesson intentions}{}
 \wbmark{2A}{2}
 \intentions{By the end you can…}{\begin{itemize} \item Say what \textbf{factors} and \textbf{multiples} are. \item Find the \textbf{complete set of factors} of a number. \item List the \textbf{multiples} of a number. \item Understand every number has \textbf{infinitely many} multiples. \end{itemize}}{Success criteria}{\begin{itemize} \item I can list all the factors of 40. \item I can write the first six multiples of 11. \item I can find a factor pair where both factors are > 10. \end{itemize}}
-\wbpart{4}{Key idea}{The whole idea on one page}
+\end{wbsec}
+\begin{wbsec}{4}{Key idea}{The whole idea on one page}
 \wbmark{2A}{11}
 \keyidea{Factors}{\begin{itemize} \item Divide \textbf{exactly} into a number. \item Found in \textbf{pairs} (1×n, …). \item 1 and the number are always factors; factors are \textbf{≤} the number. \end{itemize}}{Multiples}{\begin{itemize} \item The times-table of a number, going on forever. \item Start at the number itself. \item Multiples are \textbf{≥} the number. \end{itemize}}
 \trap{The \#1 trap}{Forgetting 1 and the number itself when listing factors, and swapping ‘factor’ with ‘multiple’. Remember: factor ≤ number ≤ multiple.}
-\wbpart{5}{I Do, then We Do}{}
+\end{wbsec}
+\begin{wbsec}{5}{I Do, then We Do}{}
 \pairhead{01 · Finding factors}{The complete set of factors}
 \begin{ido}
 \wbmark{2A}{4}
 \method{What is a factor?}{\begin{itemize} \item A \textbf{factor} divides exactly into a number. \item They come in \textbf{pairs} that multiply to the number. \end{itemize}}
-\fig{figs/2A-f1.png}{6.28cm}
+\fig{figs/bw/2A-f1.png}{6.28cm}
 \example{Example 1}{\textbf{Find \textbf{all} the factors of \textbf{40} — reveal each pair.}}
 \begin{steplist}
 \step{1}{1 × 40 = 40.}
@@ -1158,16 +1343,16 @@
 \end{steplist}
 
 \end{ido}
-\begin{wedo}
-\wedoq{a. List all the factors of \textbf{21}.}{1, 3, 7, 21.}{1.55cm}
-\wedoq{b. List all the factors of \textbf{30}.}{1, 2, 3, 5, 6, 10, 15, 30.}{1.55cm}
-\wedoq{c. List all the factors of \textbf{24}.}{1, 2, 3, 4, 6, 8, 12, 24.}{1.55cm}
-\end{wedo}
+\begin{wedorow}[3]
+\wedocell{a. List all the factors of \textbf{21}.}{1, 3, 7, 21.}{2.17cm}
+\wedocell{b. List all the factors of \textbf{30}.}{1, 2, 3, 5, 6, 10, 15, 30.}{2.17cm}
+\wedocell{c. List all the factors of \textbf{24}.}{1, 2, 3, 4, 6, 8, 12, 24.}{2.17cm}
+\end{wedorow}
 \pairhead{02 · Listing multiples}{Counting up in steps}
 \begin{ido}
 \wbmark{2A}{5}
 \method{What is a multiple?}{\begin{itemize} \item \textbf{Multiples} = the number × 1, 2, 3, … \item Each multiple is an \textbf{equal jump} along the line. \end{itemize}}
-\fig{figs/2A-f2.png}{6.63cm}
+\fig{figs/bw/2A-f2.png}{6.63cm}
 \example{Example 2}{\textbf{Write the first \textbf{five} multiples of \textbf{5} — one jump at a time.}}
 \begin{steplist}
 \step{1}{1 × 5 = 5.}
@@ -1178,16 +1363,16 @@
 \end{steplist}
 
 \end{ido}
-\begin{wedo}
-\wedoq{a. First four multiples of \textbf{6}.}{6, 12, 18, 24.}{1.55cm}
-\wedoq{b. First five multiples of \textbf{9}.}{9, 18, 27, 36, 45.}{1.55cm}
-\wedoq{c. Is 72 a multiple of 8?}{\textbf{Yes} — 8×9 = 72.}{1.55cm}
-\end{wedo}
+\begin{wedorow}[3]
+\wedocell{a. First four multiples of \textbf{6}.}{6, 12, 18, 24.}{2.17cm}
+\wedocell{b. First five multiples of \textbf{9}.}{9, 18, 27, 36, 45.}{2.17cm}
+\wedocell{c. Is 72 a multiple of 8?}{\textbf{Yes} — 8×9 = 72.}{2.17cm}
+\end{wedorow}
 \pairhead{03 · Factor pairs}{Finding a large factor pair}
 \begin{ido}
 \wbmark{2A}{6}
 \method{Hunting a big factor}{Divide by numbers above 10 until one goes in exactly — the two factors are the \textbf{sides of a rectangle}.}
-\fig{figs/2A-f3.png}{3.58cm}
+\fig{figs/bw/2A-f3.png}{3.58cm}
 \example{Example 3}{\textbf{Write \textbf{195} as a product of two factors, both \textbf{> 10}.}}
 \begin{steplist}
 \step{1}{195 ÷ 13 = 15 → sides \textbf{13} and \textbf{15}.}
@@ -1195,16 +1380,16 @@
 \end{steplist}
 
 \end{ido}
-\begin{wedo}
-\wedoq{a. Write \textbf{165} as two factors, both > 10.}{11 × 15.}{1.55cm}
-\wedoq{b. Write \textbf{192} as two factors, both > 10.}{12 × 16.}{1.55cm}
-\wedoq{c. Write \textbf{180} as two factors, both > 10.}{12 × 15 (or 15×12).}{1.55cm}
-\end{wedo}
+\begin{wedorow}[3]
+\wedocell{a. Write \textbf{165} as two factors, both > 10.}{11 × 15.}{2.17cm}
+\wedocell{b. Write \textbf{192} as two factors, both > 10.}{12 × 16.}{2.17cm}
+\wedocell{c. Write \textbf{180} as two factors, both > 10.}{12 × 15 (or 15×12).}{2.17cm}
+\end{wedorow}
 \pairhead{04 · Factors vs multiples}{True or false?}
 \begin{ido}
 \wbmark{2A}{7}
 \method{The key relationship}{\begin{itemize} \item A \textbf{factor} is \textbf{≤} the number. \item A \textbf{multiple} is \textbf{≥} the number. \end{itemize}}
-\fig{figs/2A-f4.png}{6.10cm}
+\fig{figs/bw/2A-f4.png}{6.10cm}
 \example{See the pattern}{\textbf{Where do factors and multiples sit around 12?}}
 \begin{steplist}
 \step{1}{Factors are \textbf{≤ 12} — they sit to the \textbf{left}.}
@@ -1213,27 +1398,30 @@
 \end{steplist}
 
 \end{ido}
-\begin{wedo}
-\wedoq{a. T/F: 3 is a factor of every odd number.}{\textbf{False} — e.g. 5 and 7.}{1.55cm}
-\wedoq{b. T/F: every number is a multiple of itself.}{\textbf{True} (1× the number).}{1.55cm}
-\wedoq{c. Is 1 a factor of 97?}{\textbf{Yes} — 1 divides every number.}{1.55cm}
-\end{wedo}
+\begin{wedorow}[3]
+\wedocell{a. T/F: 3 is a factor of every odd number.}{\textbf{False} — e.g. 5 and 7.}{2.17cm}
+\wedocell{b. T/F: every number is a multiple of itself.}{\textbf{True} (1× the number).}{2.17cm}
+\wedocell{c. Is 1 a factor of 97?}{\textbf{Yes} — 1 divides every number.}{2.17cm}
+\end{wedorow}
 \tip{Factor ≤ number ≤ multiple}{Don't confuse the two. Factors \textbf{divide into} a number; multiples \textbf{count up from} it — and never forget 1 and the number itself as factors.}
+\end{wbsec}
 \Needspace{15\baselineskip}
-\wbpart{6}{Problem solving}{Show your working.}
+\begin{wbsec}{6}{Problem solving}{Show your working.}
 \psq{1}{Of the whole numbers 1 to 25, which number has the \textbf{most factors}?}{\textbf{24} has 8 factors (1, 2, 3, 4, 6, 8, 12, 24) — the most in that range.}
 \wbmark{2A}{9}
 \psq{2}{Zane jogs a lap every \textbf{4} minutes; Matt every \textbf{5} minutes. They start together — after how long do they next cross the line together, and how many laps has each run?}{They meet again after the \textbf{lowest common multiple} of 4 and 5 = \textbf{20 minutes}: Zane runs \textbf{5} laps, Matt \textbf{4} laps.}
 \psq{3}{Anson shares \textbf{300} lollies equally among \textbf{12} friends. How many each, and how many are left? Then he adds himself (13 bags) — how many each now?}{300 ÷ 12 = \textbf{25 each, 0 left over}. With 13 bags: 300 ÷ 13 = \textbf{23 each, 1 left over}.}
+\end{wbsec}
 \Needspace{16\baselineskip}
-\wbpart{7}{You Do}{Exercise 2A starts on \textbf{page 66}. Work through it at your level — start on Mild, then push up.}
+\begin{wbsec}{7}{You Do}{Exercise 2A starts on \textbf{page 66}. Work through it at your level — start on Mild, then push up.}
 \wbmark{2A}{10}
 \textbooktable{Cambridge textbook — Exercise 2A · page 66}{\textbf{Fluency} 1–5 & 1, 2–4(½) & 2–5(½) & 2–5(½) \\ \textbf{Problem-solving} 6–9 & 6, 7(½) & 6–8 & 7–9 \\ \textbf{Reasoning} 10–14 & 10 & 10–12 & 12–14 \\ \textbf{Enrichment} 15 & — & — & 15}{Start at your level, then push up. (½) do every 2nd question · — = extension only.}
+\end{wbsec}
 
 % ======================== 2B ========================
 \lessonopener{2}{10}{2B}{Highest common factor \& lowest common multiple}{The biggest factor two numbers \textbf{share} — and the first multiple they \textbf{meet} at.}{Number Patterns}
 \wbmark{2B}{0}
-\wbpart{1}{Numeracy practice}{Two minutes of thinking, then we check all 8 together. Answers on your board — hold up on “three”.}
+\begin{wbsec}{1}{Numeracy practice}{Two minutes of thinking, then we check all 8 together. Answers on your board — hold up on “three”.}
 \wbmark{2B}{1}
 \numhead{Today's focus · HCF \& LCM}
 \begin{quickrow}[4]
@@ -1249,7 +1437,8 @@
 \quick{42 ÷ 7}{\textbf{6}.}
 \quick{Double 45}{\textbf{90}.}
 \end{quickrow}
-\wbpart{2}{Warm-up}{Write each answer, hold up on “three”, then we check together.}
+\end{wbsec}
+\begin{wbsec}{2}{Warm-up}{Write each answer, hold up on “three”, then we check together.}
 \wbmark{2B}{3}
 \begin{quickrow}[5]
 \quick{List the factors of 18.}{1, 2, 3, 6, 9, 18.}
@@ -1258,14 +1447,17 @@
 \quick{6 × 5}{\textbf{30}.}
 \quick{Is 12 a common multiple of 3 and 4?}{\textbf{Yes}.}
 \end{quickrow}
-\wbpart{3}{Lesson intentions}{}
+\end{wbsec}
+\begin{wbsec}{3}{Lesson intentions}{}
 \wbmark{2B}{2}
 \intentions{By the end you can…}{\begin{itemize} \item Find the \textbf{HCF} of two numbers. \item Find the \textbf{LCM} of two numbers. \item Use \textbf{LCM = product ÷ HCF}. \item Apply HCF and LCM to problems. \end{itemize}}{Success criteria}{\begin{itemize} \item I can find HCF(36, 48) = 12. \item I can find LCM(6, 10) = 30. \item I know when to use HCF vs LCM. \end{itemize}}
-\wbpart{4}{Key idea}{The whole idea on one page}
+\end{wbsec}
+\begin{wbsec}{4}{Key idea}{The whole idea on one page}
 \wbmark{2B}{11}
 \keyidea{HCF}{\begin{itemize} \item Factors shared by both numbers. \item Take the \textbf{highest}. \item Used for sharing \& simplifying. \end{itemize}}{LCM}{\begin{itemize} \item Multiples shared by both. \item Take the \textbf{lowest}. \item LCM = product ÷ HCF. \end{itemize}}
 \trap{The \#1 trap}{Mixing up HCF and LCM. HCF is small (a factor); LCM is big (a multiple).}
-\wbpart{5}{I Do, then We Do}{}
+\end{wbsec}
+\begin{wbsec}{5}{I Do, then We Do}{}
 \pairhead{01 · Highest common factor}{The biggest shared factor}
 \begin{ido}
 \wbmark{2B}{4}
@@ -1279,16 +1471,16 @@
 \end{steplist}
 
 \end{ido}
-\begin{wedo}
-\wedoq{a. HCF of 8 and 12.}{Common 1,2,4 → \textbf{4}.}{1.55cm}
-\wedoq{b. HCF of 10 and 15.}{\textbf{5}.}{1.55cm}
-\wedoq{c. HCF of 24 and 36.}{\textbf{12}.}{1.55cm}
-\end{wedo}
+\begin{wedorow}[3]
+\wedocell{a. HCF of 8 and 12.}{Common 1,2,4 → \textbf{4}.}{2.17cm}
+\wedocell{b. HCF of 10 and 15.}{\textbf{5}.}{2.17cm}
+\wedocell{c. HCF of 24 and 36.}{\textbf{12}.}{2.17cm}
+\end{wedorow}
 \pairhead{02 · Lowest common multiple}{The first shared multiple}
 \begin{ido}
 \wbmark{2B}{5}
 \method{LCM}{List multiples of each number; the \textbf{first} one in both lists is the LCM.}
-\fig{figs/2B-f1.png}{6.64cm}
+\fig{figs/bw/2B-f1.png}{6.64cm}
 \example{Example 5}{\textbf{Find the LCM of \textbf{6} and \textbf{10}.}}
 \begin{steplist}
 \step{1}{Multiples of 6: 6, 12, 18, 24, \textbf{30}, …}
@@ -1297,11 +1489,11 @@
 \end{steplist}
 
 \end{ido}
-\begin{wedo}
-\wedoq{a. LCM of 4 and 6.}{\textbf{12}.}{1.55cm}
-\wedoq{b. LCM of 5 and 11.}{\textbf{55}.}{1.55cm}
-\wedoq{c. LCM of 3 and 9.}{\textbf{9}.}{1.55cm}
-\end{wedo}
+\begin{wedorow}[3]
+\wedocell{a. LCM of 4 and 6.}{\textbf{12}.}{2.17cm}
+\wedocell{b. LCM of 5 and 11.}{\textbf{55}.}{2.17cm}
+\wedocell{c. LCM of 3 and 9.}{\textbf{9}.}{2.17cm}
+\end{wedorow}
 \pairhead{03 · A quicker way}{Using the product and the HCF}
 \begin{ido}
 \wbmark{2B}{6}
@@ -1314,11 +1506,11 @@
 \end{steplist}
 
 \end{ido}
-\begin{wedo}
-\wedoq{a. LCM of 8 and 12 (HCF 4).}{96÷4 = \textbf{24}.}{1.55cm}
-\wedoq{b. LCM of 9 and 6 (HCF 3).}{54÷3 = \textbf{18}.}{1.55cm}
-\wedoq{c. LCM of 5 and 7.}{\textbf{35} (HCF 1).}{1.55cm}
-\end{wedo}
+\begin{wedorow}[3]
+\wedocell{a. LCM of 8 and 12 (HCF 4).}{96÷4 = \textbf{24}.}{2.17cm}
+\wedocell{b. LCM of 9 and 6 (HCF 3).}{54÷3 = \textbf{18}.}{2.17cm}
+\wedocell{c. LCM of 5 and 7.}{\textbf{35} (HCF 1).}{2.17cm}
+\end{wedorow}
 \pairhead{04 · In problems}{When to use HCF or LCM}
 \begin{ido}
 \wbmark{2B}{7}
@@ -1330,27 +1522,30 @@
 \end{steplist}
 
 \end{ido}
-\begin{wedo}
-\wedoq{a. 12 red \& 18 blue pens into equal packs. Operation?}{HCF → \textbf{6 packs}.}{1.55cm}
-\wedoq{b. Buses leave every 15 \& 20 min. Next together?}{LCM → \textbf{60 min}.}{1.55cm}
-\wedoq{c. HCF or LCM to simplify a fraction?}{\textbf{HCF}.}{1.55cm}
-\end{wedo}
+\begin{wedorow}[3]
+\wedocell{a. 12 red \& 18 blue pens into equal packs. Operation?}{HCF → \textbf{6 packs}.}{2.17cm}
+\wedocell{b. Buses leave every 15 \& 20 min. Next together?}{LCM → \textbf{60 min}.}{2.17cm}
+\wedocell{c. HCF or LCM to simplify a fraction?}{\textbf{HCF}.}{2.17cm}
+\end{wedorow}
 \tip{Don't swap them}{HCF is a \textbf{factor} (≤ the numbers); LCM is a \textbf{multiple} (≥ the numbers).}
+\end{wbsec}
 \Needspace{15\baselineskip}
-\wbpart{6}{Problem solving}{Show your working.}
+\begin{wbsec}{6}{Problem solving}{Show your working.}
 \psq{1}{Find the HCF and LCM of \textbf{12} and \textbf{18}.}{HCF = \textbf{6}; LCM = (12×18)÷6 = \textbf{36}.}
 \wbmark{2B}{9}
 \psq{2}{Two runners lap a track in \textbf{40 s} and \textbf{60 s}. After how long do they cross the line together?}{LCM(40, 60) = \textbf{120 s} (2 minutes).}
 \psq{3}{A florist has 24 roses and 36 tulips, split into identical bunches with none left over. What is the \textbf{greatest} number of bunches?}{HCF(24, 36) = \textbf{12 bunches} (2 roses + 3 tulips each).}
+\end{wbsec}
 \Needspace{16\baselineskip}
-\wbpart{7}{You Do}{Exercise 2B starts on \textbf{page 72}. Work through it at your level — start on Mild, then push up.}
+\begin{wbsec}{7}{You Do}{Exercise 2B starts on \textbf{page 72}. Work through it at your level — start on Mild, then push up.}
 \wbmark{2B}{10}
 \textbooktable{Cambridge textbook — Exercise 2B · page 72}{\textbf{Fluency} 1–6 & 1, 2(½), 4(½) & 2−5(½) & 3−6(½) \\ \textbf{Problem-solving} 7–10 & 7, 8 & 8, 9 & 8−10 \\ \textbf{Reasoning} 11–13 & 11 & 11, 12 & 12, 13 \\ \textbf{Enrichment} 14 & — & — & 14}{Start at your level, then push up. (½) do every 2nd question · — = extension only.}
+\end{wbsec}
 
 % ======================== 2C ========================
 \lessonopener{3}{10}{2C}{Divisibility tests}{Quick checks for whether one number divides another — no long division needed.}{Number Patterns}
 \wbmark{2C}{0}
-\wbpart{1}{Numeracy practice}{Two minutes of thinking, then we check all 8 together. Answers on your board — hold up on “three”.}
+\begin{wbsec}{1}{Numeracy practice}{Two minutes of thinking, then we check all 8 together. Answers on your board — hold up on “three”.}
 \wbmark{2C}{1}
 \numhead{Today's focus · divisibility}
 \begin{quickrow}[4]
@@ -1366,7 +1561,8 @@
 \quick{63 ÷ 9}{\textbf{7}.}
 \quick{Halve 60}{\textbf{30}.}
 \end{quickrow}
-\wbpart{2}{Warm-up}{Write each answer, hold up on “three”, then we check together.}
+\end{wbsec}
+\begin{wbsec}{2}{Warm-up}{Write each answer, hold up on “three”, then we check together.}
 \wbmark{2C}{3}
 \begin{quickrow}[5]
 \quick{Is 36 even?}{\textbf{Yes}.}
@@ -1375,14 +1571,17 @@
 \quick{Is 90 divisible by 10?}{\textbf{Yes}.}
 \quick{6 = 2 × ?}{\textbf{3}.}
 \end{quickrow}
-\wbpart{3}{Lesson intentions}{}
+\end{wbsec}
+\begin{wbsec}{3}{Lesson intentions}{}
 \wbmark{2C}{2}
 \intentions{By the end you can…}{\begin{itemize} \item Test divisibility by \textbf{2, 5, 10} (last digit). \item Test divisibility by \textbf{3 and 9} (digit sum). \item Test divisibility by \textbf{4, 6, 8}. \item Use tests to check calculations quickly. \end{itemize}}{Success criteria}{\begin{itemize} \item I can tell 54 327 is divisible by 3 (digit sum 21). \item I can tell 70 is divisible by 2, 5 and 10. \item I can combine tests (e.g. 6 = 2 and 3). \end{itemize}}
-\wbpart{4}{Key idea}{The whole idea on one page}
+\end{wbsec}
+\begin{wbsec}{4}{Key idea}{The whole idea on one page}
 \wbmark{2C}{11}
 \keyidea{The tests}{\begin{itemize} \item 2, 5, 10 → \textbf{last digit}. \item 3, 9 → \textbf{digit sum}. \item 4, 8 → last two/three digits. \item 6 → 2 \textbf{and} 3. \end{itemize}}{Why they help}{\begin{itemize} \item Faster than dividing. \item Great for finding factors. \item Used in prime factorisation (next lessons). \end{itemize}}
 \trap{The \#1 trap}{Using the wrong test — e.g. a digit-sum test for divisibility by 4. Match the test to the divisor.}
-\wbpart{5}{I Do, then We Do}{}
+\end{wbsec}
+\begin{wbsec}{5}{I Do, then We Do}{}
 \pairhead{01 · Last-digit tests}{Divisible by 2, 5 and 10}
 \begin{ido}
 \wbmark{2C}{4}
@@ -1395,11 +1594,11 @@
 \end{steplist}
 
 \end{ido}
-\begin{wedo}
-\wedoq{a. Is 174 divisible by 2?}{\textbf{Yes} (even).}{1.55cm}
-\wedoq{b. Is 365 divisible by 5?}{\textbf{Yes} (ends 5).}{1.55cm}
-\wedoq{c. Is 365 divisible by 10?}{\textbf{No} (ends 5).}{1.55cm}
-\end{wedo}
+\begin{wedorow}[3]
+\wedocell{a. Is 174 divisible by 2?}{\textbf{Yes} (even).}{2.17cm}
+\wedocell{b. Is 365 divisible by 5?}{\textbf{Yes} (ends 5).}{2.17cm}
+\wedocell{c. Is 365 divisible by 10?}{\textbf{No} (ends 5).}{2.17cm}
+\end{wedorow}
 \pairhead{02 · Digit-sum tests}{Divisible by 3 and 9}
 \begin{ido}
 \wbmark{2C}{5}
@@ -1412,11 +1611,11 @@
 \end{steplist}
 
 \end{ido}
-\begin{wedo}
-\wedoq{a. Is 123 divisible by 3?}{Sum 6 → \textbf{Yes}.}{1.55cm}
-\wedoq{b. Is 882 divisible by 9?}{Sum 18 → \textbf{Yes}.}{1.55cm}
-\wedoq{c. Is 251 divisible by 3?}{Sum 8 → \textbf{No}.}{1.55cm}
-\end{wedo}
+\begin{wedorow}[3]
+\wedocell{a. Is 123 divisible by 3?}{Sum 6 → \textbf{Yes}.}{2.17cm}
+\wedocell{b. Is 882 divisible by 9?}{Sum 18 → \textbf{Yes}.}{2.17cm}
+\wedocell{c. Is 251 divisible by 3?}{Sum 8 → \textbf{No}.}{2.17cm}
+\end{wedorow}
 \pairhead{03 · Tests for 4, 6 and 8}{Last digits \& combining}
 \begin{ido}
 \wbmark{2C}{6}
@@ -1429,11 +1628,11 @@
 \end{steplist}
 
 \end{ido}
-\begin{wedo}
-\wedoq{a. Is 132 divisible by 4?}{32÷4 → \textbf{Yes}.}{1.55cm}
-\wedoq{b. Is 744 divisible by 8?}{744÷8=93 → \textbf{Yes}.}{1.55cm}
-\wedoq{c. Is 128 divisible by 6?}{Even but sum 11 → \textbf{No}.}{1.55cm}
-\end{wedo}
+\begin{wedorow}[3]
+\wedocell{a. Is 132 divisible by 4?}{32÷4 → \textbf{Yes}.}{2.17cm}
+\wedocell{b. Is 744 divisible by 8?}{744÷8=93 → \textbf{Yes}.}{2.17cm}
+\wedocell{c. Is 128 divisible by 6?}{Even but sum 11 → \textbf{No}.}{2.17cm}
+\end{wedorow}
 \pairhead{04 · Putting it together}{Full divisibility check}
 \begin{ido}
 \wbmark{2C}{7}
@@ -1446,27 +1645,30 @@
 \end{steplist}
 
 \end{ido}
-\begin{wedo}
-\wedoq{a. Is 1 000 divisible by 5 and 10?}{\textbf{Both yes}.}{1.55cm}
-\wedoq{b. Is 333 divisible by 9?}{Sum 9 → \textbf{Yes}.}{1.55cm}
-\wedoq{c. Is 214 divisible by 4?}{14 not ÷4 → \textbf{No}.}{1.55cm}
-\end{wedo}
+\begin{wedorow}[3]
+\wedocell{a. Is 1 000 divisible by 5 and 10?}{\textbf{Both yes}.}{2.17cm}
+\wedocell{b. Is 333 divisible by 9?}{Sum 9 → \textbf{Yes}.}{2.17cm}
+\wedocell{c. Is 214 divisible by 4?}{14 not ÷4 → \textbf{No}.}{2.17cm}
+\end{wedorow}
 \tip{Match the test to the number}{Last-digit tests for 2/5/10; digit-sum tests for 3/9; last-two/three for 4/8.}
+\end{wbsec}
 \Needspace{15\baselineskip}
-\wbpart{6}{Problem solving}{Show your working.}
+\begin{wbsec}{6}{Problem solving}{Show your working.}
 \psq{1}{Test \textbf{7 920} for divisibility by 2, 3, 4, 5, 9 and 10.}{7920: by 2 (even) , 3 (sum 18) , 4 (20÷4) , 5 (ends 0) , 9 (sum 18) , 10 (ends 0) — all of them!}
 \wbmark{2C}{9}
 \psq{2}{A number is divisible by both 2 and 3. What other number must it be divisible by, and why?}{It must be divisible by \textbf{6}, because 6 = 2 × 3.}
 \psq{3}{Find the smallest digit that makes \textbf{52\_\_} divisible by 9 (fill the blank).}{5+2 = 7, need sum divisible by 9 → next is 9, so blank = \textbf{2} (522, sum 9).}
+\end{wbsec}
 \Needspace{16\baselineskip}
-\wbpart{7}{You Do}{Exercise 2C starts on \textbf{page 76}. Work through it at your level — start on Mild, then push up.}
+\begin{wbsec}{7}{You Do}{Exercise 2C starts on \textbf{page 76}. Work through it at your level — start on Mild, then push up.}
 \wbmark{2C}{10}
 \textbooktable{Cambridge textbook — Exercise 2C · page 76}{\textbf{Fluency} 1–7 & 1−5 & 2–6(½) & 6, 7 \\ \textbf{Problem-solving} 8–14 & 8, 9(½) & 8, 9(½), 10 & 11−14 \\ \textbf{Reasoning} 15–17 & 15 & 15, 16 & 16, 17 \\ \textbf{Enrichment} 18 & — & — & 18}{Start at your level, then push up. (½) do every 2nd question · — = extension only.}
+\end{wbsec}
 
 % ======================== 2D ========================
 \lessonopener{4}{10}{2D}{Prime numbers}{Numbers with exactly \textbf{two} factors — the building blocks of every whole number.}{Number Patterns}
 \wbmark{2D}{0}
-\wbpart{1}{Numeracy practice}{Two minutes of thinking, then we check all 8 together. Answers on your board — hold up on “three”.}
+\begin{wbsec}{1}{Numeracy practice}{Two minutes of thinking, then we check all 8 together. Answers on your board — hold up on “three”.}
 \wbmark{2D}{1}
 \numhead{Today's focus · primes}
 \begin{quickrow}[4]
@@ -1482,7 +1684,8 @@
 \quick{48 ÷ 8}{\textbf{6}.}
 \quick{Double 25}{\textbf{50}.}
 \end{quickrow}
-\wbpart{2}{Warm-up}{Write each answer, hold up on “three”, then we check together.}
+\end{wbsec}
+\begin{wbsec}{2}{Warm-up}{Write each answer, hold up on “three”, then we check together.}
 \wbmark{2D}{3}
 \begin{quickrow}[5]
 \quick{Factors of 7?}{1, 7.}
@@ -1491,19 +1694,22 @@
 \quick{2 × 2 × 3 = ?}{\textbf{12}.}
 \quick{Factors of 13?}{1, 13.}
 \end{quickrow}
-\wbpart{3}{Lesson intentions}{}
+\end{wbsec}
+\begin{wbsec}{3}{Lesson intentions}{}
 \wbmark{2D}{2}
 \intentions{By the end you can…}{\begin{itemize} \item Say what a \textbf{prime} and a \textbf{composite} number are. \item Decide if a number is prime by its factors. \item Find the \textbf{prime factors} of a number. \item Know that \textbf{1 is neither} prime nor composite. \end{itemize}}{Success criteria}{\begin{itemize} \item I can say 17 is prime and 9 is composite. \item I can list the prime factors of 30. \item I know 2 is the only even prime. \end{itemize}}
-\wbpart{4}{Key idea}{The whole idea on one page}
+\end{wbsec}
+\begin{wbsec}{4}{Key idea}{The whole idea on one page}
 \wbmark{2D}{11}
 \keyidea{Prime \& composite}{\begin{itemize} \item \textbf{Prime}: exactly 2 factors. \item \textbf{Composite}: more than 2. \item \textbf{1} is neither. \end{itemize}}{Prime factors}{\begin{itemize} \item The prime numbers that divide it. \item 2 is the only even prime. \item Primes build every number. \end{itemize}}
 \trap{The \#1 trap}{Calling 1 prime, or forgetting 2 is prime. 1 is neither; 2 is the smallest (and only even) prime.}
-\wbpart{5}{I Do, then We Do}{}
+\end{wbsec}
+\begin{wbsec}{5}{I Do, then We Do}{}
 \pairhead{01 · Prime or composite?}{Counting the factors}
 \begin{ido}
 \wbmark{2D}{4}
 \method{Two kinds of number}{\begin{itemize} \item \textbf{Prime}: exactly \textbf{2} factors (1 and itself). \item \textbf{Composite}: \textbf{more than 2} factors. \item \textbf{1} is neither. \end{itemize}}
-\fig{figs/2D-f1.png}{4.30cm}{\centering\footnotesize\color{Muted}12 is composite — it forms a 2×6 rectangle\par}
+\fig{figs/bw/2D-f1.png}{4.30cm}{\centering\footnotesize\color{Muted}12 is composite — it forms a 2×6 rectangle\par}
 \example{Example 8}{\textbf{Prime or composite? 22, 35, 17, 11, 9, 5.}}
 \begin{steplist}
 \step{1}{Prime (two factors): \textbf{5, 11, 17}.}
@@ -1511,11 +1717,11 @@
 \end{steplist}
 
 \end{ido}
-\begin{wedo}
-\wedoq{a. Is 19 prime or composite?}{\textbf{Prime}.}{1.55cm}
-\wedoq{b. Is 21 prime or composite?}{\textbf{Composite} (3×7).}{1.55cm}
-\wedoq{c. Is 2 prime?}{\textbf{Yes} — the only even prime.}{1.55cm}
-\end{wedo}
+\begin{wedorow}[3]
+\wedocell{a. Is 19 prime or composite?}{\textbf{Prime}.}{2.17cm}
+\wedocell{b. Is 21 prime or composite?}{\textbf{Composite} (3×7).}{2.17cm}
+\wedocell{c. Is 2 prime?}{\textbf{Yes} — the only even prime.}{2.17cm}
+\end{wedorow}
 \pairhead{02 · Prime factors}{The prime numbers inside}
 \begin{ido}
 \wbmark{2D}{5}
@@ -1527,11 +1733,11 @@
 \end{steplist}
 
 \end{ido}
-\begin{wedo}
-\wedoq{a. Prime factors of 12.}{2, 3.}{1.55cm}
-\wedoq{b. Prime factors of 20.}{2, 5.}{1.55cm}
-\wedoq{c. Prime factors of 42.}{2, 3, 7.}{1.55cm}
-\end{wedo}
+\begin{wedorow}[3]
+\wedocell{a. Prime factors of 12.}{2, 3.}{2.17cm}
+\wedocell{b. Prime factors of 20.}{2, 5.}{2.17cm}
+\wedocell{c. Prime factors of 42.}{2, 3, 7.}{2.17cm}
+\end{wedorow}
 \pairhead{03 · The primes to 20}{Learn the small primes}
 \begin{ido}
 \wbmark{2D}{6}
@@ -1543,11 +1749,11 @@
 \end{steplist}
 
 \end{ido}
-\begin{wedo}
-\wedoq{a. Is 13 prime?}{\textbf{Yes}.}{1.55cm}
-\wedoq{b. Is 1 prime?}{\textbf{No} — neither prime nor composite.}{1.55cm}
-\wedoq{c. Next prime after 19?}{\textbf{23}.}{1.55cm}
-\end{wedo}
+\begin{wedorow}[3]
+\wedocell{a. Is 13 prime?}{\textbf{Yes}.}{2.17cm}
+\wedocell{b. Is 1 prime?}{\textbf{No} — neither prime nor composite.}{2.17cm}
+\wedocell{c. Next prime after 19?}{\textbf{23}.}{2.17cm}
+\end{wedorow}
 \pairhead{04 · Why primes matter}{Building blocks of numbers}
 \begin{ido}
 \wbmark{2D}{7}
@@ -1559,27 +1765,30 @@
 \end{steplist}
 
 \end{ido}
-\begin{wedo}
-\wedoq{a. Build 18 from primes.}{2 × 3 × 3.}{1.55cm}
-\wedoq{b. Build 20 from primes.}{2 × 2 × 5.}{1.55cm}
-\wedoq{c. Build 30 from primes.}{2 × 3 × 5.}{1.55cm}
-\end{wedo}
+\begin{wedorow}[3]
+\wedocell{a. Build 18 from primes.}{2 × 3 × 3.}{2.17cm}
+\wedocell{b. Build 20 from primes.}{2 × 2 × 5.}{2.17cm}
+\wedocell{c. Build 30 from primes.}{2 × 3 × 5.}{2.17cm}
+\end{wedorow}
 \tip{Prime = un-splittable}{A prime can’t be broken into smaller factors — that’s why they’re the ‘atoms’ of number.}
+\end{wbsec}
 \Needspace{15\baselineskip}
-\wbpart{6}{Problem solving}{Show your working.}
+\begin{wbsec}{6}{Problem solving}{Show your working.}
 \psq{1}{List all the prime numbers between 20 and 40.}{23, 29, 31, 37.}
 \wbmark{2D}{9}
 \psq{2}{Explain why 1 is \textbf{neither} prime nor composite.}{1 has only \textbf{one} factor (itself), but a prime needs exactly two and a composite more than two — so 1 is neither.}
 \psq{3}{A number has exactly three factors. What can you say about it? Give an example.}{It must be the \textbf{square of a prime} (e.g. 9 = 1, 3, 9; also 25, 49).}
+\end{wbsec}
 \Needspace{16\baselineskip}
-\wbpart{7}{You Do}{Exercise 2D starts on \textbf{page 81}. Work through it at your level — start on Mild, then push up.}
+\begin{wbsec}{7}{You Do}{Exercise 2D starts on \textbf{page 81}. Work through it at your level — start on Mild, then push up.}
 \wbmark{2D}{10}
 \textbooktable{Cambridge textbook — Exercise 2D · page 81}{\textbf{Fluency} 1–4 & 1, 2–3(½) & 2–3(½), 4 & 2–3(⅓), 4 \\ \textbf{Problem-solving} 5–8 & 5 & 5(½), 6, 7 & 6–8 \\ \textbf{Reasoning} 9–11 & 9 & 9, 10 & 10, 11 \\ \textbf{Enrichment} 12 & — & — & 12}{Start at your level, then push up. (½) do every 2nd question · — = extension only.}
+\end{wbsec}
 
 % ======================== 2E ========================
 \lessonopener{5}{10}{2E}{Using indices}{A short way to write repeated multiplication: \textbf{base} and \textbf{index} (power).}{Number Patterns}
 \wbmark{2E}{0}
-\wbpart{1}{Numeracy practice}{Two minutes of thinking, then we check all 8 together. Answers on your board — hold up on “three”.}
+\begin{wbsec}{1}{Numeracy practice}{Two minutes of thinking, then we check all 8 together. Answers on your board — hold up on “three”.}
 \wbmark{2E}{1}
 \numhead{Today's focus · indices}
 \begin{quickrow}[4]
@@ -1595,7 +1804,8 @@
 \quick{56 ÷ 7}{\textbf{8}.}
 \quick{Double 16}{\textbf{32}.}
 \end{quickrow}
-\wbpart{2}{Warm-up}{Write each answer, hold up on “three”, then we check together.}
+\end{wbsec}
+\begin{wbsec}{2}{Warm-up}{Write each answer, hold up on “three”, then we check together.}
 \wbmark{2E}{3}
 \begin{quickrow}[5]
 \quick{3 × 3}{\textbf{9}.}
@@ -1604,14 +1814,17 @@
 \quick{10 × 10}{\textbf{100}.}
 \quick{4 × 4}{\textbf{16}.}
 \end{quickrow}
-\wbpart{3}{Lesson intentions}{}
+\end{wbsec}
+\begin{wbsec}{3}{Lesson intentions}{}
 \wbmark{2E}{2}
 \intentions{By the end you can…}{\begin{itemize} \item Write repeated multiplication in \textbf{index form}. \item Name the \textbf{base} and the \textbf{index}. \item \textbf{Expand} and evaluate a power. \item Evaluate expressions with powers using order of operations. \end{itemize}}{Success criteria}{\begin{itemize} \item I can write 5×5×5×5×5×5 = 5\textsuperscript{6}. \item I can evaluate 2\textsuperscript{4} = 16. \item I can do 7\textsuperscript{2} − 6\textsuperscript{2} = 13. \end{itemize}}
-\wbpart{4}{Key idea}{The whole idea on one page}
+\end{wbsec}
+\begin{wbsec}{4}{Key idea}{The whole idea on one page}
 \wbmark{2E}{11}
 \keyidea{Index notation}{\begin{itemize} \item \textbf{base\textsuperscript{index}} = repeated multiplication. \item Index = how many times the base is multiplied. \item Expand, then evaluate. \end{itemize}}{With other operations}{\begin{itemize} \item Powers before ×÷ and +−. \item Powers of ten count the zeros. \end{itemize}}
 \trap{The \#1 trap}{Reading 2\textsuperscript{4} as 2×4. It means 2×2×2×2 = 16.}
-\wbpart{5}{I Do, then We Do}{}
+\end{wbsec}
+\begin{wbsec}{5}{I Do, then We Do}{}
 \pairhead{01 · Index form}{Writing repeated factors as a power}
 \begin{ido}
 \wbmark{2E}{4}
@@ -1624,11 +1837,11 @@
 \end{steplist}
 
 \end{ido}
-\begin{wedo}
-\wedoq{a. Write 4×4×4 in index form.}{\textbf{4\textsuperscript{3}}.}{1.55cm}
-\wedoq{b. Write 2×2×2×2×2.}{\textbf{2\textsuperscript{5}}.}{1.55cm}
-\wedoq{c. Write 3×3×7×7.}{\textbf{3\textsuperscript{2} × 7\textsuperscript{2}}.}{1.55cm}
-\end{wedo}
+\begin{wedorow}[3]
+\wedocell{a. Write 4×4×4 in index form.}{\textbf{4\textsuperscript{3}}.}{2.17cm}
+\wedocell{b. Write 2×2×2×2×2.}{\textbf{2\textsuperscript{5}}.}{2.17cm}
+\wedocell{c. Write 3×3×7×7.}{\textbf{3\textsuperscript{2} × 7\textsuperscript{2}}.}{2.17cm}
+\end{wedorow}
 \pairhead{02 · Expanding a power}{From index form to a value}
 \begin{ido}
 \wbmark{2E}{5}
@@ -1641,11 +1854,11 @@
 \end{steplist}
 
 \end{ido}
-\begin{wedo}
-\wedoq{a. Evaluate 3\textsuperscript{3}.}{\textbf{27}.}{1.55cm}
-\wedoq{b. Evaluate 10\textsuperscript{2}.}{\textbf{100}.}{1.55cm}
-\wedoq{c. Evaluate 2\textsuperscript{2}×3\textsuperscript{2}.}{4×9 = \textbf{36}.}{1.55cm}
-\end{wedo}
+\begin{wedorow}[3]
+\wedocell{a. Evaluate 3\textsuperscript{3}.}{\textbf{27}.}{2.17cm}
+\wedocell{b. Evaluate 10\textsuperscript{2}.}{\textbf{100}.}{2.17cm}
+\wedocell{c. Evaluate 2\textsuperscript{2}×3\textsuperscript{2}.}{4×9 = \textbf{36}.}{2.17cm}
+\end{wedorow}
 \pairhead{03 · Powers in expressions}{Order of operations with powers}
 \begin{ido}
 \wbmark{2E}{6}
@@ -1657,11 +1870,11 @@
 \end{steplist}
 
 \end{ido}
-\begin{wedo}
-\wedoq{a. 5\textsuperscript{2} + 3\textsuperscript{2}.}{25 + 9 = \textbf{34}.}{1.55cm}
-\wedoq{b. 2 × 3\textsuperscript{2}.}{2 × 9 = \textbf{18}.}{1.55cm}
-\wedoq{c. 10\textsuperscript{2} − 1\textsuperscript{3}.}{100 − 1 = \textbf{99}.}{1.55cm}
-\end{wedo}
+\begin{wedorow}[3]
+\wedocell{a. 5\textsuperscript{2} + 3\textsuperscript{2}.}{25 + 9 = \textbf{34}.}{2.17cm}
+\wedocell{b. 2 × 3\textsuperscript{2}.}{2 × 9 = \textbf{18}.}{2.17cm}
+\wedocell{c. 10\textsuperscript{2} − 1\textsuperscript{3}.}{100 − 1 = \textbf{99}.}{2.17cm}
+\end{wedorow}
 \pairhead{04 · Powers of 10}{A special, useful base}
 \begin{ido}
 \wbmark{2E}{7}
@@ -1673,27 +1886,30 @@
 \end{steplist}
 
 \end{ido}
-\begin{wedo}
-\wedoq{a. Write 1000 as a power of ten.}{\textbf{10\textsuperscript{3}}.}{1.55cm}
-\wedoq{b. What is 10\textsuperscript{4}?}{\textbf{10 000}.}{1.55cm}
-\wedoq{c. Write 2\textsuperscript{3}×10\textsuperscript{2}.}{8 × 100 = \textbf{800}.}{1.55cm}
-\end{wedo}
+\begin{wedorow}[3]
+\wedocell{a. Write 1000 as a power of ten.}{\textbf{10\textsuperscript{3}}.}{2.17cm}
+\wedocell{b. What is 10\textsuperscript{4}?}{\textbf{10 000}.}{2.17cm}
+\wedocell{c. Write 2\textsuperscript{3}×10\textsuperscript{2}.}{8 × 100 = \textbf{800}.}{2.17cm}
+\end{wedorow}
 \tip{2\textsuperscript{4} is not 2×4}{2\textsuperscript{4} = 2×2×2×2 = \textbf{16}, not 8. The index counts how many times the base is \textbf{multiplied}.}
+\end{wbsec}
 \Needspace{15\baselineskip}
-\wbpart{6}{Problem solving}{Show your working.}
+\begin{wbsec}{6}{Problem solving}{Show your working.}
 \psq{1}{Write 2×2×2×3×3 in index form, then evaluate it.}{2\textsuperscript{3} × 3\textsuperscript{2} = 8 × 9 = \textbf{72}.}
 \wbmark{2E}{9}
 \psq{2}{Evaluate 2 × 3\textsuperscript{3} + 10\textsuperscript{2} + 1\textsuperscript{7}.}{2×27 + 100 + 1 = 54 + 100 + 1 = \textbf{155}.}
 \psq{3}{Which is larger, 3\textsuperscript{4} or 4\textsuperscript{3}? Show your working.}{3\textsuperscript{4} = 81, 4\textsuperscript{3} = 64, so \textbf{3\textsuperscript{4}} is larger.}
+\end{wbsec}
 \Needspace{16\baselineskip}
-\wbpart{7}{You Do}{Exercise 2E starts on \textbf{page 85}. Work through it at your level — start on Mild, then push up.}
+\begin{wbsec}{7}{You Do}{Exercise 2E starts on \textbf{page 85}. Work through it at your level — start on Mild, then push up.}
 \wbmark{2E}{10}
 \textbooktable{Cambridge textbook — Exercise 2E · page 85}{\textbf{Fluency} 1–8 & 1, 2−3(½), 5−7(½) & 2−3(½), 5−8(½) & 2−3(⅓), 4, 5−8(⅓) \\ \textbf{Problem-solving} 9–12 & 9–10(½) & 9–10(½), 11 & 9–10(¼), 11, 12 \\ \textbf{Reasoning} 13–15 & 13 & 13, 14 & 13(½), 14, 15 \\ \textbf{Enrichment} 16 & — & — & 16}{Start at your level, then push up. (½) do every 2nd question · — = extension only.}
+\end{wbsec}
 
 % ======================== 2F ========================
 \lessonopener{6}{10}{2F}{Prime decomposition}{Breaking a number down into a product of \textbf{prime factors} with a factor tree.}{Number Patterns}
 \wbmark{2F}{0}
-\wbpart{1}{Numeracy practice}{Two minutes of thinking, then we check all 8 together. Answers on your board — hold up on “three”.}
+\begin{wbsec}{1}{Numeracy practice}{Two minutes of thinking, then we check all 8 together. Answers on your board — hold up on “three”.}
 \wbmark{2F}{1}
 \numhead{Today's focus · prime factors}
 \begin{quickrow}[4]
@@ -1709,7 +1925,8 @@
 \quick{72 ÷ 9}{\textbf{8}.}
 \quick{Halve 90}{\textbf{45}.}
 \end{quickrow}
-\wbpart{2}{Warm-up}{Write each answer, hold up on “three”, then we check together.}
+\end{wbsec}
+\begin{wbsec}{2}{Warm-up}{Write each answer, hold up on “three”, then we check together.}
 \wbmark{2F}{3}
 \begin{quickrow}[5]
 \quick{Is 7 prime?}{\textbf{Yes}.}
@@ -1718,19 +1935,22 @@
 \quick{2 × 3 × 5 = ?}{\textbf{30}.}
 \quick{Write 3×3 as a power.}{3\textsuperscript{2}.}
 \end{quickrow}
-\wbpart{3}{Lesson intentions}{}
+\end{wbsec}
+\begin{wbsec}{3}{Lesson intentions}{}
 \wbmark{2F}{2}
 \intentions{By the end you can…}{\begin{itemize} \item Build a \textbf{factor tree} for a number. \item Write a number as a \textbf{product of primes}. \item Use \textbf{index form} for repeated prime factors. \item Use prime factors to find HCF/LCM. \end{itemize}}{Success criteria}{\begin{itemize} \item I can write 60 = 2\textsuperscript{2} × 3 × 5. \item I can keep splitting until every branch is prime. \item I can order the primes from smallest. \end{itemize}}
-\wbpart{4}{Key idea}{The whole idea on one page}
+\end{wbsec}
+\begin{wbsec}{4}{Key idea}{The whole idea on one page}
 \wbmark{2F}{11}
 \keyidea{Factor trees}{\begin{itemize} \item Split into factor pairs. \item Keep going until every branch is \textbf{prime}. \item Write in index form, smallest first. \end{itemize}}{Why it’s useful}{\begin{itemize} \item Every number has one prime fingerprint. \item Great for HCF (shared primes) \& LCM (highest powers). \end{itemize}}
 \trap{The \#1 trap}{Stopping before every branch is prime (e.g. leaving a 4 or 6 in the answer). Split until all factors are prime.}
-\wbpart{5}{I Do, then We Do}{}
+\end{wbsec}
+\begin{wbsec}{5}{I Do, then We Do}{}
 \pairhead{01 · The factor tree}{Splitting 60 into primes}
 \begin{ido}
 \wbmark{2F}{4}
 \method{How to build it}{Split into a factor pair; keep splitting any \textbf{composite} until every branch is \textbf{prime} (circled).}
-\fig{figs/2F-f1.png}{4.39cm}
+\fig{figs/bw/2F-f1.png}{4.39cm}
 \example{Example 13}{\textbf{Express \textbf{60} in prime factor form.}}
 \begin{steplist}
 \step{1}{60 = 5 × 12 (5 is prime).}
@@ -1740,11 +1960,11 @@
 \end{steplist}
 
 \end{ido}
-\begin{wedo}
-\wedoq{a. Prime factor form of 18.}{\fig[1.9cm]{figs/2F-f2.png}{2.95cm}\par \textbf{2 × 3\textsuperscript{2}}}{2.8cm}
-\wedoq{b. Prime factor form of 24.}{\fig[1.9cm]{figs/2F-f3.png}{3.19cm}\par \textbf{2\textsuperscript{3} × 3}}{2.8cm}
-\wedoq{c. Prime factor form of 50.}{\fig[1.9cm]{figs/2F-f4.png}{2.95cm}\par \textbf{2 × 5\textsuperscript{2}}}{2.8cm}
-\end{wedo}
+\begin{wedorow}[3]
+\wedocell{a. Prime factor form of 18.}{\fig[3.62cm]{figs/bw/2F-f2.png}{2.95cm}\par \textbf{2 × 3\textsuperscript{2}}}{3.92cm}
+\wedocell{b. Prime factor form of 24.}{\fig[3.62cm]{figs/bw/2F-f3.png}{3.19cm}\par \textbf{2\textsuperscript{3} × 3}}{3.92cm}
+\wedocell{c. Prime factor form of 50.}{\fig[3.62cm]{figs/bw/2F-f4.png}{2.95cm}\par \textbf{2 × 5\textsuperscript{2}}}{3.92cm}
+\end{wedorow}
 \pairhead{02 · Using index form}{Tidy up repeated primes}
 \begin{ido}
 \wbmark{2F}{5}
@@ -1756,16 +1976,16 @@
 \end{steplist}
 
 \end{ido}
-\begin{wedo}
-\wedoq{a. 36 in index form.}{\fig[1.9cm]{figs/2F-f5.png}{3.19cm}\par \textbf{2\textsuperscript{2} × 3\textsuperscript{2}}}{2.8cm}
-\wedoq{b. 100 in index form.}{\fig[1.9cm]{figs/2F-f6.png}{3.19cm}\par \textbf{2\textsuperscript{2} × 5\textsuperscript{2}}}{2.8cm}
-\wedoq{c. 48 in index form.}{\fig[1.9cm]{figs/2F-f7.png}{3.34cm}\par \textbf{2\textsuperscript{4} × 3}}{2.8cm}
-\end{wedo}
+\begin{wedorow}[3]
+\wedocell{a. 36 in index form.}{\fig[3.62cm]{figs/bw/2F-f5.png}{3.19cm}\par \textbf{2\textsuperscript{2} × 3\textsuperscript{2}}}{3.92cm}
+\wedocell{b. 100 in index form.}{\fig[3.62cm]{figs/bw/2F-f6.png}{3.19cm}\par \textbf{2\textsuperscript{2} × 5\textsuperscript{2}}}{3.92cm}
+\wedocell{c. 48 in index form.}{\fig[3.62cm]{figs/bw/2F-f7.png}{3.34cm}\par \textbf{2\textsuperscript{4} × 3}}{3.92cm}
+\end{wedorow}
 \pairhead{03 · Starting differently}{Any first split gives the same answer}
 \begin{ido}
 \wbmark{2F}{6}
 \method{It’s unique}{No matter which factor pair you start with, the prime factorisation comes out the \textbf{same}.}
-\fig{figs/2F-f8.png}{4.39cm}
+\fig{figs/bw/2F-f8.png}{4.39cm}
 \example{Try it}{\textbf{Decompose 60 starting with 6 × 10.}}
 \begin{steplist}
 \step{1}{60 = 6 × 10.}
@@ -1773,11 +1993,11 @@
 \end{steplist}
 
 \end{ido}
-\begin{wedo}
-\wedoq{a. Decompose 40 (start 4×10).}{\fig[1.9cm]{figs/2F-f9.png}{3.19cm}\par \textbf{2\textsuperscript{3} × 5}}{2.8cm}
-\wedoq{b. Decompose 90 (start 9×10).}{\fig[1.9cm]{figs/2F-f10.png}{3.19cm}\par \textbf{2 × 3\textsuperscript{2} × 5}}{2.8cm}
-\wedoq{c. Decompose 84.}{\fig[1.9cm]{figs/2F-f11.png}{3.19cm}\par \textbf{2\textsuperscript{2} × 3 × 7}}{2.8cm}
-\end{wedo}
+\begin{wedorow}[3]
+\wedocell{a. Decompose 40 (start 4×10).}{\fig[3.62cm]{figs/bw/2F-f9.png}{3.19cm}\par \textbf{2\textsuperscript{3} × 5}}{3.92cm}
+\wedocell{b. Decompose 90 (start 9×10).}{\fig[3.62cm]{figs/bw/2F-f10.png}{3.19cm}\par \textbf{2 × 3\textsuperscript{2} × 5}}{3.92cm}
+\wedocell{c. Decompose 84.}{\fig[3.62cm]{figs/bw/2F-f11.png}{3.19cm}\par \textbf{2\textsuperscript{2} × 3 × 7}}{3.92cm}
+\end{wedorow}
 \pairhead{04 · HCF \& LCM from primes}{A powerful shortcut}
 \begin{ido}
 \wbmark{2F}{7}
@@ -1789,27 +2009,30 @@
 \end{steplist}
 
 \end{ido}
-\begin{wedo}
-\wedoq{a. HCF of 2\textsuperscript{2}×5 and 2×5\textsuperscript{2}.}{2 × 5 = \textbf{10}.}{1.55cm}
-\wedoq{b. LCM of those two.}{2\textsuperscript{2}×5\textsuperscript{2} = \textbf{100}.}{1.55cm}
-\wedoq{c. HCF of 2\textsuperscript{3}×3 and 2×3\textsuperscript{2}.}{2 × 3 = \textbf{6}.}{1.55cm}
-\end{wedo}
+\begin{wedorow}[3]
+\wedocell{a. HCF of 2\textsuperscript{2}×5 and 2×5\textsuperscript{2}.}{2 × 5 = \textbf{10}.}{2.17cm}
+\wedocell{b. LCM of those two.}{2\textsuperscript{2}×5\textsuperscript{2} = \textbf{100}.}{2.17cm}
+\wedocell{c. HCF of 2\textsuperscript{3}×3 and 2×3\textsuperscript{2}.}{2 × 3 = \textbf{6}.}{2.17cm}
+\end{wedorow}
 \tip{One number, one fingerprint}{Every whole number > 1 has exactly one prime factorisation — its unique ‘fingerprint’.}
+\end{wbsec}
 \Needspace{15\baselineskip}
-\wbpart{6}{Problem solving}{Show your working.}
+\begin{wbsec}{6}{Problem solving}{Show your working.}
 \psq{1}{Express \textbf{120} in prime factor (index) form using a factor tree.}{Factor tree for 120:120 = \textbf{2\textsuperscript{3} × 3 × 5}.}
 \wbmark{2F}{9}
 \psq{2}{Use prime factors to find the HCF and LCM of \textbf{24} and \textbf{36}.}{24 = 2\textsuperscript{3}×3, 36 = 2\textsuperscript{2}×3\textsuperscript{2}. HCF = 2\textsuperscript{2}×3 = \textbf{12}; LCM = 2\textsuperscript{3}×3\textsuperscript{2} = \textbf{72}.}
 \psq{3}{A number’s prime factor form is 2\textsuperscript{3} × 3. What is the number, and is it even?}{2\textsuperscript{3}×3 = 8×3 = \textbf{24}, which is \textbf{even} (it contains a factor of 2).}
+\end{wbsec}
 \Needspace{16\baselineskip}
-\wbpart{7}{You Do}{Exercise 2F starts on \textbf{page 90}. Work through it at your level — start on Mild, then push up.}
+\begin{wbsec}{7}{You Do}{Exercise 2F starts on \textbf{page 90}. Work through it at your level — start on Mild, then push up.}
 \wbmark{2F}{10}
 \textbooktable{Cambridge textbook — Exercise 2F · page 90}{\textbf{Fluency} 1–3 & 1, 2(½) & 2–3(½) & 2–3(¼) \\ \textbf{Problem-solving} 4–7 & 4, 5 & 4–6 & 5–7 \\ \textbf{Reasoning} 8–12 & 8 & 8–10 & 9–12 \\ \textbf{Enrichment} 13–15 & — & — & 13–15}{Start at your level, then push up. (½) do every 2nd question · — = extension only.}
+\end{wbsec}
 
 % ======================== 2G ========================
 \lessonopener{7}{10}{2G}{Squares \& square roots}{Squaring makes a square; the square root finds its side length.}{Number Patterns}
 \wbmark{2G}{0}
-\wbpart{1}{Numeracy practice}{Two minutes of thinking, then we check all 8 together. Answers on your board — hold up on “three”.}
+\begin{wbsec}{1}{Numeracy practice}{Two minutes of thinking, then we check all 8 together. Answers on your board — hold up on “three”.}
 \wbmark{2G}{1}
 \numhead{Today's focus · squares \& roots}
 \begin{quickrow}[4]
@@ -1825,7 +2048,8 @@
 \quick{81 ÷ 9}{\textbf{9}.}
 \quick{Double 35}{\textbf{70}.}
 \end{quickrow}
-\wbpart{2}{Warm-up}{Write each answer, hold up on “three”, then we check together.}
+\end{wbsec}
+\begin{wbsec}{2}{Warm-up}{Write each answer, hold up on “three”, then we check together.}
 \wbmark{2G}{3}
 \begin{quickrow}[5]
 \quick{3\textsuperscript{2}}{\textbf{9}.}
@@ -1834,19 +2058,22 @@
 \quick{2\textsuperscript{2} + 1}{\textbf{5}.}
 \quick{Is 16 a perfect square?}{\textbf{Yes}.}
 \end{quickrow}
-\wbpart{3}{Lesson intentions}{}
+\end{wbsec}
+\begin{wbsec}{3}{Lesson intentions}{}
 \wbmark{2G}{2}
 \intentions{By the end you can…}{\begin{itemize} \item \textbf{Square} a number (n\textsuperscript{2}). \item Find the \textbf{square root} of a perfect square. \item Recognise \textbf{perfect squares}. \item Estimate roots between whole numbers. \end{itemize}}{Success criteria}{\begin{itemize} \item I can find 6\textsuperscript{2} = 36. \item I can find \(\sqrt{64}\) = 8. \item I know \(\sqrt{43}\) is between 6 and 7. \end{itemize}}
-\wbpart{4}{Key idea}{The whole idea on one page}
+\end{wbsec}
+\begin{wbsec}{4}{Key idea}{The whole idea on one page}
 \wbmark{2G}{11}
 \keyidea{Squaring}{\begin{itemize} \item n\textsuperscript{2} = n × n. \item Area of an n×n square. \item Perfect squares: 1, 4, 9, 16, 25… \end{itemize}}{Square roots}{\begin{itemize} \item \(\surd\) undoes squaring. \item \(\surd\)(perfect square) is a whole number. \item Trap other roots between squares. \end{itemize}}
 \trap{The \#1 trap}{Reading n\textsuperscript{2} as n×2, or thinking \(\surd\) halves the number. Square = × itself; root = the side length.}
-\wbpart{5}{I Do, then We Do}{}
+\end{wbsec}
+\begin{wbsec}{5}{I Do, then We Do}{}
 \pairhead{01 · Squaring}{n squared = n × n}
 \begin{ido}
 \wbmark{2G}{4}
 \method{What squaring means}{\textbf{n\textsuperscript{2} = n × n} — the area of a square with side n.}
-\fig{figs/2G-f1.png}{2.92cm}{\centering\footnotesize\color{Muted}4\textsuperscript{2} = 16\par}
+\fig{figs/bw/2G-f1.png}{2.92cm}{\centering\footnotesize\color{Muted}4\textsuperscript{2} = 16\par}
 \example{Example 14a}{\textbf{Evaluate 6\textsuperscript{2}.}}
 \begin{steplist}
 \step{1}{6\textsuperscript{2} = 6 × 6.}
@@ -1854,11 +2081,11 @@
 \end{steplist}
 
 \end{ido}
-\begin{wedo}
-\wedoq{a. Evaluate 7\textsuperscript{2}.}{\textbf{49}.}{1.55cm}
-\wedoq{b. Evaluate 9\textsuperscript{2}.}{\textbf{81}.}{1.55cm}
-\wedoq{c. Evaluate 12\textsuperscript{2}.}{\textbf{144}.}{1.55cm}
-\end{wedo}
+\begin{wedorow}[3]
+\wedocell{a. Evaluate 7\textsuperscript{2}.}{\textbf{49}.}{2.17cm}
+\wedocell{b. Evaluate 9\textsuperscript{2}.}{\textbf{81}.}{2.17cm}
+\wedocell{c. Evaluate 12\textsuperscript{2}.}{\textbf{144}.}{2.17cm}
+\end{wedorow}
 \pairhead{02 · Square roots}{Undoing a square}
 \begin{ido}
 \wbmark{2G}{5}
@@ -1870,11 +2097,11 @@
 \end{steplist}
 
 \end{ido}
-\begin{wedo}
-\wedoq{a. \(\sqrt{36}\).}{\textbf{6}.}{1.55cm}
-\wedoq{b. \(\sqrt{100}\).}{\textbf{10}.}{1.55cm}
-\wedoq{c. \(\sqrt{121}\).}{\textbf{11}.}{1.55cm}
-\end{wedo}
+\begin{wedorow}[3]
+\wedocell{a. \(\sqrt{36}\).}{\textbf{6}.}{2.17cm}
+\wedocell{b. \(\sqrt{100}\).}{\textbf{10}.}{2.17cm}
+\wedocell{c. \(\sqrt{121}\).}{\textbf{11}.}{2.17cm}
+\end{wedorow}
 \pairhead{03 · Roots between whole numbers}{Estimating a non-perfect root}
 \begin{ido}
 \wbmark{2G}{6}
@@ -1886,11 +2113,11 @@
 \end{steplist}
 
 \end{ido}
-\begin{wedo}
-\wedoq{a. \(\sqrt{30}\) is between?}{5 and 6.}{1.55cm}
-\wedoq{b. \(\sqrt{75}\) is between?}{8 and 9.}{1.55cm}
-\wedoq{c. \(\sqrt{130}\) is between?}{11 and 12.}{1.55cm}
-\end{wedo}
+\begin{wedorow}[3]
+\wedocell{a. \(\sqrt{30}\) is between?}{5 and 6.}{2.17cm}
+\wedocell{b. \(\sqrt{75}\) is between?}{8 and 9.}{2.17cm}
+\wedocell{c. \(\sqrt{130}\) is between?}{11 and 12.}{2.17cm}
+\end{wedorow}
 \pairhead{04 · In expressions}{Squares \& roots with other operations}
 \begin{ido}
 \wbmark{2G}{7}
@@ -1902,27 +2129,30 @@
 \end{steplist}
 
 \end{ido}
-\begin{wedo}
-\wedoq{a. \(\sqrt{8^2 + 6^2}\).}{\(\sqrt{100}\) = \textbf{10}.}{1.55cm}
-\wedoq{b. 5\textsuperscript{2} − \(\sqrt{16}\).}{25 − 4 = \textbf{21}.}{1.55cm}
-\wedoq{c. \(\sqrt{49}\) + 2\textsuperscript{2}.}{7 + 4 = \textbf{11}.}{1.55cm}
-\end{wedo}
+\begin{wedorow}[3]
+\wedocell{a. \(\sqrt{8^2 + 6^2}\).}{\(\sqrt{100}\) = \textbf{10}.}{2.17cm}
+\wedocell{b. 5\textsuperscript{2} − \(\sqrt{16}\).}{25 − 4 = \textbf{21}.}{2.17cm}
+\wedocell{c. \(\sqrt{49}\) + 2\textsuperscript{2}.}{7 + 4 = \textbf{11}.}{2.17cm}
+\end{wedorow}
 \tip{6\textsuperscript{2} is not 6×2}{6\textsuperscript{2} = 6×6 = 36. Squaring multiplies the number by \textbf{itself}.}
+\end{wbsec}
 \Needspace{15\baselineskip}
-\wbpart{6}{Problem solving}{Show your working.}
+\begin{wbsec}{6}{Problem solving}{Show your working.}
 \psq{1}{Evaluate 8\textsuperscript{2} and \(\sqrt{144}\).}{8\textsuperscript{2} = \textbf{64}; \(\sqrt{144}\) = \textbf{12}.}
 \wbmark{2G}{9}
 \psq{2}{Between which two whole numbers does \(\sqrt{90}\) lie? Justify your answer.}{9\textsuperscript{2} = 81 and 10\textsuperscript{2} = 100, and 90 is between them, so \(\sqrt{90}\) is between \textbf{9 and 10}.}
 \psq{3}{A square garden has area 169 m². How long is each side?}{side = \(\sqrt{169}\) = \textbf{13 m}.}
+\end{wbsec}
 \Needspace{16\baselineskip}
-\wbpart{7}{You Do}{Exercise 2G starts on \textbf{page 96}. Work through it at your level — start on Mild, then push up.}
+\begin{wbsec}{7}{You Do}{Exercise 2G starts on \textbf{page 96}. Work through it at your level — start on Mild, then push up.}
 \wbmark{2G}{10}
 \textbooktable{Cambridge textbook — Exercise 2G · page 96}{\textbf{Fluency} 1–6 & 1, 2–5(½) & 2–6(½) & 2–6(⅓) \\ \textbf{Problem-solving} 7–10 & 7, 8 & 7–9 & 8–10 \\ \textbf{Reasoning} 11–13 & 11 & 11, 12 & 12, 13 \\ \textbf{Enrichment} 14 & — & — & 14}{Start at your level, then push up. (½) do every 2nd question · — = extension only.}
+\end{wbsec}
 
 % ======================== 2H ========================
 \lessonopener{8}{10}{2H}{Number patterns}{Sequences that grow by a common \textbf{difference} or a common \textbf{ratio}.}{Number Patterns}
 \wbmark{2H}{0}
-\wbpart{1}{Numeracy practice}{Two minutes of thinking, then we check all 8 together. Answers on your board — hold up on “three”.}
+\begin{wbsec}{1}{Numeracy practice}{Two minutes of thinking, then we check all 8 together. Answers on your board — hold up on “three”.}
 \wbmark{2H}{1}
 \numhead{Today's focus · sequences}
 \begin{quickrow}[4]
@@ -1938,7 +2168,8 @@
 \quick{54 ÷ 6}{\textbf{9}.}
 \quick{100 − 45}{\textbf{55}.}
 \end{quickrow}
-\wbpart{2}{Warm-up}{Write each answer, hold up on “three”, then we check together.}
+\end{wbsec}
+\begin{wbsec}{2}{Warm-up}{Write each answer, hold up on “three”, then we check together.}
 \wbmark{2H}{3}
 \begin{quickrow}[5]
 \quick{5, 10, 15, \_\_?}{\textbf{20}.}
@@ -1947,19 +2178,22 @@
 \quick{What is added each time in 2, 5, 8?}{\textbf{3}.}
 \quick{1, 10, 100, \_\_?}{\textbf{1000}.}
 \end{quickrow}
-\wbpart{3}{Lesson intentions}{}
+\end{wbsec}
+\begin{wbsec}{3}{Lesson intentions}{}
 \wbmark{2H}{2}
 \intentions{By the end you can…}{\begin{itemize} \item Find the \textbf{common difference} of a pattern. \item Find the \textbf{common ratio} of a pattern. \item Continue a pattern with more terms. \item Describe a pattern in words. \end{itemize}}{Success criteria}{\begin{itemize} \item I can continue 6, 18, 30, 42, … \item I can continue 2, 6, 18, 54, … \item I can say whether a pattern adds or multiplies. \end{itemize}}
-\wbpart{4}{Key idea}{The whole idea on one page}
+\end{wbsec}
+\begin{wbsec}{4}{Key idea}{The whole idea on one page}
 \wbmark{2H}{11}
 \keyidea{Two kinds of pattern}{\begin{itemize} \item \textbf{Common difference}: add/subtract the same amount. \item \textbf{Common ratio}: multiply/divide by the same amount. \end{itemize}}{Working with them}{\begin{itemize} \item Find the step between terms. \item Continue it to get more terms. \item Describe: start + rule. \end{itemize}}
 \trap{The \#1 trap}{Assuming every pattern adds. Always check for a multiplying (ratio) pattern too.}
-\wbpart{5}{I Do, then We Do}{}
+\end{wbsec}
+\begin{wbsec}{5}{I Do, then We Do}{}
 \pairhead{01 · Common difference}{Adding (or subtracting) the same amount}
 \begin{ido}
 \wbmark{2H}{4}
 \method{Common difference}{Each term changes by the \textbf{same amount}. Find it by subtracting neighbours.}
-\fig{figs/2H-f1.png}{7.63cm}
+\fig{figs/bw/2H-f1.png}{7.63cm}
 \example{Example 17a}{\textbf{Next three terms: 6, 18, 30, 42, …}}
 \begin{steplist}
 \step{1}{Difference = 18 − 6 = \textbf{+12}.}
@@ -1969,16 +2203,16 @@
 \end{steplist}
 
 \end{ido}
-\begin{wedo}
-\wedoq{a. Next three: 5, 9, 13, …}{17, 21, 25.}{1.55cm}
-\wedoq{b. Next three: 100, 92, 84, …}{76, 68, 60.}{1.55cm}
-\wedoq{c. Difference in 7, 12, 17?}{+5.}{1.55cm}
-\end{wedo}
+\begin{wedorow}[3]
+\wedocell{a. Next three: 5, 9, 13, …}{17, 21, 25.}{2.17cm}
+\wedocell{b. Next three: 100, 92, 84, …}{76, 68, 60.}{2.17cm}
+\wedocell{c. Difference in 7, 12, 17?}{+5.}{2.17cm}
+\end{wedorow}
 \pairhead{02 · Common ratio}{Multiplying (or dividing) by the same amount}
 \begin{ido}
 \wbmark{2H}{5}
 \method{Common ratio}{Each term is the previous one \textbf{multiplied} (or divided) by the same number.}
-\fig{figs/2H-f2.png}{7.99cm}
+\fig{figs/bw/2H-f2.png}{7.99cm}
 \example{Example 18a}{\textbf{Next three terms: 2, 6, 18, 54, …}}
 \begin{steplist}
 \step{1}{Ratio = 6 ÷ 2 = \textbf{×3}.}
@@ -1987,11 +2221,11 @@
 \end{steplist}
 
 \end{ido}
-\begin{wedo}
-\wedoq{a. Next three: 1, 3, 9, …}{27, 81, 243.}{1.55cm}
-\wedoq{b. Next three: 256, 128, 64, …}{32, 16, 8.}{1.55cm}
-\wedoq{c. Ratio in 5, 10, 20?}{×2.}{1.55cm}
-\end{wedo}
+\begin{wedorow}[3]
+\wedocell{a. Next three: 1, 3, 9, …}{27, 81, 243.}{2.17cm}
+\wedocell{b. Next three: 256, 128, 64, …}{32, 16, 8.}{2.17cm}
+\wedocell{c. Ratio in 5, 10, 20?}{×2.}{2.17cm}
+\end{wedorow}
 \pairhead{03 · Which type is it?}{Difference or ratio?}
 \begin{ido}
 \wbmark{2H}{6}
@@ -2004,11 +2238,11 @@
 \end{steplist}
 
 \end{ido}
-\begin{wedo}
-\wedoq{a. 4, 7, 10, 13 — type?}{Difference +3.}{1.55cm}
-\wedoq{b. 2, 10, 50 — type?}{Ratio ×5.}{1.55cm}
-\wedoq{c. 81, 27, 9 — type?}{Ratio ÷3.}{1.55cm}
-\end{wedo}
+\begin{wedorow}[3]
+\wedocell{a. 4, 7, 10, 13 — type?}{Difference +3.}{2.17cm}
+\wedocell{b. 2, 10, 50 — type?}{Ratio ×5.}{2.17cm}
+\wedocell{c. 81, 27, 9 — type?}{Ratio ÷3.}{2.17cm}
+\end{wedorow}
 \pairhead{04 · Describing a pattern}{Say the rule in words}
 \begin{ido}
 \wbmark{2H}{7}
@@ -2020,27 +2254,30 @@
 \end{steplist}
 
 \end{ido}
-\begin{wedo}
-\wedoq{a. Describe 2, 4, 6, 8.}{Start at 2, add 2.}{1.55cm}
-\wedoq{b. Describe 3, 9, 27.}{Start at 3, ×3.}{1.55cm}
-\wedoq{c. Describe 50, 45, 40.}{Start at 50, subtract 5.}{1.55cm}
-\end{wedo}
+\begin{wedorow}[3]
+\wedocell{a. Describe 2, 4, 6, 8.}{Start at 2, add 2.}{2.17cm}
+\wedocell{b. Describe 3, 9, 27.}{Start at 3, ×3.}{2.17cm}
+\wedocell{c. Describe 50, 45, 40.}{Start at 50, subtract 5.}{2.17cm}
+\end{wedorow}
 \tip{Difference vs ratio}{Adding/subtracting → common \textbf{difference}; multiplying/dividing → common \textbf{ratio}.}
+\end{wbsec}
 \Needspace{15\baselineskip}
-\wbpart{6}{Problem solving}{Show your working.}
+\begin{wbsec}{6}{Problem solving}{Show your working.}
 \psq{1}{Find the next three terms and state the rule: 7, 11, 15, 19, …}{23, 27, 31 — common difference \textbf{+4}.}
 \wbmark{2H}{9}
 \psq{2}{Find the next three terms and state the rule: 3, 6, 12, 24, …}{48, 96, 192 — common ratio \textbf{×2}.}
 \psq{3}{A pattern starts at 160 and halves each time. Write the first five terms.}{160, 80, 40, 20, 10 (÷2 each time).}
+\end{wbsec}
 \Needspace{16\baselineskip}
-\wbpart{7}{You Do}{Exercise 2H starts on \textbf{page 102}. Work through it at your level — start on Mild, then push up.}
+\begin{wbsec}{7}{You Do}{Exercise 2H starts on \textbf{page 102}. Work through it at your level — start on Mild, then push up.}
 \wbmark{2H}{10}
 \textbooktable{Cambridge textbook — Exercise 2H · page 102}{\textbf{Fluency} 1–6 & 1, 2–5(½) & 2–6(½) & 2–6(¼) \\ \textbf{Problem-solving} 7–10 & 7, 8 & 7–9 & 7–10 \\ \textbf{Reasoning} 11–13 & 11 & 11, 12 & 12, 13 \\ \textbf{Enrichment} 14 & — & — & 14}{Start at your level, then push up. (½) do every 2nd question · — = extension only.}
+\end{wbsec}
 
 % ======================== 2I ========================
 \lessonopener{9}{10}{2I}{Spatial patterns}{Patterns made from shapes — turning a growing picture into a number rule.}{Number Patterns}
 \wbmark{2I}{0}
-\wbpart{1}{Numeracy practice}{Two minutes of thinking, then we check all 8 together. Answers on your board — hold up on “three”.}
+\begin{wbsec}{1}{Numeracy practice}{Two minutes of thinking, then we check all 8 together. Answers on your board — hold up on “three”.}
 \wbmark{2I}{1}
 \numhead{Today's focus · spatial patterns}
 \begin{quickrow}[4]
@@ -2056,7 +2293,8 @@
 \quick{49 ÷ 7}{\textbf{7}.}
 \quick{Double 70}{\textbf{140}.}
 \end{quickrow}
-\wbpart{2}{Warm-up}{Write each answer, hold up on “three”, then we check together.}
+\end{wbsec}
+\begin{wbsec}{2}{Warm-up}{Write each answer, hold up on “three”, then we check together.}
 \wbmark{2I}{3}
 \begin{quickrow}[5]
 \quick{3, 6, 9, \_\_?}{\textbf{12}.}
@@ -2065,19 +2303,22 @@
 \quick{4 × 3}{\textbf{12}.}
 \quick{Add 3 to 11.}{\textbf{14}.}
 \end{quickrow}
-\wbpart{3}{Lesson intentions}{}
+\end{wbsec}
+\begin{wbsec}{3}{Lesson intentions}{}
 \wbmark{2I}{2}
 \intentions{By the end you can…}{\begin{itemize} \item Read a growing \textbf{spatial pattern}. \item Turn it into a \textbf{number pattern}. \item Find a \textbf{rule} linking shape number to count. \item Predict a far term using the rule. \end{itemize}}{Success criteria}{\begin{itemize} \item I can count sticks and write 5, 8, 11, 14. \item I can say ‘add 3 each time’. \item I can predict the 20th term. \end{itemize}}
-\wbpart{4}{Key idea}{The whole idea on one page}
+\end{wbsec}
+\begin{wbsec}{4}{Key idea}{The whole idea on one page}
 \wbmark{2I}{11}
 \keyidea{Reading the pattern}{\begin{itemize} \item Count parts in each shape. \item Write the number pattern. \item Find the \textbf{step} (common difference). \end{itemize}}{Finding a rule}{\begin{itemize} \item Tabulate shape number vs count. \item Rule links them (e.g. 3 × n). \item Use it to predict far terms. \end{itemize}}
 \trap{The \#1 trap}{Only drawing shapes and never finding the rule. Tabulate, then write the rule so you can jump to any term.}
-\wbpart{5}{I Do, then We Do}{}
+\end{wbsec}
+\begin{wbsec}{5}{I Do, then We Do}{}
 \pairhead{01 · Picture to number}{Counting the sticks}
 \begin{ido}
 \wbmark{2I}{4}
 \method{From shapes to numbers}{Count the parts in each shape to make a \textbf{number pattern}, then find the step.}
-\fig{figs/2I-f1.png}{7.99cm}
+\fig{figs/bw/2I-f1.png}{7.99cm}
 \example{Example 19}{\textbf{A pattern uses 5, 8, 11, … sticks. Continue it.}}
 \begin{steplist}
 \step{1}{Each shape adds \textbf{3} sticks.}
@@ -2086,16 +2327,16 @@
 \end{steplist}
 
 \end{ido}
-\begin{wedo}
-\wedoq{a. Continue 4, 7, 10, …}{13, 16.}{1.55cm}
-\wedoq{b. Step size in 2, 6, 10, …?}{+4.}{1.55cm}
-\wedoq{c. Continue 6, 11, 16, …}{21, 26.}{1.55cm}
-\end{wedo}
+\begin{wedorow}[3]
+\wedocell{a. Continue 4, 7, 10, …}{13, 16.}{2.17cm}
+\wedocell{b. Step size in 2, 6, 10, …?}{+4.}{2.17cm}
+\wedocell{c. Continue 6, 11, 16, …}{21, 26.}{2.17cm}
+\end{wedorow}
 \pairhead{02 · Building a table}{Shape number vs count}
 \begin{ido}
 \wbmark{2I}{5}
 \method{Tabulate it}{A table of ‘shape number’ and ‘count’ makes the rule easier to see.}
-\fig{figs/2I-f2.png}{15.50cm}
+\fig{figs/bw/2I-f2.png}{15.50cm}
 \example{Example 20}{\textbf{Find the rule linking sticks to triangles.}}
 \begin{steplist}
 \step{1}{Each triangle needs 3 sticks.}
@@ -2103,11 +2344,11 @@
 \end{steplist}
 
 \end{ido}
-\begin{wedo}
-\wedoq{a. 1,2,3 squares use 4,8,12 sticks. Rule?}{Sticks = 4 × squares.}{1.55cm}
-\wedoq{b. Sticks for 6 triangles?}{18.}{1.55cm}
-\wedoq{c. Sticks for 10 triangles?}{30.}{1.55cm}
-\end{wedo}
+\begin{wedorow}[3]
+\wedocell{a. 1,2,3 squares use 4,8,12 sticks. Rule?}{Sticks = 4 × squares.}{2.17cm}
+\wedocell{b. Sticks for 6 triangles?}{18.}{2.17cm}
+\wedocell{c. Sticks for 10 triangles?}{30.}{2.17cm}
+\end{wedorow}
 \pairhead{03 · Using the rule}{Predicting a far term}
 \begin{ido}
 \wbmark{2I}{6}
@@ -2119,11 +2360,11 @@
 \end{steplist}
 
 \end{ido}
-\begin{wedo}
-\wedoq{a. 3 × squares; sticks for 15 squares? (if 4/square)}{4×15 = 60.}{1.55cm}
-\wedoq{b. Sticks = 3 × n; term 12?}{36.}{1.55cm}
-\wedoq{c. Sticks = 3 × n; term 25?}{75.}{1.55cm}
-\end{wedo}
+\begin{wedorow}[3]
+\wedocell{a. 3 × squares; sticks for 15 squares? (if 4/square)}{4×15 = 60.}{2.17cm}
+\wedocell{b. Sticks = 3 × n; term 12?}{36.}{2.17cm}
+\wedocell{c. Sticks = 3 × n; term 25?}{75.}{2.17cm}
+\end{wedorow}
 \pairhead{04 · Starting amounts}{When the pattern starts with extra}
 \begin{ido}
 \wbmark{2I}{7}
@@ -2135,27 +2376,30 @@
 \end{steplist}
 
 \end{ido}
-\begin{wedo}
-\wedoq{a. Starter \& step of 7, 10, 13?}{7, then +3.}{1.55cm}
-\wedoq{b. Starter \& step of 2, 7, 12?}{2, then +5.}{1.55cm}
-\wedoq{c. Starter \& step of 10, 14, 18?}{10, then +4.}{1.55cm}
-\end{wedo}
+\begin{wedorow}[3]
+\wedocell{a. Starter \& step of 7, 10, 13?}{7, then +3.}{2.17cm}
+\wedocell{b. Starter \& step of 2, 7, 12?}{2, then +5.}{2.17cm}
+\wedocell{c. Starter \& step of 10, 14, 18?}{10, then +4.}{2.17cm}
+\end{wedorow}
 \tip{Draw, count, tabulate}{Always turn the picture into numbers and a table — the rule appears from the step size.}
+\end{wbsec}
 \Needspace{15\baselineskip}
-\wbpart{6}{Problem solving}{Show your working.}
+\begin{wbsec}{6}{Problem solving}{Show your working.}
 \psq{1}{A pattern uses 6, 10, 14, 18, … sticks. Write the next two terms and the step size.}{22, 26 — step \textbf{+4}.}
 \wbmark{2I}{9}
 \psq{2}{Squares in a row each need 4 sticks but share sides: 4, 7, 10, 13 for 1, 2, 3, 4 squares. How many sticks for 10 squares?}{Pattern adds 3 each square after the first 4: 4 + 3×(10−1) = 4 + 27 = \textbf{31 sticks}.}
 \psq{3}{A pattern is 3, 6, 9, 12, … Write a rule linking the term number to its value.}{value = \textbf{3 × term number}.}
+\end{wbsec}
 \Needspace{16\baselineskip}
-\wbpart{7}{You Do}{Exercise 2I starts on \textbf{page 111}. Work through it at your level — start on Mild, then push up.}
+\begin{wbsec}{7}{You Do}{Exercise 2I starts on \textbf{page 111}. Work through it at your level — start on Mild, then push up.}
 \wbmark{2I}{10}
 \textbooktable{Cambridge textbook — Exercise 2I · page 111}{\textbf{Fluency} 1–4 & 1–3 & 2(½), 3, 4 & 2(½), 4 \\ \textbf{Problem-solving} 5–8 & 5, 6 & 6, 7 & 6–8 \\ \textbf{Reasoning} 9–11 & 9(½) & 9(½), 10 & 10, 11 \\ \textbf{Enrichment} 12 & — & — & 12}{Start at your level, then push up. (½) do every 2nd question · — = extension only.}
+\end{wbsec}
 
 % ======================== 2J ========================
 \lessonopener{10}{10}{2J}{Tables \& rules}{A rule turns an \textbf{input} into an \textbf{output} — like a number machine.}{Number Patterns}
 \wbmark{2J}{0}
-\wbpart{1}{Numeracy practice}{Two minutes of thinking, then we check all 8 together. Answers on your board — hold up on “three”.}
+\begin{wbsec}{1}{Numeracy practice}{Two minutes of thinking, then we check all 8 together. Answers on your board — hold up on “three”.}
 \wbmark{2J}{1}
 \numhead{Today's focus · rules}
 \begin{quickrow}[4]
@@ -2171,7 +2415,8 @@
 \quick{64 ÷ 8}{\textbf{8}.}
 \quick{Halve 120}{\textbf{60}.}
 \end{quickrow}
-\wbpart{2}{Warm-up}{Write each answer, hold up on “three”, then we check together.}
+\end{wbsec}
+\begin{wbsec}{2}{Warm-up}{Write each answer, hold up on “three”, then we check together.}
 \wbmark{2J}{3}
 \begin{quickrow}[5]
 \quick{×2: input 6 →?}{\textbf{12}.}
@@ -2180,19 +2425,22 @@
 \quick{×3: input 4 →?}{\textbf{12}.}
 \quick{×10: input 7 →?}{\textbf{70}.}
 \end{quickrow}
-\wbpart{3}{Lesson intentions}{}
+\end{wbsec}
+\begin{wbsec}{3}{Lesson intentions}{}
 \wbmark{2J}{2}
 \intentions{By the end you can…}{\begin{itemize} \item Use a \textbf{rule} to complete a table of values. \item Apply rules with two steps (e.g. ×3 then +1). \item \textbf{Find a rule} from a table. \item Describe input–output relationships. \end{itemize}}{Success criteria}{\begin{itemize} \item I can fill a table for output = input − 2. \item I can apply output = (3 × input) + 1. \item I can spot output = input × 7 from a table. \end{itemize}}
-\wbpart{4}{Key idea}{The whole idea on one page}
+\end{wbsec}
+\begin{wbsec}{4}{Key idea}{The whole idea on one page}
 \wbmark{2J}{11}
 \keyidea{Using a rule}{\begin{itemize} \item Input → rule → output. \item Two-step: × before +. \item Fill tables by applying the rule. \end{itemize}}{Finding a rule}{\begin{itemize} \item Compare each output to its input. \item Added? multiplied? both? \item Reverse the rule to work backwards. \end{itemize}}
 \trap{The \#1 trap}{Doing the + before the × in a two-step rule. Follow order of operations: multiply (or divide) first.}
-\wbpart{5}{I Do, then We Do}{}
+\end{wbsec}
+\begin{wbsec}{5}{I Do, then We Do}{}
 \pairhead{01 · Completing a table}{Put each input through the rule}
 \begin{ido}
 \wbmark{2J}{4}
 \method{One-step rules}{Apply the rule to every input to get its output.}
-\fig{figs/2J-f1.png}{15.50cm}{\centering\footnotesize\color{Muted}rule: output = input − 2\par}
+\fig{figs/bw/2J-f1.png}{15.50cm}{\centering\footnotesize\color{Muted}rule: output = input − 2\par}
 \example{Example 21a}{\textbf{Complete the table for output = input − 2.}}
 \begin{steplist}
 \step{1}{3 − 2 = 1,  5 − 2 = 3.}
@@ -2200,11 +2448,11 @@
 \end{steplist}
 
 \end{ido}
-\begin{wedo}
-\wedoq{a. output = input + 4; input 6 →?}{10.}{1.55cm}
-\wedoq{b. output = input × 3; input 5 →?}{15.}{1.55cm}
-\wedoq{c. output = input − 1; input 20 →?}{19.}{1.55cm}
-\end{wedo}
+\begin{wedorow}[3]
+\wedocell{a. output = input + 4; input 6 →?}{10.}{2.17cm}
+\wedocell{b. output = input × 3; input 5 →?}{15.}{2.17cm}
+\wedocell{c. output = input − 1; input 20 →?}{19.}{2.17cm}
+\end{wedorow}
 \pairhead{02 · Two-step rules}{Do the steps in order}
 \begin{ido}
 \wbmark{2J}{5}
@@ -2216,16 +2464,16 @@
 \end{steplist}
 
 \end{ido}
-\begin{wedo}
-\wedoq{a. (2 × input) + 3; input 5 →?}{13.}{1.55cm}
-\wedoq{b. (3 × input) − 2; input 4 →?}{10.}{1.55cm}
-\wedoq{c. (5 × input) + 1; input 0 →?}{1.}{1.55cm}
-\end{wedo}
+\begin{wedorow}[3]
+\wedocell{a. (2 × input) + 3; input 5 →?}{13.}{2.17cm}
+\wedocell{b. (3 × input) − 2; input 4 →?}{10.}{2.17cm}
+\wedocell{c. (5 × input) + 1; input 0 →?}{1.}{2.17cm}
+\end{wedorow}
 \pairhead{03 · Finding the rule}{What’s the machine doing?}
 \begin{ido}
 \wbmark{2J}{6}
 \method{Compare in and out}{Look at how each output relates to its input — added? multiplied?}
-\fig{figs/2J-f2.png}{15.50cm}
+\fig{figs/bw/2J-f2.png}{15.50cm}
 \example{Example 22b}{\textbf{Find the rule for this table.}}
 \begin{steplist}
 \step{1}{1→7, 2→14, 3→21…}
@@ -2233,11 +2481,11 @@
 \end{steplist}
 
 \end{ido}
-\begin{wedo}
-\wedoq{a. 3→12, 4→13, 5→14. Rule?}{output = input + 9.}{1.55cm}
-\wedoq{b. 2→6, 3→9, 4→12. Rule?}{output = input × 3.}{1.55cm}
-\wedoq{c. 5→3, 6→4, 7→5. Rule?}{output = input − 2.}{1.55cm}
-\end{wedo}
+\begin{wedorow}[3]
+\wedocell{a. 3→12, 4→13, 5→14. Rule?}{output = input + 9.}{2.17cm}
+\wedocell{b. 2→6, 3→9, 4→12. Rule?}{output = input × 3.}{2.17cm}
+\wedocell{c. 5→3, 6→4, 7→5. Rule?}{output = input − 2.}{2.17cm}
+\end{wedorow}
 \pairhead{04 · Working backwards}{From output back to input}
 \begin{ido}
 \wbmark{2J}{7}
@@ -2249,22 +2497,25 @@
 \end{steplist}
 
 \end{ido}
-\begin{wedo}
-\wedoq{a. output = input + 6 = 20. input?}{14.}{1.55cm}
-\wedoq{b. output = input × 5 = 45. input?}{9.}{1.55cm}
-\wedoq{c. output = input − 3 = 10. input?}{13.}{1.55cm}
-\end{wedo}
+\begin{wedorow}[3]
+\wedocell{a. output = input + 6 = 20. input?}{14.}{2.17cm}
+\wedocell{b. output = input × 5 = 45. input?}{9.}{2.17cm}
+\wedocell{c. output = input − 3 = 10. input?}{13.}{2.17cm}
+\end{wedorow}
 \tip{Multiply before add}{In a two-step rule, follow order of operations: × (or ÷) before + (or −).}
+\end{wbsec}
 \Needspace{15\baselineskip}
-\wbpart{6}{Problem solving}{Show your working.}
+\begin{wbsec}{6}{Problem solving}{Show your working.}
 \psq{1}{Complete the table for output = (2 × input) + 1 with inputs 0, 1, 2, 3.}{1, 3, 5, 7.}
 \wbmark{2J}{9}
 \psq{2}{Find the rule: input 4, 5, 6, 7 gives output 11, 12, 13, 14.}{output = \textbf{input + 7}.}
 \psq{3}{A rule gives output 25 when the input is 5, and 49 when the input is 7. What could the rule be?}{output = \textbf{input × input} (the square): 5×5 = 25, 7×7 = 49.}
+\end{wbsec}
 \Needspace{16\baselineskip}
-\wbpart{7}{You Do}{Exercise 2J starts on \textbf{page 118}. Work through it at your level — start on Mild, then push up.}
+\begin{wbsec}{7}{You Do}{Exercise 2J starts on \textbf{page 118}. Work through it at your level — start on Mild, then push up.}
 \wbmark{2J}{10}
 \textbooktable{Cambridge textbook — Exercise 2J · page 118}{\textbf{Fluency} 1–5 & 1–5 & 2–5 & 3–5 \\ \textbf{Problem-solving} 6–8 & 6, 7 & 6, 7 & 7, 8 \\ \textbf{Reasoning} 9–11 & 9(½) & 9, 10 & 9(½), 10, 11 \\ \textbf{Enrichment} 12 & — & — & 12}{Start at your level, then push up. (½) do every 2nd question · — = extension only.}
+\end{wbsec}
 \reviewopener{Number Patterns review}{Chapter 2}{New exit-ticket and hinge questions on every lesson in the unit.}
 \reviewpart{A}{Exit-ticket questions}
 \begin{exitgrid}

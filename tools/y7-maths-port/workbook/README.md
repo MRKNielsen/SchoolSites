@@ -35,8 +35,10 @@ thing (Dec 2026: every review question was checked this way).
 python3 tools/y7-maths-port/workbook/export_figs.py . year7-mathematics/booklet/figs <decks…>
 # 2. the .tex (decks in lesson order; one "Unit|Chapter n|deck,deck,…" per unit)
 cd year7-mathematics/booklet
-python3 ../../tools/y7-maths-port/workbook/build_workbook.py Whole_Numbers_Number_Patterns_Workbook_Yr7.tex figs --wedo-space 0.5 --ps-space 0.5 \
+python3 ../../tools/y7-maths-port/workbook/build_workbook.py Whole_Numbers_Number_Patterns_Workbook_Yr7.tex figs/bw --bw --wedo-space 0.7 --ps-space 0.5 \
   "Whole Numbers|Chapter 1|../whole-numbers/1C_…html,…" "Number Patterns|Chapter 2|../number-patterns/2A_…html,…"
+# 2b. greyscale copies of the figures it uses (figs/bw/, from the colour figs/)
+python3 ../../tools/y7-maths-port/workbook/greyscale_figs.py Whole_Numbers_Number_Patterns_Workbook_Yr7.tex
 # 3. xelatex three times for each copy, from a scratch copy of booklet/
 xelatex Whole_Numbers_Number_Patterns_Workbook_Yr7.tex          # ×3
 xelatex Whole_Numbers_Number_Patterns_Workbook_Yr7_Teacher.tex  # ×3 (gitignored)
@@ -51,6 +53,17 @@ cd .. && python3 ../tools/y7-maths-port/workbook/build_workbook_page.py
 teacher copy shrinks those answer figures to fit). 127 → 108 pages. `--ps-space 0.5` does the
 same for the problem-solving boxes (3.6 → 1.8 cm); each lesson starts on a new
 page, so the page count stays at 108.
+
+`--bw` (George, 16 Dec 2026) makes this book black and white and condensed:
+`workbook_preamble_bw.tex` is appended to the preamble. No colour and no
+filled boxes; each numbered section of a lesson sits in one dotted box (the
+`wbsec` environment, which breaks across pages); the We Do questions run three
+across (`wedorow` / `wedocell`, the question at the top of its own box, 2.2 cm
+of working room at `--wedo-space 0.7`, 3.9 cm where the answer is a column
+algorithm); every working-out box has a heavier solid black rule (1.2 pt). The
+figures come from `figs/bw/` (greyscale copies made by `greyscale_figs.py`).
+The teacher copy keeps its answers red. 108 → 102 pages. Without `--bw` the
+builder's output is unchanged, so the other books are not affected.
 
 `verify_numbers.py` reports 9 numbers as missing: they are drawn inside figures
 (1D's column sum, the 2I/2J tables), which are images. Anything else it reports
@@ -188,27 +201,3 @@ and updates the chip on every slide change. A slide with no content of its
 own (hinge, answers) shows the page before it; the exit ticket shows none;
 a deck in no book (above level) gets no chip. The .slides.json and .aux are
 build files — don't commit them.
-
-**Numeracy and warm-up boxes carry no question numbers** (George, 14 Dec 2026):
-`qtext()` drops a leading "1. " from each quick-fire question, because
-"1. 0.5 × 4" reads like a decimal; the boxes separate the questions. The
-slides keep their numbers. Only "n. " with a space is removed, never "0.5".
-
-## Geometry & Measurement, and Probability (Dec 2026)
-
-`Geometry_and_Measurement_Workbook_Yr7` (7A–7J + 10A–10J, 135 pages; one book,
-one CAT: CAT 6), `--book "Geometry & Measurement" --questions
-geometry_measurement`, unit specs "Geometry|Chapter 7|7A…7J" and
-"Measurement|Chapter 10|10A…10J". The alternative decks (10D2 Pizza Party,
-10IJ combined volume) and the above-level decks are not in the book; the
-workbook page (`geometry/workbook.html`, card also on measurement/) skips
-them. `Probability_Workbook_Yr7` (8G, 8H, 8I, L8; 31 pages), `--questions
-probability`, page `probability/workbook.html`.
-
-New in the generator for these decks: a "Learning intention" (singular)
-heading counts (7D); a stray We Do card after the two columns is read (10I);
-George's term/type/quadrilateral grids (`.termgrid`, `.typegrid`,
-`.quadgrid`) print as pictures; a table of words wraps (8G's vocabulary
-table); and `export_figs.py` hides a figure's caption in the picture because
-the book prints it underneath (it printed twice). Fluency-practice slides,
-10J's challenge slides and the hinges aren't in the book, as before.
