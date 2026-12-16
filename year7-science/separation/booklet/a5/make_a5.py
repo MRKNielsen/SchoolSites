@@ -76,7 +76,7 @@ for i, (pos, n) in enumerate(heads):
 # ---- preamble ---------------------------------------------------------------
 pre = pre.replace('\\documentclass[11pt,a4paper]{article}', '\\documentclass[11pt,a5paper,twoside]{article}\n\\newcommand{\\unitname}{Separation Technologies and Techniques}\\newcommand{\\unitcaps}{SEPARATION}')
 pre, n = re.subn(r'\\usepackage\[a4paper[^\]]*\]\{geometry\}',
-                 r'\\usepackage[a5paper, inner=17mm, outer=13mm, top=19mm, bottom=17mm, headheight=14pt, headsep=4mm, footskip=8mm]{geometry}', pre)
+                 r'\\usepackage[a5paper, inner=17mm, outer=13mm, top=12mm, bottom=10mm, headheight=14pt, headsep=3.5mm, footskip=5mm]{geometry}', pre)
 assert n == 1, 'geometry'
 pre = pre.replace('Path=./fonts/', 'Path=../fonts/')
 pre = pre.replace('{The Particle Model — Lesson Booklet}', '{Separation Technologies and Techniques — Lesson Booklet}')

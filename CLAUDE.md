@@ -1709,6 +1709,21 @@ right that are easy to lose:
   code gets an `attribution` line on export, which the marker shows under
   its Rubric reference table. Don't strip it.
 
+**Bands as curriculum levels** (Kodie's call, 16 Dec 2026). A band is also
+read as a Victorian Curriculum level, in half-level steps around the level L
+the task is pitched at: band 0 → L−1.5, 1 → L−1, 2 → L, 3 → L+0.5, 4 → L+1
+(a Level 8 task: 6.5, 7, 8, 8.5, 9). `curriculumLevel(R)` and `curValue()` in
+rubric.js are the one rule, used by the marker and the student tracker. L is
+the rubric's optional `level` (1–12, "10A" reads as 10), else a strand
+library's level, else the "At" band label ("At the level (Level 7)"), else
+"Year N" in the title, context or eyebrow; with none, the marker shows plain
+bands as before. The marker's Bands column becomes "Strand levels", the
+overall column "Curriculum level" (strands weighted by marks, unassessed as
+band 0, the same weighting as the overall band), and the Analysis tab gains a
+Curriculum level tile. A strand whose top band is 3 tops out at L+0.5. The
+rubric builder has no field for `level` yet; add it to the file by hand where
+the derivation would be wrong.
+
 **The rubric file** (`"format": "rubric-marker/1"`) holds `id`, `title`,
 four `bands` labels, `parts`, `strands` (each with a `bands[]` descriptor,
 `can`, `next` and `start` comment phrases, `maxBand` 1–4, optional `weight`
@@ -1833,7 +1848,11 @@ logic, loaded with `RUBRIC_NO_BOOT` — and keeps them in one **record file**
 (`"format": "student-record/1"`) per subject, all years, which the teacher
 keeps on school OneDrive. Tabs: Record, Add results, Student (a strand-by-task
 grid, notes, fix a wrong match), Class (latest band per strand, sortable),
-Cohort (a year level year on year), Handover (one printed page per student,
+Cohort (a year level year on year), Analytics (a student, a class or a
+cohort: tiles, an average-band line, strand table sorted as teaching
+priorities, who improved or went backwards; bands on a 0–4 scale so strands
+with a lower top band average fairly; "at standard" is the marker's rule),
+Handover (one printed page per student,
 a record file or CSV for the next teacher).
 
 - **The band logic lives once**, in `makeBands(R)` in rubric.js; the marker's
@@ -1850,6 +1869,15 @@ a record file or CSV for the next teacher).
   disabled until the teacher picks, and the name becomes an alias. Same name
   with a different code is a different student.
 - Adding the same rubric + class + school year again **replaces** that task.
+- Every band shows as a curriculum level (see "Bands as curriculum levels"
+  under the rubric marker). A task stores `curLevel` from its rubric when
+  added; older tasks fall back to their year level. Analytics averages and
+  charts are in curriculum levels, so tasks at different levels line up.
+- **Started Year 7** (the intake) is worked out per student as school year −
+  (year level − 7) from their most recent task with a level of 7–12; the
+  Student tab can override it (`entry`) for a student who repeated or skipped
+  a year. Cohort compares one year level year on year (each column says its
+  intake) or follows one intake up through the year levels.
 - **Student data**: the record is in the teacher's file and this browser's
   localStorage (`student-tracker:record`) only. `.gitignore` blocks
   `*student-record*.json`. Save writes back to the opened file where the

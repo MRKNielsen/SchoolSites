@@ -13,8 +13,8 @@ from PIL import Image
 BASE = sys.argv[1] if len(sys.argv) > 1 else 'Space_Section1_A5'
 DPI = 100
 PAGE_MM = 210.0
-TEXT_BOTTOM_MM = 193.0   # A5 210 mm minus the 17 mm bottom margin
-TOP_SKIP_MM = 21.0       # below the running head
+TEXT_BOTTOM_MM = 200.0   # A5 210 mm minus the 10 mm bottom margin
+TOP_SKIP_MM = 14.0       # below the running head
 KEEP_MM = 6.0            # leave this much air at the foot
 
 

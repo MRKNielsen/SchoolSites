@@ -15,8 +15,8 @@ from PIL import Image
 
 BASE = sys.argv[1] if len(sys.argv) > 1 else 'Trebuchet_Investigation_Yr7_8'
 DPI = 100
-TEXT_BOTTOM_MM = 277.0   # A4 297 mm minus the 2 cm bottom margin
-TOP_SKIP_MM = 24.0       # below the running head
+TEXT_BOTTOM_MM = 284.0   # A4 297 mm minus the 1.3 cm bottom margin
+TOP_SKIP_MM = 17.0       # below the running head
 KEEP_MM = 8.0          # leave this much air at the foot: TeX versions differ by a few mm
 
 def build():

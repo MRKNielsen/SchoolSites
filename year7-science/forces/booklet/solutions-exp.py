@@ -223,7 +223,7 @@ ROWS = [
     (r'& Electrostatic & & & \\',
      [r'Non-contact', r'Towards the charged rod (attraction)', r'Workstation C: paper and water moved towards the rod']),
     (r'& Magnetic & & & \\',
-     [r'Non-contact', r'Towards or away from the other magnet, depending on the poles', r'Workstation D: the magnets pulled together or pushed apart']),
+     [r'Non-contact', r'Towards or away from the other magnet (attract or repel)', r'Workstation D: the magnets pulled together or pushed apart']),
     (r'& Buoyancy & & & \\',
      [r'Contact (the water touches the ball)', r'Up', r'Workstation E: balls were pushed up to the surface']),
     # Experiment 2
