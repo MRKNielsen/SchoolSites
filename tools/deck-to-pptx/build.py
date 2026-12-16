@@ -44,10 +44,18 @@ def tw(text, bold, italic, size):
     return font(bold, italic, size).getlength(text) / 4.0
 
 
+# Year 7 maths (George, 16 Dec 2026): no body text under SMIN, and a slide that will not fit splits
+# onto "(continued)" slides instead.  Science decks keep the original behaviour (FLOOR stays 0).
+FLOOR = 0.0      # set to SMIN for a maths deck, and only while its slide body is being laid out
+STRICT = False   # maths deck: split I Do | We Do columns, long boxes and lists across slides
+
+
 def rsize(r, base):
     k = min(1.35, max(0.75, r.get("rel") or 1.0))
     if r.get("va"):
         k *= 0.7
+    if FLOOR and not r.get("nofloor"):
+        return max(base * k, FLOOR * (0.75 if r.get("va") else 1.0))   # superscripts stay readable too
     return base * k
 
 
@@ -151,6 +159,8 @@ class Ctx:
 
     def op(self, **k):
         if self.draw:
+            if FLOOR:
+                k["floor"] = FLOOR   # drawn later: remember the body-text floor it was measured with
             self.ops.append(k)
 
 
@@ -193,7 +203,7 @@ def lay1(n, x, y, w, cx, click, color):
         cx.op(k="text", x=x, y=y, w=w, h=h, runs=runs, size=size, align=n.get("align", "l"), click=click, color=color)
         return h
     if t == "pills":
-        runs = [{"text": "  ·  ".join(n["items"]), "color": SOFT, "bold": True}]
+        runs = [{"text": "  ·  ".join(n["items"]), "color": SOFT, "bold": True, "nofloor": True}]
         h = text_h(runs, 0.62 * s, w)
         cx.op(k="text", x=x, y=y, w=w, h=h, runs=runs, size=0.62 * s, click=click)
         return h
@@ -206,7 +216,7 @@ def lay1(n, x, y, w, cx, click, color):
             c = it.get("click") or click
             h = text_h(it["runs"], s, w - ind)
             if ind:
-                mark = f"{i + 1}." if n.get("ordered") else "•"
+                mark = f"{i + 1 + n.get('start', 0)}." if n.get("ordered") else "•"
                 cx.op(k="text", x=x, y=y, w=ind - 0.25 * s, h=LH * s, align="r", size=s,
                       runs=[{"text": mark, "color": color or SOFT, "bold": n.get("ordered")}], click=c)
             cx.op(k="text", x=x + ind, y=y, w=w - ind, h=h, runs=it["runs"], size=s, click=c, color=color)
@@ -229,7 +239,7 @@ def lay1(n, x, y, w, cx, click, color):
                 cy = y + max(0, (LH * s - d) / 2)
                 cx.op(k="rect", x=x, y=cy, w=d, h=d, fill=fill, rad=0.18 * d, click=c)
                 cx.op(k="text", x=x, y=cy + (d - LH * 0.72 * s) / 2, w=d, h=d, align="ctr", size=0.72 * s,
-                      runs=[{"text": it.get("no") or ("✓" if it.get("ans") else str(i + 1)), "color": "ffffff", "bold": True}], click=c)
+                      runs=[{"text": it.get("no") or ("✓" if it.get("ans") else str(i + 1)), "color": "ffffff", "bold": True, "nofloor": True}], click=c)
             cx.op(k="text", x=x + tx, y=y, w=w - tx, h=th, runs=it["runs"], size=s, click=c, color=color)
             y += max(th, d)
             if it.get("kids"):
@@ -248,7 +258,7 @@ def lay1(n, x, y, w, cx, click, color):
             if lab.get("bg"):
                 cx.op(k="rect", x=x + pad, y=inner, w=min(lw, w - 2 * pad), h=lh, fill=lab["bg"], rad=3, click=click)
             cx.op(k="text", x=x + pad + 0.45 * ls, y=inner + 0.175 * ls, w=min(lw, w - 2 * pad), h=LH * ls, size=ls,
-                  runs=[{"text": lab["text"], "color": lab.get("color") or INK, "bold": True, "ls": 0.08 * ls}], click=click)
+                  runs=[{"text": lab["text"], "color": lab.get("color") or INK, "bold": True, "ls": 0.08 * ls, "nofloor": True}], click=click)
             inner += lh + 0.4 * s
         hk = lay(n["kids"], x + pad, inner, w - 2 * pad, Ctx(s, cx.figcap, False))
         total = (inner - y) + hk + pad
@@ -263,10 +273,13 @@ def lay1(n, x, y, w, cx, click, color):
         if lab and lab.get("text"):
             ls = 0.62 * s
             cx.op(k="text", x=x, y=y, w=w, h=LH * ls, size=ls,
-                  runs=[{"text": lab["text"], "color": lab.get("color") or "1e7d56", "bold": True, "ls": 0.08 * ls}], click=click)
+                  runs=[{"text": lab["text"], "color": lab.get("color") or "1e7d56", "bold": True, "ls": 0.08 * ls, "nofloor": True}], click=click)
             y += LH * ls + 0.25 * s
         y += lay(n["kids"], x, y, w, cx, click, color)
         return y - y0
+    if t == "cols" and STRICT and w < 0.55 * (W - 2 * MX):
+        # maths: columns nested in a narrow column stack one under the other
+        return lay([dict(k, click=k.get("click") or n.get("click", 0)) for col in n["cols"] for k in col], x, y, w, cx, click, color)
     if t == "cols":
         g = 0.8 * s
         ws = n["weights"]
@@ -360,6 +373,15 @@ def rgb(h):
 
 
 def put_text(slide, o):
+    global FLOOR
+    FLOOR = o.get("floor", 0.0)
+    try:
+        return _put_text(slide, o)
+    finally:
+        FLOOR = 0.0
+
+
+def _put_text(slide, o):
     tb = slide.shapes.add_textbox(Emu(int(o["x"] * E)), Emu(int(o["y"] * E)),
                                   Emu(int(max(4, o["w"]) * E)), Emu(int(max(4, o["h"]) * E)))
     tf = tb.text_frame
@@ -495,6 +517,8 @@ def build(cap_dir, out, base_url=""):
     prs.core_properties.title = meta["title"]
     web = base_url.rstrip("/") + "/" + meta["rel"] if base_url else ""
     tag = meta.get("tag", "")
+    global STRICT
+    STRICT = meta.get("rel", "").startswith("year7-mathematics/")
     for i, sd in enumerate(meta["slides"]):
         if sd["skip"]:
             continue
@@ -506,7 +530,7 @@ def build(cap_dir, out, base_url=""):
             groups = {}
             render(slide, ops, cap_dir, groups)
             add_timing(slide, [groups[k] for k in sorted(groups)])
-            notes = [x for x in [sd.get("menu")] + sd.get("book", []) if x]
+            notes = [x for x in [sd.get("menu")] + sd.get("book", []) + sd.get("teacher", []) if x]
             if web:
                 notes.append(f"Online version: {web}#{i + 1}")
             slide.notes_slide.notes_text_frame.text = "\n".join(notes)
@@ -532,17 +556,35 @@ def layout_slide(sd, tag):
         top = header(hd, cx, tag)
         bottom = H - 36
         take = rest
+        global FLOOR
+        FLOOR = SMIN if STRICT else 0.0
         res = fit(take, MX, top, W - 2 * MX, bottom - top)
         while res is None and len(take) > 1:
             take = take[:-1]
             res = fit(take, MX, top, W - 2 * MX, bottom - top)
+        if res is None and STRICT and len(take) == 1 and split_node(take[0]):
+            rest = split_node(take[0]) + rest[1:]   # break the one big block up and try again
+            FLOOR = 0.0
+            continue
         if res is None:          # a single node too big: draw at the smallest size anyway
             res = (SMIN, (bottom - top) * 0.35, 0)
+        if STRICT and len(take) == 1 and len(rest) > 1 and take[0].get("cls") == "phase":
+            sub = split_node(rest[1])   # a label alone on a slide: break up what follows it instead
+            if sub:
+                rest = [rest[0]] + sub + rest[2:]
+                FLOOR = 0.0
+                continue
+            take = rest[:2]
+            res = fit(take, MX, top, W - 2 * MX, bottom - top) or (SMIN, (bottom - top) * 0.35, 0)
+        if STRICT and 1 < len(take) < len(rest) and take[-1].get("cls") == "phase":
+            take = take[:-1]     # an I Do / We Do label goes over with what it labels
+            res = fit(take, MX, top, W - 2 * MX, bottom - top) or res
         s, cap, h = res
         left = (bottom - top) - h
         off = min(left * 0.3, 28) if left > 0 else 0
         cx.s, cx.figcap = s, cap
         lay(take, MX, top + off, W - 2 * MX, cx)
+        FLOOR = 0.0
         footer(cx, sd, tag)
         pages.append((cx.ops, paper))
         rest = rest[len(take):]
@@ -552,11 +594,34 @@ def layout_slide(sd, tag):
     return pages
 
 
+def split_node(n):
+    """A block too big for one slide, as smaller blocks in reading order (or None)."""
+    t = n.get("t")
+    if t == "cols":                      # I Do | We Do: one column after the other
+        out = []
+        for col in n["cols"]:
+            out += [dict(k, click=k.get("click") or n.get("click", 0)) for k in col]
+        return out if len(out) > 1 else None
+    if t in ("box", "answer") and len(n.get("kids", [])) > 1:
+        kids = n["kids"]; m = (len(kids) + 1) // 2
+        return [dict(n, kids=kids[:m]), dict(n, kids=kids[m:])]
+    if t in ("box", "answer") and len(n.get("kids", [])) == 1:
+        sub = split_node(n["kids"][0])
+        return [dict(n, kids=[k]) for k in sub] if sub else None
+    if t in ("list", "steps") and len(n.get("items", [])) > 1:
+        it = n["items"]; m = (len(it) + 1) // 2
+        return [dict(n, items=it[:m]), dict(n, items=it[m:], start=n.get("start", 0) + m)]
+    if t == "table" and len(n.get("rows", [])) > 3:
+        r = n["rows"]; m = (len(r) + 1) // 2
+        return [dict(n, rows=r[:m]), dict(n, rows=[r[0]] + r[m:])]   # header row repeated
+    return None
+
+
 def footer(cx, sd, tag):
     if tag:
         cx.op(k="text", x=MX, y=H - 26, w=420, h=14, size=11, runs=[{"text": tag.upper(), "color": "8a8f94", "bold": True, "ls": 0.8}])
     if sd.get("book"):
-        txt = "Booklet: " + "  |  ".join(b.replace("Booklet ", "") for b in sd["book"])
+        txt = "  |  ".join(b if "orkbook" in b else "Booklet: " + b.replace("Booklet ", "") for b in sd["book"])
         cx.op(k="text", x=W - MX - 480, y=H - 27, w=480, h=16, size=13, align="r",
               runs=[{"text": "\U0001F4D6 ", "color": "1d6b69"}, {"text": txt, "color": "1d6b69", "bold": True}])
 
@@ -584,7 +649,7 @@ def title_slide(sd):
             cx.op(k="text", x=MX, y=y, w=lw, h=h, runs=n["runs"], size=24, color=SOFT)
             y += h + 16
         elif n["t"] == "pills":
-            runs = [{"text": "  ·  ".join(n["items"]), "color": SOFT, "bold": True}]
+            runs = [{"text": "  ·  ".join(n["items"]), "color": SOFT, "bold": True, "nofloor": True}]
             cx.op(k="text", x=MX, y=y, w=lw, h=24, runs=runs, size=16)
             y += 30
     if cover and cover.get("file"):

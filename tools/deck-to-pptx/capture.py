@@ -55,7 +55,7 @@ async def capture(page, site, out, rel):
         npre = await page.evaluate("i => window.__pptx2.activate(i)", i)
         await page.wait_for_timeout(120)
         for k in range(1, npre + 1):
-            el = await page.query_selector(f'section.slide.active svg[data-ppt-pre="{k}"]')
+            el = await page.query_selector(f'section.slide.active [data-ppt-pre="{k}"]')
             try:
                 await el.screenshot(path=os.path.join(d, f"s{i}_pre{k}.png"), animations="disabled")
             except Exception as e:
