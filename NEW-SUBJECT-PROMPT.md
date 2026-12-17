@@ -133,11 +133,13 @@ the checklist after each.
 - Uncomment the subject's card on the root `index.html` (and its year tab
   and panel if that whole year was hidden) once at least one unit is
   live.
-- Tick and date the finished items in `ROADMAP-DETAIL.md`, add an entry
-  describing what landed and anything the next person needs to know, and
+- Tick and date the finished items in my own `roadmap/<name>.md`, add a
+  "Landed" entry there describing what landed and anything the next
+  person needs to know, flip the item's pointer in `ROADMAP-DETAIL.md`, and
   add any new page type, widget or tool to `CLAUDE.md`.
-- **Don't run `git commit` or `git push`.** Leave the working tree clean
-  and give me a short list of what changed. Kodie reviews and pushes.
+- **Don't run `git commit` or `git push` unless I ask.** Leave the
+  working tree clean and give me a short list of what changed. I commit
+  and push my own work (see rule 6 in `ROADMAP.md`).
 - Never run `npm install` in the repo root. If a test needs a Node
   package, install it outside the repo (see `CLAUDE.md`).
 

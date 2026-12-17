@@ -53,8 +53,14 @@ Last full audit: 16 Aug 2026.
 5. **Finishing a half-built year level beats starting a new subject.**
    Year 7 Science, Year 12 Specialist and Year 12 Algorithmics are each
    one unit from complete.
-6. **Kodie commits and pushes.** Leave the working tree clean and say
-   what changed. Don't run `git commit` or `git push`.
+6. **Each teacher commits and pushes their own work** (Kodie, Mr Ramsay,
+   Mr Hamer and Mr Fry all have push access, since 17 Dec 2026). The
+   commit is the teacher's, not Claude's: leave the working tree clean,
+   say what changed, and run `git commit` / `git push` only when the
+   teacher asks in that message. Before a push: `git pull` first, and
+   check `git status` shows no `sitemap.js` / `searchindex.js` change
+   unless a rebuild was asked for. A teacher not in the who's-who table
+   doesn't have push access yet — check with Kodie.
 
 ## Standing per-session checklist
 
