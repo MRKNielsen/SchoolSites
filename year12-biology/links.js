@@ -7,7 +7,7 @@
 window.SECTION_LINKS = {
   '1A':  {summary:'', questions:'', marking:'', slides:''},
   '1B':  {summary:'', questions:'', marking:'', slides:''},
-  '2A':  {summary:'', questions:'', marking:'', slides:''},
+  '2A':  {summary:'summary-sheets/2a-summary-sheet.pdf', questions:'', marking:'', slides:''},
   '2B':  {summary:'', questions:'', marking:'', slides:''},
   '2C':  {summary:'', questions:'', marking:'', slides:''},
   '2D':  {summary:'', questions:'', marking:'', slides:''},
