@@ -37,10 +37,10 @@ full text here and leave a one-line pointer in its place:
 *(One `### Landed — <what> (<date>)` section per piece of work, newest at
 the top.)*
 
-### Landed — Year 12 Biology 2A summary sheet (17 Dec 2026)
+### Landed — Year 12 Biology Chapter 2 summary sheets (17 Dec 2026)
 
-`year12-biology/summary-sheets/2a-summary-sheet.pdf`, linked from the 2A card
-in `links.js`. First resource on the page.
+`year12-biology/summary-sheets/2a-summary-sheet.pdf` to `2f-summary-sheet.pdf`,
+linked from the 2A to 2F cards in `links.js`. First resources on the page.
 
 ### Landed — Year 12 Biology landing page (17 Dec 2026)
 
