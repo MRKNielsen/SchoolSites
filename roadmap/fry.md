@@ -37,6 +37,13 @@ full text here and leave a one-line pointer in its place:
 *(One `### Landed — <what> (<date>)` section per piece of work, newest at
 the top.)*
 
+### Landed — Year 12 Biology card buttons (17 Dec 2026)
+
+Each section card now has Summary sheet, Practice questions, Lesson slides and
+Exit ticket, with a small tick button for the solutions beside Practice
+questions and Exit ticket. Solutions are open to students (Mr Fry's call). The marking guide button is gone. In `links.js`, `marking` is replaced
+by `questionsSolutions`, `exit` and `exitSolutions`.
+
 ### Landed — Year 12 Biology Chapter 2 summary sheets (17 Dec 2026)
 
 `year12-biology/summary-sheets/2a-summary-sheet.pdf` to `2f-summary-sheet.pdf`,
