@@ -23,6 +23,7 @@ Run `git config user.name` and match it here.
 | `MrHRamsay` | Mr Ramsay | `roadmap/ramsay.md` | Year 7 Science units, Year 9 Maths |
 | `mrghamer` | Mr Hamer | `roadmap/hamer.md` | Year 7 Maths |
 | `mrandrewfry` | Mr Fry | `roadmap/fry.md` | Year 10, 11 and 12 Biology, Year 7 Science, Year 8 Maths |
+| `rachcarey` | Ms Carey | `roadmap/carey.md` | 12 General, 11 Methods, 8 Maths, Numeracy |
 
 Name not listed? You're new: copy `roadmap/_template.md` to
 `roadmap/<surname>.md` and add yourself to this table. A session that
