@@ -1,14 +1,14 @@
 # Roadmap — Mr Ramsay
 
-**Git name:** `MrHRamsay` · **Works on:** Year 7 Science units (Forces, Water Cycle & Resources, Ecosystems, Space, Separation, Particle Model — shared with Kodie, who leads Year 7 Science) and Year 9 Mathematics (`year9-mathematics/linear-equations`).
+**Git name:** `MrHRamsay` · **Works on:** Year 7 Science units (Forces, Water Cycle & Resources, Ecosystems, Space, Separation, Particle Model — shared with Kodie, who leads Year 7 Science, and Mr Fry) and Year 9 Mathematics (`year9-mathematics/linear-equations`).
 
 Rules are in `ROADMAP.md`; the shared pool of unclaimed work and the
 site inventory are in `ROADMAP-DETAIL.md`. This file is only Mr Ramsay's —
 nobody else edits it, so it never conflicts.
 
-**Shared with Kodie:** Year 7 Science. Before starting a Year 7 Science
-item, check `roadmap/kodie.md` "Now" so you don't both take the same
-unit.
+**Shared with Kodie and Mr Fry:** Year 7 Science. Before starting a
+Year 7 Science item, check "Now" in `roadmap/kodie.md` and
+`roadmap/fry.md` so two people don't take the same unit.
 
 ---
 
