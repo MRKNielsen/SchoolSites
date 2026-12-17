@@ -14,13 +14,18 @@ carries the working rules (claim before starting, tick and date on
 landing), the per-session checklist, the copyright and student-data
 guardrails, and the list of decisions already settled. Follow it.
 
-Its companion **`ROADMAP-DETAIL.md`** holds the full inventory, the
-definition of done, and every outstanding job in effort order. It is
-*not* auto-imported — **open it with Read before picking up, finishing or
-adding any build-out work**, and edit it in place to record what landed.
+Its companion **`ROADMAP-DETAIL.md`** is the master roadmap: the full
+inventory, the definition of done, and the shared pool of outstanding
+jobs in effort order. Each teacher also has **`roadmap/<name>.md`** for
+their own current work and landing log — find yours with
+`git config user.name` and the who's-who table in `ROADMAP.md`. Neither
+is auto-imported — **open both with Read before picking up, finishing or
+adding any build-out work**. Record what landed in *your* file, never in
+the master's body or another teacher's file.
 
 In short: this file says *how* to build, `ROADMAP.md` says *how we work*,
-and `ROADMAP-DETAIL.md` says *what is left*.
+`ROADMAP-DETAIL.md` says *what is left*, and `roadmap/<name>.md` says
+*what you're doing*.
 
 ## Design system (mandatory)
 
@@ -705,18 +710,29 @@ other without going back through the index.
 - **Opening**: a slim tab pinned to the left edge, or the `N` key.
   Escape closes. There is no always-visible chrome, which is why decks
   can carry it without cluttering a projected slide.
-- **Never edit `assets/js/sitemap.js` or `assets/js/searchindex.js`** —
-  both are generated, by the same command. Re-run it after adding,
-  renaming, moving or deleting a page, **and after editing any page's
-  text** (the search index holds the text; the tree only titles):
+- **Never edit, rebuild or commit `assets/js/sitemap.js` or
+  `assets/js/searchindex.js` during ordinary work.** Both are generated
+  by the same command and are **rebuilt on request only** (Dec 2026):
+  every clone regenerating them on every edit made them the repo's main
+  merge-conflict source. A new page simply won't be in the nav drawer or
+  search until the next rebuild — that's expected, not a bug.
 
   ```bash
-  node tools/build-sitemap.js           # rebuild the tree + search index
+  node tools/build-sitemap.js           # dry run: says what would change
   node tools/build-sitemap.js --check   # exits 1 if either is stale
+  node tools/build-sitemap.js --write   # ONLY when Kodie asks for a rebuild
   ```
 
-  A run that changes nothing leaves both files byte-identical, so it is
-  safe to run on every edit. After adding a page, also:
+  The other way to rebuild is GitHub → Actions → **Rebuild nav &
+  search** → Run workflow, which commits the result itself. If a
+  session finds either file modified in the working tree and nobody
+  asked for a rebuild, restore it (`git checkout -- assets/js/sitemap.js
+  assets/js/searchindex.js`) rather than leaving it to be committed.
+  `.gitattributes` marks both `merge=ours`, so a pull keeps the local
+  copy instead of conflicting — once per clone, run
+  `git config merge.ours.driver true` to switch that on.
+
+  After adding a page, also:
 
   ```bash
   node tools/add-sitenav.js       # dry run: which pages lack the tag
@@ -799,7 +815,7 @@ other without going back through the index.
     and can be removed.
 - **Site-wide search.** The same box searches the text of every page,
   under *Found in page text* below the page tree. It reads
-  `assets/js/searchindex.js` (~1.2 MB, ~380 KB gzipped), fetched the
+  `assets/js/searchindex.js` (~5 MB as of Dec 2026), fetched the
   first time someone searches and never on page load.
   - The index is built by `tools/search-index.js`, which
     `build-sitemap.js` calls: the nav tree's page set, split into one

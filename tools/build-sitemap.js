@@ -9,16 +9,22 @@
    <body class>, and writes a grouped tree that assets/js/sitenav.js
    renders into the site-wide navigation drawer.
 
-   Re-run this after adding, renaming or removing a page. Nothing else
-   needs editing — sitenav.js loads sitemap.js itself.
-
    It also writes assets/js/searchindex.js, the full-text index behind
    the drawer's site-wide search (built by tools/search-index.js from
-   the same page list). That one changes whenever page *text* changes,
-   so re-run after editing a page's content as well:
+   the same page list).
 
-       node tools/build-sitemap.js           # rewrite whatever changed
+   REBUILT ON REQUEST ONLY (Dec 2026). Every clone regenerating these
+   on every edit made them the repo's main merge-conflict source (the
+   search index is ~5 MB), so a plain run is now a dry run:
+
+       node tools/build-sitemap.js           # report what would change
        node tools/build-sitemap.js --check   # exit 1 if either is stale
+       node tools/build-sitemap.js --write   # actually rewrite them
+
+   Use --write only when Kodie asks for a rebuild, or use the
+   "Rebuild nav & search" workflow on GitHub (Actions tab), which runs
+   --write and commits the result. Nothing else needs editing —
+   sitenav.js loads sitemap.js itself.
 
    A run that changes nothing leaves both files byte-identical — the
    date in sitemap.js only moves when the tree itself does.
@@ -34,6 +40,7 @@ const ROOT = path.resolve(__dirname, "..");
 const OUT = path.join(ROOT, "assets", "js", "sitemap.js");
 const OUT_SEARCH = path.join(ROOT, "assets", "js", "searchindex.js");
 const CHECK = process.argv.includes("--check");
+const WRITE = process.argv.includes("--write");
 
 /* ---------- Configuration ----------------------------------- */
 
@@ -441,10 +448,23 @@ const targets = [[OUT, out], [OUT_SEARCH, searchOut]];
 if (CHECK) {
   const stale = targets.filter(([f, s]) => current(f) !== s).map(([f]) => path.relative(ROOT, f));
   if (stale.length) {
-    console.log("Out of date: " + stale.join(", ") + "\n  run: node tools/build-sitemap.js");
+    console.log("Out of date: " + stale.join(", ") +
+      "\n  rebuilt on request only — run with --write, or the GitHub 'Rebuild nav & search' workflow");
     process.exit(1);
   }
   console.log("sitemap.js and searchindex.js are current.");
+  process.exit(0);
+}
+
+if (!WRITE) {
+  for (const [f, s] of targets) {
+    const rel = path.relative(ROOT, f);
+    console.log((current(f) === s ? "Current       " : "Would change  ") + rel);
+  }
+  if (orphans.length) console.log("  " + orphans.length + " page(s) would fall through to 'Other pages': " + orphans.join(", "));
+  console.log("Dry run — nothing written. These files are rebuilt on request only:\n" +
+    "  node tools/build-sitemap.js --write   (when Kodie asks)\n" +
+    "  or GitHub → Actions → 'Rebuild nav & search' → Run workflow");
   process.exit(0);
 }
 

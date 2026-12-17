@@ -1,26 +1,54 @@
 # Build-out roadmap — working rules
 
 **Imported into every Claude session via `CLAUDE.md`. Read it before you
-touch anything.** Kept deliberately short for that reason: the full
-inventory and task list live in **`ROADMAP-DETAIL.md`**, which you should
-open whenever you're picking up, finishing or adding work.
+touch anything.** Kept deliberately short for that reason. The roadmap
+is split (17 Dec 2026):
+
+- **`ROADMAP-DETAIL.md`** — the master: site inventory, definition of
+  done, and the shared pool of unclaimed work by tier.
+- **`roadmap/<name>.md`** — one per teacher: their current work, their
+  queue and their landing log. Only that teacher edits it.
+- `roadmap/landed-2026.md` — frozen archive of the old landing log.
+
+Open the master *and* your own file whenever you're picking up,
+finishing or adding work. `roadmap/README.md` explains the mechanics.
+
+## Who's who — find your file
+
+Run `git config user.name` and match it here.
+
+| Git name | Teacher | Roadmap file | Works on |
+|---|---|---|---|
+| `MRKNielsen`, `Kodie Nielsen` | Kodie | `roadmap/kodie.md` | Specialist, Algorithmics, Methods, Applied Computing, Year 10 Algorithms, Year 7 Science (lead), platform + rebuilds |
+| `MrHRamsay` | Mr Ramsay | `roadmap/ramsay.md` | Year 7 Science units, Year 9 Maths |
+| `mrghamer` | Mr Hamer | `roadmap/hamer.md` | Year 7 Maths |
+
+Name not listed? You're new: copy `roadmap/_template.md` to
+`roadmap/<surname>.md` and add yourself to this table. A session that
+can't match the name should ask which teacher it is working for rather
+than guess.
 
 Last full audit: 16 Aug 2026.
 
 ## Working rules
 
-1. **Check `ROADMAP-DETAIL.md` before starting.** The work is ordered by
-   effort, cheapest first. Anything in its Tier 0–1 is small enough to
-   sweep up whenever you're already in that part of the repo.
+1. **Check `ROADMAP-DETAIL.md` and your own `roadmap/<name>.md` before
+   starting.** The master's work is ordered by effort, cheapest first.
+   Anything in its Tier 0–1 is small enough to sweep up whenever you're
+   already in that part of the repo.
 2. **Claim before you start** on anything Tier 2 or above — several
-   educators work in this repo. Add `*(in progress — <name>, <date>)*`
-   to the item. Claims older than a month can be taken over.
-3. **Tick and date on landing:** `- [x] … *(done 2026-08-20)*`. An
-   untouched item and an abandoned half-finished one look identical
-   otherwise.
-4. **Work you discover gets written down, not done silently.** Add it to
-   the right tier in `ROADMAP-DETAIL.md`. The inventory is only useful
-   while it's true.
+   teachers work in this repo. Move the item's text into the **Now**
+   section of your file and leave one line in the master:
+   `- [ ] **<title>** *(in progress — <name>; detail in `roadmap/<name>.md`)*`.
+   Claims older than a month can be taken over.
+3. **Land in your own file, not the master.** Tick and date the item
+   there, add a `### Landed — <what> (<date>)` section at the top of
+   your Landed list, and flip the master's pointer to `- [x] … *(done
+   <date> — <name>)*`. Never write landing notes into
+   `ROADMAP-DETAIL.md` or into another teacher's file.
+4. **Work you discover gets written down, not done silently.** Yours →
+   your file's **Next**; anyone's → the right tier in
+   `ROADMAP-DETAIL.md`. The inventory is only useful while it's true.
 5. **Finishing a half-built year level beats starting a new subject.**
    Year 7 Science, Year 12 Specialist and Year 12 Algorithmics are each
    one unit from complete.
@@ -34,16 +62,16 @@ this repo has seen came from skipping one of these.
 
 - [ ] **Added, renamed, moved or deleted a page?**
       ```bash
-      node tools/build-sitemap.js
       node tools/add-sitenav.js --write     # dry-run first without --write
       node tools/add-favicon.js --write     # dry-run first without --write
       node tools/check-links.js             # exits 1 on any finding
       ```
-      Never hand-edit `assets/js/sitemap.js` or `searchindex.js`.
-- [ ] **Edited a page's text?** `node tools/build-sitemap.js` — it also
-      rebuilds the site search index, which is otherwise silently stale
-      (old snippets, slide links off by one). `--check` exits 1 if
-      either generated file is out of date.
+- [ ] **Nav tree and search index: rebuilt on request only.** Don't run
+      `node tools/build-sitemap.js --write`, and don't commit
+      `assets/js/sitemap.js` or `searchindex.js`, unless Kodie asked for a
+      rebuild. A plain run is a harmless dry run. If either file shows as
+      modified and nobody asked, `git checkout --` it. Kodie rebuilds
+      with `--write` or GitHub → Actions → *Rebuild nav & search*.
 - [ ] **Link checker clean?** `node tools/check-links.js`. The class to
       care about is **CASE** — a wrong-case link works on Windows and
       404s on GitHub Pages, so it will not show up in local testing.
@@ -98,9 +126,10 @@ Recorded so these don't get re-proposed by every session that reads the
 repo fresh.
 
 - **A build step or static site generator.** Hand-written HTML on GitHub
-  Pages is a feature — any educator can open a file and read it. The two
-  generated artefacts (`sitemap.js`, the icon set) have explicit tools
-  and are committed.
+  Pages is a feature — any educator can open a file and read it. The
+  generated artefacts (`sitemap.js` + `searchindex.js`, the icon set)
+  have explicit tools and are committed. The one GitHub workflow,
+  *Rebuild nav & search*, only runs when someone presses its button.
 - **Node dependencies in the repo root.** `node_modules/`,
   `package.json` and `package-lock.json` are gitignored — symlinks in
   `.bin` break git on this filesystem. The tools are dependency-free
@@ -117,4 +146,5 @@ repo fresh.
 ---
 
 **→ Full inventory, definition of done, and the tiered task list:
-`ROADMAP-DETAIL.md`**
+`ROADMAP-DETAIL.md`. Your own work: `roadmap/<name>.md`. Everyone's at
+once: `node tools/roadmap-status.js`.**

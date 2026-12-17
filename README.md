@@ -45,11 +45,13 @@ worksheets, course and hub pages). How to build each page type is in
   session through surveying your materials, setting up the subject folder,
   theme and home-page card, and porting one unit as a trial before the rest.
 - **An existing subject:** open `ROADMAP-DETAIL.md` to see where that
-  subject is up to, and claim the item you're picking up.
+  subject is up to, and claim the item you're picking up into your own
+  `roadmap/<name>.md` (see [`roadmap/README.md`](roadmap/README.md)).
 
 After adding, renaming or moving a page, run the checklist in `ROADMAP.md`
-(`node tools/build-sitemap.js`, `add-sitenav.js`, `add-favicon.js`,
-`check-links.js`).
+(`add-sitenav.js`, `add-favicon.js`, `check-links.js`). The nav tree and
+search index (`build-sitemap.js`) are rebuilt on request only — by Kodie,
+or with GitHub → Actions → *Rebuild nav & search*.
 
 ## Relative paths
 

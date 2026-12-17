@@ -114,7 +114,7 @@ worksheets, booklet and answers. Rules:
 Then run the per-session checklist from `ROADMAP.md`:
 
 ```bash
-node tools/build-sitemap.js
+node tools/build-sitemap.js           # dry run only — Kodie rebuilds on request (--write)
 node tools/add-sitenav.js            # dry run, then --write
 node tools/add-favicon.js            # dry run, then --write
 node tools/check-links.js            # must report nothing, especially CASE

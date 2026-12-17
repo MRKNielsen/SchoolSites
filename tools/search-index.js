@@ -279,7 +279,7 @@ function buildSearchIndex(tree, ROOT) {
 function render(pages) {
   return `/* ============================================================
    searchindex.js — GENERATED FILE, DO NOT EDIT BY HAND
-   Regenerate with:  node tools/build-sitemap.js
+   Regenerate (on request only):  node tools/build-sitemap.js --write
    (it writes this file and sitemap.js together; see
    tools/search-index.js for what is and isn't indexed)
 

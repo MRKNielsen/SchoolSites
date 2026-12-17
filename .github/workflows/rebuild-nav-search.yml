@@ -1,0 +1,40 @@
+# "Rebuild nav & search" — regenerates assets/js/sitemap.js and
+# assets/js/searchindex.js from the pages on main, and commits them if
+# they changed. Run it from GitHub → Actions → Rebuild nav & search →
+# Run workflow (also works from the GitHub mobile app).
+#
+# These two files are rebuilt on request only; see ROADMAP.md. Clones
+# never commit them during ordinary work, so this commit can't conflict.
+name: Rebuild nav & search
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rebuild-nav-search
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Rebuild
+        run: node tools/build-sitemap.js --write
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- assets/js/sitemap.js assets/js/searchindex.js; then
+            echo "Already current — nothing to commit."
+            exit 0
+          fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/js/sitemap.js assets/js/searchindex.js
+          git commit -m "Rebuild nav & search index"
+          git push
